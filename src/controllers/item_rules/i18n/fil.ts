@@ -3,8 +3,13 @@
 import type en from './en';
 
 export default {
+  'item.darkHorseSpirit': 'Espiritu ng Dark Horse',
+  'item.darkRavenSpirit': 'Espiritu ng Dark Raven',
+  'item.crestOfMonarch': 'Crest of Monarch',
+  'item.signOfLord': 'Sign of Lord',
   'options.compare.shift': 'Pindutin ang Shift',
   'options.compare.always': 'Palagi',
+  'item.ringOfWarrior': 'Singsing ng Mandirigma',
   'item.ringOfGlory': 'Singsing ng Kaluwalhatian',
   'item.darkStone': 'Batong Madilim',
   'item.starOfSacredBirth': 'Bituin ng Banal na Pagsilang',

@@ -1,4 +1,6 @@
 import { ENUM_WORLD } from '@/core/types';
+import { resolveUrlToDataFolder } from './resolveUrlToDataFolder';
+import { plainBytes } from './compressedAssets';
 import { downloadDataBytesBuffer } from './download';
 import { getTilesList } from '../terrain/getTilesList';
 import { assetWorldNum } from './worldAssets';
@@ -17,7 +19,7 @@ export function fetchTerrainFile(url: string): Promise<Uint8Array> {
   let p = pending.get(url);
   if (!p) {
     p = downloadDataBytesBuffer(url);
-    p.catch(() => pending.delete(url));
+    p.catch(() => { if (pending.get(url) === p) pending.delete(url); });
     pending.set(url, p);
   }
   return p;
@@ -28,6 +30,12 @@ export function consumeTerrainFile(url: string): Promise<Uint8Array> {
   const p = fetchTerrainFile(url);
   pending.delete(url);
   return p;
+}
+
+/** Re-read the original asset when a prefetched or compressed copy could not build a map. */
+export function reloadTerrainFile(url: string): Promise<Uint8Array> {
+  pending.delete(url);
+  return plainBytes(resolveUrlToDataFolder(url), { cache: 'reload', signal: AbortSignal.timeout(45_000) });
 }
 
 /** The five terrain files and the tile textures of one world, in load order. */

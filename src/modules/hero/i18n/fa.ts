@@ -28,6 +28,7 @@ export default {
   'emote.hustle': 'تکاپو',
   'emote.provocation': 'تحریک',
   'emote.lookAround': 'نگاه به اطراف',
+  'emote.dance': 'رقص',
   'emote.cheers': 'به سلامتی',
   'notify.pointNotAdded': 'افزودن امتیاز ممکن نشد',
   'notify.levelUp': 'سطح {level}',

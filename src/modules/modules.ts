@@ -20,6 +20,7 @@ import friends from './friends/module';
 import combat from './combat/module';
 import drops from './drops/module';
 import world from './world/module';
+import itemShop from './item_shop/module';
 import marketplace from './marketplace/module';
 import npcShop from './npc_shop/module';
 import economy from './economy/module';
@@ -55,6 +56,7 @@ export const MODULES: readonly ModuleDef[] = [
   drops,
   world,
   marketplace,
+  itemShop,
   npcShop,
   economy,
   vault,

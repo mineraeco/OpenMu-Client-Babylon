@@ -34,6 +34,7 @@ export function autoGetItem(world: World): boolean {
     if (e.worldIndex !== undefined && e.worldIndex !== world.mapIndex) continue;
     const p = e.transform.pos;
     if (Math.hypot(p.x - hero.x, p.y - hero.y, p.z - hero.z) < AUTO_GET_RANGE) {
+      world.pickupAllowed = undefined;
       world.pickupTarget = e;
       return true;
     }
@@ -75,6 +76,7 @@ export const ItemPickupSystem: ISystemFactory = world => {
     if (isSliding(world.playerEntity)) return;
 
     const target = world.currentPointerTarget;
+    world.pickupAllowed = undefined;
     if (!target?.droppedItem) {
       // Clicking anything else (monster, NPC, ground) gives up the pickup.
       world.pickupTarget = null;
@@ -105,7 +107,7 @@ export const ItemPickupSystem: ISystemFactory = world => {
       if (!target) return;
 
       const playerEntity = world.playerEntity;
-      if (!playerEntity || playerEntity.dying || !isStillOnGround(target)) {
+      if (!playerEntity || playerEntity.dying || !isStillOnGround(target) || world.pickupAllowed?.(target) === false) {
         world.pickupTarget = null;
         return;
       }

@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'party.online': "آنلاین",
+  'party.go': "برو",
+  'party.goTo': "رفتن نزد {name}",
+  'party.recruit': "باز کردن AutoParty",
+  'party.guildOnly': "فقط اعضای گیلد",
+  'party.openGroups': "گروه‌های باز",
+  'party.noOpenGroups': "در این کانال گروه بازی نیست.",
+  'party.transfer': "رهبری به {name} منتقل شود؟",
+  'party.unavailable': "گروه تغییر کرده یا این کار در دسترس نیست.",
   'party.title': 'گروه',
   'party.leader': 'رهبر گروه',
   'party.leave': 'ترک گروه',

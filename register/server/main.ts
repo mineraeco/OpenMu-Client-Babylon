@@ -2,6 +2,7 @@ import postgres from 'postgres';
 import { forgetSignupsBefore, recordAccount, recordSignup, signupsSince } from './db';
 import { BurstLimit, bucketFor, clientIp } from '../../src/core/rateLimit';
 import { createAccount, validate } from './accounts';
+import { normalizeEmail } from '../../src/modules/servers/registerRules';
 
 /**
  * The account-creation endpoint behind `register.ignies.net`.
@@ -162,15 +163,19 @@ Bun.serve({
       return json({ error: 'Malformed request.' }, 400, cors);
     }
 
+    if (!body || typeof body !== 'object' || Array.isArray(body)) return json({ error: 'Malformed request.' }, 400, cors);
     const problem = validate(body);
 
     if (problem) return json({ error: problem }, 400, cors);
+    const email = normalizeEmail(body.email);
+    if (!email) return json({ error: 'Enter a valid email address.' }, 400, cors);
 
     try {
       const rejection = await createAccount(
         sql,
         body.username as string,
-        body.password as string
+        body.password as string,
+        email
       );
 
       if (rejection) return json({ error: rejection }, 409, cors);
@@ -184,7 +189,7 @@ Bun.serve({
     } catch (err) {
       // Never surface the database error itself: it would leak the schema, and
       // the player can do nothing with it either way.
-      console.error('registration failed:', err);
+      console.error('registration failed:', (err as { code?: string }).code ?? 'database error');
       return json({ error: 'Registration failed. Please try again.' }, 500, cors);
     }
   },

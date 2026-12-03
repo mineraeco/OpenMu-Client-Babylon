@@ -3,6 +3,10 @@
 import type en from './en';
 
 export default {
+  'charInfo.short.criticalRate': "Dano crítico",
+  'charInfo.short.excellentRate': "Dano excelente",
+  'charInfo.short.doubleDamage': "Dano duplo",
+  'charInfo.short.ignoreDefense': "Ignorar defesa",
   'stat.short.strength': 'FOR',
   'stat.short.agility': 'AGI',
   'stat.short.vitality': 'VIT',
@@ -17,6 +21,7 @@ export default {
   'charInfo.defenseFull': 'Defesa: {defense} (+{bonus})',
   'charInfo.defense': 'Defesa: {defense}',
   'charInfo.attackSpeed': 'Velocidade de ataque: {value}',
+  'charInfo.speedAtCap': '{value} (max)',
   'charInfo.defenseRatePvp': 'Taxa de defesa: {value}',
   'charInfo.defenseRatePvpBonus': 'Taxa de defesa: {value} (+{bonus})',
   'charInfo.hp': 'HP: {current} / {max}',
@@ -32,6 +37,8 @@ export default {
   'charInfo.addAmount': 'Pontos a adicionar',
   'charInfo.stopAdding': 'Parar',
 
+  'charInfo.magicSpeed': 'Velocidade de magia {value}',
+  'charInfo.statistics': 'Estatísticas',
   'characterInfo.title': 'Personagem',
   'characterInfo.close': 'Fechar (C)',
   'characterInfo.quest': 'Missão (T)',

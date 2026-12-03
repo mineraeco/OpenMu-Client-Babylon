@@ -1,9 +1,12 @@
 import { EventBus } from '@/core/eventBus';
 import { MuHelperConfigurationDataPacket, MuHelperStatusUpdatePacket } from '@versions/shared/packets/ServerToClientPackets';
-import { MuHelper } from './state';
+import { MuHelper, receiveLegacyConfig } from './state';
 
 /** Registers this module's packet listeners (see ../module.ts). */
 export function installNet(): void {
+  EventBus.on('experienceGained', ({added}) => MuHelper.addExperience(added));
+  EventBus.on('huntKill', () => MuHelper.addKill());
+  EventBus.on('huntDamage', value => MuHelper.addDamage(value));
   /**
    * BF 51 - `ReceiveMuHelperStatusUpdate`: `Pause` stops the helper, otherwise
    * it starts; with `ConsumeMoney` the server charged `Money` zen for it (the
@@ -20,7 +23,7 @@ export function installNet(): void {
     if (packet.byteLength < MuHelperConfigurationDataPacket.Length!) return;
     const p = new MuHelperConfigurationDataPacket(packet);
     const data = p.HelperData;
-    MuHelper.setMuHelperConfig(
+    void receiveLegacyConfig(
       new Uint8Array(data.buffer, data.byteOffset, data.byteLength).slice()
     );
   });

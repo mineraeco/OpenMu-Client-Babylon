@@ -376,7 +376,7 @@ export const AttackSystem: ISystemFactory = world => {
       attackCooldown = Math.max(
         MOUSE_UPDATE_SECONDS_MAX,
         hitDelay,
-        serverMinAttackInterval(playerEntity.attributeSystem?.getValue('attackSpeed') ?? 0)
+        serverMinAttackInterval(playerEntity.attributeSystem?.getValue('attackSpeed') ?? 0, Hero.maximumAttackSpeed)
       );
       // `swingFill` (Enhanced): after the blow the clip slows to end as the next swing may start.
       if (clipSeconds && clipSeconds < attackCooldown && isOn('swingFill')) {

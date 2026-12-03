@@ -3,6 +3,11 @@
 import type en from './en';
 
 export default {
+  'charInfo.short.criticalRate': "Chí mạng",
+  'charInfo.short.excellentRate': "Hoàn hảo",
+  'charInfo.short.doubleDamage': "Sát thương kép",
+  'charInfo.short.ignoreDefense': "Bỏ qua phòng thủ",
+  'charInfo.speedAtCap': '{value} (tối đa)',
   'stat.short.strength': 'STR',
   'stat.short.agility': 'AGI',
   'stat.short.vitality': 'VIT',
@@ -30,6 +35,8 @@ export default {
   'charInfo.aoeDamage': 'Sát thương diện rộng (Dark Side): {value}%',
   'charInfo.addAmount': 'Số điểm cộng',
   'charInfo.stopAdding': 'Dừng',
+  'charInfo.magicSpeed': 'Tốc độ phép {value}',
+  'charInfo.statistics': 'Chỉ số',
   'characterInfo.title': 'Nhân vật',
   'characterInfo.close': 'Đóng (C)',
   'characterInfo.quest': 'Nhiệm vụ (T)',

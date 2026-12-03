@@ -29,7 +29,7 @@ export default {
     'Lampioni, candele, focolari e bracieri brillano di un bagliore, le candele bruciano e alcune lampade e alcuni fuochi illuminano il terreno intorno. Classica: solo ciò che disegna l\'originale.',
   'fidelity.roofFade': 'Tetti trasparenti',
   'fidelity.roofFade.hint':
-    'I tetti svaniscono mentre ci sei sotto, così vedi l\'interno. Classica: i tetti restano sempre visibili.',
+    'Anche le tettoie esterne scompaiono quando ti trovi sotto di esse.',
   'fidelity.openRooms': 'Stanze aperte',
   'fidelity.openRooms.hint':
     'Dentro una stanza la città resta visibile intorno invece di diventare nera. Classica: tutto fuori dalla stanza è nero.',

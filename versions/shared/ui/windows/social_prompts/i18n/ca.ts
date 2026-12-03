@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'social.partyInvite': 'El jugador {name} et convida a un grup.',
+  'social.guildInvite': '{name} et convida al seu gremi.',
   'social.guildJoin': 'El jugador {name} demana entrar al teu gremi.',
   'social.guildWar': 'El gremi {name} declara la guerra al teu gremi.',
   'social.battleSoccer': 'El gremi {name} desafia el teu gremi a un Battle Soccer.',

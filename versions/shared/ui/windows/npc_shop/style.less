@@ -125,3 +125,16 @@
     }
   }
 }
+
+.player-window.npc-shop {
+  .shop-square { background: #1b1e20 !important; box-shadow: inset 0 0 0 1px #474238; }
+  .shop-square.used { background: #35342e !important; }
+  .shop-square.hovered { background: #66583b !important; }
+  .shop-items { border-radius: 3px; box-shadow: 0 0 0 1px #766649; }
+  .npc-repair { position: absolute; bottom: 8px; inset-inline: 10px; display: grid;
+    grid-template-columns: 1fr 1fr; gap: 4px; }
+  .npc-repair div { grid-column: 1 / -1; display: flex; justify-content: space-between; }
+  .npc-repair b { color: var(--panel-gold); }
+  .npc-repair button { font-size: 9px; line-height: 1.1; min-height: 20px; }
+  .npc-repair button[aria-pressed=true] { border-color: var(--panel-gold); }
+}

@@ -29,7 +29,7 @@ export default {
     'Las farolas, velas, chimeneas y braseros brillan con un destello, las velas arden y algunas lámparas y fuegos iluminan el suelo a su alrededor. Clásica: solo lo que dibuja el original.',
   'fidelity.roofFade': 'Techos transparentes',
   'fidelity.roofFade.hint':
-    'Los techos se desvanecen cuando estás debajo, para que veas el interior. Clásica: los techos siempre se ven.',
+    'Las cubiertas exteriores también se desvanecen cuando estás debajo.',
   'fidelity.openRooms': 'Cuartos abiertos',
   'fidelity.openRooms.hint':
     'Dentro de un cuarto el pueblo se sigue viendo alrededor en vez de quedar negro. Clásica: todo lo de afuera del cuarto es negro.',

@@ -32,6 +32,9 @@ in the `Economy` store ([../economy/readme.md](../economy/readme.md)); this fold
   same English file).
 
 ## Lahap (jewelMix.ts)
+- With `communityHud`, Lahap opens the combine and dismantle tabs. Combine shows how many loose jewels
+  the character has and the price for each available bundle size. Dismantle lists each bundle by its bag
+  slot and quantity. Both tabs use the same confirmation and server requests as the classic dialog.
 - `NpcWindowResponse(Lahap)` opens `CGemIntegrationMsgBox` (WSclient.cpp:6446-6454): combine or dismantle. Combine
   picks one of the ten jewels, then 10, 20 or 30 of it (`CheckMyInvValid` counts the single jewels past the
   equipment, 50,000 zen each); Dismantle lists the packed jewels (`FindWantedList`, 1,000,000 zen). OK on the

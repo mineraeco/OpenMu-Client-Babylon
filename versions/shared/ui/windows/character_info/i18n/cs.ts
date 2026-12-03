@@ -3,6 +3,11 @@
 import type en from './en';
 
 export default {
+  'charInfo.short.criticalRate': "Kritický zásah",
+  'charInfo.short.excellentRate': "Excelentní zásah",
+  'charInfo.short.doubleDamage': "Dvojité poškození",
+  'charInfo.short.ignoreDefense': "Ignorování obrany",
+  'charInfo.speedAtCap': '{value} (max.)',
   'stat.short.strength': 'SÍL',
   'stat.short.agility': 'OBR',
   'stat.short.vitality': 'VIT',
@@ -26,6 +31,8 @@ export default {
   'charInfo.aoeDamage': 'Plošné poškození (Dark Side): {value}%',
   'charInfo.addAmount': 'Body k přidání',
   'charInfo.stopAdding': 'Zastavit',
+  'charInfo.magicSpeed': 'Rychlost kouzlení {value}',
+  'charInfo.statistics': 'Statistiky',
   'characterInfo.title': 'Postava',
   'characterInfo.close': 'Zavřít (C)',
   'characterInfo.quest': 'Úkol (T)',

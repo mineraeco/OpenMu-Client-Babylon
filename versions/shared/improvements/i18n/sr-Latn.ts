@@ -29,7 +29,7 @@ export default {
     'Ulične lampe, sveće, ognjišta i mangali sijaju sa odsjajem, sveće gore, a neke lampe i vatre osvetljavaju pod oko sebe. Klasično: samo ono što crta original.',
   'fidelity.roofFade': 'Providni krovovi',
   'fidelity.roofFade.hint':
-    'Krovovi blede dok stojiš ispod njih, pa vidiš unutra. Klasično: krovovi su uvek iscrtani.',
+    'I spoljašnje nadstrešnice nestaju kada stojiš ispod njih.',
   'fidelity.openRooms': 'Otvorene prostorije',
   'fidelity.openRooms.hint':
     'U prostoriji grad oko nje ostaje vidljiv umesto da potamni. Klasično: sve van prostorije je crno.',

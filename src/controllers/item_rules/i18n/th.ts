@@ -3,8 +3,13 @@
 import type en from './en';
 
 export default {
+  'item.darkHorseSpirit': 'วิญญาณ Dark Horse',
+  'item.darkRavenSpirit': 'วิญญาณ Dark Raven',
+  'item.crestOfMonarch': 'Crest of Monarch',
+  'item.signOfLord': 'Sign of Lord',
   'options.compare.shift': 'กด Shift ค้าง',
   'options.compare.always': 'เสมอ',
+  'item.ringOfWarrior': 'แหวนแห่งนักรบ',
   'item.ringOfGlory': 'แหวนแห่งเกียรติยศ',
   'item.darkStone': 'หินแห่งความมืด',
   'item.starOfSacredBirth': 'ดาวแห่งการประสูติอันศักดิ์สิทธิ์',

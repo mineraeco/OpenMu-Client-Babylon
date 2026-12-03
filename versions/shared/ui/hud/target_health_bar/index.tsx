@@ -1,6 +1,10 @@
 import './style.less';
 import { observer } from 'mobx-react-lite';
 import { useEffect, useState } from 'react';
+import { monsterRegistry } from '@/controllers/monsters';
+import { t } from '@/i18n';
+import { serverSetting } from '@/modules/servers/serverManifest';
+import { targetHealth, type MonsterHealth } from '@/modules/hero/hunting';
 import { Ecs } from '@/ecs/current';
 import { isNpcOrTrapType } from '@/ecs/systems/attackSystem';
 
@@ -23,13 +27,13 @@ const FILL_COLOUR = 'rgb(250, 10, 0)';
  * anything knows it. `showBar` is the original's `HealthStatus > 0` - the name
  * is unconditional, the bar is not (NewUINameWindow.cpp:138-144).
  */
-type Target = { name: string; steps: number; showBar: boolean };
+type Target = { id: number; type: number; name: string; steps: number; showBar: boolean };
 
 /**
  * Reads the current target into the scratch record without allocating.
  * Returns `false` when there is nothing to show.
  */
-const scratch: Target = { name: '', steps: 0, showBar: false };
+const scratch: Target = { id: 0, type: 0, name: '', steps: 0, showBar: false };
 
 function readTarget(out: Target): boolean {
   const world = Ecs.world;
@@ -55,6 +59,8 @@ function readTarget(out: Target): boolean {
   const current = attributes ? attributes.getValue('currentHealth') : 0;
   const health = max > 0 ? Math.min(1, Math.max(0, current / max)) : 0;
 
+  out.id = entity.netId ?? 0;
+  out.type = type;
   out.name = name;
   out.steps = Math.trunc(health * STEPS);
   out.showBar = health > 0;
@@ -107,6 +113,7 @@ export const TargetHealthBar = observer(() => {
 
       if (
         shown &&
+        shown.id === scratch.id && shown.type === scratch.type &&
         shown.name === scratch.name &&
         shown.steps === scratch.steps &&
         shown.showBar === scratch.showBar
@@ -114,7 +121,7 @@ export const TargetHealthBar = observer(() => {
         return;
       }
 
-      shown = { name: scratch.name, steps: scratch.steps, showBar: scratch.showBar };
+      shown = { ...scratch };
       setTarget(shown);
     };
 
@@ -123,7 +130,40 @@ export const TargetHealthBar = observer(() => {
     return () => cancelAnimationFrame(frame);
   }, []);
 
+  const id = target?.id;
+  const type = target?.type;
+  const enhanced = serverSetting('vipMembership');
+  const [live, setLive] = useState<{ id: number; mob: MonsterHealth } | null>(null);
+  useEffect(() => {
+    if (!id || !enhanced) return;
+    let active = true;
+    let timer: number;
+    const refresh = async () => {
+      try {
+        const mob = await targetHealth(id);
+        if (active) setLive(mob && mob.type === type ? { id, mob } : null);
+      } catch { if (active) setLive(null); }
+      if (active) timer = window.setTimeout(refresh, 850);
+    };
+    timer = window.setTimeout(refresh, 100);
+    return () => { active = false; window.clearTimeout(timer); };
+  }, [id, type, enhanced]);
+
   if (!target) return null;
+  const mob = live?.id === target.id && live.mob.type === target.type ? live.mob : null;
+  const level = mob?.level ?? monsterRegistry.get(target.type)?.Level;
+  if (enhanced) {
+    const fraction = mob && mob.max > 0 ? Math.max(0, Math.min(1, mob.hp / mob.max)) :
+      target.showBar ? target.steps / STEPS : null;
+    return <div className={'hunt-target' + (mob?.boss ? ' hunt-boss' : '')}>
+      <div className="hunt-name"><strong>{target.name}</strong>
+        {level != null && level > 0 && <small>{t('common.level')} {level}</small>}</div>
+      {fraction !== null && <div className="hunt-track" role="meter" aria-label={target.name}
+        aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(fraction * 100)}>
+        <i style={{ transform: 'scaleX(' + fraction + ')' }} /></div>}
+    </div>;
+  }
+
 
   return (
     <div className="target-health-bar">

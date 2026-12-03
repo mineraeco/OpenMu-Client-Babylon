@@ -3,7 +3,7 @@
 import type en from './en';
 
 export default {
-  'vault.depositJewels': 'Ékkövek',
+  'vault.depositJewels': "Ékkövek áthelyezése",
   'vault.depositJewelsHint': 'Minden ékkő áthelyezése a leltárból a raktárba',
   'vault.title': 'Raktár',
   'vault.unlocked': 'Feloldva',

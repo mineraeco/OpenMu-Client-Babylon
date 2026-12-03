@@ -30,8 +30,9 @@ describe('registerApiUrl', () => {
   // The fallback is a build-time variable, so a developer's own `.env` would
   // otherwise decide what this test proves.
   afterEach(() => {
-  vi.unstubAllEnvs();
-});
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
 
   it("posts to a domain world's own register service", () => {
     vi.stubEnv('VITE_REGISTER_API', 'https://somewhere.example/api/register');
@@ -43,9 +44,16 @@ describe('registerApiUrl', () => {
     expect(registerApiUrl(addressed)).toBe('');
   });
 
-  it('falls back to the build for a world with no domain', () => {
+  it("uses the build's relative endpoint for the world served here", () => {
+    vi.stubGlobal('location', { origin: 'https://gate.example.net' });
     vi.stubEnv('VITE_REGISTER_API', '/api/register');
     expect(registerApiUrl(addressed)).toBe('/api/register');
+  });
+
+  it("keeps a different address-only world's credentials off the local registration service", () => {
+    vi.stubGlobal('location', { origin: 'https://other.example' });
+    vi.stubEnv('VITE_REGISTER_API', '/api/register');
+    expect(registerApiUrl(addressed)).toBe('');
   });
 });
 

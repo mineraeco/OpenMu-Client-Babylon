@@ -1,7 +1,8 @@
 import './style.less';
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import { t, type TextKey } from '@/i18n';
+import { serverSetting } from '@/modules/servers/serverManifest';
 import { Commands } from '@/modules/chat/commands';
 import { GameOptions, uiScaleFactor } from '@/controllers/settings';
 import type { CommandKind } from '@/modules/chat/chatCommands';
@@ -82,15 +83,51 @@ const ENTRIES: { kind: CommandKind; labelKey: TextKey }[] = [
   { kind: 'attack', labelKey: 'command.attack' },
 ];
 
+const communityEntries: typeof ENTRIES = [
+  ...ENTRIES.slice(0, 3), { kind: 'guild', labelKey: 'command.guild' }, ...ENTRIES.slice(3),
+];
+
 const HEIGHT = CAP_HEIGHT + ROW_HEIGHT * ENTRIES.length;
 const MIDDLE_HEIGHT = HEIGHT - CAP_HEIGHT * 2;
+
+const commandIcons: Partial<Record<CommandKind, string>> = {
+  trade: '⇄', purchase: '◇', party: '♟', guild: '⚑', whisper: '✉', follow: '➜', battle: '⚔', attack: '◎',
+};
+
+const CommunityQuickMenu = observer(({ name, x, y, scale, run }: {
+  name: string; x: number; y: number; scale: number; run(kind: CommandKind): void;
+}) => {
+  const menu = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const el = menu.current;
+    if (!el) return;
+    const place = () => {
+      const { width, height } = el.getBoundingClientRect();
+      el.style.left = Math.max(4, Math.min(x, window.innerWidth - width - 4)) + 'px';
+      el.style.top = Math.max(4, Math.min(y, window.innerHeight - height - 4)) + 'px';
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(el);
+    window.addEventListener('resize', place);
+    return () => { observer.disconnect(); window.removeEventListener('resize', place); };
+  }, [x, y, scale]);
+
+  return <section ref={menu} className="quick-command-window community-quick" aria-label={name}
+    style={{ fontSize: 13 * scale }}>
+    <header><strong>{name}</strong></header>
+    {communityEntries.map(({ kind, labelKey }) => <button key={kind} type="button" data-command={kind}
+      onClick={uiClick(() => run(kind))}><span aria-hidden="true">{commandIcons[kind]}</span>{t(labelKey)}</button>)}
+  </section>;
+});
 
 export const QuickCommandWindow = observer(() => {
   const [selected, setSelected] = useState(-1);
   // The markers mount only on the hovered row, so they are decoded up front:
   // loaded on the hover itself they paint a frame or two after the yellow.
-  useMuSprite(ARROW_L_SPRITE);
-  useMuSprite(ARROW_R_SPRITE);
+  const community = serverSetting('communityHud');
+  useMuSprite(community ? undefined : ARROW_L_SPRITE);
+  useMuSprite(community ? undefined : ARROW_R_SPRITE);
   const target = Commands.quickTarget;
   const open = target !== null;
 
@@ -136,6 +173,9 @@ export const QuickCommandWindow = observer(() => {
     Commands.closeQuick();
     Commands.run(kind, entity);
   };
+
+  if (community) return <CommunityQuickMenu name={target.objectNameInWorld ?? ''}
+    x={Commands.quickPos.x} y={Commands.quickPos.y} scale={scale} run={run} />;
 
   return (
     <div

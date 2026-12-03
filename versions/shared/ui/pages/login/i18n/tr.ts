@@ -6,6 +6,8 @@ export default {
   'login.enterCredentials': 'Hesap adını ve şifreni gir',
   'login.createAccount': 'Hesap oluştur',
   'login.rememberMe': 'Beni hatırla',
+  'register.email': 'E-posta',
+  'register.invalidEmail': 'Geçerli bir e-posta adresi girin.',
   'register.id': 'ID',
   'register.password': 'Şifre',
   'register.confirm': 'Tekrar',
@@ -17,6 +19,7 @@ export default {
   'register.mismatch': 'Şifreler eşleşmiyor.',
   'register.unreachable': 'Sunucuya ulaşılamadı.',
   'register.failed': 'Kayıt başarısız ({status}).',
+  'register.idTaken': 'Bu hesap adı zaten kullanılıyor.',
   'register.created': 'Hesap oluşturuldu. Artık giriş yapabilirsin.',
   'login.savedLogin': 'Kayıtlı giriş',
 } satisfies Partial<Record<keyof typeof en, string>>;

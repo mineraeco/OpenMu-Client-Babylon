@@ -11,9 +11,10 @@ vi.hoisted(() => {
 await import('@versions/shared/skills/skillVisuals');
 const { installNet } = await import('./net');
 const { Hero } = await import('@/modules/hero');
+const { Social } = await import('../social/social');
 const { Economy } = await import('../economy/economy');
 const { EventBus } = await import('@/core/eventBus');
-const { CharacterInventoryPacket, ConsumeItemWithEffectPacket, ItemDurabilityChangedPacket } = await import('@versions/shared/packets/ServerToClientPackets');
+const { CharacterInventoryPacket, PeriodItemInfoPacket, ConsumeItemWithEffectPacket, ItemAddedToInventoryPacket, ItemDurabilityChangedPacket, ItemPickUpRequestFailedPacket, ItemPickUpRequestFailedItemPickUpFailReasonEnum } = await import('@versions/shared/packets/ServerToClientPackets');
 const { Bag } = await import('./state');
 const { Session } = await import('../session');
 
@@ -21,6 +22,22 @@ installNet();
 
 // ReceiveInventoryExtended (WSclient.cpp:1672-1683): the whole bag comes in one packet.
 describe('CharacterInventory', () => {
+  it('binds the server expiry to the equipped Panda', () => {
+    const slot = 8;
+    const previous = Hero.items[slot];
+    try {
+      runInAction(() => { Hero.items[slot] = { group: 13, num: 80, durability: 1 }; });
+      const packet = PeriodItemInfoPacket.createPacket();
+      packet.ItemSlot = slot;
+      packet.ExpirationDate = 1_830_024_000;
+      EventBus.emit('PeriodItemInfo', packet.buffer);
+      expect(Hero.items[slot]?.expiresAt).toBe(1_830_024_000_000);
+    } finally {
+      runInAction(() => { Hero.items[slot] = previous; });
+    }
+  });
+
+
   it('empties the bag and the stall before filling them', () => {
     const left = { group: 0, id: 1 } as unknown as Item;
     runInAction(() => {
@@ -64,5 +81,36 @@ describe('the answer to a use', () => {
     p.EffectTimeInSeconds = 60;
     EventBus.emit('ConsumeItemWithEffect', p.buffer);
     expect(use()).toBe(1);
+  });
+});
+
+describe('confirmed pickup notices', () => {
+  it('records new items and merged stacks, and ignores unrelated durability changes', () => {
+    const notice = vi.spyOn(Social, 'rewardMessage');
+    const slot = 22;
+    const previous = Hero.items[slot];
+    try {
+      const added = ItemAddedToInventoryPacket.createPacket(16);
+      added.InventorySlot = slot;
+      added.setItemData([1, 0, 1, 0, 0, 0xe0, 0, 255, 255, 255, 255, 255], 12);
+      EventBus.emit('ItemAddedToInventory', added.buffer);
+      expect(notice).toHaveBeenCalledTimes(1);
+      const [item] = notice.mock.calls[0];
+      expect(item).toMatch(/^\+ \[.+\]$/);
+
+      const stacked = ItemPickUpRequestFailedPacket.createPacket();
+      stacked.FailReason = ItemPickUpRequestFailedItemPickUpFailReasonEnum.ItemStacked;
+      EventBus.emit('ItemPickUpRequestFailed', stacked.buffer);
+      const changed = ItemDurabilityChangedPacket.createPacket();
+      changed.InventorySlot = slot;
+      changed.Durability = 3;
+      EventBus.emit('ItemDurabilityChanged', changed.buffer);
+      expect(notice).toHaveBeenLastCalledWith(`${item} ×2`);
+      EventBus.emit('ItemDurabilityChanged', changed.buffer);
+      expect(notice).toHaveBeenCalledTimes(2);
+    } finally {
+      runInAction(() => (Hero.items[slot] = previous));
+      notice.mockRestore();
+    }
   });
 });

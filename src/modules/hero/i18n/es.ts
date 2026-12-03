@@ -29,6 +29,7 @@ export default {
   'emote.hustle': 'Prisa',
   'emote.provocation': 'Provocar',
   'emote.lookAround': 'Mirar alrededor',
+  'emote.dance': 'Bailar',
   'emote.cheers': 'Brindis',
   'notify.pointNotAdded': 'No se pudo añadir el punto',
   'notify.levelUp': 'Nivel {level}',

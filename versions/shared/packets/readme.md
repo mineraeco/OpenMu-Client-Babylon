@@ -20,6 +20,8 @@ connect server.
   `readWireString` (`src/core/binaryUtils`): every string a packet carries reads as UTF-8.
 - The XML holds every version's variants, so the output also has the `...075`, `...095`, `...097`
   and `...Extended` classes. A version's `variantRank` picks which one wins for a shared code.
+- On Season 6 character entry, byte 6 identifies the map and byte 7 gives the facing direction.
+  The extended character information packet uses both bytes for the map number.
 - Packets OpenMU does not define (map-server move, band and ping relays, the module packet) are
   hand-written in `versions/season6/packets/`.
 

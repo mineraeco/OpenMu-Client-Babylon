@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'guild.editNotice': "ویرایش",
+  'guild.applications': "درخواست‌ها",
+  'guild.directory': "جستجوی انجمن",
+  'guild.refresh': "تازه‌سازی",
+  'guild.acceptApplications': "پذیرش درخواست‌ها",
+  'guild.apply': "درخواست عضویت",
+  'guild.noApplications': "درخواستی در انتظار نیست.",
+  'guild.noOpenGuilds': "انجمن بازی وجود ندارد.",
+  'guild.transfer': "واگذاری رهبری",
   'guild.title': 'انجمن',
   'guild.tab.info': 'انجمن',
   'guild.tab.members': 'اعضا',

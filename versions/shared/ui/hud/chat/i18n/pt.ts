@@ -3,10 +3,15 @@
 import type en from './en';
 
 export default {
+  'chat.channel': 'Canal',
+  'chat.global': 'Global',
+  'chat.optimized': 'Modo otimizado (ocultar mensagens)',
   'chat.normal': 'Normal',
   'chat.gens': 'Gens',
   'chat.blockWhisper': 'Bloquear sussurros',
   'chat.system': 'Mensagens do sistema',
+  'chat.minimize': 'Minimizar chat',
+  'chat.expand': 'Expandir chat',
   'chat.log': 'Registro do chat',
   'chat.frame': 'Moldura',
   'chat.size': 'Tamanho',

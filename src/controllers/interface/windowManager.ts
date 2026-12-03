@@ -22,7 +22,10 @@ const DEFAULT_SCALES: Record<string, number> = {
   // Laid out at 760x500 rather than the item window's 190x429, so it opens at
   // its own size instead of the 1.5x every small window wants.
   marketplace: 1,
+  'community-mu-helper': 1,
 };
+
+const minimumScaleOf = (id: string) => id === 'community-mu-helper' ? 0.65 : MIN_SCALE;
 
 const defaultScaleOf = (id: string): number =>
   DEFAULT_SCALES[id] ?? DEFAULT_SCALE;
@@ -225,7 +228,7 @@ export const MuWindows = new (class _MuWindows {
     const current = this.placement(id);
     // A viewport smaller than MIN_SCALE * size wins: fitting beats the floor.
     const max = Math.min(MAX_SCALE, this.fitScaleOf(id));
-    const min = Math.min(MIN_SCALE, max);
+    const min = Math.min(minimumScaleOf(id), max);
 
     runInAction(() => {
       this.placements[id] = {
@@ -293,7 +296,7 @@ export const MuWindows = new (class _MuWindows {
       runInAction(() => {
         for (const [id, placement] of Object.entries(parsed)) {
           const scale = Math.max(
-            MIN_SCALE,
+            minimumScaleOf(id),
             Math.min(MAX_SCALE, Number(placement?.scale) || defaultScaleOf(id))
           );
           const free =

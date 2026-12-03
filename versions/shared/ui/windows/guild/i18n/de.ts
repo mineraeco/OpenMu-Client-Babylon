@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'guild.editNotice': "Bearbeiten",
+  'guild.applications': "Bewerbungen",
+  'guild.directory': "Gilde suchen",
+  'guild.refresh': "Aktualisieren",
+  'guild.acceptApplications': "Bewerbungen zulassen",
+  'guild.apply': "Bewerben",
+  'guild.noApplications': "Keine offenen Bewerbungen.",
+  'guild.noOpenGuilds': "Keine offenen Gilden.",
+  'guild.transfer': "Leitung übertragen",
   'guild.title': 'Gilde',
   'guild.tab.info': 'Gilde',
   'guild.tab.members': 'Mitglieder',

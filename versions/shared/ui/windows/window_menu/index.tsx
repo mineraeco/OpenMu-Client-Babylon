@@ -5,13 +5,15 @@ import { observer } from 'mobx-react-lite';
 import { t, type TextKey } from '@/i18n';
 import { MuWindows } from '@/controllers/interface';
 import { MuSpriteFrame } from '@/controllers/interface/components/mu_sprite';
-import { bottomBarScreenHeight, useWindowStackEntry } from '@/controllers/interface/components/mu_window';
+import { bottomBarScreenHeight, BOTTOM_BAR_HEIGHT, BOTTOM_BAR_ID, useWindowStackEntry } from '@/controllers/interface/components/mu_window';
 import { UI_STAGE_HEIGHT, UI_STAGE_WIDTH, useUiViewport } from '@/controllers/interface/components/ui_stage';
 import { playUiSound } from '@/controllers/sound/sfx';
 import { useEventBus } from '@/controllers/interface/hooks';
 import { isKey } from '@/controllers/interface/keyBindings';
 import { SessionExit } from '@/modules/session/sessionExit';
 import { Social } from '@/modules/social/social';
+import { serverSetting } from '@/modules/servers/serverManifest';
+import { MAIN_FRAME_WIDTH } from '../../hud/bottom_bar/mainFrameButtons';
 
 /**
  * `CNewUIWindowMenu` (NewUIWindowMenu.cpp): the main frame's fifth button. Six rows in the
@@ -83,6 +85,20 @@ export const WindowMenu = observer(() => {
     playUiSound('click');
   });
   if (!open) return null;
+
+  if (serverSetting('communityHud')) {
+    const dockScale = Math.min(MuWindows.scaleOf(BOTTOM_BAR_ID), width / MAIN_FRAME_WIDTH);
+    const bottom = BOTTOM_BAR_HEIGHT * dockScale;
+    return <>
+      <div className="window-menu-shield" style={{ bottom }} onClick={close} onContextMenu={event => event.preventDefault()} />
+      <nav className="community-shortcuts" aria-label={t('bottomBar.menu')} style={{
+        right: Math.max(4, (width - MAIN_FRAME_WIDTH * dockScale) / 2), bottom: bottom + 4,
+      }}>
+        {LABELS.map((key, i) => <button type="button" key={key} disabled={i === 1 || i === 5}
+          onClick={() => chooseWindowMenu(i)}>{t(key)}</button>)}
+      </nav>
+    </>;
+  }
 
   const left = (width - UI_STAGE_WIDTH * scale) / 2 + X * scale;
   const top = (height - UI_STAGE_HEIGHT * scale) / 2 + Y * scale;

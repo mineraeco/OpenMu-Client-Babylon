@@ -6,13 +6,14 @@ vi.hoisted(() => {
 });
 import { runInAction } from 'mobx';
 import { EventBus } from '@/core/eventBus';
+import { AppState, UIState } from '@/controllers/interface/uiState';
 import { Ecs } from '@/ecs/current';
 import type { Entity, World } from '@/ecs/world';
 import { CharacterClassNumber } from '@/core/types';
 // The whole app, for the listeners it installs.
 import '@/app/logic';
 import { Hero } from '@/modules/hero';
-import { CharacterInformationPacket } from '@versions/shared/packets/ServerToClientPackets';
+import { CharacterInformationExtendedPacket, CharacterInformationPacket } from '@versions/shared/packets/ServerToClientPackets';
 
 /** The world as far as a spawn reaches into it: the entities it adds and their components. */
 function fakeWorld(playerEntity?: Partial<Entity>) {
@@ -62,5 +63,35 @@ describe('joining a map', () => {
     const added = fakeWorld({ netId: 42 });
     join(130, 120);
     expect(added.filter(entity => entity.localPlayer)).toHaveLength(0);
+  });
+
+  it.each([
+    { map: 0, direction: 6 },
+    { map: 2, direction: 1 },
+    { map: 3, direction: 7 },
+    { map: 3, direction: 0 },
+  ])('loads map $map after character selection with facing byte $direction', ({ map, direction }) => {
+    const added = fakeWorld();
+    runInAction(() => { AppState.uiState = UIState.Characters; });
+    const warp = vi.fn();
+    EventBus.on('requestWarp', warp);
+    try {
+      const packet = CharacterInformationPacket.createPacket();
+      packet.buffer.setUint8(6, map);
+      packet.buffer.setUint8(7, direction);
+      EventBus.emit('CharacterInformation', packet.buffer);
+      expect(warp).toHaveBeenCalledWith({ map, pos: { x: 0, y: 0 } });
+      expect(added.find(entity => entity.localPlayer)?.worldIndex).toBe(map);
+    } finally {
+      EventBus.off('requestWarp', warp);
+    }
+  });
+
+  it('preserves the full map number in the extended join packet', () => {
+    const added = fakeWorld();
+    const packet = CharacterInformationExtendedPacket.createPacket();
+    packet.buffer.setUint16(6, 258, true);
+    EventBus.emit('CharacterInformationExtended', packet.buffer);
+    expect(added.find(entity => entity.localPlayer)?.worldIndex).toBe(258);
   });
 });

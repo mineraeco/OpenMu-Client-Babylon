@@ -29,7 +29,7 @@ export default {
     'Straßenlaternen, Kerzen, Herdfeuer und Feuerschalen leuchten mit einem Schein, Kerzen brennen und manche Lampen und Feuer erhellen den Boden um sie herum. Klassisch: nur, was das Original zeichnet.',
   'fidelity.roofFade': 'Durchsichtige Dächer',
   'fidelity.roofFade.hint':
-    'Dächer blenden aus, solange du darunter stehst, damit du hineinsiehst. Klassisch: Dächer bleiben immer sichtbar.',
+    'Auch Überdachungen im Freien werden ausgeblendet, wenn du darunter stehst.',
   'fidelity.openRooms': 'Offene Räume',
   'fidelity.openRooms.hint':
     'In einem Raum bleibt die Stadt ringsum sichtbar, statt schwarz zu werden. Klassisch: alles außerhalb des Raums ist schwarz.',

@@ -29,13 +29,44 @@ function house() {
   const world = {
     mapIndex: ENUM_WORLD.WD_2DEVIAS,
     playerEntity: { transform: { pos: { x: 10, y: 0, z: 10 } } },
-    with: () => [prop],
+    with: (key: string) => key === 'modelObject' ? [prop] : [],
   } as unknown as World;
   return { roof, system: CeilingHideSystem(world) };
 }
 
 describe('the roof over the hero', () => {
   afterEach(() => setFidelityChoice(FIDELITY_DEFAULT, {}));
+
+  it.each([FIDELITY_CLASSIC, FIDELITY_DEFAULT])('hides every piece of the occupied room on %s', preset => {
+    setFidelityChoice(preset, {});
+    const room = { inside: true };
+    const neighbour = { inside: false };
+    const piece = (area: typeof room) => ({
+      roofArea: area,
+      worldIndex: ENUM_WORLD.WD_2DEVIAS,
+      modelObject: { Ready: true, setAlpha: vi.fn() },
+    });
+    const pieces = [piece(room), piece(room), piece(neighbour)];
+    const world = {
+      mapIndex: ENUM_WORLD.WD_2DEVIAS,
+      playerEntity: { transform: { pos: { x: 226, y: 1.65, z: 230 } } },
+      with: (key: string) => key === 'roofArea' ? pieces : [],
+    } as unknown as World;
+    const system = CeilingHideSystem(world);
+    system.update?.(0.05);
+    expect(isHeroUnderRoof()).toBe(true);
+    for (const roof of pieces.slice(0, 2)) expect(roof.modelObject.setAlpha).toHaveBeenLastCalledWith(0);
+    expect(pieces[2].modelObject.setAlpha).toHaveBeenLastCalledWith(1);
+
+    pieces.push(piece(room)); // A distant corner finishes loading while the hero stands still.
+    system.update?.(0.05);
+    expect(pieces[3].modelObject.setAlpha).toHaveBeenLastCalledWith(0);
+
+    room.inside = false;
+    system.update?.(0.05);
+    for (const roof of pieces) expect(roof.modelObject.setAlpha).toHaveBeenLastCalledWith(1);
+    expect(isHeroUnderRoof()).toBe(false);
+  });
 
   it('fades on Enhanced (the roofFade improvement)', () => {
     const { roof, system } = house();

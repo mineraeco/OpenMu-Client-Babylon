@@ -3,6 +3,11 @@
 import type en from './en';
 
 export default {
+  'charInfo.short.criticalRate': "Κρίσιμο χτύπημα",
+  'charInfo.short.excellentRate': "Άριστο χτύπημα",
+  'charInfo.short.doubleDamage': "Διπλή ζημιά",
+  'charInfo.short.ignoreDefense': "Αγνόηση άμυνας",
+  'charInfo.speedAtCap': '{value} (μέγ.)',
   'stat.short.strength': 'ΔΥΝ',
   'stat.short.agility': 'ΕΥΚ',
   'stat.short.vitality': 'ΖΩΤ',
@@ -26,6 +31,8 @@ export default {
   'charInfo.aoeDamage': 'Ζημιά περιοχής (Dark Side): {value}%',
   'charInfo.addAmount': 'Πόντοι προς προσθήκη',
   'charInfo.stopAdding': 'Διακοπή',
+  'charInfo.magicSpeed': 'Ταχύτητα μαγείας {value}',
+  'charInfo.statistics': 'Στατιστικά',
   'characterInfo.title': 'Χαρακτήρας',
   'characterInfo.close': 'Κλείσιμο (C)',
   'characterInfo.quest': 'Αποστολή (T)',

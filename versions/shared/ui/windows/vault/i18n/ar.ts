@@ -3,7 +3,7 @@
 import type en from './en';
 
 export default {
-  'vault.depositJewels': 'الجواهر',
+  'vault.depositJewels': "نقل الجواهر",
   'vault.depositJewelsHint': 'نقل كل الجواهر من الحقيبة إلى الخزنة',
   'vault.title': 'الخزنة',
   'vault.unlocked': 'مفتوحة',

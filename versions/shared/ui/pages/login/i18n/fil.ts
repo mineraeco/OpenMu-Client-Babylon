@@ -6,6 +6,8 @@ export default {
   'login.enterCredentials': 'Ilagay ang pangalan ng iyong account at password',
   'login.createAccount': 'Gumawa ng account',
   'login.rememberMe': 'Tandaan ako?',
+  'register.email': 'Email',
+  'register.invalidEmail': 'Maglagay ng wastong email address.',
   'register.id': 'ID',
   'register.password': 'Password',
   'register.confirm': 'Kumpirmahin',
@@ -18,6 +20,7 @@ export default {
   'register.mismatch': 'Hindi magkatugma ang mga password.',
   'register.unreachable': 'Hindi maabot ang server.',
   'register.failed': 'Nabigo ang pagrehistro ({status}).',
+  'register.idTaken': 'Ginagamit na ang pangalan ng account na ito.',
   'register.created': 'Nagawa na ang account. Makapag-log in ka na.',
   'login.savedLogin': 'Naka-save na login',
 } satisfies Partial<Record<keyof typeof en, string>>;

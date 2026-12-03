@@ -1,7 +1,7 @@
 # party
 
 Party packets from the game server. The party state and the party actions live in the
-`Social` store ([../social/readme.md](../social/readme.md)); this folder only has the handlers.
+`Social` store ([../social/readme.md](../social/readme.md)); this folder also handles recruitment and travel to party members.
 
 ## Public API
 - none. `installNet()` in `net.ts` registers its handlers (`module.ts`, installed by `src/app/logic.ts`).
@@ -37,3 +37,12 @@ Party packets from the game server. The party state and the party actions live i
 - `net.test.ts`: joining opens no window; a blank member name keeps the slot's previous one; an
   invitation prompts by default and is answered on its own after `/re off` / `/re auto`, which
   reaches no server; one left alone is declined after 20 s (`requestTimeout`).
+
+The community party panel uses the party module channel to browse and join open groups and to transfer leadership. The game server enables these operations with `BROWSER_AUTO_PARTY=true` and verifies the leader, eligibility and capacity for each request.
+
+In the community panel, nearby invitations are restricted to visible player entities.
+The directory returns live connection status for the roster, including disconnected
+members still shown by the normal party packets. The Go action locates a current
+member through the party channel. Across maps, it uses a normal eligible Move gate
+and waits for map loading before walking. On the same map, it walks to an adjacent
+tile. Manual movement cancels the trip.

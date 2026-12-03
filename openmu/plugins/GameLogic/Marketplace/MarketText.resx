@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Listed" xml:space="preserve"><value>[Market] {0} listed {1} for {2:N0} {3}.||pt=[Mercado] {0} anunciou {1} por {2:N0} {3}.</value></data>
+  <data name="Negotiable" xml:space="preserve"><value>[Market] {0} listed {1}. Price negotiable.||pt=[Mercado] {0} anunciou {1}. Preço a combinar.</value></data>
+</root>

@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'party.online': "অনলাইন",
+  'party.go': "যাও",
+  'party.goTo': "{name}-এর কাছে যাও",
+  'party.recruit': "AutoParty খুলুন",
+  'party.guildOnly': "শুধু গিল্ড সদস্য",
+  'party.openGroups': "খোলা দল",
+  'party.noOpenGroups': "এই চ্যানেলে কোনো খোলা দল নেই।",
+  'party.transfer': "{name}-কে নেতৃত্ব দেবেন?",
+  'party.unavailable': "দল বদলে গেছে অথবা এই কাজটি করা যাচ্ছে না।",
   'party.title': 'পার্টি',
   'party.leader': 'পার্টি প্রধান',
   'party.leave': 'পার্টি ছেড়ে দিন',

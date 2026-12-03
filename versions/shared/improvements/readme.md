@@ -21,7 +21,7 @@ asks `isOn('<id>')`. Classic turns them all off and runs the original.
 | `loginWallTorches` | Enhanced | `maps/loginscene/wallTorchObject.ts` | the login wall torch is its grey flare alone (GMEmpireGuardian4.cpp:864-875); Enhanced burns it with a warm one |
 | `fortressLights` | Enhanced | `maps/empireguardian4/spec.ts`, `maps/empireguardian/spec.ts` | day-4 wall torches (a grey flare), chandeliers and braziers (79 and 80, also the login scene's and days 1-3's; 79's flare steady) light no ground (no `AddTerrainLight` in cases 37, 79, 80, 157) |
 | `lampFlares` | Enhanced | the `spec.ts` rows of `maps/lorencia` (90, 150), `devias` (66, the candelabra light), `elbeland` (61), `losttower` (18, 19, 20, 23), `vulcanus` (6, also Doppelganger 2's), `lorenmarket` (57), `noria` (39), `stadium` (9), `landoftrials` (42), `kanturu1` (60, also the GM area's and Doppelganger 4's); `maps/lorencia/candleObject.ts`, `maps/devias/candleObject.ts`, `maps/bloodcastle/candelabraObject.ts`, `maps/stadium/brazierObject.ts` | those lamps, candles, hearths and braziers have no flare, only their light; the candle wicks and the Land of Trials, Kanturu deep-red (60) and Stadium braziers do not burn; the Devias candelabra, the Lost Tower lamps, machines and braziers, the fire vents, the Noria forge, the Stadium braziers and the Blood Castle candelabra light no ground; Lorencia 90 and 150 and Elbeland 61 light linearly at the object (ZzzObject.cpp:2853-2912, :2939-2946, :3161-3175, :3781-3785, :3810-3814, :3874-3876, :3923-3985, :4658-4660; GMHuntingGround.cpp:101-108; GM_Kanturu_1st.cpp:71-77; GMNewTown.cpp:135-140; GM_PK_Field.cpp:252-264; GMDoppelGanger2.cpp:62-72; GMUnitedMarketPlace.cpp:128-136) |
-| `roofFade` | Enhanced | `ecs/systems/ceilingHideSystem.ts` | roofs stay drawn (the only object fade is Chaos Castle's) |
+| `roofFade` | Enhanced | `ecs/systems/ceilingHideSystem.ts` | outdoor overhead scenery stays drawn |
 | `requestTimeout` | Enhanced | `modules/social/requestTimeout.ts`, wired by `party/net.ts`, `trade/net.ts`, `events/duel.ts` | a trade, party or duel prompt stays until clicked |
 | `cameraKeepsView` | Enhanced | `controllers/camera/index.ts` (`warpCompleted`, `cameraView`), `ui/hud/camera_reset` | every world change resets the camera level, heading and tilt (WSclient.cpp:600); no reset button |
 | `swingFill` | Enhanced | `ecs/systems/attackSystem.ts` (sets `playerAnimation.swingFill` at the blow), `animationSystem.ts` (applies it) | the swing clip plays at the attack speed's rate to its end and the hero stands until the next swing (ZzzCharacter.cpp:812); the blow and the hit request keep their time either way |
@@ -51,8 +51,8 @@ asks `isOn('<id>')`. Classic turns them all off and runs the original.
 - Some deviations read at build time: `loginChandeliers` when
   the login scene loads, `loginWallTorches` and `fortressLights` when a torch, chandelier or brazier
   lights, `lampFlares` when a lamp's flare, light or wick fire is made.
-- `roofFade` only turns the fade off: `ecs/systems/roofDetection.ts` still finds the roof over the
-  hero on Classic, because the weather and the indoor ambience read it.
+- Building interiors hide their whole roof on every preset. `roofFade` extends visibility to
+  outdoor overhead scenery. All presets detect shelter for weather.
 
 ## Depends on / used by
 - uses: `src/controllers/fidelity`.

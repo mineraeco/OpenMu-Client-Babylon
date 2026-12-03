@@ -21,8 +21,10 @@ export const ItemsDatabase = {
  * only what the player reads.
  */
 export function itemBaseName(group: number, index: number): string {
+  const name = localisedItemName(group, index);
+  if (group === 13 && index === 80 && /paendeopet/i.test(name ?? '')) return 'Pet Panda';
   return (
-    localisedItemName(group, index) ??
+    name ??
     ItemsDatabase.getItem(group, index)?.ItemName ??
     ''
   );

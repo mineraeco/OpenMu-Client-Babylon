@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { validateSignup } from './registerRules';
+import { normalizeEmail, validateSignup } from './registerRules';
 
-const good = { username: 'player', password: 'secret', confirm: 'secret' };
+const good = { username: 'player', email: 'Player+mu@example.com', password: 'secret', confirm: 'secret' };
 
 describe('validateSignup', () => {
   it('accepts a well-formed signup', () => {
@@ -11,12 +11,21 @@ describe('validateSignup', () => {
   it('names the first thing wrong, in field order', () => {
     // A short ID *and* a mismatch: the ID is what the player is looking at.
     expect(
-      validateSignup({ username: 'ab', password: 'secret', confirm: 'other' })
+      validateSignup({ ...good, username: 'ab', confirm: 'other' })
     ).toBe('idShort');
   });
 
   it('rejects an empty field before anything else', () => {
     expect(validateSignup({ ...good, confirm: '' })).toBe('empty');
+    expect(validateSignup({ ...good, email: '' })).toBe('email');
+  });
+
+  it('keeps the mailbox and normalizes the domain', () => {
+    expect(normalizeEmail(' Player+mu@EXAMPLE.COM ')).toBe(good.email);
+    for (const email of [null, 'user', 'a..b@host.com', 'a@-host.com', 'a@b.com\nBcc: other@host.com', 'x'.repeat(65) + '@host.com']) {
+      expect(normalizeEmail(email)).toBeNull();
+    }
+    expect(validateSignup({ ...good, email: 'invalid' })).toBe('email');
   });
 
   it('rejects an ID that is not letters and numbers', () => {
@@ -35,7 +44,6 @@ describe('validateSignup', () => {
 });
 
 describe('the password charset', () => {
-  const good = { username: 'player', password: 'secret1', confirm: 'secret1' };
 
   it('takes letters, numbers and basic symbols', () => {
     for (const password of ['secret1', 'p@ss-w0rd', 'a_b.c!1']) {

@@ -3,10 +3,14 @@
 import type en from './en';
 
 export default {
+  'marketplace.loadMore': "Daha fazla yükle",
   'marketplace.title': 'Pazar Yeri',
   'marketplace.tab.browse': 'Göz at',
   'marketplace.tab.mine': 'İlanlarım',
   'marketplace.tab.sell': 'Sat',
+  'marketplace.filters': 'Filtreler',
+  'marketplace.equipClass': 'Kullanabilen sınıf',
+  'marketplace.autoCredit': 'Bekleyen otomatik ödeme: {amount} Zen',
   'marketplace.search': 'Eşya veya satıcı ara',
   'marketplace.listView': 'Liste görünümü',
   'marketplace.gridView': 'Izgara görünümü',
@@ -26,6 +30,7 @@ export default {
   'marketplace.colItem': 'Eşya',
   'marketplace.colSeller': 'Satıcı',
   'marketplace.colListed': 'İlan tarihi',
+  'marketplace.currency': 'Para birimi',
   'marketplace.price': 'Fiyat',
   'marketplace.onTheMarket': 'Pazarda',
   'marketplace.listedCount': '{count} ilan',

@@ -129,8 +129,6 @@ const ERRAND_TURN = 20;
 const GET_TURN = 10;
 /** `CompTimeControl(3000, …)`: the patience of the Get and Return states. */
 const ERRAND_PATIENCE = 3;
-/** `CompTimeControl(1000, m_dwSendDelayTime)`: the gap between asks. */
-const PICKUP_GAP = 1;
 
 /** The perch beside the owner's shoulder, in world units (see header). */
 const RAVEN_PERCH_UP = 1.4;
@@ -527,13 +525,12 @@ export const PetSystem: ISystemFactory = world => {
    * first is the same pile in every case that matters and stops the walk
    * early.
    */
-  function findZen(owner: Entity): Entity | null {
+  function findZen(owner: Entity, reach: number): Entity | null {
     const at = owner.transform?.pos;
     if (!at) return null;
 
-    const reach = SEARCH_LENGTH * MU_UNIT;
     for (const drop of drops) {
-      if (!drop.droppedItem.isMoney) continue;
+      if (!drop.droppedItem.isMoney || (owner.localPlayer && drop.droppedItem.pickupAsked)) continue;
       if (drop.netId === undefined || drop.objOutOfScope) continue;
       if (drop.worldIndex !== world.mapIndex) continue;
 
@@ -573,20 +570,21 @@ export const PetSystem: ISystemFactory = world => {
     circleZ: number,
     dt: number
   ): Chase | null {
+    const at = owner.transform?.pos;
+    if (!at) return null;
+    const reach = SEARCH_LENGTH * MU_UNIT;
     const collect = (state.collect ??= {
       state: 'stand',
       target: null,
       x: 0,
       z: 0,
       since: 0,
-      sent: 0,
     });
 
     collect.since += dt;
-    collect.sent += dt;
 
     if (collect.state === 'stand') {
-      const found = findZen(owner);
+      const found = findZen(owner, reach);
       if (!found) return null;
       collect.target = found;
       collect.x = found.transform!.pos.x;
@@ -621,7 +619,6 @@ export const PetSystem: ISystemFactory = world => {
         if (reach <= GET_STOP) {
           collect.state = 'get';
           collect.since = 0;
-          collect.sent = PICKUP_GAP;
           break;
         }
 
@@ -636,6 +633,8 @@ export const PetSystem: ISystemFactory = world => {
       case 'get': {
         const gone =
           !dropAlive(collect.target) ||
+          (owner.localPlayer && collect.target.droppedItem?.pickupAsked) ||
+          Math.hypot(collect.x - at.x, collect.z - at.z) >= reach ||
           away > SEARCH_LENGTH ||
           collect.since > ERRAND_PATIENCE;
         if (gone) {
@@ -650,11 +649,10 @@ export const PetSystem: ISystemFactory = world => {
 
         // Only the hero's own pet asks for the pile: the others are somebody
         // else's client's business (`&Hero->Object == obj->Owner`).
-        if (owner.localPlayer && collect.sent >= PICKUP_GAP) {
-          collect.sent = 0;
-          if (!world.pickupTarget) {
-            Drops.pickupItemRequest(collect.target!.netId!);
-          }
+        const pile = collect.target;
+        if (owner.localPlayer && !world.pickupTarget && pile?.droppedItem && pile.netId !== undefined) {
+          pile.droppedItem.pickupAsked = true;
+          Drops.pickupItemRequest(pile.netId);
         }
 
         return {

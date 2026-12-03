@@ -3,6 +3,11 @@
 import type en from './en';
 
 export default {
+  'charInfo.short.criticalRate': "Serangan kritis",
+  'charInfo.short.excellentRate': "Serangan excellent",
+  'charInfo.short.doubleDamage': "Kerusakan ganda",
+  'charInfo.short.ignoreDefense': "Abaikan pertahanan",
+  'charInfo.speedAtCap': '{value} (maks.)',
   'stat.short.strength': 'KEK',
   'stat.short.agility': 'KEL',
   'stat.short.vitality': 'VIT',
@@ -26,6 +31,8 @@ export default {
   'charInfo.aoeDamage': 'Damage Area (Dark Side): {value}%',
   'charInfo.addAmount': 'Poin yang ditambah',
   'charInfo.stopAdding': 'Berhenti',
+  'charInfo.magicSpeed': 'Kecepatan sihir {value}',
+  'charInfo.statistics': 'Statistik',
   'characterInfo.title': 'Karakter',
   'characterInfo.close': 'Tutup (C)',
   'characterInfo.quest': 'Misi (T)',

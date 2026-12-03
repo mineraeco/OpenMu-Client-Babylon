@@ -5,6 +5,11 @@ import type en from './en';
 export default {
   'options.compare.shift': 'Segurar Shift',
   'options.compare.always': 'Sempre',
+  'item.darkHorseSpirit': 'Espírito do Dark Horse',
+  'item.darkRavenSpirit': 'Espírito do Dark Raven',
+  'item.crestOfMonarch': 'Crest of Monarch',
+  'item.signOfLord': 'Sign of Lord',
+  'item.ringOfWarrior': 'Anel do Guerreiro',
   'item.ringOfGlory': 'Anel da Glória',
   'item.darkStone': 'Pedra Negra',
   'item.starOfSacredBirth': 'Estrela do Nascimento Sagrado',

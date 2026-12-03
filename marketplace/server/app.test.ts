@@ -33,7 +33,10 @@ let clock = Date.now();
 /** OpenMU's characters by name, with the account each is on (`Alt` is alice's second one). */
 const accountOf = new Map([['alice', 'alice'], ['bob', 'bob'], ['carol', 'carol'], ['Alt', 'alice']]);
 
-const app = createApp({
+const dependencies: Parameters<typeof createApp>[0] = {
+  multipleCurrencies: true,
+  playersOnline: async () => 3,
+  shopCatalog: async script => [{ script, id: 7 }],
   boxes: {
     state: async id => boxes.get(id) ?? gone,
     ownsCharacter: async (account, character) => accountOf.get(character) === account,
@@ -44,7 +47,8 @@ const app = createApp({
   confirmLive: async (_nonce, account) =>
     live.has(account) ? { ok: true } : { ok: false, reason: 'unknown', message: 'gone' },
   now: () => clock,
-});
+};
+const app = createApp(dependencies);
 
 // Every request comes from a fresh address so the burst limits never trip.
 let requests = 0;
@@ -72,6 +76,10 @@ async function call<T = Answer>(method: string, path: string, body?: Record<stri
   const response = await app.fetch(req, server);
   return { status: response.status, body: (await response.json()) as T };
 }
+
+test('the public player count exposes just the server total', async () => {
+  expect(await call<{ players: number }>('GET', '/players-online')).toEqual({ status: 200, body: { players: 3 } });
+});
 
 const as = (account: string) => ({ ticket: mintTicket(account, clock).ticket, session: 'x'.repeat(32), character: account });
 
@@ -121,6 +129,21 @@ beforeEach(() => {
 });
 
 describe('listing', () => {
+  test('public listing responses show character names and keep login names private', async () => {
+    const { body } = await call('POST', '/listings', { ...as('alice'), character: 'StarElf', slot: 20, price: 12, category: 'jewels', item: anItem });
+    const { listing } = body;
+    expect(listing.seller).toBe('StarElf');
+    boxes.set(listing.boxId, holding(randomUUID()));
+    const path = '/listings/' + listing.id;
+    await call('POST', path + '/settle', { ticket: as('alice').ticket });
+    const visible = await call('GET', '/listings?ticket=' + as('bob').ticket);
+    expect(JSON.stringify(visible.body.listings)).not.toContain('alice');
+    expect(visible.body.listings[0].sellerCharacter).toBe('StarElf');
+    const claimed = await call('POST', path + '/claim', { ...as('bob'), character: 'MoonKnight' });
+    expect(claimed.body.listing.buyer).toBe('MoonKnight');
+    expect(JSON.stringify(claimed.body.listing)).not.toContain('bob');
+  });
+
   test('creates a pending row with a box and answers with a list token', async () => {
     const { listing, token } = await list('alice', 1000);
     expect(listing).toMatchObject({ state: 'pending', seller: 'alice', price: 1000, itemId: null, proceeds: null });
@@ -461,66 +484,201 @@ describe('a commit body without the page session', () => {
 });
 
 // Items up to negotiate (ours): no price, no escrow, the buyer whispers the seller's character.
-describe('adverts to negotiate', () => {
-  const item = { group: 0, num: 5, lvl: 9 };
-  type Advert = { id: string; sellerCharacter: string; seller?: string; slot?: number; note: string };
-  const advertise = (account: string, slot: number, note?: string) =>
-    call<{ offer: Advert; error?: string }>('POST', '/offers', { ...as(account), slot, item, category: 'weapons', note });
-  const browseAs = async (account: string) =>
-    (await call<{ offers: Advert[] }>('GET', '/offers', as(account))).body.offers;
-
-  test('names the character, never the account, and only its seller takes it down', async () => {
-    const made = await advertise('alice', 14, '  for\nwings  ');
-    expect(made.status).toBe(201);
-    expect(made.body.offer).toMatchObject({ sellerCharacter: 'alice', note: 'for wings' });
-    expect(made.body.offer.seller).toBeUndefined();
-    expect(made.body.offer.slot).toBeUndefined();
-
-    const seen = await browseAs('bob');
-    expect(seen.map(o => o.id)).toEqual([made.body.offer.id]);
-    expect(seen.every(o => o.seller === undefined)).toBe(true);
-
-    expect((await call('POST', `/offers/${made.body.offer.id}/remove`, as('bob'))).status).toBe(404);
-    expect((await call('POST', `/offers/${made.body.offer.id}/remove`, as('alice'))).status).toBe(200);
-    expect(await browseAs('bob')).toEqual([]);
+describe('fixed-price sales', () => {
+  test('refuses new negotiation adverts and lets the owner remove a legacy advert', async () => {
+    const post = await call('POST', '/offers', { ...as('alice'), slot: 20, item: anItem });
+    expect(post.status).toBe(405);
+    const id = randomUUID();
+    db.query(`INSERT INTO offers (id, seller, seller_char, slot, item_group, item_number, item_json,
+      category, note, created_at, expires_at) VALUES (?, 'alice', 'Alt', 20, 14, 13, ?, 'jewels', '', ?, ?)`)
+      .run(id, JSON.stringify(anItem), clock, clock + 86400000);
+    const existing = await call<{ offers: { id: string }[] }>('GET', '/offers', as('bob'));
+    expect(existing.body.offers.map(o => o.id)).toContain(id);
+    expect((await call('POST', `/offers/${id}/remove`, as('bob'))).status).toBe(404);
+    expect((await call('POST', `/offers/${id}/remove`, as('alice'))).status).toBe(200);
   });
 
-  test('shows the seller their own adverts with their listings', async () => {
-    const made = await advertise('carol', 22);
-    const mine = await call<{ offers: Advert[] }>('GET', '/mine', as('carol'));
-    expect(mine.body.offers.map(o => o.id)).toEqual([made.body.offer.id]);
-  });
-
-  test('replaces an advert for the same bag slot, and needs a live session', async () => {
-    const first = await advertise('carol', 20);
-    const second = await advertise('carol', 20);
-    expect(first.body.offer.id).not.toBe(second.body.offer.id);
-    expect((await browseAs('alice')).map(o => o.id)).toEqual([second.body.offer.id]);
-
-    expect((await advertise('dave', 20)).status).toBe(403);
-  });
-
-  // The character is the one field the browser names; OpenMU says whose it is.
-  test('names only a character on the seller\'s own account, as OpenMU spells it', async () => {
-    const alt = await call<{ offer: Advert }>('POST', '/offers', { ...as('alice'), character: 'Alt', slot: 15, item, category: 'weapons' });
-    expect(alt.status).toBe(201);
-    expect(alt.body.offer.sellerCharacter).toBe('Alt');
-
-    for (const character of ['bob', 'ALT', 'nobody']) {
-      const refused = await call<{ error: string }>('POST', '/offers', { ...as('alice'), character, slot: 16, item, category: 'weapons' });
-      expect(refused.status, character).toBe(403);
+  test.each([
+    ['bless', 14, 13, 30], ['soul', 14, 14, 31], ['chaos', 12, 15, 141],
+    ['life', 14, 16, 136], ['creation', 14, 22, 137],
+  ] as const)('requires another currency for single and bundled %s', async (currency, group, num, bundle) => {
+    const items = [{ group, num }, ...[0, 1, 2].map(lvl => ({ group: 12, num: bundle, lvl }))];
+    for (const item of items) {
+      const payload = { ...as('alice'), slot: 12, price: 1, item };
+      expect((await call('POST', '/listings', { ...payload, currency })).status).toBe(400);
+      expect((await call('POST', '/listings', { ...payload, currency: currency === 'bless' ? 'soul' : 'bless' })).status).toBe(201);
     }
-    expect((await browseAs('bob')).map(o => o.sellerCharacter)).toEqual(['Alt']);
   });
+});
 
-  test('caps the adverts per account', async () => {
-    for (let slot = 12; slot < 22; slot++) expect((await advertise('bob', slot)).status).toBe(201);
-    expect((await advertise('bob', 30)).status).toBe(400);
-  });
+test('manual settlement only issues a payment when the seller claims it', async () => {
+  const listing = await onSale();
+  await call('POST', `/listings/${listing.id}/claim`, as('bob'));
+  boxes.set(listing.boxId, paid(950));
+  await app.sweep();
+  const queue = await app.fetch(new Request('http://market.test/internal/market/payouts', {
+    headers: { Authorization: 'Bearer escrow-secret' },
+  }), server);
+  expect(await queue.json()).toEqual([]);
+  expect((await call<{ count: number }>('GET', '/notifications', as('alice'))).body).toEqual({ count: 1 });
+  expect((await call<{ count: number }>('GET', '/notifications', as('bob'))).body).toEqual({ count: 0 });
+  expect(store.byId(listing.id)?.state).toBe('sold');
+  expect((await call('POST', '/payout', as('alice'))).body.payouts).toHaveLength(1);
+});
 
-  test('expire after three days', async () => {
-    await advertise('bob', 30);
-    clock += 3 * 24 * 60 * 60 * 1000 + 1;
-    expect(await browseAs('alice')).toEqual([]);
+describe('automatic settlement', () => {
+  test('two buyers race, a refused purchase returns, and a lost reply still schedules exactly one payout', async () => {
+    const listing = await onSale();
+    const claim = (buyer: string) => call('POST', `/listings/${listing.id}/claim`, as(buyer));
+    const attempts = await Promise.all([claim('bob'), claim('carol')]);
+    expect(attempts.map(r => r.status).sort()).toEqual([200, 409]);
+    const winner = attempts[0].status === 200 ? 'bob' : 'carol';
+    const retry = winner === 'bob' ? 'carol' : 'bob';
+    await call('POST', `/listings/${listing.id}/release`, as(winner));
+    expect((await claim(retry)).status).toBe(200);
+    boxes.set(listing.boxId, paid(950));
+    await app.sweep();
+    expect(store.byId(listing.id)).toMatchObject({ state: 'sold', buyer: retry, proceeds: 950 });
+    const automatic = createApp({ ...dependencies, automaticPayout: true });
+    const queue = () => automatic.fetch(new Request('http://market.test/internal/market/payouts', {
+      headers: { Authorization: 'Bearer escrow-secret' },
+    }), server);
+    const queued = await queue();
+    expect(queued.status).toBe(200);
+    expect(await queued.json()).toEqual([expect.objectContaining({ boxId: listing.boxId, amount: 950, account: 'alice', character: 'alice' })]);
+    expect((await claim(winner)).status).toBe(409);
+    boxes.delete(listing.boxId);
+    await app.sweep();
+    expect(await (await queue()).json()).toEqual([]);
+    expect(store.byId(listing.id)?.state).toBe('paid');
   });
+});
+
+test('the game worker sees only the current reservation and the box supplies Excellent options', async () => {
+  const { listing } = await list();
+  const original = holding(randomUUID());
+  if (!original.item) throw new Error('fixture must hold an item');
+  original.item.excellentFlags = 32;
+  boxes.set(listing.boxId, original);
+  await app.reconcile(listing.id);
+  expect(store.byId(listing.id)?.item).toMatchObject({ excellentFlags: 32, isExcellent: true });
+  const uri = `http://market.test/internal/market/operation/${listing.id}`;
+  expect((await app.fetch(new Request(uri), server)).status).toBe(403);
+  await call('POST', `/listings/${listing.id}/claim`, as('bob'));
+  await call('POST', `/listings/${listing.id}/release`, as('bob'));
+  await call('POST', `/listings/${listing.id}/claim`, as('carol'));
+  const check = await app.fetch(new Request(uri, { headers: { Authorization: 'Bearer escrow-secret' } }), server);
+  expect(await check.json()).toEqual({ state: 'claimed', boxId: listing.boxId, account: 'carol', character: 'carol' });
+});
+
+test('reads the native shop catalogue for the requested script and rejects malformed versions', async () => {
+  const catalog = await call<{ script: number[]; id: number }[]>('GET', '/shop-catalog?script=512.2012.084');
+  expect(catalog.status).toBe(200);
+  expect(catalog.body).toEqual([{ script: [512, 2012, 84], id: 7 }]);
+  expect((await call('GET', '/shop-catalog?script=other')).status).toBe(400);
+});
+
+test('the signed price, history and confirmed publication keep the selected currency across retries', async () => {
+  const payload = { ...as('alice'), slot: 20, price: 3, category: 'weapons', item: { group: 0, num: 1, lvl: 3 } };
+  expect((await call('POST', '/listings', { ...payload, currency: 'unknown' })).status).toBe(400);
+  for (const currency of ['zen', 'wcoinc', 'bless', 'soul', 'chaos', 'life', 'creation'] as const) {
+    const { body, status } = await call('POST', '/listings', { ...payload, currency });
+    expect(status).toBe(201);
+    const { id, boxId } = body.listing;
+    expect(body.listing.currency).toBe(currency);
+    expect(store.announcements().some(x => x.id === id)).toBe(false);
+    boxes.set(boxId, holding(randomUUID(), 0, 1, 3));
+    await app.reconcile(id);
+    await app.reconcile(id);
+    expect(store.announcements().filter(x => x.id === id)).toMatchObject([{ seller: 'alice', itemGroup: 0, itemNumber: 1, level: 3, price: 3, currency, boxId, slot: null }]);
+    store.acknowledgeAnnouncement(id);
+    if (currency !== 'zen') expect((await call('POST', `/listings/${id}/claim`, as('bob'))).status).toBe(409);
+    const claim = await call('POST', `/listings/${id}/claim`, { ...as('bob'), currency });
+    expect(claim.status).toBe(200);
+    const bytes = Buffer.from(claim.body.token!, 'hex');
+    expect(bytes[0]).toBe(currency === 'zen' ? 1 : 2);
+    expect((await call('POST', `/listings/${id}/claim`, { ...as('carol'), currency })).status).toBe(409);
+    expect(store.historyFor('bob').find(r => r.id === id)?.currency).toBe(currency);
+    boxes.set(boxId, paid(3));
+    await app.reconcile(id);
+    const first = await call('POST', '/payout', as('alice'));
+    const repeat = await call('POST', '/payout', as('alice'));
+    expect(first.body.payouts).toMatchObject([{ listingId: id, currency, amount: 3 }]);
+    expect(repeat.body.payouts).toMatchObject([{ listingId: id, currency, amount: 3 }]);
+    expect(first.body.total).toBe(currency === 'zen' ? 3 : 0);
+    boxes.delete(boxId);
+    await call('POST', '/payout/settle', as('alice'));
+    expect((await call('POST', '/payout', as('alice'))).body.payouts).toEqual([]);
+    expect(store.announcements().some(x => x.id === id)).toBe(false);
+  }
+});
+
+test('the game records the actual item before publication and a fast sale keeps the same link', async () => {
+  const created = await call('POST', '/listings', { ...as('alice'), slot: 20, price: 3, category: 'jewels', item: anItem });
+  const { id, boxId } = created.body.listing;
+  const link = 'AAECAwQFBgcICQoL';
+  const save = (value: string, bearer: string) => app.fetch(new Request('http://market.test/internal/market/item-link/' + id, {
+    method: 'PUT', headers: { Authorization: 'Bearer ' + bearer }, body: JSON.stringify({ link: value }),
+  }), server);
+  expect((await save(link, 'player')).status).toBe(403);
+  expect((await save('bad', 'escrow-secret')).status).toBe(400);
+  expect((await save(link, 'escrow-secret')).status).toBe(200);
+  boxes.set(boxId, holding(randomUUID(), 0, 1, 3));
+  await app.reconcile(id);
+  await call('POST', '/listings/' + id + '/claim', as('bob'));
+  boxes.set(boxId, paid(3));
+  await app.reconcile(id);
+  expect((await save('AAAAAAAAAAAAAAAA', 'escrow-secret')).status).toBe(409);
+  expect(store.announcements().find(row => row.id === id)?.itemLink).toBe(link);
+});
+
+test('escrows wallet lots until sold or refunded and rejects self-denominated prices', async () => {
+  for (const currency of ['zen', 'wcoinc'] as const) {
+    const lot = { currency, amount: 10000 };
+    const request = { ...as('alice'), lot, price: 4 };
+    expect((await call('POST', '/listings', { ...request, currency })).status).toBe(400);
+    expect((await call('POST', '/listings', { ...request, lot: { ...lot, amount: -1 }, currency: 'bless' })).status).toBe(400);
+    const created = await call('POST', '/listings', { ...request, currency: 'bless' });
+    expect(created.status).toBe(201);
+    const { id, boxId } = created.body.listing;
+    expect(Buffer.from(created.body.token!, 'hex')[0]).toBe(3);
+    boxes.set(boxId, paid(-lot.amount));
+    await app.reconcile(id);
+    expect(store.byId(id)).toMatchObject({ state: 'active', lot, itemId: boxId });
+    const buyer = await call('POST', '/listings/' + id + '/claim', { ...as('bob'), currency: 'bless' });
+    expect(buyer.status).toBe(200);
+    expect((await call('POST', '/listings/' + id + '/claim', { ...as('carol'), currency: 'bless' })).status).toBe(409);
+    boxes.set(boxId, paid(4));
+    await app.reconcile(id);
+    expect(store.byId(id)).toMatchObject({ state: 'sold', proceeds: 4 });
+    const other = await call('POST', '/listings', { ...request, currency: 'soul' });
+    boxes.set(other.body.listing.boxId, paid(-lot.amount));
+    const cancel = await call('POST', '/listings/' + other.body.listing.id + '/cancel', as('alice'));
+    expect(cancel.status).toBe(200);
+    expect(Buffer.from(cancel.body.token!, 'hex')[0]).toBe(3);
+    boxes.delete(other.body.listing.boxId);
+    await app.reconcile(other.body.listing.id);
+    expect(store.byId(other.body.listing.id)?.state).toBe('cancelled');
+  }
+});
+
+test('browse and my listings deliver thirty at a time with account-scoped ownership', async () => {
+  for (let i = 0; i < 33; i++) await onSale(i === 32 ? 'bob' : 'alice', 1000 + i);
+  await list('bob');
+  const page = (path: string) => call<{ rows: { id: string; mine: boolean; price: number }[]; nextCursor: string; counts: Record<string, number> }>(
+    'GET', '/feed?' + path, as('alice'));
+  const first = await page('tab=browse&sort=price-asc');
+  expect(first.status).toBe(200);
+  expect(first.body.rows).toHaveLength(30);
+  const next = await page('tab=browse&sort=price-asc&offset=30');
+  expect(next.body.rows.map(row => row.price)).toEqual([1030, 1031, 1032]);
+  expect(new Set([...first.body.rows, ...next.body.rows].map(r => r.id)).size).toBe(33);
+  expect(next.body.rows[2].mine).toBe(false);
+  expect((await page('tab=mine&offset=30')).body.rows).toHaveLength(2);
+  expect(first.body.counts.jewels).toBe(33);
+  // A cheaper listing inserted before the cursor must not repeat the last item on the next page.
+  await onSale('alice', 100);
+  const after = encodeURIComponent(first.body.nextCursor);
+  const continued = await page('tab=browse&sort=price-asc&after=' + after);
+  expect(continued.body.rows.map(row => row.id)).toEqual(next.body.rows.map(row => row.id));
 });

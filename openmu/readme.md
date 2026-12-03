@@ -4,6 +4,27 @@ Our plugins for OpenMU. We do not ship or fork OpenMU: the installer runs OpenMU
 repository at a release tag, its `deploy/all-in-one` compose, the official `munique/openmu` image),
 and this folder adds one thin layer on top.
 
+
+The browser-local stack also enables `WORLD_EVENT_SCHEDULE` for live channel events
+and Kalima boss respawns, and `BOSS_REWARDS` for the [Season 6 boss drops](plugins/GameLogic/BossRewards/readme.md).
+The local stack also builds `AUTO_PARTY=true` for party recruitment and leadership transfer. These build options require the matching OpenMU fork.
+
+## Marketplace announcements and payments
+
+The browser Season 6 stack sets `MARKETPLACE_SERVICE=true` on the game server so it
+polls `/internal/market/announcements` and sends each listing to chat with its item and price.
+The game and marketplace service share the escrow secret and the loopback network namespace.
+Set `MARKETPLACE_AUTO_PAYOUT=false` on both for manual collection. To credit sellers
+automatically, set it to `true` on both. The public proxy forwards `/api/market/` only.
+The service database role reads the account ID and login, and the character name, account
+and inventory IDs. OpenMU alone transfers the Zen.
+
+The worker runs across the game contexts in the standalone process. It uses the live
+player's persistence gate for logged-in and Helper characters and the login server's
+exclusive account reservation for an offline payment. Credit and box removal commit
+together. A full wallet leaves the box for a subsequent pass. The catalogue also
+reconciles purchases when the buyer closes the tab before reporting the outcome.
+
 ## What is here
 
 ```

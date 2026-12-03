@@ -5,7 +5,8 @@ const en = {
   'inventory.close': 'Close (I,V)',
   'inventory.repair': 'Repair (L)',
   'inventory.personalShop': 'Personal Shop',
-  'inventory.expand': 'Open Expanded Inventory (K)',
+  'inventory.extension': 'Extra inventory',
+  'inventory.expand': 'Buy expansion',
 };
 
 export default en;

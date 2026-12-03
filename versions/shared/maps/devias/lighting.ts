@@ -13,12 +13,6 @@ const DEVIAS_ROOM = { keyLevel: 1.3, candles: 1 };
  * The two castle halls: twenty tiles across with a colonnade down each side
  * and a handful of wall candelabra, so the candles reach far less of the room
  * than a tavern's do and its own level carries more of the picture.
- *
- * Not gated against Classic the way F14's rooms are, and it cannot be:
- * Classic never opens this roof (only the slabs within the hero's fill lift,
- * F11), so almost no interior surface is comparable between the tiers. On the
- * one that is - the banner wall over the cutaway, same camera - the hall reads
- * 0.81x Classic's mean, a little under. This is the knob if it wants raising.
  */
 const DEVIAS_CASTLE_HALL = { keyLevel: 1.45, candles: 1 };
 

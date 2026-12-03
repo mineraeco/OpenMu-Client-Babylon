@@ -3,8 +3,13 @@
 import type en from './en';
 
 export default {
+  'item.darkHorseSpirit': 'Dark Horse کی روح',
+  'item.darkRavenSpirit': 'Dark Raven کی روح',
+  'item.crestOfMonarch': 'Crest of Monarch',
+  'item.signOfLord': 'Sign of Lord',
   'options.compare.shift': 'Shift دبائے رکھیں',
   'options.compare.always': 'ہمیشہ',
+  'item.ringOfWarrior': 'جنگجو کی انگوٹھی',
   'item.ringOfGlory': 'شان کی انگوٹھی',
   'item.darkStone': 'سیاہ پتھر',
   'item.starOfSacredBirth': 'مقدس ولادت کا ستارہ',

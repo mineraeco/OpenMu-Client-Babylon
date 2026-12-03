@@ -38,10 +38,16 @@ function parseJson(text: string | null): unknown {
   }
 }
 
+/** The host chooses the directory's appearance before the player enters any world. */
+async function readHostedEntry(read: typeof besideThePage) {
+  const manifest = parseServerManifest(parseJson(await read('server.json')));
+  const world = manifest?.directLogin ? parseServerList((await read('serverlist.md')) ?? '')[0] : null;
+  return { world: world ?? null, communityHud: manifest?.settings.communityHud ?? false };
+}
+
 /** The world to open straight on, or null. */
 export async function readDirectLogin(read = besideThePage): Promise<ServerProfile | null> {
-  if (!parseServerManifest(parseJson(await read('server.json')))?.directLogin) return null;
-  return parseServerList((await read('serverlist.md')) ?? '')[0] ?? null;
+  return (await readHostedEntry(read)).world;
 }
 
 /** `?direct` (also `?direct=1`): this launch opens on a full-download screen, then the server select. `?direct=0|off|false|no` is no. */
@@ -53,6 +59,7 @@ export function directRequested(search: string = typeof location === 'undefined'
 /** `checked` once the boot's check answered (the preloader waits for it); `on` for the whole launch. */
 export const DirectLogin = new (class {
   checked = false;
+  communityHud = false;
 
   /** `?direct`: the preloader page is `DirectLoadPage` (`ui/pages/preloader/directLoad.tsx`); no world is pinned. */
   readonly auto = directRequested();
@@ -68,9 +75,10 @@ export const DirectLogin = new (class {
 
 /** Called once from `app/boot.tsx`. */
 export async function checkDirectLogin(read = besideThePage): Promise<void> {
-  const world = await readDirectLogin(read);
+  const { world, communityHud } = await readHostedEntry(read);
   runInAction(() => {
     if (world) ServerConfig.pin(world);
+    DirectLogin.communityHud = communityHud;
     DirectLogin.checked = true;
   });
 }

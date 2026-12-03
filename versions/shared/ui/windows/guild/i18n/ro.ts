@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'guild.editNotice': "Editează",
+  'guild.applications': "Cereri",
+  'guild.directory': "Caută o breaslă",
+  'guild.refresh': "Actualizează",
+  'guild.acceptApplications': "Primește cereri",
+  'guild.apply': "Depune cerere",
+  'guild.noApplications': "Nu există cereri în așteptare.",
+  'guild.noOpenGuilds': "Nu există bresle deschise.",
+  'guild.transfer': "Transferă conducerea",
   'guild.title': 'Breaslă',
   'guild.tab.info': 'Breaslă',
   'guild.tab.members': 'Membri',

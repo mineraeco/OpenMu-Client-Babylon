@@ -3,5 +3,6 @@
 import type en from './en';
 
 export default {
+  'servers.occupancy': 'Натоварване',
   'servers.connectionLost': 'Връзката със сървъра се разпадна.',
 } satisfies Partial<Record<keyof typeof en, string>>;

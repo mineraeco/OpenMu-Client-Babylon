@@ -1,7 +1,10 @@
+import { ItemShop } from '@/modules/item_shop';
+import { Capacity } from '@/modules/inventory/capacity';
 import { MuWindows } from '@/controllers/interface/windowManager';
 import './style.less';
 import { masterLevel } from '@/modules/skills/masterLevel';
-import { t } from '@/i18n';
+import { i18n, t } from '@/i18n';
+import { serverSetting } from '@/modules/servers/serverManifest';
 import { observer } from 'mobx-react-lite';
 import { Bag } from '@/modules/inventory';
 import { Hero } from '@/modules/hero';
@@ -9,12 +12,12 @@ import { Economy, vaultOpenCost } from '@/modules/economy/economy';
 import { StorageKind, isVaultBanned } from '@/modules/inventory/itemStorage';
 import { MuSpriteFrame } from '@/controllers/interface/components/mu_sprite';
 import { MuButton } from '@/controllers/interface/components/mu_button';
-import { MuItemWindow } from '@/controllers/interface/components/mu_window';
+import { PlayerWindow } from '../_shared/playerWindow';
 import { ItemGrid } from '../../components/item_grid';
 import { ItemSearchBox, useItemSearch } from '@/controllers/interface/components/item_search';
 import { BulkMove } from '@/modules/inventory/bulkMove';
 import { QuickItemActions } from '@/modules/inventory/quickItemActions';
-import { isJewel, itemDef } from '@/controllers/item_rules';
+import { isJewel, isPackedJewel, itemDef } from '@/controllers/item_rules';
 
 import { goldColor } from '@/controllers/item_rules';
 import {
@@ -23,6 +26,7 @@ import {
   BUTTON_WIDTH,
   BUTTON_Y,
   COLUMNS,
+  COMMUNITY_VAULT_WIDTH,
   DEPOSIT_BUTTON_X,
   DEPOSIT_SPRITE,
   DEPOSIT_TOOLTIP,
@@ -93,61 +97,76 @@ export const Vault = observer(() => {
   };
 
   // The original parks each item window left of the last one.
-  const column = 1 + (MuWindows.isOpen('inventory') ? 1 : 0) + (MuWindows.isOpen('character_info') ? 1 : 0);
+  const community = serverSetting('communityHud');
+  const column = (community ? 0 : 1) + (MuWindows.isOpen('inventory') ? 1 : 0) + (MuWindows.isOpen('character_info') ? 1 : 0);
+
+  const depositJewels = () => {
+    if (!unlock()) return;
+    BulkMove.start(StorageKind.Inventory, StorageKind.Vault, item => {
+      const def = itemDef(item.group, item.num);
+      return isPackedJewel(item.group, item.num) || (!!def && isJewel(def));
+    });
+  };
+  const pinPrompt = locked ? (Economy.vaultUnlocked ? 'vault-remove-pin' : 'vault-unlock') : 'vault-set-pin';
 
   return (
-    <MuItemWindow
+    <PlayerWindow
+      community={community}
+      width={COMMUNITY_VAULT_WIDTH}
+      height={community ? 386 : 460}
+      pair={MuWindows.isOpen('inventory') ? { other: 'inventory', side: 'left' } : undefined}
       id={WINDOW_ID}
       className="vault"
       column={column}
       label={t(TITLE)}
       onClose={() => Economy.closeVault()}
     >
-      <div
-        className={`window-title${locked ? ' locked' : ''}`}
-        style={{ top: TITLE_Y }}
-      >
-        {`${t(TITLE)} (${t(locked ? TITLE_LOCKED : TITLE_UNLOCKED)})`}
-      </div>
+      {community ? <div className="vault-tools" data-no-drag>
+        <ItemSearchBox search={search} left={0} top={0} width={COLUMNS * 20} />
+      </div> : <>
+        <div
+          className={`window-title${locked ? ' locked' : ''}`}
+          style={{ top: TITLE_Y }}
+        >
+          {`${t(TITLE)} (${t(locked ? TITLE_LOCKED : TITLE_UNLOCKED)})`}
+        </div>
 
-      <div
-        className="head-close"
-        data-no-drag="true"
-        style={{
-          left: HEAD_CLOSE_X,
-          top: HEAD_CLOSE_Y,
-          width: HEAD_CLOSE_WIDTH,
-          height: HEAD_CLOSE_HEIGHT,
-        }}
-        onClick={() => Economy.closeVault()}
-      />
+        <div
+          className="head-close"
+          data-no-drag="true"
+          style={{
+            left: HEAD_CLOSE_X,
+            top: HEAD_CLOSE_Y,
+            width: HEAD_CLOSE_WIDTH,
+            height: HEAD_CLOSE_HEIGHT,
+          }}
+          onClick={() => Economy.closeVault()}
+        />
 
-      <ItemSearchBox search={search} left={SEARCH_X} top={SEARCH_Y} width={SEARCH_WIDTH} />
+        <ItemSearchBox search={search} left={SEARCH_X} top={SEARCH_Y} width={SEARCH_WIDTH} />
 
-      {/* Everything the chaos machine eats, out of the way in one click. */}
-      <div
-        className="vault-bulk"
-        data-no-drag="true"
-        title={t('vault.depositJewelsHint')}
-        style={{ left: SEARCH_X + SEARCH_WIDTH + 4, top: SEARCH_Y, width: BULK_WIDTH }}
-        onClick={() => {
-          if (!unlock()) return;
-          BulkMove.start(StorageKind.Inventory, StorageKind.Vault, item => {
-            const def = itemDef(item.group, item.num);
-            return !!def && isJewel(def);
-          });
-        }}
-      >
-        {t('vault.depositJewels')}
-      </div>
+        {/* Everything the chaos machine eats, out of the way in one click. */}
+        <div
+          className="vault-bulk"
+          data-no-drag="true"
+          title={t('vault.depositJewelsHint')}
+          style={{ left: SEARCH_X + SEARCH_WIDTH + 4, top: SEARCH_Y, width: BULK_WIDTH }}
+          onClick={depositJewels}
+        >
+          {t('vault.depositJewels')}
+        </div>
 
-      {}
+      </>}
+
+      <div data-no-drag style={{ position: 'absolute', left: community ? 'var(--vault-items-left)' : GRID_X, top: community ? 76 : GRID_Y, width: COLUMNS * 20 + 12, height: ROWS * 20, overflowY: 'auto', overflowX: 'hidden', scrollbarWidth: 'thin' }}>
+      <div style={{ position: 'relative', height: Capacity.vaultRows * 20 }}>
       <ItemGrid
+        frame={!community}
         items={Economy.vaultItems}
         columns={COLUMNS}
-        rows={ROWS}
-        left={GRID_X}
-        top={GRID_Y}
+        rows={Capacity.vaultRows}
+        left={0}
+        top={0}
         disabled={!!Bag.pendingItemMove}
         dropTint={picked ? (banned ? 'ban' : 'ok') : 'none'}
         dimmed={search.active ? item => !search.matches(item) : undefined}
@@ -164,91 +183,95 @@ export const Vault = observer(() => {
           if (!unlock()) return;
           QuickItemActions.toInventory(StorageKind.Vault, square);
         }}
-      />
+      /></div></div>
 
-      <MuSpriteFrame
-        file={MONEY_SPRITE}
-        width={MONEY_WIDTH}
-        height={MONEY_HEIGHT}
-        style={{ position: 'absolute', left: MONEY_X, top: MONEY_Y }}
-      />
-      <div
-        className="vault-money"
-        style={{
-          right: 190 - MONEY_TEXT_RIGHT,
-          top: MONEY_TEXT_Y,
-          color: goldColor(Economy.vaultMoney),
-        }}
-      >
-        {Economy.vaultMoney.toLocaleString('en-US')}
-      </div>
-
-      <div className="vault-fee-label" style={{ left: FEE_LABEL_X, top: FEE_TEXT_Y }}>
-        {t(FEE_LABEL)}
-      </div>
-      <div
-        className="vault-fee"
-        style={{ right: 190 - MONEY_TEXT_RIGHT, top: FEE_TEXT_Y }}
-      >
-        {fee.toLocaleString('en-US')}
-      </div>
-
-      <div
-        className="window-button"
-        data-no-drag="true"
-        style={{ left: DEPOSIT_BUTTON_X, top: BUTTON_Y }}
-      >
-        <MuButton
-          file={DEPOSIT_SPRITE}
-          width={BUTTON_WIDTH}
-          height={BUTTON_HEIGHT}
-          frames={BUTTON_FRAMES}
-          onClick={() => Economy.openPrompt({ kind: 'vault-deposit' })}
+      {community ? <aside className="vault-actions" data-no-drag>
+        <div className="vault-balance"><span>{t('common.zen')}</span><strong>{Economy.vaultMoney.toLocaleString(i18n.language)}</strong></div>
+        <button type="button" onClick={() => Economy.openPrompt({ kind: 'vault-deposit' })}>{t(DEPOSIT_TOOLTIP)}</button>
+        <button type="button" onClick={() => Economy.openPrompt({ kind: 'vault-withdraw' })}>{t(WITHDRAW_TOOLTIP)}</button>
+        <small>{t(FEE_LABEL)} · {fee.toLocaleString(i18n.language)}</small>
+        <div className="vault-security"><span>{t(locked ? TITLE_LOCKED : TITLE_UNLOCKED)}</span>
+          <button type="button" onClick={() => Economy.openPrompt({ kind: pinPrompt })}>{t('prompt.pin')}</button>
+        </div>
+        <button type="button" title={t('vault.depositJewelsHint')} onClick={depositJewels}>{t('vault.depositJewels')}</button>
+        {!Capacity.extendedVault && <button type="button" onClick={() => { Economy.closeVault(); ItemShop.openExpansion(163); }}>{t('inventory.expand')}</button>}
+      </aside> : <>
+        <MuSpriteFrame
+          file={MONEY_SPRITE}
+          width={MONEY_WIDTH}
+          height={MONEY_HEIGHT}
+          style={{ position: 'absolute', left: MONEY_X, top: MONEY_Y }}
+        />
+        <div
+          className="vault-money"
+          style={{
+            right: 190 - MONEY_TEXT_RIGHT,
+            top: MONEY_TEXT_Y,
+            color: goldColor(Economy.vaultMoney),
+          }}
         >
-          <span className="button-tooltip">{t(DEPOSIT_TOOLTIP)}</span>
-        </MuButton>
-      </div>
+          {Economy.vaultMoney.toLocaleString('en-US')}
+        </div>
 
-      <div
-        className="window-button"
-        data-no-drag="true"
-        style={{ left: WITHDRAW_BUTTON_X, top: BUTTON_Y }}
-      >
-        <MuButton
-          file={WITHDRAW_SPRITE}
-          width={BUTTON_WIDTH}
-          height={BUTTON_HEIGHT}
-          frames={BUTTON_FRAMES}
-          onClick={() => Economy.openPrompt({ kind: 'vault-withdraw' })}
+        <div className="vault-fee-label" style={{ left: FEE_LABEL_X, top: FEE_TEXT_Y }}>
+          {t(FEE_LABEL)}
+        </div>
+        <div
+          className="vault-fee"
+          style={{ right: 190 - MONEY_TEXT_RIGHT, top: FEE_TEXT_Y }}
         >
-          <span className="button-tooltip">{t(WITHDRAW_TOOLTIP)}</span>
-        </MuButton>
-      </div>
+          {fee.toLocaleString('en-US')}
+        </div>
 
-      {}
-      <div
-        className="window-button"
-        data-no-drag="true"
-        style={{ left: LOCK_BUTTON_X, top: BUTTON_Y }}
-      >
-        <MuButton
-          file={locked ? LOCKED_SPRITE : UNLOCKED_SPRITE}
-          width={BUTTON_WIDTH}
-          height={BUTTON_HEIGHT}
-          frames={BUTTON_FRAMES}
-          onClick={() =>
-            Economy.openPrompt({
-              kind: locked
-                ? Economy.vaultUnlocked
-                  ? 'vault-remove-pin'
-                  : 'vault-unlock'
-                : 'vault-set-pin',
-            })
-          }
+        <div
+          className="window-button"
+          data-no-drag="true"
+          style={{ left: DEPOSIT_BUTTON_X, top: BUTTON_Y }}
         >
-          <span className="button-tooltip">{t(LOCK_TOOLTIP)}</span>
-        </MuButton>
-      </div>
-    </MuItemWindow>
+          <MuButton
+            file={DEPOSIT_SPRITE}
+            width={BUTTON_WIDTH}
+            height={BUTTON_HEIGHT}
+            frames={BUTTON_FRAMES}
+            onClick={() => Economy.openPrompt({ kind: 'vault-deposit' })}
+          >
+            <span className="button-tooltip">{t(DEPOSIT_TOOLTIP)}</span>
+          </MuButton>
+        </div>
+
+        <div
+          className="window-button"
+          data-no-drag="true"
+          style={{ left: WITHDRAW_BUTTON_X, top: BUTTON_Y }}
+        >
+          <MuButton
+            file={WITHDRAW_SPRITE}
+            width={BUTTON_WIDTH}
+            height={BUTTON_HEIGHT}
+            frames={BUTTON_FRAMES}
+            onClick={() => Economy.openPrompt({ kind: 'vault-withdraw' })}
+          >
+            <span className="button-tooltip">{t(WITHDRAW_TOOLTIP)}</span>
+          </MuButton>
+        </div>
+
+        {}
+        <div
+          className="window-button"
+          data-no-drag="true"
+          style={{ left: LOCK_BUTTON_X, top: BUTTON_Y }}
+        >
+          <MuButton
+            file={locked ? LOCKED_SPRITE : UNLOCKED_SPRITE}
+            width={BUTTON_WIDTH}
+            height={BUTTON_HEIGHT}
+            frames={BUTTON_FRAMES}
+            onClick={() => Economy.openPrompt({ kind: pinPrompt })}
+          >
+            <span className="button-tooltip">{t(LOCK_TOOLTIP)}</span>
+          </MuButton>
+        </div>
+      </>}
+    </PlayerWindow>
   );
 });

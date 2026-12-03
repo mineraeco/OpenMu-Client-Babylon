@@ -1,6 +1,15 @@
 /** English text of the `party` window. See src/i18n/readme.md. */
 
 const en = {
+  'party.online': 'Online',
+  'party.go': 'Go',
+  'party.goTo': 'Go to {name}',
+  'party.recruit': "Open AutoParty",
+  'party.guildOnly': "Guild members only",
+  'party.openGroups': "Open parties",
+  'party.noOpenGroups': "No open parties on this channel.",
+  'party.transfer': "Transfer leadership to {name}?",
+  'party.unavailable': "The party changed or the action is unavailable.",
   'party.title': 'Party',
   'party.leader': 'Party leader',
   'party.leave': 'Leave the party',

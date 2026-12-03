@@ -20,7 +20,7 @@ export default {
   'lahap.jewel.2': 'Jewel of Life',
   'lahap.jewel.3': 'Jewel of Creation',
   'lahap.jewel.4': 'Jewel of Guardian',
-  'lahap.jewel.5': 'Jewel stone',
+  'lahap.jewel.5': 'Genstone',
   'lahap.jewel.6': 'Jewel of Harmony',
   'lahap.jewel.7': 'Jewel of Chaos',
   'lahap.jewel.8': 'Lower Refining Stone',

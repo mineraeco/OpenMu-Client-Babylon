@@ -3,10 +3,15 @@
 import type en from './en';
 
 export default {
+  'chat.channel': 'Canal',
+  'chat.global': 'Global',
+  'chat.optimized': 'Mode optimitzat (amaga els missatges)',
   'chat.normal': 'Normal',
   'chat.gens': 'Gens',
   'chat.blockWhisper': 'Bloqueja xiuxiueigs',
   'chat.system': 'Missatges del sistema',
+  'chat.minimize': 'Minimitza el xat',
+  'chat.expand': 'Amplia el xat',
   'chat.log': 'Registre del xat',
   'chat.frame': 'Marc',
   'chat.size': 'Mida',

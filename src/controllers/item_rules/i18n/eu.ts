@@ -3,8 +3,13 @@
 import type en from './en';
 
 export default {
+  'item.darkHorseSpirit': 'Dark Horse izpiritua',
+  'item.darkRavenSpirit': 'Dark Raven izpiritua',
+  'item.crestOfMonarch': 'Crest of Monarch',
+  'item.signOfLord': 'Sign of Lord',
   'options.compare.shift': 'Shift sakatuta',
   'options.compare.always': 'Beti',
+  'item.ringOfWarrior': 'Gerlariaren eraztuna',
   'item.ringOfGlory': 'Aintzaren eraztuna',
   'item.darkStone': 'Harri iluna',
   'item.starOfSacredBirth': 'Jaiotza sakratuaren izarra',

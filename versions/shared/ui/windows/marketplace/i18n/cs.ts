@@ -3,10 +3,14 @@
 import type en from './en';
 
 export default {
+  'marketplace.loadMore': "Načíst další",
   'marketplace.title': 'Tržiště',
   'marketplace.tab.browse': 'Procházet',
   'marketplace.tab.mine': 'Moje nabídky',
   'marketplace.tab.sell': 'Prodat',
+  'marketplace.filters': 'Filtry',
+  'marketplace.equipClass': 'Povolání pro vybavení',
+  'marketplace.autoCredit': 'Čekající automatická platba: {amount} Zen',
   'marketplace.search': 'Hledat předměty nebo prodejce',
   'marketplace.listView': 'Zobrazení seznamu',
   'marketplace.gridView': 'Zobrazení mřížky',
@@ -26,6 +30,7 @@ export default {
   'marketplace.colItem': 'Předmět',
   'marketplace.colSeller': 'Prodejce',
   'marketplace.colListed': 'Vystaveno',
+  'marketplace.currency': 'Měna',
   'marketplace.price': 'Cena',
   'marketplace.onTheMarket': 'Na tržišti',
   'marketplace.listedCount': 'Vystaveno: {count}',

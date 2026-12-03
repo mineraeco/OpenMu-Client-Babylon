@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'social.partyInvite': '{name} เชิญคุณเข้าปาร์ตี้',
+  'social.guildInvite': '{name} เชิญคุณเข้ากิลด์',
   'social.guildJoin': '{name} ขอเข้าร่วมกิลด์ของคุณ',
   'social.guildWar': '{name} ประกาศสงครามกับกิลด์ของคุณ',
   'social.battleSoccer': '{name} ท้ากิลด์ของคุณแข่งแบทเทิลซอคเกอร์',

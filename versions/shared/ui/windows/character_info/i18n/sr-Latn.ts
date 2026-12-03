@@ -3,6 +3,11 @@
 import type en from './en';
 
 export default {
+  'charInfo.short.criticalRate': "Kritičan udarac",
+  'charInfo.short.excellentRate': "Odličan udarac",
+  'charInfo.short.doubleDamage': "Dvostruka šteta",
+  'charInfo.short.ignoreDefense': "Ignoriši odbranu",
+  'charInfo.speedAtCap': '{value} (maks.)',
   'stat.short.strength': 'SNA',
   'stat.short.agility': 'SPR',
   'stat.short.vitality': 'VIT',
@@ -26,6 +31,8 @@ export default {
   'charInfo.aoeDamage': 'Šteta po oblasti (Dark Side): {value}%',
   'charInfo.addAmount': 'Poeni za dodavanje',
   'charInfo.stopAdding': 'Stani',
+  'charInfo.magicSpeed': 'Brzina magije {value}',
+  'charInfo.statistics': 'Statistike',
   'characterInfo.title': 'Lik',
   'characterInfo.close': 'Zatvori (C)',
   'characterInfo.quest': 'Zadatak (T)',

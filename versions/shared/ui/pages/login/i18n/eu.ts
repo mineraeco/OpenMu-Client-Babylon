@@ -6,6 +6,8 @@ export default {
   'login.enterCredentials': 'Idatzi zure kontuaren izena eta pasahitza',
   'login.createAccount': 'Sortu kontua',
   'login.rememberMe': 'Gogoratu datuak?',
+  'register.email': 'E-posta',
+  'register.invalidEmail': 'Idatzi baliozko helbide elektroniko bat.',
   'register.id': 'ID',
   'register.password': 'Pasahitza',
   'register.confirm': 'Berretsi',
@@ -18,6 +20,7 @@ export default {
   'register.mismatch': 'Pasahitzak ez datoz bat.',
   'register.unreachable': 'Ezin izan da zerbitzarira iritsi.',
   'register.failed': 'Erregistroak huts egin du ({status}).',
+  'register.idTaken': 'Kontu-izen hori erabilita dago.',
   'register.created': 'Kontua sortu da. Orain saioa has dezakezu.',
   'login.savedLogin': 'Gordetako saioa',
 } satisfies Partial<Record<keyof typeof en, string>>;

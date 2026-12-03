@@ -177,6 +177,8 @@ self.addEventListener('fetch', event => {
     return;
   }
   if (!isAsset(url)) return;
+  // Terrain recovery explicitly asks the origin for a fresh file, including bundled assets.
+  if (request.cache === 'reload') return;
 
   event.respondWith(
     (async () => {

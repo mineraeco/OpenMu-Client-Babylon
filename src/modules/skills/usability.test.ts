@@ -50,3 +50,11 @@ describe('a master skill of a weapon skill', () => {
     expect(skillUsability(STRENGTHENER).blocks).not.toContain('weapon');
   });
 });
+
+it('checks the Dark Side level for learning, then lets a reset fighter cast it', () => {
+  runInAction(() => { Hero.level = 1; Hero.charClass = CharacterClassNumber.RageFighter; });
+  HeroSkills.setSkillList([]);
+  expect(skillUsability(263).blocks).toContain('level');
+  HeroSkills.setSkillList([{index: 0, number: 263, level: 0}]);
+  expect(skillUsability(263).blocks).not.toContain('level');
+});

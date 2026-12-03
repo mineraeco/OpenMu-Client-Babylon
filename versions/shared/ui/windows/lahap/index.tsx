@@ -2,6 +2,8 @@ import './style.less';
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { observer } from 'mobx-react-lite';
 import { t, type TextKey } from '@/i18n';
+import { CommunityLahap } from './community';
+import { serverSetting } from '@/modules/servers/serverManifest';
 import { JewelMix, STACK_SIZES, combineZen } from '@/modules/chaos_mix/jewelMix';
 import { isTypingInField } from '@/ecs/systems/keyboardInputSystem';
 import { playUiSound } from '@/controllers/sound/sfx';
@@ -275,6 +277,7 @@ const Check = observer(({ texts }: { texts: readonly Line[] }) => {
  * stack. Reads `modules/chaos_mix/jewelMix.ts` and owns no state.
  */
 export const LahapWindow = observer(() => {
+  if (JewelMix.box && serverSetting('communityHud')) return <CommunityLahap />;
   switch (JewelMix.box) {
     case 'menu':
       return <Menu />;

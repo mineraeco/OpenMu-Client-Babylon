@@ -64,3 +64,14 @@ describe('server text', () => {
     expect(translateServerText('You got killed by Ann')).toContain('Ann');
   });
 });
+
+it('shows a market announcement and its complete price in the browser language', () => {
+  const before = i18n.language;
+  try {
+    i18n.setLanguage('pt');
+    expect(translateServerText('[Market] Elf listed Sword +9 for 25 WCoin C.'))
+      .toBe('[Mercado] Elf anunciou Sword +9 por 25 WCoin C.');
+  } finally {
+    i18n.setLanguage(before);
+  }
+});

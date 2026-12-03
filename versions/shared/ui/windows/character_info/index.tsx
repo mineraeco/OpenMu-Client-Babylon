@@ -1,6 +1,14 @@
+import { SEASON_SIX_SPEED_LIMIT } from '@/controllers/anim/playSpeed';
+import { watchCharacterTotals, type CharacterTotals, type CharacterTotalKey } from '@/modules/hero/experienceRate';
+import { serverSetting } from '@/modules/servers/serverManifest';
+import { PlayerWindow } from '../_shared/playerWindow';
 import { MuWindows } from '@/controllers/interface/windowManager';
 import { isKey } from '@/controllers/interface/keyBindings';
-import { t } from '@/i18n';
+import { i18n, t } from '@/i18n';
+import { MapPlayerNetClassToModelClass } from '@/controllers/actors/mapPlayerNetClassToModelClass';
+import fruit from '@versions/shared/items/helpers/fruit';
+import { itemBaseName } from '@versions/shared/items/itemsDatabase';
+import { classPortraitUrl } from '../../hud/community/classPortraitUrl';
 import './style.less';
 import { observer } from 'mobx-react-lite';
 import { runInAction } from 'mobx';
@@ -20,11 +28,10 @@ import { MsgWinCode } from '@/controllers/interface/msgWin';
 import { devQueryNumber } from '@/core/devSeams';
 import { MuSpriteFrame } from '@/controllers/interface/components/mu_sprite';
 import { MuButton } from '@/controllers/interface/components/mu_button';
-import { playUiSound } from '@/controllers/sound/sfx';
+import { playUiSound, uiClick } from '@/controllers/sound/sfx';
 import { toggleMasterSkillsWindow } from '../master_skills/windowState';
 import { togglePetInfoWindow } from '../pet_info/windowState';
 import {
-  MuItemWindow,
   MuTableFrame,
   MuTableRule,
 } from '@/controllers/interface/components/mu_window';
@@ -32,7 +39,7 @@ import { Bag } from '@/modules/inventory';
 import { Social } from '@/modules/social/social';
 import { StorageKind } from '@/modules/inventory/itemStorage';
 import { defenseColour, eventColour, statColour } from './buffColours';
-import { defenseText, fruitPoints, fullSet } from './lines';
+import { defenseText, fruitPoints, fruitTotals, fullSet } from './lines';
 import { pkTextColour, PVP_NEUTRAL } from '@/controllers/interface/nameTags';
 import {
   BaseClass,
@@ -186,6 +193,7 @@ const StatRow = observer(
     // the press.
     const held = useRef({ shift: false, ctrl: false });
 
+    useEffect(() => { if (mine) setAmount(''); }, [mine]);
     const press = () => {
       if (!amounts) {
         Hero.increaseStatRequest(stat);
@@ -211,6 +219,55 @@ const StatRow = observer(
       if (needsConfirm(wanted)) askToAdd(stat, wanted);
       else StatAllocation.start(stat, wanted);
     };
+
+    const amountField = hasPoints && amounts && (
+      <input
+        className="stat-amount"
+        data-no-drag="true"
+        inputMode="numeric"
+        spellCheck={false}
+        title={t('charInfo.addAmount')}
+        aria-label={t('charInfo.addAmount') + ' · ' + getStatName(stat)}
+        // While this row is the one being filled the box says what the
+        // run is for, which is not always what is typed in it (Shift and
+        // Ctrl on the `+` pick their own amount).
+        value={mine ? String(run.wanted) : amount}
+        disabled={run !== null}
+        style={{
+          left: AMOUNT_X,
+          top: y + AMOUNT_DY,
+          width: AMOUNT_WIDTH,
+          height: AMOUNT_HEIGHT,
+        }}
+        onChange={event =>
+          setAmount(digitsOnly(event.target.value).slice(0, AMOUNT_MAX_DIGITS))
+        }
+        onKeyDown={event => {
+          // While the question is up Enter and Escape answer it.
+          if (asking()) return;
+          if (event.key === 'Enter') press();
+          else if (event.key === 'Escape') StatAllocation.cancel();
+          else return;
+          event.preventDefault();
+          event.stopPropagation();
+        }}
+      />
+    );
+    if (serverSetting('communityHud')) {
+      return <section className="player-stat">
+        <div className="player-stat-heading">
+          <strong>{getStatName(stat)}</strong>
+          <b style={{ color }}>{value.toLocaleString(i18n.language)}</b>
+          {amountField}
+          {hasPoints && <button type="button" data-no-drag disabled={elsewhere}
+            aria-label={mine ? t('charInfo.stopAdding') : t('charInfo.addAmount') + ' · ' + getStatName(stat)}
+            onPointerDown={e => { held.current = { shift: e.shiftKey, ctrl: e.ctrlKey }; }}
+            onKeyDown={e => { held.current = { shift: e.shiftKey, ctrl: e.ctrlKey }; }}
+            onClick={uiClick(press)}>{mine ? '■' : '+'}</button>}
+        </div>
+        {details.map(line => <div key={line.text} className="player-stat-detail" style={{ color: line.color }}>{line.text}</div>)}
+      </section>;
+    }
 
     return (
       <>
@@ -246,38 +303,7 @@ const StatRow = observer(
           {value}
         </div>
 
-        {hasPoints && amounts && (
-          <input
-            className="stat-amount"
-            data-no-drag="true"
-            inputMode="numeric"
-            spellCheck={false}
-            title={t('charInfo.addAmount')}
-            // While this row is the one being filled the box says what the
-            // run is for, which is not always what is typed in it (Shift and
-            // Ctrl on the `+` pick their own amount).
-            value={mine ? String(run.wanted) : amount}
-            disabled={run !== null}
-            style={{
-              left: AMOUNT_X,
-              top: y + AMOUNT_DY,
-              width: AMOUNT_WIDTH,
-              height: AMOUNT_HEIGHT,
-            }}
-            onChange={event =>
-              setAmount(digitsOnly(event.target.value).slice(0, AMOUNT_MAX_DIGITS))
-            }
-            onKeyDown={event => {
-              // While the question is up Enter and Escape answer it.
-              if (asking()) return;
-              if (event.key === 'Enter') press();
-              else if (event.key === 'Escape') StatAllocation.cancel();
-              else return;
-              event.preventDefault();
-              event.stopPropagation();
-            }}
-          />
-        )}
+        {amountField}
 
         {}
         {hasPoints && (
@@ -390,6 +416,42 @@ function stageStatPoints(): (() => void) | undefined {
   return () => EventBus.off('warpCompleted', begin);
 }
 
+function displayedSpeed(value: number, maximum?: number | null): string {
+  const amount = Math.trunc(value).toLocaleString(i18n.language);
+  return maximum != null && value >= maximum ? t('charInfo.speedAtCap', { value: amount }) : amount;
+}
+
+const TotalStats = observer(function TotalStats({ values, base }: { values: CharacterTotals; base: BaseClass }) {
+  const n = (key: CharacterTotalKey) => Math.trunc(values[key]).toLocaleString(i18n.language);
+  const pct = (key: CharacterTotalKey) => Number((values[key] * 100).toFixed(2));
+  const basic = [[t('stat.short.strength'), n('str')], [t('stat.short.agility'), n('agi')],
+    [t('stat.short.vitality'), n('vit')], [t('stat.short.energy'), n('ene')]];
+  if (base === BaseClass.DarkLord) basic.push([t('stat.command'), n('cmd')]);
+  const rates = (pvp: boolean) => <>
+    <div>{t('charInfo.attackRate', { value: n(pvp ? 'attackPvp' : 'attack') })}</div>
+    <div>{t('charInfo.defenseRate', { defense: n(pvp ? 'defensePvp' : 'defense'), rate: n(pvp ? 'blockPvp' : 'block') })}</div>
+  </>;
+  return <div className="player-total-stats">
+    <dl>{[...basic, ...(['hp','mp','sd','ag'] as const).map(k => [k.toUpperCase(), n(k)])].map(([label,value]) =>
+      <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+    <section><strong>PvM</strong>{rates(false)}</section>
+    <section><strong>PvP</strong>{rates(true)}</section>
+    <section>
+      <div>{t('charInfo.dmg', { min: n('min'), max: n('max') })}</div>
+      <div>{t('charInfo.wizardry', { min: n('wizMin'), max: n('wizMax') })}</div>
+      {base === BaseClass.Summoner && <div>{t('charInfo.curseSpell', { min: n('curseMin'), max: n('curseMax') })}</div>}
+      <div>{t('charInfo.attackSpeed', { value: displayedSpeed(values.speed, values.maxAttackSpeed) })}</div>
+      <div>{t('charInfo.magicSpeed', { value: displayedSpeed(values.magicSpeed, values.maxMagicSpeed) })}</div>
+    </section>
+    <section>
+      {([['critical','criticalRate'], ['excellent','excellentRate'], ['twice','doubleDamage'], ['ignore','ignoreDefense']] as const)
+        .map(([key, label]) => <div className="player-rate" key={key} title={t(`item.setOpt.${label}`, { value: pct(key) })}>
+          <span>{t(`charInfo.short.${label}`)}</span><b>{pct(key)}%</b>
+        </div>)}
+    </section>
+  </div>;
+});
+
 export const CharacterInfo = observer(() => {
   const playerData = Hero;
   const run = StatAllocation.run;
@@ -403,6 +465,16 @@ export const CharacterInfo = observer(() => {
   });
 
   const open = MuWindows.isOpen('character_info');
+  const walletOpen = MuWindows.isOpen('inventory') && serverSetting('wcoinOnlyShop');
+  const community = serverSetting('communityHud');
+  const [showTotals, setShowTotals] = useState(false);
+  const [totals, setTotals] = useState<CharacterTotals | null>(null);
+  useEffect(() => {
+    if (!open) setShowTotals(false);
+    if (community && playerData.name) return watchCharacterTotals(setTotals, open || walletOpen);
+    setTotals(null);
+  }, [open, walletOpen, community, playerData.name]);
+
 
   // A run belongs to the open window: closing it is one of the stops, and it
   // takes the question with it.
@@ -480,7 +552,12 @@ export const CharacterInfo = observer(() => {
   agilityDetails.push({
     color: stats.petEvent === 'attackSpeed' ? TEXT_COLOR.event : eventColour('attackSpeed', buffs),
     text: t('charInfo.attackSpeed', {
-      value: windowAttackSpeed(playerData.charClass, stats, { attack: playerData.attackSpeed, magic: playerData.magicSpeed }),
+      value: community
+        ? displayedSpeed(
+          totals?.speed ?? playerData.attackSpeed ?? Math.min(stats.attackSpeed, playerData.maximumAttackSpeed ?? SEASON_SIX_SPEED_LIMIT),
+          totals?.maxAttackSpeed ?? playerData.maximumAttackSpeed
+        )
+        : windowAttackSpeed(playerData.charClass, stats, { attack: playerData.attackSpeed, magic: playerData.magicSpeed }),
     }),
   });
 
@@ -594,10 +671,71 @@ export const CharacterInfo = observer(() => {
     playerData.maxNegativeFruitPoints
   );
 
+  const fruits = fruitTotals(playerData.level, {
+    used: playerData.usedFruitPoints,
+    max: playerData.maxFruitPoints,
+    minusUsed: playerData.usedNegativeFruitPoints,
+    minusMax: playerData.maxNegativeFruitPoints,
+  });
+  const statRows = <>
+    <StatRow
+      label={t('stat.short.strength')}
+      value={stats.totals.str}
+      color={statColour('str', stats.added.str, buffs)}
+      y={ROW_Y.strength}
+      stat={StatType.Strength}
+      details={strengthDetails}
+      firstDy={DETAIL_FIRST_DY_STRENGTH}
+    />
+    <StatRow
+      label={t('stat.short.agility')}
+      value={stats.totals.agi}
+      color={statColour('agi', stats.added.agi, buffs)}
+      y={ROW_Y.agility}
+      stat={StatType.Agility}
+      details={agilityDetails}
+    />
+    <StatRow
+      label={t('stat.short.vitality')}
+      value={stats.totals.vit}
+      color={statColour('vit', stats.added.vit, buffs)}
+      y={ROW_Y.vitality}
+      stat={StatType.Vitality}
+      details={vitalityDetails}
+    />
+    <StatRow
+      label={t('stat.short.energy')}
+      value={stats.totals.ene}
+      color={statColour('ene', stats.added.ene, buffs)}
+      y={ROW_Y.energy}
+      stat={StatType.Energy}
+      details={energyDetails}
+      detailX={DETAIL_X_ENERGY}
+    />
+    {}
+    {base === BaseClass.DarkLord && (
+      <StatRow
+        label={t('stat.command')}
+        value={stats.totals.cmd}
+        color={statColour('cmd', stats.added.cmd, buffs)}
+        y={ROW_Y.leadership}
+        stat={StatType.Leadership}
+        details={[]}
+      />
+    )}
+  </>;
+
   const close = () => (MuWindows.setOpen('character_info', false));
 
+  const actions = [
+    { x: QUEST_BUTTON_X, file: QUEST_SPRITE, label: t('quest.tab.quest'), tooltip: t(QUEST_TOOLTIP), onClick: () => quests.toggleLog() },
+    { x: PET_BUTTON_X, file: PET_SPRITE, label: t('petInfo.title'), tooltip: t(PET_TOOLTIP), onClick: () => togglePetInfoWindow() },
+    { x: MASTER_BUTTON_X, file: MASTER_SPRITE, label: t('skills.master'), tooltip: t(MASTER_TOOLTIP), disabled: !isMasterClass(playerData.charClass), onClick: () => toggleMasterSkillsWindow() },
+  ];
+
   return (
-    <MuItemWindow
+    <PlayerWindow
+      community={community}
       id={WINDOW_ID}
       className="character-info"
       column={0}
@@ -610,189 +748,147 @@ export const CharacterInfo = observer(() => {
         playUiSound('click');
       }}
     >
-      {}
-      {/* `SetPlayerColor(Hero->PK)` (NewUICharacterInfoWindow.cpp:272); the
-          default look is kept for the neutral state. */}
-      <div
-        className="character-name"
-        style={{
-          top: NAME_Y,
-          ...(playerData.heroState !== PVP_NEUTRAL
-            ? { color: pkTextColour(playerData.heroState) }
-            : {}),
-        }}
-      >
-        {playerData.name}
-      </div>
-      <div className="character-class" style={{ top: CLASS_Y }}>
-        ({getClassName(playerData.charClass)})
-      </div>
+      {community ? <div className="player-character-body" data-no-drag>
+        <div className="player-identity">
+          <img width={34} height={34} alt="" draggable={false} src={classPortraitUrl(MapPlayerNetClassToModelClass(playerData.charClass))} />
+          <div><strong style={playerData.heroState !== PVP_NEUTRAL ? { color: pkTextColour(playerData.heroState) } : undefined}>{playerData.name}</strong>
+            <span>{getClassName(playerData.charClass)}</span>
+            <span title={t('gm.param.resets')}>R {totals ? Math.trunc(totals.resets) : '–'}</span></div>
+        </div>
+        <nav className="character-tabs">
+          <button type="button" aria-pressed={!showTotals} onClick={() => setShowTotals(false)}>{t('gm.param.points')}</button>
+          <button type="button" aria-pressed={showTotals} onClick={() => setShowTotals(true)}>{t('charInfo.statistics')}</button>
+        </nav>
+        {showTotals ? totals ? <TotalStats values={totals} base={base} /> : <p role="status">{t('common.loading')}</p> : <>
+        <div className="player-progression">
+          <div className="player-level"><strong>{t('common.level')} {playerData.level}</strong>
+            {playerData.points > 0 && <span>{t('gm.param.points')} <b>{playerData.points.toLocaleString(i18n.language)}</b>{run && ` (${run.added}/${run.wanted})`}</span>}</div>
+          <details><summary>{t('exp.title')} <b>{Math.round(playerData.expPercent * 100)}%</b></summary>
+            <div>{playerData.exp.toLocaleString(i18n.language)} / {playerData.expToNextLvl.toLocaleString(i18n.language)}</div>
+          </details>
+          <progress aria-label={t('exp.title')} value={playerData.expPercent} max={1} />
+        </div>
+        {statRows}
+        <details className="player-fruit">
+          <summary>{itemBaseName(fruit.Group, fruit.Index)}</summary>
+          <div><span>+ {fruits.used}/{fruits.max}</span><b>{addProbability}%</b></div>
+          <div><span>− {fruits.minusUsed}/{fruits.minusMax}</span><b>{minusProbability}%</b></div>
+        </details>
+        </>}
+      </div> : <>
+        {}
+        {/* `SetPlayerColor(Hero->PK)` (NewUICharacterInfoWindow.cpp:272); the
+            default look is kept for the neutral state. */}
+        <div
+          className="character-name"
+          style={{
+            top: NAME_Y,
+            ...(playerData.heroState !== PVP_NEUTRAL
+              ? { color: pkTextColour(playerData.heroState) }
+              : {}),
+          }}
+        >
+          {playerData.name}
+        </div>
+        <div className="character-class" style={{ top: CLASS_Y }}>
+          ({getClassName(playerData.charClass)})
+        </div>
 
-      {}
-      <div
-        className="head-close"
-        data-no-drag="true"
-        style={{
-          left: HEAD_CLOSE_X,
-          top: HEAD_CLOSE_Y,
-          width: HEAD_CLOSE_WIDTH,
-          height: HEAD_CLOSE_HEIGHT,
-        }}
-        onClick={close}
-      />
+        {}
+        <div
+          className="head-close"
+          data-no-drag="true"
+          style={{
+            left: HEAD_CLOSE_X,
+            top: HEAD_CLOSE_Y,
+            width: HEAD_CLOSE_WIDTH,
+            height: HEAD_CLOSE_HEIGHT,
+          }}
+          onClick={close}
+        />
 
-      <div
-        className="table-fill"
-        style={{
-          left: TABLE_X,
-          top: TABLE_Y,
-          width: TABLE_FILL_WIDTH,
-          height: TABLE_FILL_HEIGHT,
-        }}
-      />
-      <MuTableFrame
-        left={TABLE_X}
-        top={TABLE_Y}
-        width={TABLE_WIDTH}
-        height={TABLE_HEIGHT}
-      />
-      <MuTableRule
-        left={TABLE_RULE_X}
-        top={TABLE_RULE_Y}
-        width={TABLE_RULE_WIDTH}
-      />
+        <div
+          className="table-fill"
+          style={{
+            left: TABLE_X,
+            top: TABLE_Y,
+            width: TABLE_FILL_WIDTH,
+            height: TABLE_FILL_HEIGHT,
+          }}
+        />
+        <MuTableFrame
+          left={TABLE_X}
+          top={TABLE_Y}
+          width={TABLE_WIDTH}
+          height={TABLE_HEIGHT}
+        />
+        <MuTableRule
+          left={TABLE_RULE_X}
+          top={TABLE_RULE_Y}
+          width={TABLE_RULE_WIDTH}
+        />
 
-      {}
-      <div
-        className="table-text centred"
-        style={{
-          left: TABLE_TEXT_X,
-          top: LEVEL_FIELD_Y,
-          height: LEVEL_FIELD_HEIGHT,
-          color: TEXT_COLOR.stat,
-        }}
-      >
-        Level: {playerData.level}
-      </div>
-      {playerData.points > 0 && (
+        {}
         <div
           className="table-text centred"
           style={{
-            ...(run
-              ? { right: POINTS_RUN_RIGHT }
-              : { left: POINTS_X }),
+            left: TABLE_TEXT_X,
             top: LEVEL_FIELD_Y,
             height: LEVEL_FIELD_HEIGHT,
-            color: TEXT_COLOR.points,
+            color: TEXT_COLOR.stat,
           }}
         >
-          {run
-            ? `${playerData.points} (${run.added}/${run.wanted})`
-            : `Point: ${playerData.points}`}
+          Level: {playerData.level}
         </div>
-      )}
-      <div
-        className="table-text thin"
-        style={{ left: TABLE_TEXT_X, top: EXP_Y, color: TEXT_COLOR.white }}
-      >
-        Exp : {playerData.exp}/{playerData.expToNextLvl}
-      </div>
-      <div
-        className="table-text thin"
-        style={{
-          left: TABLE_TEXT_X,
-          top: PROBABILITY_Y,
-          color: TEXT_COLOR.cyan,
-        }}
-      >
-        [+]:{addProbability}%|[-]:{minusProbability}%
-      </div>
-      <div
-        className="table-text thin"
-        style={{ left: TABLE_TEXT_X, top: POINT_Y, color: TEXT_COLOR.cyan }}
-      >
-        {fruitPoints(playerData.level, {
-          used: playerData.usedFruitPoints,
-          max: playerData.maxFruitPoints,
-          minusUsed: playerData.usedNegativeFruitPoints,
-          minusMax: playerData.maxNegativeFruitPoints,
-        })}
-      </div>
+        {playerData.points > 0 && (
+          <div
+            className="table-text centred"
+            style={{
+              ...(run
+                ? { right: POINTS_RUN_RIGHT }
+                : { left: POINTS_X }),
+              top: LEVEL_FIELD_Y,
+              height: LEVEL_FIELD_HEIGHT,
+              color: TEXT_COLOR.points,
+            }}
+          >
+            {run
+              ? `${playerData.points} (${run.added}/${run.wanted})`
+              : `Point: ${playerData.points}`}
+          </div>
+        )}
+        <div
+          className="table-text thin"
+          style={{ left: TABLE_TEXT_X, top: EXP_Y, color: TEXT_COLOR.white }}
+        >
+          Exp : {playerData.exp}/{playerData.expToNextLvl}
+        </div>
+        <div
+          className="table-text thin"
+          style={{
+            left: TABLE_TEXT_X,
+            top: PROBABILITY_Y,
+            color: TEXT_COLOR.cyan,
+          }}
+        >
+          [+]:{addProbability}%|[-]:{minusProbability}%
+        </div>
+        <div
+          className="table-text thin"
+          style={{ left: TABLE_TEXT_X, top: POINT_Y, color: TEXT_COLOR.cyan }}
+        >
+          {fruitPoints(playerData.level, fruits)}
+        </div>
 
-      <StatRow
-        label={t('stat.short.strength')}
-        value={stats.totals.str}
-        color={statColour('str', stats.added.str, buffs)}
-        y={ROW_Y.strength}
-        stat={StatType.Strength}
-        details={strengthDetails}
-        firstDy={DETAIL_FIRST_DY_STRENGTH}
-      />
-      <StatRow
-        label={t('stat.short.agility')}
-        value={stats.totals.agi}
-        color={statColour('agi', stats.added.agi, buffs)}
-        y={ROW_Y.agility}
-        stat={StatType.Agility}
-        details={agilityDetails}
-      />
-      <StatRow
-        label={t('stat.short.vitality')}
-        value={stats.totals.vit}
-        color={statColour('vit', stats.added.vit, buffs)}
-        y={ROW_Y.vitality}
-        stat={StatType.Vitality}
-        details={vitalityDetails}
-      />
-      <StatRow
-        label={t('stat.short.energy')}
-        value={stats.totals.ene}
-        color={statColour('ene', stats.added.ene, buffs)}
-        y={ROW_Y.energy}
-        stat={StatType.Energy}
-        details={energyDetails}
-        detailX={DETAIL_X_ENERGY}
-      />
-      {}
-      {base === BaseClass.DarkLord && (
-        <StatRow
-          label={t('stat.command')}
-          value={stats.totals.cmd}
-          color={statColour('cmd', stats.added.cmd, buffs)}
-          y={ROW_Y.leadership}
-          stat={StatType.Leadership}
-          details={[]}
-        />
-      )}
-
-      <WindowButton
-        x={EXIT_BUTTON_X}
-        file={EXIT_SPRITE}
-        tooltip={t(EXIT_TOOLTIP)}
-        onClick={close}
-      />
-      {}
-      <WindowButton
-        x={QUEST_BUTTON_X}
-        file={QUEST_SPRITE}
-        tooltip={t(QUEST_TOOLTIP)}
-        onClick={() => quests.toggleLog()}
-      />
-      {/* `m_BtnPet` - `Toggle(INTERFACE_PET)`. */}
-      <WindowButton
-        x={PET_BUTTON_X}
-        file={PET_SPRITE}
-        tooltip={t(PET_TOOLTIP)}
-        onClick={() => togglePetInfoWindow()}
-      />
-      <WindowButton
-        x={MASTER_BUTTON_X}
-        file={MASTER_SPRITE}
-        tooltip={t(MASTER_TOOLTIP)}
-        // Locked and grey below the third class (OpenningProcess, NewUICharacterInfoWindow.cpp:1616-1627).
-        disabled={!isMasterClass(playerData.charClass)}
-        onClick={() => toggleMasterSkillsWindow()}
-      />
-    </MuItemWindow>
+        {statRows}
+      </>}
+      {community ? <footer className="player-window-actions" data-no-drag>
+        {actions.map(action => <button type="button" key={action.file} disabled={action.disabled}
+          title={action.tooltip} onClick={uiClick(action.onClick)}>{action.label}</button>)}
+      </footer> : <>
+        <WindowButton x={EXIT_BUTTON_X} file={EXIT_SPRITE} tooltip={t(EXIT_TOOLTIP)} onClick={close} />
+        {actions.map(action => <WindowButton key={action.file} {...action} />)}
+      </>}
+    </PlayerWindow>
   );
 });

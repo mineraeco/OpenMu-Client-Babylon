@@ -6,6 +6,8 @@ export default {
   'login.enterCredentials': 'نام حساب و رمز عبور خود را وارد کنید',
   'login.createAccount': 'ساختن حساب',
   'login.rememberMe': 'مرا به خاطر بسپار؟',
+  'register.email': 'ایمیل',
+  'register.invalidEmail': 'یک نشانی ایمیل معتبر وارد کنید.',
   'register.id': 'شناسه',
   'register.password': 'رمز عبور',
   'register.confirm': 'تکرار رمز',
@@ -17,6 +19,7 @@ export default {
   'register.mismatch': 'رمزهای عبور یکسان نیستند.',
   'register.unreachable': 'دسترسی به سرور ممکن نشد.',
   'register.failed': 'ثبت‌نام ناموفق بود ({status}).',
+  'register.idTaken': 'این نام حساب قبلاً استفاده شده است.',
   'register.created': 'حساب ساخته شد. اکنون می‌توانید وارد شوید.',
   'login.savedLogin': 'ورود ذخیره‌شده',
 } satisfies Partial<Record<keyof typeof en, string>>;

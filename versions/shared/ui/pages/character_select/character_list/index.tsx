@@ -1,3 +1,4 @@
+import { Capacity } from '@/modules/inventory/capacity';
 import { runInAction } from 'mobx';
 import { observer } from 'mobx-react-lite';
 import { useEffect, useRef } from 'react';
@@ -62,6 +63,7 @@ export const CharacterList = observer((props: CharacterListProps) => {
     const onList = (bytes: Events['CharacterList']) => {
       const { source, onList } = latest.current;
       const p = new CharacterListPacket(bytes);
+      Capacity.setVault(p.IsVaultExtended);
       const characters = p.getCharacters();
       onList?.();
       runInAction(() => {

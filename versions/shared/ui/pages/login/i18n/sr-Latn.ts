@@ -6,6 +6,8 @@ export default {
   'login.enterCredentials': 'Unesi ime naloga i lozinku',
   'login.createAccount': 'Napravi nalog',
   'login.rememberMe': 'Zapamti me?',
+  'register.email': 'Imejl',
+  'register.invalidEmail': 'Unesite ispravnu imejl adresu.',
   'register.id': 'ID',
   'register.password': 'Lozinka',
   'register.confirm': 'Potvrdi',
@@ -17,6 +19,7 @@ export default {
   'register.mismatch': 'Lozinke se ne poklapaju.',
   'register.unreachable': 'Server nije dostupan.',
   'register.failed': 'Registracija nije uspela ({status}).',
+  'register.idTaken': 'Ovo ime naloga je već zauzeto.',
   'register.created': 'Nalog je napravljen. Sada možeš da se prijaviš.',
   'login.savedLogin': 'Sačuvana prijava',
 } satisfies Partial<Record<keyof typeof en, string>>;

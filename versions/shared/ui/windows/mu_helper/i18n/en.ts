@@ -1,7 +1,15 @@
 /** English text of the `mu_helper` window. See src/i18n/readme.md. */
 
 const en = {
+  'muHelper.movement': 'Movement',
+  'muHelper.skills': 'Skills',
+  'muHelper.recovery': 'Recovery',
+  'muHelper.collectOff': 'Off',
+  'muHelper.collectSelected': 'Selected',
+  'muHelper.collectAll': 'All',
   'muHelper.title': 'MU Helper',
+  'muHelper.huntOffline': 'Hunt with the tab closed',
+  'muHelper.minSockets': 'Minimum sockets',
   'muHelper.tabHunt': 'Hunt',
   'muHelper.tabObtain': 'Obtain',
   'muHelper.huntRange': 'Hunting range',
@@ -21,7 +29,11 @@ const en = {
   'muHelper.buffDuration': 'Recast only when the buff drops',
   'muHelper.buffDurationParty': 'Same for party buffs',
   'muHelper.buffInterval': 'Recast every (s)',
-  'muHelper.supportParty': 'Support party members',
+  'muHelper.resources': 'Resources',
+  'muHelper.level380': 'Level 380 items',
+  'muHelper.socketItems': 'Socket items',
+  'muHelper.equipmentHint': 'Require these bonuses on selected equipment, including named items. Any Option level counts. With both checked, both are required.',
+  'muHelper.supportParty': 'Buff nearby party members',
   'muHelper.autoHeal': 'Auto heal',
   'muHelper.partyHeal': 'Heal party members',
   'muHelper.potion': 'Use HP potion',

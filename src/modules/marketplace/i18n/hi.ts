@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'item.ancientPrefix': 'Ancient {name}',
+  'marketplace.saleNotice': "बाज़ार में अपनी बिक्री की रकम प्राप्त करें।",
   'marketplace.cat.all': 'सभी',
   'marketplace.cat.weapons': 'हथियार',
   'marketplace.cat.shields': 'ढाल',
@@ -18,6 +19,8 @@ export default {
   'marketplace.sort.priceAsc': 'कीमत: कम से ज़्यादा',
   'marketplace.sort.priceDesc': 'कीमत: ज़्यादा से कम',
   'marketplace.sort.deal': 'सबसे अच्छा सौदा',
+  'serverMessage.marketListed': '[बाज़ार] {0} ने {1} को {2} में बिक्री के लिए रखा।',
+  'serverMessage.marketNegotiable': '[बाज़ार] {0} ने {1} को बिक्री के लिए रखा। कीमत पर बातचीत हो सकती है।',
   'marketplace.you': 'आप',
   'marketplace.bought': 'खरीदा: {name}',
   'marketplace.cancelled': 'रद्द किया: {name}',

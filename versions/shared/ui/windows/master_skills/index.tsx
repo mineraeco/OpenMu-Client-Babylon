@@ -1,4 +1,7 @@
+import { serverSetting } from '@/modules/servers/serverManifest';
 import './style.less';
+import { Social } from '@/modules/social/social';
+import { NpcPrompt } from '../_shared/npcPanel';
 import { Component, useEffect, useState, type ReactNode } from 'react';
 import { observer } from 'mobx-react-lite';
 import { Ecs } from '@/ecs/current';
@@ -317,6 +320,7 @@ export const MasterSkillsWindow = observer(() => {
   const scale = useUiStageScale();
   const [hovered, setHovered] = useState<MasterTreeEntry | null>(null);
   const [expHover, setExpHover] = useState(false);
+  const [resetOpen, setResetOpen] = useState(false);
   const [dialog, setDialog] = useState<Dialog | null>(null);
 
   useEventBus('keyPressed', key => {
@@ -329,13 +333,15 @@ export const MasterSkillsWindow = observer(() => {
 
   // A sheet over the windows: Escape closes it before anything under it.
   useWindowStackEntry(MASTER_SKILLS_ID, open, () => {
-    toggleMasterSkillsWindow(false);
+    if (resetOpen) setResetOpen(false);
+    else toggleMasterSkillsWindow(false);
     playUiSound('click');
   });
 
   useEffect(() => {
     if (!open) {
       setHovered(null);
+      setResetOpen(false);
       setDialog(null);
       return;
     }
@@ -344,6 +350,7 @@ export const MasterSkillsWindow = observer(() => {
 
   if (!open) return null;
 
+  const community = serverSetting('communityHud');
   const loaded = skills.masterTreeLoaded;
   const entries = loaded ? skills.masterTree : [];
   const text = skills.masterTreeText();
@@ -362,18 +369,19 @@ export const MasterSkillsWindow = observer(() => {
     setDialog(null);
   };
 
-  return (
-    <div className="master-skills-overlay" onContextMenu={e => e.preventDefault()}>
+  const treeScale = community ? Math.max(0.95, Math.min(scale, 1.55)) : scale;
+  const tree = (
       <div
         className="master-skills-stage"
         style={{
           width: SHEET_WIDTH,
           height: SHEET_HEIGHT,
-          marginLeft: stageMarginLeft(scale),
-          transform: `scale(${scale})`,
+          marginLeft: community ? 0 : stageMarginLeft(scale),
+          top: community ? -32 * treeScale : undefined,
+          transform: `scale(${treeScale})`,
         }}
       >
-        <MuSpriteFrame
+        {!community && <><MuSpriteFrame
           file={BACK_LEFT_SPRITE}
           width={BACK_LEFT_WIDTH}
           height={SHEET_HEIGHT}
@@ -384,7 +392,7 @@ export const MasterSkillsWindow = observer(() => {
           width={BACK_RIGHT_WIDTH}
           height={SHEET_HEIGHT}
           style={{ left: BACK_LEFT_WIDTH, top: 0 }}
-        />
+        /></>}
 
         <NodesBoundary>
           {entries.filter(onSheet).map(entry => (
@@ -398,6 +406,7 @@ export const MasterSkillsWindow = observer(() => {
           ))}
         </NodesBoundary>
 
+        {!community && <>
         <div style={{ left: CLOSE.x, top: CLOSE.y }} className="master-close">
           <MuButton
             file={CLOSE_SPRITE}
@@ -433,6 +442,7 @@ export const MasterSkillsWindow = observer(() => {
           </div>
         )}
 
+        </>}
         {text.categories.map((name, i) => (
           <Text key={i} x={CATEGORY_TEXT_X[i]} y={CATEGORY_TEXT_Y} color={CATEGORY_TEXT_COLOR} center>
             {`${name}: ${category[i]}`}
@@ -446,6 +456,29 @@ export const MasterSkillsWindow = observer(() => {
         )}
       </div>
 
+  );
+  const spent = category.reduce((sum, points) => sum + points, 0);
+  return (
+    <div className={community ? 'master-skills-overlay community-master' : 'master-skills-overlay'} onContextMenu={e => e.preventDefault()}>
+      {community ? <section className="master-sheet" role="dialog" aria-label={text.className}
+        style={{ width: SHEET_WIDTH * treeScale }}>
+        <header className="master-heading">
+          <h2>{text.className}</h2>
+          <dl>
+            <div><dt>{t('master.level')}</dt><dd>{skills.masterLevel}</dd></div>
+            <div><dt>{t('master.available')}</dt><dd>{skills.masterLevelUpPoints}</dd></div>
+            {next > 0 && <div title={`${current} / ${next}`}><dt>EXP</dt><dd>{expPercent.toFixed(2)}%</dd></div>}
+          </dl>
+          {serverSetting('masterSkillReset') && <button type="button" disabled={!spent} onClick={() => setResetOpen(true)}>{t('master.reset')}</button>}
+          <button type="button" aria-label={t('common.close')} onClick={() => toggleMasterSkillsWindow(false)}>×</button>
+        </header>
+        <div className="master-tree-scroll"><div className="master-tree-canvas" style={{ width: SHEET_WIDTH * treeScale,
+          height: (SHEET_HEIGHT - 32) * treeScale }}>{tree}</div></div>
+      </section> : tree}
+      {resetOpen && <NpcPrompt title={t('master.reset')} actions={<>
+        <button type="button" onClick={() => setResetOpen(false)}>{t('common.cancel')}</button>
+        <button type="button" onClick={() => { if (Social.sendChat('/resetmaster')) setResetOpen(false); }}>{t('master.reset')}</button>
+      </>}><p>{t('master.resetConfirm', { points: spent })}</p></NpcPrompt>}
       {dialog && <MasterDialog dialog={dialog} onClose={onDialogClose} />}
     </div>
   );

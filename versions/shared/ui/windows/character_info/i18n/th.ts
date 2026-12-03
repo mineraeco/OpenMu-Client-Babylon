@@ -3,6 +3,11 @@
 import type en from './en';
 
 export default {
+  'charInfo.short.criticalRate': "คริติคอล",
+  'charInfo.short.excellentRate': "โจมตีเอ็กเซลเลนต์",
+  'charInfo.short.doubleDamage': "ความเสียหายสองเท่า",
+  'charInfo.short.ignoreDefense': "ข้ามการป้องกัน",
+  'charInfo.speedAtCap': '{value} (สูงสุด)',
   'stat.short.strength': 'STR',
   'stat.short.agility': 'AGI',
   'stat.short.vitality': 'VIT',
@@ -32,6 +37,8 @@ export default {
   'charInfo.addAmount': 'จำนวนแต้มที่จะเพิ่ม',
   'charInfo.stopAdding': 'หยุด',
 
+  'charInfo.magicSpeed': 'ความเร็วร่าย {value}',
+  'charInfo.statistics': 'ค่าสถานะ',
   'characterInfo.title': 'ตัวละคร',
   'characterInfo.close': 'ปิด (C)',
   'characterInfo.quest': 'เควส (T)',

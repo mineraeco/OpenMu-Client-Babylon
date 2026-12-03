@@ -24,6 +24,8 @@ export interface EventMap {
   /** A lit interior (tavern) was entered or left. */
   'look.areaChanged': { name: string | null };
   /** Local player gained experience (already applied to `Hero`). */
+  huntDamage: number;
+  huntKill: undefined;
   experienceGained: { added: number; killedNetId: number };
   /**
    * The server answered an `IncreaseCharacterStatPoint` (already applied to

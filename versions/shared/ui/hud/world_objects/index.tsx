@@ -1,4 +1,5 @@
 import { observer } from 'mobx-react-lite';
+import { serverSetting } from '@/modules/servers/serverManifest';
 import { Bag } from '@/modules/inventory';
 import { Drops } from '@/modules/drops';
 import { Ecs } from '@/ecs/current';
@@ -30,22 +31,31 @@ const DROP_TOOLTIP_DELAY_MS = 250;
  */
 function useDropNamesOverlay(): { overlay: boolean; showAll: boolean } {
   const [held, setHeld] = useState(false);
-  const toggled = useRef(false);
-
+  const altActive = useRef(false);
+  const selected = useRef(false);
+  useEffect(() => {
+    const select = (event: PointerEvent) => { if (event.altKey) selected.current = true; };
+    const cancel = () => { altActive.current = false; setHeld(false); };
+    window.addEventListener('pointerdown', select, true);
+    window.addEventListener('blur', cancel);
+    return () => {
+      window.removeEventListener('pointerdown', select, true);
+      window.removeEventListener('blur', cancel);
+    };
+  }, []);
   useEventBus('keyPressed', code => {
-    if (!isAlt(code)) return;
-    setHeld(true);
+    if (!isAlt(code) || altActive.current) return;
+    altActive.current = true;
+    selected.current = false;
     ItemLinkHover.linkedDuringAlt = false;
-    toggled.current = true;
-    Drops.toggleDropNames();
+    setHeld(true);
   });
   useEventBus('keyReleased', code => {
-    if (!isAlt(code)) return;
+    if (!isAlt(code) || !altActive.current) return;
+    altActive.current = false;
     setHeld(false);
-    // That Alt was for linking an item into chat, not for the names.
-    if (ItemLinkHover.linkedDuringAlt && toggled.current) Drops.toggleDropNames();
+    if (!selected.current && !ItemLinkHover.linkedDuringAlt) Drops.toggleDropNames();
     ItemLinkHover.linkedDuringAlt = false;
-    toggled.current = false;
   });
 
   // Held ALT is the escape hatch: it names every drop, filter or not.
@@ -119,7 +129,7 @@ const DropLabel = observer(({
   // Money is its own name ("Zen 1234") and a drop whose bytes did not decode
   // has nothing to show, so both keep the label alone.
   const item = entity.droppedItem.isMoney ? undefined : entity.droppedItem.item;
-  const wanted = GameOptions.dropTooltips && !!item && visible && (hovered || onLabel);
+  const wanted = !serverSetting('communityHud') && GameOptions.dropTooltips && !!item && visible && (hovered || onLabel);
 
   useEffect(() => {
     if (!wanted) {
@@ -155,7 +165,7 @@ const DropLabel = observer(({
         colour={look.colour}
         bold={look.bold}
         setItem={look.setItem}
-        className="drop"
+        className={showAll || !serverSetting('communityHud') ? 'drop' : 'drop-passive'}
         onPointerDown={ev => {
           if (ev.button !== 0) return;
           ev.stopPropagation();
@@ -208,7 +218,7 @@ export const WorldObjects = observer(() => {
 
   return (
     <div className="world-objects">
-      {query.entities.map(entity => (
+      {(!serverSetting('communityHud') || dropOverlay) && query.entities.map(entity => (
         <DropLabel
           key={stableKeyOf(entity)}
           entity={entity as DropEntity}

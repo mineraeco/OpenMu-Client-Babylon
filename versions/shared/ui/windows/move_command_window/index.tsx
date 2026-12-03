@@ -1,6 +1,7 @@
 import { MuWindows } from '@/controllers/interface/windowManager';
 import './style.less';
-import { t } from '@/i18n';
+import { i18n, t } from '@/i18n';
+import { PlayerWindow } from '../_shared/playerWindow';
 import { useEffect, useRef, useState, type WheelEvent } from 'react';
 import { observer } from 'mobx-react-lite';
 import { runInAction } from 'mobx';
@@ -15,7 +16,9 @@ import { useEventBus } from '@/controllers/interface/hooks';
 import { EventBus } from '@/core/eventBus';
 import { ENUM_WORLD } from '@/core/types';
 import { playUiSound, uiClick } from '@/controllers/sound/sfx';
-import { loadMoveReqList, type MoveReqEntry } from '@/controllers/assets/mu';
+import { serverSetting } from '@/modules/servers/serverManifest';
+import { groupDestinations } from './destinationGroups';
+import { loadGates, loadMoveReqList, type MoveReqEntry } from '@/controllers/assets/mu';
 import { WarpFavourites } from '@/modules/warp/warpFavourites';
 import { MuSpriteFrame } from '@/controllers/interface/components/mu_sprite';
 import { MuText } from '@/controllers/interface/components/mu_text';
@@ -35,8 +38,7 @@ import { useWindowChrome } from '@/controllers/interface/components/mu_window';
  * for a 400 requirement), zen, and `Hero->PK < PVP_MURDERER1`. Dropped: the
  * Icarus wing / Dinorant / Fenrir and the Uniria-in-Lorencia mount checks
  * (the server refuses those with a message anyway), and the gens-only
- * (`_bStrife`) block on Vulcanus - OpenMU has no gens influence, so the row
- * stays clickable and the server decides.
+ * (`_bStrife`) check on Vulcanus. The server enforces its Gens membership policy.
  *
  * Offline, a click warps locally through `requestWarp` for the maps this
  * client stages, so the window is still usable without a server.
@@ -99,7 +101,8 @@ const STAR_COLOR = 'rgb(255, 204, 26)';
  * `LevelWarpRequirementReductionPercent` = ceil(100 / 3) = 34 on MG, DL and
  * RF - the original's `CLASS_DARK` (the gladiator) / `CLASS_DARK_LORD` /
  * `CLASS_RAGEFIGHTER` × 2/3. The server's integer arithmetic is used so the
- * greying agrees with what it accepts (140 → 92, where the client's
+ * sharedMoveLevels extends that discount to every class. The displayed minimum
+ * agrees with what the server accepts (140 → 92, where the client's
  * `int(140 * 2.f / 3.f)` says 93).
  */
 const LEVEL_REDUCTION_PERCENT = 34;
@@ -110,21 +113,9 @@ const REDUCED_CLASSES: ReadonlySet<BaseClass> = new Set([
 ]);
 
 function effectiveMoveLevel(reqLevel: number, cls: BaseClass): number {
-  if (reqLevel === 400 || !REDUCED_CLASSES.has(cls)) return reqLevel;
+  if (reqLevel === 400 || (!serverSetting('sharedMoveLevels') && !REDUCED_CLASSES.has(cls))) return reqLevel;
   return Math.trunc((reqLevel * (100 - LEVEL_REDUCTION_PERCENT)) / 100);
 }
-
-/**
- * `MoveReq_eng.bmd` index → OpenMU `WarpInfo.Index` where the two disagree.
- * The Season 6 `Gates.cs` warp list numbers every row the same as the file
- * (1 Arena, 2 Lorencia, 3 Noria, 4 Devias, 31 Elveland, 23 Icarus, …)
- * except Vulcanus, which the file calls 42 (the original's gens `anStrifeIndex`)
- * and OpenMU seeds as 37. OpenMU's 44 LorenMarket / 48 LaCleon have no row in
- * the Eng file (34 LaCleon maps to OpenMU's 34 "Raklion", the same gate).
- */
-const SERVER_INDEX: Readonly<Record<number, number>> = {
-  42: 37,
-};
 
 /** The staged maps an offline click can still land on, by the file's `index`. */
 const OFFLINE_MAPS: Readonly<Record<number, ENUM_WORLD>> = {
@@ -216,6 +207,66 @@ const Row = observer(({
   );
 });
 
+// Some language packs concatenate the region, destination and floor in the travel command.
+function destinationLabel(entry: MoveReqEntry): string {
+  return entry.name.replace(/(\p{Ll})(\p{Lu})/gu, '$1 $2').replace(/(\p{L})([0-9]+)/gu, '$1 $2');
+}
+
+const CommunityMoveList = observer(function CommunityMoveList({ rows, travel }: { rows: RowState[]; travel: (entry: MoveReqEntry) => void }) {
+  const [gates, setGates] = useState<readonly { map: number }[]>([]);
+  useEffect(() => {
+    let mounted = true;
+    loadGates().then(list => { if (mounted) setGates(list); }, () => {});
+    return () => { mounted = false; };
+  }, []);
+  const groups = groupDestinations(rows, gates);
+  const number = new Intl.NumberFormat(i18n.language);
+  const favourites = rows.filter(row => WarpFavourites.has(row.entry.index));
+  return (
+    <PlayerWindow id={WINDOW_ID} className="community-move" column={1} community
+      label={t('moveList.title')} width={288} height={388} onClose={uiClick(closeMoveWindow)}>
+      <div className="move-destinations" data-no-drag>
+        {favourites.length > 0 && (
+          <div className="move-shortcuts">
+            {favourites.map(({ entry, canMove }) => (
+              <button key={entry.index} type="button" disabled={!canMove} onClick={uiClick(() => travel(entry))}>
+                <span aria-hidden="true">★</span> {destinationLabel(entry)}
+              </button>
+            ))}
+          </div>
+        )}
+        <div className="move-list-head">
+          <span>{t('warp.map')}</span>
+          <span>{t('warp.minLevel')}</span>
+          <span>{t('warp.cost')} · Zen</span>
+        </div>
+        <div className="move-scroll">
+          {groups.map(group => (
+            <div className="move-region" role="group" aria-label={destinationLabel(group[0].entry)} key={group[0].entry.index}>
+              {group.map(({ entry, reqLevel, levelOk, zenOk, canMove }) => {
+                const starred = WarpFavourites.has(entry.index);
+                return (
+                  <div className="move-destination" key={entry.index}
+                    onContextMenu={event => { event.preventDefault(); WarpFavourites.toggle(entry.index); }}>
+                    <button type="button" className="move-star-toggle" aria-pressed={starred}
+                      aria-label={`${destinationLabel(entry)} · ${t('warp.favouriteHint')}`} title={t('warp.favouriteHint')}
+                      onClick={() => WarpFavourites.toggle(entry.index)}>{starred ? '★' : '☆'}</button>
+                    <button type="button" className="move-travel" disabled={!canMove} onClick={uiClick(() => travel(entry))}>
+                      <span>{destinationLabel(entry)}</span>
+                      <span className={levelOk ? undefined : 'move-unmet'}>{reqLevel}</span>
+                      <span className={zenOk ? undefined : 'move-unmet'}>{number.format(entry.zen)}</span>
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+      </div>
+    </PlayerWindow>
+  );
+});
+
 export const MoveCommandWindow = observer(() => {
   const [entries, setEntries] = useState<readonly MoveReqEntry[]>([]);
   const [first, setFirst] = useState(0);
@@ -250,7 +301,10 @@ export const MoveCommandWindow = observer(() => {
     let cancelled = false;
     loadMoveReqList().then(
       list => {
-        if (!cancelled) setEntries(list);
+        if (cancelled) return;
+        const crywolf = { index: 26, name: 'Crywolf', alias: 'Crywolf', reqLevel: 190, reqMaxLevel: 0, zen: 10000, gate: 118 };
+        setEntries(serverSetting('communityHud') && !list.some(row => row.index === crywolf.index)
+          ? [...list, crywolf] : list);
       },
       err => console.error('Could not load MoveReq_eng.bmd:', err)
     );
@@ -311,8 +365,13 @@ export const MoveCommandWindow = observer(() => {
       if (map !== undefined) EventBus.emit('requestWarp', { map });
       return;
     }
-    warpCommandRequest(SERVER_INDEX[entry.index] ?? entry.index);
+    warpCommandRequest(entry.index);
   };
+
+  if (serverSetting('communityHud')) {
+    const rows = entries.map(entry => rowState(entry, level, money, cls, pk));
+    return <CommunityMoveList rows={rows} travel={warpTo} />;
+  }
 
   return (
     <div

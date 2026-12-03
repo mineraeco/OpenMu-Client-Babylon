@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'item.ancientPrefix': 'Ancient {name}',
+  'marketplace.saleNotice': "Na pijaci te čeka zarada od prodaje.",
   'marketplace.cat.all': 'Sve',
   'marketplace.cat.weapons': 'Oružje',
   'marketplace.cat.shields': 'Štitovi',
@@ -18,6 +19,8 @@ export default {
   'marketplace.sort.priceAsc': 'Cena: rastuće',
   'marketplace.sort.priceDesc': 'Cena: opadajuće',
   'marketplace.sort.deal': 'Najbolja ponuda',
+  'serverMessage.marketListed': '[Tržište] {0} prodaje {1} za {2}.',
+  'serverMessage.marketNegotiable': '[Tržište] {0} prodaje {1}. Cena po dogovoru.',
   'marketplace.you': 'Ti',
   'marketplace.bought': 'Kupljeno: {name}',
   'marketplace.cancelled': 'Otkazano: {name}',

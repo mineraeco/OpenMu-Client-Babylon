@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'guild.editNotice': "編輯",
+  'guild.applications': "入會申請",
+  'guild.directory': "尋找公會",
+  'guild.refresh': "重新整理",
+  'guild.acceptApplications': "接受申請",
+  'guild.apply': "申請加入",
+  'guild.noApplications': "沒有待審核的申請。",
+  'guild.noOpenGuilds': "沒有招募中的公會。",
+  'guild.transfer': "轉讓會長",
   'guild.title': '戰盟',
   'guild.tab.info': '戰盟',
   'guild.tab.members': '成員',

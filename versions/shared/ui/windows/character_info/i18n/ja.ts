@@ -3,6 +3,11 @@
 import type en from './en';
 
 export default {
+  'charInfo.short.criticalRate': "クリティカル率",
+  'charInfo.short.excellentRate': "EXダメージ率",
+  'charInfo.short.doubleDamage': "ダブルダメージ率",
+  'charInfo.short.ignoreDefense': "防御無視率",
+  'charInfo.speedAtCap': '{value} (最大)',
   'stat.short.strength': '力',
   'stat.short.agility': '敏',
   'stat.short.vitality': '体',
@@ -32,6 +37,8 @@ export default {
   'charInfo.addAmount': '追加するポイント数',
   'charInfo.stopAdding': '停止',
 
+  'charInfo.magicSpeed': '詠唱速度 {value}',
+  'charInfo.statistics': 'ステータス',
   'characterInfo.title': 'キャラクター',
   'characterInfo.close': '閉じる（C）',
   'characterInfo.quest': 'クエスト（T）',

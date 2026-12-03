@@ -3,7 +3,15 @@
 import type en from './en';
 
 export default {
+  'muHelper.movement': '移動',
+  'muHelper.skills': '技能',
+  'muHelper.recovery': '恢復',
+  'muHelper.collectOff': '關閉',
+  'muHelper.collectSelected': '已選',
+  'muHelper.collectAll': '全部',
   'muHelper.title': 'MU Helper',
+  'muHelper.huntOffline': '關閉分頁後繼續狩獵',
+  'muHelper.minSockets': '最少鑲孔數',
   'muHelper.tabHunt': '狩獵',
   'muHelper.tabObtain': '撿取',
   'muHelper.huntRange': '狩獵範圍',
@@ -23,7 +31,11 @@ export default {
   'muHelper.buffDuration': '僅在增益消失時重新施放',
   'muHelper.buffDurationParty': '隊伍增益也比照辦理',
   'muHelper.buffInterval': '重新施放間隔（秒）',
-  'muHelper.supportParty': '支援隊伍成員',
+  'muHelper.resources': '資源',
+  'muHelper.level380': '380 裝備',
+  'muHelper.socketItems': '有鑲孔的裝備',
+  'muHelper.equipmentHint': '所選裝備（含依名稱選擇的裝備）必須具有勾選的屬性。Option 等級不限。兩項都勾選時必須同時具備。',
+  'muHelper.supportParty': '為附近隊友施加增益',
   'muHelper.autoHeal': '自動治療',
   'muHelper.partyHeal': '治療隊伍成員',
   'muHelper.potion': '使用生命藥水',

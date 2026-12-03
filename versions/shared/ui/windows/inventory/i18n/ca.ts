@@ -7,5 +7,6 @@ export default {
   'inventory.close': 'Tanca (I,V)',
   'inventory.repair': 'Repara (L)',
   'inventory.personalShop': 'Botiga personal',
-  'inventory.expand': 'Obre l\'inventari ampliat (K)',
+  'inventory.extension': 'Ampliació de l’inventari',
+  'inventory.expand': "Compra una ampliació",
 } satisfies Partial<Record<keyof typeof en, string>>;

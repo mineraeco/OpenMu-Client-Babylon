@@ -16,7 +16,9 @@ import { useEventBus } from '@/controllers/interface/hooks';
 import { uiClick } from '@/controllers/sound/sfx';
 import { MuButton } from '@/controllers/interface/components/mu_button';
 import { MuSpriteFrame } from '@/controllers/interface/components/mu_sprite';
-import { MuItemWindow, MuTableFrame } from '@/controllers/interface/components/mu_window';
+import { PlayerWindow } from '../_shared/playerWindow';
+import { serverSetting } from '@/modules/servers/serverManifest';
+import { MuTableFrame } from '@/controllers/interface/components/mu_window';
 
 /**
  * `CNewUIFriendWindow` (NewUIFriendWindow.cpp) - the friend list and the
@@ -39,7 +41,6 @@ const HEAD_CLOSE = { left: 169, top: 7, width: 13, height: 12 };
 const TAB = { x: 12, y: 68, width: 166, height: 22 };
 const TAB_WIDTH = 55;
 const LIST = { x: 12, y: 96, width: 166, height: 250 };
-const BUTTONS_Y = 352;
 const EXIT_BUTTON = { x: 13, y: 392, width: 36, height: 29 };
 
 const TAB_STRIP_SPRITE = 'newui_guild_tab01.OZT';
@@ -102,7 +103,6 @@ const FriendsTab = observer(() => {
     <div
       className="messenger-body"
       data-no-drag="true"
-      style={{ left: LIST.x + 8, top: LIST.y + 8, width: LIST.width - 16, height: LIST.height - 16 }}
     >
       <div className="messenger-head">
         {t('friends.count', {
@@ -137,11 +137,12 @@ const FriendsTab = observer(() => {
         })}
       </div>
 
-      <label className="messenger-add">
+      <div className="messenger-add">
         <input
           value={name}
           maxLength={10}
           spellCheck={false}
+          aria-label={t('friends.namePlaceholder')}
           placeholder={t('friends.namePlaceholder')}
           onChange={e => setName(e.target.value.replace(/[^A-Za-z0-9]/g, ''))}
           onKeyDown={e => {
@@ -151,7 +152,7 @@ const FriendsTab = observer(() => {
         <button type="button" onClick={uiClick(add)} disabled={!name}>
           {t('friends.add')}
         </button>
-      </label>
+      </div>
     </div>
   );
 });
@@ -161,7 +162,7 @@ const FriendsButtons = observer(() => {
   const has = !!selected && Messenger.friends.some(f => f.name === selected);
 
   return (
-    <div className="messenger-buttons" data-no-drag="true" style={{ top: BUTTONS_Y }}>
+    <div className="messenger-buttons" data-no-drag="true">
       <button type="button" disabled={!has} onClick={uiClick(() => talkTo(selected))}>
         {t('friends.talk')}
       </button>
@@ -191,7 +192,6 @@ const RoomsTab = observer(() => (
   <div
     className="messenger-body"
     data-no-drag="true"
-    style={{ left: LIST.x + 8, top: LIST.y + 8, width: LIST.width - 16, height: LIST.height - 16 }}
   >
     <div className="messenger-head">
       {t('friends.roomsCount', { count: ChatRooms.rooms.length })}
@@ -226,7 +226,7 @@ const RoomsButtons = observer(() => {
   const room = ChatRooms.activeRoom;
 
   return (
-    <div className="messenger-buttons" data-no-drag="true" style={{ top: BUTTONS_Y }}>
+    <div className="messenger-buttons" data-no-drag="true">
       <button
         type="button"
         disabled={!room}
@@ -252,7 +252,6 @@ const LettersTab = observer(() => {
     <div
       className="messenger-body"
       data-no-drag="true"
-      style={{ left: LIST.x + 8, top: LIST.y + 8, width: LIST.width - 16, height: LIST.height - 16 }}
     >
       <div className="messenger-head">
         {t('friends.lettersCount', {
@@ -293,7 +292,7 @@ const LettersButtons = observer(() => {
   const letter = Messenger.letters.find(l => l.index === index);
 
   return (
-    <div className="messenger-buttons" data-no-drag="true" style={{ top: BUTTONS_Y }}>
+    <div className="messenger-buttons" data-no-drag="true">
       <button type="button" onClick={uiClick(() => Messenger.composeLetter())}>
         {t('friends.write')}
       </button>
@@ -327,7 +326,7 @@ const LetterSheet = observer(() => {
   if (view.kind === 'read') {
     const letter = Messenger.letters.find(l => l.index === view.index);
     return (
-      <div className="letter-sheet">
+      <div className="letter-sheet" data-no-drag>
         <div className="letter-sheet-title">
           {letter?.subject ?? t('friends.letter')}
         </div>
@@ -362,7 +361,7 @@ const LetterSheet = observer(() => {
   }
 
   return (
-    <div className="letter-sheet">
+    <div className="letter-sheet" data-no-drag>
       <div className="letter-sheet-title">{t('friends.writeLetter')}</div>
       <label className="letter-field">
         {t('friends.to')}
@@ -384,6 +383,7 @@ const LetterSheet = observer(() => {
       </label>
       <textarea
         className="letter-text"
+        aria-label={t('friends.letter')}
         value={view.body}
         maxLength={MAX_LETTER_TEXT}
         spellCheck={false}
@@ -419,50 +419,67 @@ export const FriendWindow = observer(() => {
   if (!Messenger.windowEnabled) return null;
 
   const tab = Messenger.tab;
+  const body = tab === 'letters' ? <LettersTab /> : tab === 'rooms' ? <RoomsTab /> : <FriendsTab />;
+  const actions = tab === 'letters' ? <LettersButtons /> : tab === 'rooms' ? <RoomsButtons /> : <FriendsButtons />;
+  const community = serverSetting('communityHud');
 
   return (
-    <MuItemWindow
+    <PlayerWindow
+      community={community}
+      height={292}
       id={WINDOW_ID}
       className="messenger-window"
       column={2}
       label={t('friends.title')}
       onClose={onClose}
     >
-      <div className="messenger-title" style={{ top: TITLE_Y }}>
-        {t('friends.title')}
-      </div>
-      <div
-        className="head-close"
-        data-no-drag="true"
-        style={HEAD_CLOSE}
-        onClick={() => Messenger.closeWindow()}
-      />
-
-      <TabStrip />
-
-      <div
-        className="table-fill"
-        style={{ left: LIST.x, top: LIST.y, width: LIST.width, height: LIST.height }}
-      />
-      <MuTableFrame left={LIST.x} top={LIST.y} width={LIST.width} height={LIST.height} />
-
-      {tab === 'letters' ? <LettersTab /> : tab === 'rooms' ? <RoomsTab /> : <FriendsTab />}
-      {tab === 'letters' ? <LettersButtons /> : tab === 'rooms' ? <RoomsButtons /> : <FriendsButtons />}
-
-      <LetterSheet />
-
-      <div
-        data-no-drag="true"
-        style={{ position: 'absolute', left: EXIT_BUTTON.x, top: EXIT_BUTTON.y }}
-      >
-        <MuButton
-          file={EXIT_SPRITE}
-          width={EXIT_BUTTON.width}
-          height={EXIT_BUTTON.height}
-          frames={{ up: 0, down: 1 }}
+      {community ? <>
+        <section className="messenger-workspace" hidden={!!Messenger.letterView} data-no-drag>
+          <div className="messenger-tabs" role="group" aria-label={t('friends.title')}>
+            {TABS.map(({ key, labelKey }) => <button type="button" key={key} aria-pressed={tab === key}
+              onClick={uiClick(() => Messenger.setTab(key))}>{t(labelKey)}</button>)}
+          </div>
+          {body}
+          {actions}
+        </section>
+        <LetterSheet />
+      </> : <>
+        <div className="messenger-title" style={{ top: TITLE_Y }}>
+          {t('friends.title')}
+        </div>
+        <div
+          className="head-close"
+          data-no-drag="true"
+          style={HEAD_CLOSE}
           onClick={() => Messenger.closeWindow()}
         />
-      </div>
-    </MuItemWindow>
+
+        <TabStrip />
+
+        <div
+          className="table-fill"
+          style={{ left: LIST.x, top: LIST.y, width: LIST.width, height: LIST.height }}
+        />
+        <MuTableFrame left={LIST.x} top={LIST.y} width={LIST.width} height={LIST.height} />
+
+        {body}
+        {actions}
+
+        <LetterSheet />
+
+        <div
+          data-no-drag="true"
+          style={{ position: 'absolute', left: EXIT_BUTTON.x, top: EXIT_BUTTON.y }}
+        >
+          <MuButton
+            file={EXIT_SPRITE}
+            width={EXIT_BUTTON.width}
+            height={EXIT_BUTTON.height}
+            frames={{ up: 0, down: 1 }}
+            onClick={() => Messenger.closeWindow()}
+          />
+        </div>
+      </>}
+    </PlayerWindow>
   );
 });

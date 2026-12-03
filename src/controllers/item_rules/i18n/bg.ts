@@ -3,8 +3,13 @@
 import type en from './en';
 
 export default {
+  'item.darkHorseSpirit': 'Дух на Dark Horse',
+  'item.darkRavenSpirit': 'Дух на Dark Raven',
+  'item.crestOfMonarch': 'Crest of Monarch',
+  'item.signOfLord': 'Sign of Lord',
   'options.compare.shift': 'Със Shift',
   'options.compare.always': 'Винаги',
+  'item.ringOfWarrior': 'Пръстен на воина',
   'item.ringOfGlory': 'Пръстен на славата',
   'item.darkStone': 'Тъмен камък',
   'item.starOfSacredBirth': 'Звезда на Свещеното Рождество',

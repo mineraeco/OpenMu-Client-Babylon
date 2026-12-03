@@ -1,3 +1,4 @@
+import { resetSessionNonce } from '@/controllers/net/sessionNonce';
 import { action, makeObservable, observable, runInAction } from 'mobx';
 import { t } from '@/i18n';
 import {
@@ -115,10 +116,11 @@ export const Session = new (class {
 
   isOffline = location.href.includes('offline');
 
-  playOnline() {
+  playOnline(showServerList = false) {
     // Direct login (`servers/directLogin.ts`): no server list; the login waits for the first channel.
-    AppState.uiState = DirectLogin.on ? UIState.Login : UIState.Servers;
-    if (DirectLogin.on) this.loginProcessing = true;
+    const direct = DirectLogin.on && !showServerList;
+    AppState.uiState = direct ? UIState.Login : UIState.Servers;
+    this.loginProcessing = direct;
     // The login fields belong to the world being entered, and which world that
     // is was decided on the screen this was called from.
     this.loadAccount();
@@ -133,11 +135,12 @@ export const Session = new (class {
   }
 
   /** `CLoginWin::CancelLogin` (LoginWin.cpp:416): back to the server list (a direct login: the login); the typed fields stay. */
-  cancelLogin() {
+  cancelLogin(showServerList = false) {
     this.loginError = undefined;
     this.loginProcessing = false;
     this.disconnectFromGameServer();
-    this.playOnline();
+    this.disconnectFromConnectServer();
+    this.playOnline(showServerList);
   }
 
   /**
@@ -176,7 +179,7 @@ export const Session = new (class {
       this.csSocket = undefined;
       if (AppState.uiState === UIState.Servers || this.awaitingDirectChannel) {
         addNotification(t('notify.serverListLost'), 'error');
-        this.playOnline();
+        this.playOnline(AppState.uiState === UIState.Servers);
       }
     }
   }
@@ -358,6 +361,7 @@ export const Session = new (class {
     });
 
     this.lastGameServer = { host: ip, port, fallbackHost };
+    resetSessionNonce();
 
     const { socket } = createSocket({
       wsAddress: wsAddress(),

@@ -1,11 +1,13 @@
 import './style.less';
 import { useEffect, useState } from 'react';
 import { observer } from 'mobx-react-lite';
-import { BaseClass, getBaseClass } from '@/core/types';
+import { serverSetting } from '@/modules/servers/serverManifest';
+import { t } from '@/i18n';
+import { requestPartyCast } from './cast';
 import { Ecs } from '@/ecs/current';
 import { Hero } from '@/modules/hero';
 import { HeroSkills } from '@/modules/skills';
-import { Social } from '@/modules/social/social';
+import { MAX_PARTY_MEMBERS, Social } from '@/modules/social/social';
 import { GameOptions } from '@/controllers/settings';
 import { MuSpriteFrame } from '@/controllers/interface/components/mu_sprite';
 import { useUiStageScale } from '@/controllers/interface/components/ui_stage';
@@ -44,17 +46,13 @@ const EXIT_SPRITE = 'newui_Party_X.OZT';
 /** `eBuff_Defense`: the elf's Greater Defense. */
 const GREATER_DEFENSE = 2;
 
-/** Heal, Greater Defense / Damage, Teleport Ally, Soul Barrier, Thorns, Recover and their master forms. */
-const ALLY_SKILLS = new Set([26, 413, 27, 417, 423, 28, 420, 422, 15, 16, 403, 404, 217, 234]);
-const ALLY_CASTERS = new Set([BaseClass.Elf, BaseClass.Wizard, BaseClass.Summoner]);
-
 function sampleLooks(): RowLook[] {
   const players: SeenPlayer[] = [];
   for (const e of Ecs.world?.playersQuery.entities ?? []) {
     if (e.localPlayer) continue;
     players.push({
       name: e.objectNameInWorld ?? '',
-      visible: e.visibility?.state === 'visible',
+      visible: !e.objOutOfScope && e.npcType === undefined && e.visibility?.state === 'visible',
       dead: !!e.dying,
       defense: !!e.buffs?.has(GREATER_DEFENSE),
     });
@@ -62,15 +60,8 @@ function sampleLooks(): RowLook[] {
   return rowLooks(Social.partyMembers, Hero.name, players);
 }
 
-/** The right click on a found member: the selected ally skill goes to them. */
 function castOn(name: string): void {
-  const world = Ecs.world;
-  if (!world || !ALLY_CASTERS.has(getBaseClass(Hero.charClass))) return;
-  if (!ALLY_SKILLS.has(HeroSkills.currentSkill)) return;
-  const target = world.playersQuery.entities.find(
-    e => !e.localPlayer && e.objectNameInWorld?.trimEnd() === name.trimEnd()
-  );
-  if (target) world.castRequest = { target, point: null, forced: false };
+  requestPartyCast(Ecs.world, Hero.charClass, HeroSkills.currentSkill, name);
 }
 
 export const PartyList = observer(() => {
@@ -93,6 +84,31 @@ export const PartyList = observer(() => {
   const mayRemove = (name: string) => Social.isPartyLeader || name === Hero.name;
   // Left of the corner minimap (ours) as the original steps left of the windows on the right.
   const right = (GameOptions.minimapCorner ? cornerPanelSpan() : 0) + RIGHT * scale;
+
+  if (serverSetting('communityHud')) return (
+    <section className="community-party-list" aria-label={t('party.title')} style={{ right: right + 4 }}>
+      <header><strong>{t('party.title')}</strong><span>{members.length}/{MAX_PARTY_MEMBERS}</span></header>
+      {members.map((member, index) => {
+        const look = looks[index] ?? UNSEEN;
+        const hp = member.healthStep >= 0 ? member.healthStep * 10
+          : member.maximumHealth > 0 ? Math.round(100 * member.currentHealth / member.maximumHealth) : 0;
+        const exit = member.name === Hero.name ? t('party.leave') : t('party.kick', { name: member.name });
+        return <div className="community-party-row" data-sight={look.sight} data-defense={look.defense} key={member.name}>
+          <button type="button" className="party-ally" aria-label={member.name} disabled={look.sight === 'far'}
+            onClick={() => castOn(member.name)} onContextMenu={event => {
+              event.preventDefault();
+              if (look.sight !== 'far') castOn(member.name);
+            }}>
+            <span className="party-ally-name">{index === 0 && <span className="party-leader" title={t('party.leader')}>★</span>}{member.name}</span>
+            <span className="party-ally-health" role="meter" aria-label="HP" aria-valuemin={0} aria-valuemax={100}
+              aria-valuenow={hp}><i style={{ width: `${hp}%` }} /></span>
+          </button>
+          {mayRemove(member.name) && <button type="button" className="party-ally-exit" aria-label={exit}
+            title={exit} onClick={uiClick(() => Social.partyKick(member.index))}>×</button>}
+        </div>;
+      })}
+    </section>
+  );
 
   return (
     <div className="party-list" style={{ right, top: TOP * scale, transform: `scale(${scale})` }}>

@@ -2026,7 +2026,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1HeaderWithSubCode</HeaderType>
@@ -2152,7 +2173,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1Header</HeaderType>
@@ -2289,7 +2331,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C3HeaderWithSubCode</HeaderType>
@@ -2352,7 +2415,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1Header</HeaderType>
@@ -2759,7 +2843,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C3HeaderWithSubCode</HeaderType>
@@ -3183,7 +3288,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C3HeaderWithSubCode</HeaderType>
@@ -3553,7 +3679,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1Header</HeaderType>
@@ -3702,7 +3849,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1Header</HeaderType>
@@ -3871,7 +4039,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C3Header</HeaderType>
@@ -4016,7 +4205,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C2Header</HeaderType>
@@ -4067,7 +4277,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1HeaderWithSubCode</HeaderType>
@@ -4186,7 +4417,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1HeaderWithSubCode</HeaderType>
@@ -4319,7 +4571,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1HeaderWithSubCode</HeaderType>
@@ -4411,7 +4684,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1HeaderWithSubCode</HeaderType>
@@ -4501,7 +4795,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C2HeaderWithSubCode</HeaderType>
@@ -4571,7 +4886,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C2HeaderWithSubCode</HeaderType>
@@ -4935,7 +5271,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1Header</HeaderType>
@@ -4980,7 +5337,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1HeaderWithSubCode</HeaderType>
@@ -6060,7 +6438,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1HeaderWithSubCode</HeaderType>
@@ -6146,8 +6545,15 @@
         </Field>
         <Field>
           <Index>6</Index>
-          <Type>ShortLittleEndian</Type>
+          <Type>Byte</Type>
           <Name>MapId</Name>
+        </Field>
+        <Field>
+          <Index>7</Index>
+          <Type>Byte</Type>
+          <Name>Direction</Name>
+          <Description>The direction the character faces (the client rotates by (Direction - 1) * 45 degrees).</Description>
+          <DefaultValue>0</DefaultValue>
         </Field>
         <Field>
           <Index>8</Index>
@@ -7330,7 +7736,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1Header</HeaderType>
@@ -7411,7 +7838,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C2Header</HeaderType>
@@ -7602,7 +8050,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1Header</HeaderType>
@@ -7664,7 +8133,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1Header</HeaderType>
@@ -7748,7 +8238,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1Header</HeaderType>
@@ -7850,7 +8361,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1Header</HeaderType>
@@ -8052,7 +8584,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C2Header</HeaderType>
@@ -8444,7 +8997,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1Header</HeaderType>
@@ -8528,7 +9102,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1Header</HeaderType>
@@ -8744,7 +9339,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1HeaderWithSubCode</HeaderType>
@@ -8874,7 +9490,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1Header</HeaderType>
@@ -8989,7 +9626,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1HeaderWithSubCode</HeaderType>
@@ -9965,7 +10623,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C3Header</HeaderType>
@@ -10028,7 +10707,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C4Header</HeaderType>
@@ -10614,7 +11314,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1Header</HeaderType>
@@ -10732,7 +11453,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1Header</HeaderType>
@@ -10887,7 +11629,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1Header</HeaderType>
@@ -10987,7 +11750,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
 		<Packet>
 			<HeaderType>C1HeaderWithSubCode</HeaderType>
@@ -11083,7 +11867,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C2HeaderWithSubCode</HeaderType>
@@ -12552,7 +13357,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1HeaderWithSubCode</HeaderType>
@@ -12786,7 +13612,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1HeaderWithSubCode</HeaderType>
@@ -12866,7 +13713,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1HeaderWithSubCode</HeaderType>
@@ -12902,7 +13770,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1HeaderWithSubCode</HeaderType>
@@ -12965,7 +13854,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1HeaderWithSubCode</HeaderType>
@@ -13001,7 +13911,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1HeaderWithSubCode</HeaderType>
@@ -13067,7 +13998,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1HeaderWithSubCode</HeaderType>
@@ -13195,7 +14147,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1HeaderWithSubCode</HeaderType>
@@ -13287,7 +14260,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1HeaderWithSubCode</HeaderType>
@@ -13379,7 +14373,28 @@
             </EnumValue>
           </Values>
         </Enum>
-      </Enums>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
     </Packet>
     <Packet>
       <HeaderType>C1Header</HeaderType>
@@ -13407,6 +14422,710 @@
           <Type>ShortLittleEndian</Type>
           <Name>TargetId</Name>
           <Description>The id of the target. The highest bit is set, if the skill has been applied successfully.</Description>
+        </Field>
+      </Fields>
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>D2</Code>
+      <SubCode>01</SubCode>
+      <Name>CashShopPointInfo</Name>
+      <Length>45</Length>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>The player requested the cash shop point information (CashShopPointInfoRequest).</SentWhen>
+      <CausedReaction>The client shows the available WCoin (C), WCoin (P) and Goblin Points in the cash shop dialog.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>Byte</Type>
+          <Name>ViewType</Name>
+          <Description>It is stored, but not used by the client.</Description>
+        </Field>
+        <Field>
+          <Index>5</Index>
+          <Type>Double</Type>
+          <Name>TotalCash</Name>
+          <Description>The sum of WCoin (C) and WCoin (P). It is stored, but not shown by the client.</Description>
+        </Field>
+        <Field>
+          <Index>13</Index>
+          <Type>Double</Type>
+          <Name>WCoinC</Name>
+          <Description>The available WCoin (C), originally named "cash credit".</Description>
+        </Field>
+        <Field>
+          <Index>21</Index>
+          <Type>Double</Type>
+          <Name>WCoinP</Name>
+          <Description>The available WCoin (P), originally named "cash prepaid".</Description>
+        </Field>
+        <Field>
+          <Index>29</Index>
+          <Type>Double</Type>
+          <Name>TotalPoints</Name>
+          <Description>It is stored, but not shown by the client.</Description>
+        </Field>
+        <Field>
+          <Index>37</Index>
+          <Type>Double</Type>
+          <Name>GoblinPoints</Name>
+          <Description>The available Goblin Points, originally named "mileage".</Description>
+        </Field>
+      </Fields>
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>D2</Code>
+      <SubCode>02</SubCode>
+      <Name>CashShopOpenStateResponse</Name>
+      <Length>5</Length>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>The player requested to open the cash shop dialog (CashShopOpenState).</SentWhen>
+      <CausedReaction>If the opening is allowed, the client requests the point information and the first storage page, and shows the cash shop dialog. Otherwise, nothing happens.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>Boolean</Type>
+          <Name>IsAllowed</Name>
+        </Field>
+      </Fields>
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>D2</Code>
+      <SubCode>03</SubCode>
+      <Name>CashShopItemBuyResult</Name>
+      <Length>9</Length>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>The player requested to buy an item in the cash shop (CashShopItemBuyRequest).</SentWhen>
+      <CausedReaction>The client shows a message with the result. If the item was bought, it requests the point information and the first storage page again.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>Enum</Type>
+          <TypeName>CashShopBuyResult</TypeName>
+          <Name>Result</Name>
+        </Field>
+        <Field>
+          <Index>5</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>LeftCount</Name>
+          <Description>The number of items which are left for sale, if the number is limited. It's not used by the client.</Description>
+        </Field>
+      </Fields>
+      <Enums>
+        <Enum>
+          <Name>CashShopBuyResult</Name>
+          <Description>The result of a request to buy an item in the cash shop.</Description>
+          <Values>
+            <EnumValue>
+              <Name>Success</Name>
+              <Description>The item was bought and added to the storage.</Description>
+              <Value>0</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>NotEnoughCoins</Name>
+              <Description>The player doesn't have enough WCoin or Goblin Points.</Description>
+              <Value>1</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>StorageFull</Name>
+              <Description>The storage of the player is full.</Description>
+              <Value>2</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>SoldOut</Name>
+              <Description>The item is sold out.</Description>
+              <Value>3</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>NotAvailableCurrently</Name>
+              <Description>The item is currently not available.</Description>
+              <Value>4</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>NoLongerAvailable</Name>
+              <Description>The item is no longer available.</Description>
+              <Value>5</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>CannotBeBought</Name>
+              <Description>The item can't be bought.</Description>
+              <Value>6</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>EventItemCannotBeBought</Name>
+              <Description>Event items can't be bought.</Description>
+              <Value>7</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>EventItemLimitExceeded</Name>
+              <Description>The maximum number of purchases of the event item is exceeded.</Description>
+              <Value>8</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>WrongCoinType</Name>
+              <Description>The selected coin type is not the one of the item.</Description>
+              <Value>9</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>DatabaseAccessFailed</Name>
+              <Description>The access to the database failed.</Description>
+              <Value>254</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>DatabaseError</Name>
+              <Description>A database error occurred.</Description>
+              <Value>255</Value>
+            </EnumValue>
+          </Values>
+        </Enum>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>D2</Code>
+      <SubCode>0B</SubCode>
+      <Name>CashShopStorageItemConsumeResult</Name>
+      <Length>5</Length>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>The player requested to use an item of the cash shop storage (CashShopStorageItemConsumeRequest).</SentWhen>
+      <CausedReaction>The client shows a message with the result. If the item was used, it requests the shown storage page again.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>Enum</Type>
+          <TypeName>CashShopConsumeResult</TypeName>
+          <Name>Result</Name>
+        </Field>
+      </Fields>
+      <Enums>
+        <Enum>
+          <Name>CashShopConsumeResult</Name>
+          <Description>The result of a request to use an item of the cash shop storage.</Description>
+          <Values>
+            <EnumValue>
+              <Name>Success</Name>
+              <Description>The item was used.</Description>
+              <Value>0</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>ItemNotFound</Name>
+              <Description>The item doesn't exist in the storage.</Description>
+              <Value>1</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>PcCafeOnly</Name>
+              <Description>The item can only be received in a PC cafe.</Description>
+              <Value>2</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>ColorPlanActive</Name>
+              <Description>A color plan is already active in the selected period.</Description>
+              <Value>3</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>PersonalFixedPlanActive</Name>
+              <Description>A personal fixed plan is already active in the selected period.</Description>
+              <Value>4</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>InventoryFull</Name>
+              <Description>The inventory doesn't have enough space.</Description>
+              <Value>21</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>CannotUse</Name>
+              <Description>The item can't be used.</Description>
+              <Value>22</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>ConflictingItemActive</Name>
+              <Description>The item can't be used together with an item which is already in use.</Description>
+              <Value>24</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>DatabaseAccessFailed</Name>
+              <Description>The access to the database failed.</Description>
+              <Value>254</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>Error</Name>
+              <Description>An error occurred.</Description>
+              <Value>255</Value>
+            </EnumValue>
+          </Values>
+        </Enum>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>D2</Code>
+      <SubCode>06</SubCode>
+      <Name>CashShopStorageListResponse</Name>
+      <Length>12</Length>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>The player requested a page of the cash shop storage or gift storage (CashShopStorageListRequest).</SentWhen>
+      <CausedReaction>The client clears the storage list and expects the items of the page with the following CashShopStorageItem or CashShopGiftStorageItem messages.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>TotalItemCount</Name>
+        </Field>
+        <Field>
+          <Index>6</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>PageItemCount</Name>
+          <Description>The number of items on the requested page. The client shows up to 9 items per page.</Description>
+        </Field>
+        <Field>
+          <Index>8</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>PageIndex</Name>
+          <Description>The one-based index of the page.</Description>
+        </Field>
+        <Field>
+          <Index>10</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>TotalPages</Name>
+        </Field>
+      </Fields>
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>D2</Code>
+      <SubCode>0C</SubCode>
+      <Name>CashShopScriptVersion</Name>
+      <Length>10</Length>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>The player entered the game.</SentWhen>
+      <CausedReaction>The client remembers the version of the cash shop script (product catalog) and unlocks the cash shop. When the dialog is opened, the client loads the script of this version from 'Data\InGameShopScript\[SaleZone].[Year].[YearId]'.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>SaleZone</Name>
+        </Field>
+        <Field>
+          <Index>6</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>Year</Name>
+        </Field>
+        <Field>
+          <Index>8</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>YearId</Name>
+        </Field>
+      </Fields>
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>D2</Code>
+      <SubCode>0D</SubCode>
+      <Name>CashShopStorageItem</Name>
+      <Length>33</Length>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>After CashShopStorageListResponse of the normal storage, for each item of the requested page.</SentWhen>
+      <CausedReaction>The client adds the item to the shown storage list. Name, quantity and period are looked up in the cash shop script by the product and price sequence numbers.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>StorageIndex</Name>
+          <Description>The index of the item in the storage. The client sends it back when the item should be used.</Description>
+        </Field>
+        <Field>
+          <Index>8</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>ItemSequence</Name>
+          <Description>The client sends it back when the item should be used.</Description>
+        </Field>
+        <Field>
+          <Index>12</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>StorageGroupCode</Name>
+          <Description>It is stored, but not used by the client.</Description>
+        </Field>
+        <Field>
+          <Index>16</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>ProductSequence</Name>
+          <Description>The product sequence number of the cash shop script.</Description>
+        </Field>
+        <Field>
+          <Index>20</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>PriceSequence</Name>
+          <Description>The price sequence number of the cash shop script. If it's 0, the client takes the data of the first entry of the product.</Description>
+        </Field>
+        <Field>
+          <Index>24</Index>
+          <Type>Double</Type>
+          <Name>CashPoints</Name>
+          <Description>The amount of WCoin, if the item type is Cash.</Description>
+        </Field>
+        <Field>
+          <Index>32</Index>
+          <Type>Enum</Type>
+          <TypeName>CashShopStorageItemType</TypeName>
+          <Name>ItemType</Name>
+        </Field>
+      </Fields>
+      <Enums>
+        <Enum>
+          <Name>CashShopStorageItemType</Name>
+          <Description>The type of an item in the cash shop storage.</Description>
+          <Values>
+            <EnumValue>
+              <Name>Cash</Name>
+              <Description>The item is an amount of WCoin, which is defined by the cash points field. The ASCII character 'C'.</Description>
+              <Value>67</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>Product</Name>
+              <Description>The item is a product of the cash shop script. The ASCII character 'P'.</Description>
+              <Value>80</Value>
+            </EnumValue>
+          </Values>
+        </Enum>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>F8</Code>
+      <SubCode>02</SubCode>
+      <Name>GensJoinResponse</Name>
+      <Length>6</Length>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>After the player requested to join a gens at one of the gens NPCs.</SentWhen>
+      <CausedReaction>The npc dialog shows the result. When the player joined, the client assigns the gens to the own character.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>Enum</Type>
+          <TypeName>GensJoinResult</TypeName>
+          <Name>Result</Name>
+        </Field>
+        <Field>
+          <Index>5</Index>
+          <Type>Enum</Type>
+          <TypeName>GensType</TypeName>
+          <Name>GensType</Name>
+        </Field>
+      </Fields>
+      <Enums>
+        <Enum>
+          <Name>GensJoinResult</Name>
+          <Description>Defines the result of the gens join request.</Description>
+          <Values>
+            <EnumValue>
+              <Name>Success</Name>
+              <Description>The player joined the gens.</Description>
+              <Value>0</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>AlreadyJoined</Name>
+              <Description>The player is already member of a gens.</Description>
+              <Value>1</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>LeftRecently</Name>
+              <Description>The player left a gens recently and has to wait before joining again.</Description>
+              <Value>2</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>LevelTooLow</Name>
+              <Description>The level of the character is too low.</Description>
+              <Value>3</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>GuildInDifferentGens</Name>
+              <Description>The guild of the player is part of a different gens. The client shows this for members of a guild.</Description>
+              <Value>4</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>GuildMasterNotInGens</Name>
+              <Description>The guild master is not member of the gens.</Description>
+              <Value>5</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>InParty</Name>
+              <Description>The player is in a party.</Description>
+              <Value>6</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>GuildAllianceMember</Name>
+              <Description>The guild of the player is part of a guild alliance.</Description>
+              <Value>7</Value>
+            </EnumValue>
+          </Values>
+        </Enum>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>F8</Code>
+      <SubCode>04</SubCode>
+      <Name>GensLeaveResponse</Name>
+      <Length>5</Length>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>After the player requested to leave the gens at one of the gens NPCs.</SentWhen>
+      <CausedReaction>The npc dialog shows the result. When the player left, the client removes the gens of the own character.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>Enum</Type>
+          <TypeName>GensLeaveResult</TypeName>
+          <Name>Result</Name>
+        </Field>
+      </Fields>
+      <Enums>
+        <Enum>
+          <Name>GensLeaveResult</Name>
+          <Description>Defines the result of the gens leave request.</Description>
+          <Values>
+            <EnumValue>
+              <Name>Success</Name>
+              <Description>The player left the gens.</Description>
+              <Value>0</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>NotJoined</Name>
+              <Description>The player is not member of a gens.</Description>
+              <Value>1</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>GuildMasterCannotLeave</Name>
+              <Description>The player is a guild master, which can't leave the gens.</Description>
+              <Value>2</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>DifferentGensNpc</Name>
+              <Description>The player is member of a different gens than the one of the npc.</Description>
+              <Value>3</Value>
+            </EnumValue>
+          </Values>
+        </Enum>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>F8</Code>
+      <SubCode>0A</SubCode>
+      <Name>GensRewardResponse</Name>
+      <Length>5</Length>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>After the player requested the gens ranking reward at one of the gens NPCs.</SentWhen>
+      <CausedReaction>The npc dialog shows the result.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>Enum</Type>
+          <TypeName>GensRewardResult</TypeName>
+          <Name>Result</Name>
+        </Field>
+      </Fields>
+      <Enums>
+        <Enum>
+          <Name>GensRewardResult</Name>
+          <Description>Defines the result of the gens reward request.</Description>
+          <Values>
+            <EnumValue>
+              <Name>Success</Name>
+              <Description>The player got the reward.</Description>
+              <Value>0</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>OutsideRewardPeriod</Name>
+              <Description>The rewards are only given out in the reward period, e.g. the first week of a month.</Description>
+              <Value>1</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>NotEligible</Name>
+              <Description>The player is not eligible for a reward.</Description>
+              <Value>2</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>InventoryFull</Name>
+              <Description>The inventory of the player has not enough space for the reward.</Description>
+              <Value>3</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>AlreadyClaimed</Name>
+              <Description>The player already got the reward.</Description>
+              <Value>4</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>DifferentGensNpc</Name>
+              <Description>The player is member of a different gens than the one of the npc.</Description>
+              <Value>5</Value>
+            </EnumValue>
+            <EnumValue>
+              <Name>NotJoined</Name>
+              <Description>The player is not member of a gens.</Description>
+              <Value>6</Value>
+            </EnumValue>
+          </Values>
+        </Enum>
+        <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+  </Enums>
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>D2</Code>
+      <SubCode>11</SubCode>
+      <Name>PeriodItemListCount</Name>
+      <Length>4</Length>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>Before the list of period (time limited) items.</SentWhen>
+      <CausedReaction>The 1.04d client does not read any payload of this packet.</CausedReaction>
+      <Fields />
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>D2</Code>
+      <SubCode>12</SubCode>
+      <Name>PeriodItemInfo</Name>
+      <Length>12</Length>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>For each period (time limited) item of the character.</SentWhen>
+      <CausedReaction>The client stores the expiration date for the item at the given slot (inventory slots below 12 are equipped items).</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>6</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>ItemSlot</Name>
+        </Field>
+        <Field>
+          <Index>8</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>ExpirationDate</Name>
         </Field>
       </Fields>
     </Packet>
@@ -14252,6 +15971,27 @@
           <Name>GuardianStatue</Name>
           <Description>A Guardian Statue.</Description>
           <Value>1</Value>
+        </EnumValue>
+      </Values>
+    </Enum>
+    <Enum>
+      <Name>GensType</Name>
+      <Description>Describes the gens type.</Description>
+      <Values>
+        <EnumValue>
+          <Name>Undefined</Name>
+          <Description>The undefined gens type, e.g. when the player is not a member of a gens.</Description>
+          <Value>0</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Duprian</Name>
+          <Description>The Duprian gens.</Description>
+          <Value>1</Value>
+        </EnumValue>
+        <EnumValue>
+          <Name>Vanert</Name>
+          <Description>The Vanert gens.</Description>
+          <Value>2</Value>
         </EnumValue>
       </Values>
     </Enum>

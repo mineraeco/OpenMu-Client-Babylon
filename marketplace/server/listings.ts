@@ -1,3 +1,4 @@
+import { itemIsCurrency, maximumPrice, validCurrencyLot, type CurrencyLot, type MarketCurrency } from '../../src/core/marketCurrency';
 import { randomUUID } from 'node:crypto';
 import { audit, db, type ListingRow, type ListingState } from './db';
 import type { Verdict } from './reconcile';
@@ -28,6 +29,9 @@ export type Listing = {
   id: string;
   seller: string;
   sellerCharacter: string;
+  sellerInventoryId?: string | null;
+  currency: MarketCurrency;
+  lot?: CurrencyLot;
   price: number;
   item: Item;
   category: string;
@@ -49,8 +53,11 @@ const toListing = (row: ListingRow): Listing => ({
   id: row.id,
   seller: row.seller,
   sellerCharacter: row.seller_char,
+  sellerInventoryId: row.seller_inventory_id,
   price: row.price,
+  currency: row.currency,
   item: JSON.parse(row.item_json) as Item,
+  lot: row.lot_currency && row.lot_amount ? { currency: row.lot_currency, amount: row.lot_amount } : undefined,
   category: row.category,
   state: row.state,
   buyer: row.buyer,
@@ -62,6 +69,17 @@ const toListing = (row: ListingRow): Listing => ({
   proceeds: row.proceeds,
 });
 
+/** Public responses expose the participants by character. Account keys stay in escrow and authorization. */
+export function publicListing(row: Listing | null) {
+  if (!row) return null;
+  return {
+    id: row.id, seller: row.sellerCharacter, sellerCharacter: row.sellerCharacter,
+    buyer: row.buyerCharacter, price: row.price, currency: row.currency, item: row.item,
+    category: row.category, state: row.state, listedAt: row.listedAt, proceeds: row.proceeds,
+    boxId: row.boxId, itemId: row.itemId,
+  };
+}
+
 export const MAX_PRICE = 2_000_000_000;
 
 /**
@@ -71,15 +89,20 @@ export const MAX_PRICE = 2_000_000_000;
 export function createPending(input: {
   seller: string;
   sellerCharacter: string;
+  sellerInventoryId?: string | null;
+  currency?: MarketCurrency;
+  lot?: CurrencyLot;
   price: number;
   item: Item;
   category: string;
   boxId: string;
 }): Listing {
+  if (itemIsCurrency(input.item, input.currency ?? 'zen')) throw new Error('Choose a different payment currency.');
+  if (input.lot && !validCurrencyLot(input.lot, input.currency ?? 'zen')) throw new Error('Invalid currency lot');
   if (!Number.isInteger(input.price) || input.price <= 0) {
-    throw new Error('price must be a positive whole number of Zen');
+    throw new Error('price must be a positive whole number');
   }
-  if (input.price > MAX_PRICE) {
+  if (input.price > maximumPrice(input.currency ?? 'zen')) {
     throw new Error('price is above what a character can hold');
   }
 
@@ -88,13 +111,15 @@ export function createPending(input: {
 
   db.query(
     `INSERT INTO listings
-       (id, seller, seller_char, price, item_group, item_number, item_level,
-        item_json, category, state, box_id, created_at, updated_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?)`
+       (id, seller, seller_char, seller_inventory_id, currency, price, item_group, item_number, item_level,
+        item_json, category, state, box_id, created_at, updated_at, lot_currency, lot_amount)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?)`
   ).run(
     id,
     input.seller,
     input.sellerCharacter,
+    input.sellerInventoryId ?? null,
+    input.currency ?? 'zen',
     input.price,
     input.item.group,
     input.item.num,
@@ -103,7 +128,9 @@ export function createPending(input: {
     input.category,
     input.boxId,
     now,
-    now
+    now,
+    input.lot?.currency ?? null,
+    input.lot?.amount ?? null
   );
 
   audit('listing pending', {
@@ -190,6 +217,7 @@ export function cancelPending(id: string, seller: string, why: string): boolean 
 export function apply(id: string, from: ListingState, verdict: Verdict): boolean {
   const sets = ['state = ?', 'updated_at = ?'];
   const params: (string | number | null)[] = [verdict.state, Date.now()];
+  if (from === 'pending' && verdict.state === 'active') sets.push('announce = 1');
   if (verdict.itemId !== undefined) {
     sets.push('item_id = ?');
     params.push(verdict.itemId);
@@ -261,7 +289,7 @@ export function browse(query: BrowseQuery = {}): { total: number; listings: List
 
   const rows = db
     .query(
-      `SELECT * FROM listings WHERE ${clause} ORDER BY created_at DESC LIMIT ? OFFSET ?`
+      `SELECT * FROM listings WHERE ${clause} ORDER BY created_at DESC, id LIMIT ? OFFSET ?`
     )
     .all(...params, Math.min(query.limit ?? 50, 200), query.offset ?? 0) as ListingRow[];
 
@@ -280,6 +308,10 @@ export function bySeller(seller: string): Listing[] {
 }
 
 /** Sales whose money is still in the box, waiting for the seller to collect. */
+export function pendingSales(account: string): number {
+  return db.query<{ count: number }, [string]>("SELECT COUNT(*) AS count FROM listings WHERE seller = ? AND state = 'sold'").get(account)!.count;
+}
+
 export function soldBy(seller: string): Listing[] {
   const rows = db
     .query(`SELECT * FROM listings WHERE seller = ? AND state = 'sold' ORDER BY updated_at ASC`)
@@ -290,7 +322,7 @@ export function soldBy(seller: string): Listing[] {
 /** What the seller would collect right now. */
 export function owed(seller: string): number {
   const row = db
-    .query(`SELECT coalesce(sum(proceeds), 0) AS zen FROM listings WHERE seller = ? AND state = 'sold'`)
+    .query(`SELECT coalesce(sum(proceeds), 0) AS zen FROM listings WHERE seller = ? AND state = 'sold' AND currency = 'zen'`)
     .get(seller) as { zen: number };
   return row.zen;
 }
@@ -313,6 +345,7 @@ export type HistoryEntry = {
   kind: 'sale' | 'purchase';
   item: Item;
   zen: number;
+  currency: MarketCurrency;
   status: HistoryStatus;
   /** The service's own words for how it ended, or where it is. */
   note: string;
@@ -328,7 +361,7 @@ function statusOf(state: ListingState): HistoryStatus {
 }
 
 function noteFor(row: ListingRow, purchase: boolean): string {
-  const buyer = row.buyer_char ?? row.buyer ?? 'somebody';
+  const buyer = row.buyer_char || 'somebody';
   switch (row.state) {
     case 'pending':
       return 'waiting for the item';
@@ -367,10 +400,33 @@ export function historyFor(account: string): HistoryEntry[] {
       id: row.id,
       kind: purchase ? 'purchase' : 'sale',
       item: JSON.parse(row.item_json) as Item,
+  lot: row.lot_currency && row.lot_amount ? { currency: row.lot_currency, amount: row.lot_amount } : undefined,
       zen: row.price,
+      currency: row.currency,
       status: statusOf(row.state),
       note: noteFor(row, purchase),
       at: row.updated_at,
     };
   });
+}
+
+/** Queued by the same write which publishes an item. Existing listings are never replayed on upgrade. */
+export function announcements() {
+  return db.query(`
+    SELECT id, seller_char AS seller, item_group AS itemGroup, item_number AS itemNumber,
+           item_level AS level, price, currency, box_id AS boxId, NULL AS slot, item_link AS itemLink, lot_amount AS lotAmount, created_at FROM listings WHERE announce = 1
+    UNION ALL
+    SELECT id, seller_char, item_group, item_number, 0, 0, NULL, NULL, slot, NULL, NULL, created_at FROM offers WHERE announce = 1
+    ORDER BY created_at, id LIMIT 50`).all() as {
+      id: string; seller: string; itemGroup: number; itemNumber: number; level: number; price: number; currency: MarketCurrency | null; boxId: string | null; slot: number | null; itemLink: string | null
+    }[];
+}
+
+export function saveAnnouncementItem(id: string, link: string): boolean {
+  return db.query("UPDATE listings SET item_link = ? WHERE id = ? AND state = 'pending'").run(link, id).changes === 1;
+}
+
+export function acknowledgeAnnouncement(id: string): void {
+  db.query('UPDATE listings SET announce = 0 WHERE id = ? AND announce = 1').run(id);
+  db.query('UPDATE offers SET announce = 0 WHERE id = ? AND announce = 1').run(id);
 }

@@ -6,6 +6,8 @@ export default {
   'login.enterCredentials': 'Introdueix el nom del compte i la contrasenya',
   'login.createAccount': 'Crea un compte',
   'login.rememberMe': 'Recorda\'m?',
+  'register.email': 'Correu',
+  'register.invalidEmail': 'Introdueix una adreça electrònica vàlida.',
   'register.id': 'ID',
   'register.password': 'Contrasenya',
   'register.confirm': 'Confirma',
@@ -17,6 +19,7 @@ export default {
   'register.mismatch': 'Les contrasenyes no coincideixen.',
   'register.unreachable': 'No s\'ha pogut connectar amb el servidor.',
   'register.failed': 'El registre ha fallat ({status}).',
+  'register.idTaken': 'Aquest nom de compte ja està en ús.',
   'register.created': 'S\'ha creat el compte. Ja pots iniciar la sessió.',
   'login.savedLogin': 'Sessió desada',
 } satisfies Partial<Record<keyof typeof en, string>>;

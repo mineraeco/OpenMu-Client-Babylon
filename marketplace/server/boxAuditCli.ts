@@ -47,12 +47,12 @@ for (const row of rows) {
     ? 'no box'
     : box.item
       ? `holds ${itemName(box.item.group, box.item.number, box.item.level)}`
-      : `empty, ${box.money} Zen`;
+      : `proceeds: ${box.money} ${row.currency}`;
   const next = verdict({ state: row.state, itemId: row.item_id, updatedAt: row.updated_at }, box, now);
   const verdictText = next ? `-> ${next.state} (${next.why})` : 'ok';
   console.info(
     `  ${row.state.padEnd(9)} ${itemName(row.item_group, row.item_number, row.item_level).padEnd(28)} ` +
-      `${String(row.price).padStart(11)} Zen  ${row.seller_char.padEnd(10)} ${age(row.updated_at).padStart(4)} ago  ` +
+      `${String(row.price).padStart(11)} ${row.currency}  ${row.seller_char.padEnd(10)} ${age(row.updated_at).padStart(4)} ago  ` +
       `${row.id.slice(0, 8)}  ${holds}  ${verdictText}`
   );
 }

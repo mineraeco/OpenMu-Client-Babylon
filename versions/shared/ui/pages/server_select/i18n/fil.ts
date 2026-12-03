@@ -3,5 +3,6 @@
 import type en from './en';
 
 export default {
+  'servers.occupancy': 'Paggamit',
   'servers.connectionLost': 'Naputol ang koneksyon sa server.',
 } satisfies Partial<Record<keyof typeof en, string>>;

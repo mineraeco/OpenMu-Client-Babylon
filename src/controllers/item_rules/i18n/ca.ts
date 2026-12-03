@@ -3,8 +3,13 @@
 import type en from './en';
 
 export default {
+  'item.darkHorseSpirit': 'Esperit de Dark Horse',
+  'item.darkRavenSpirit': 'Esperit de Dark Raven',
+  'item.crestOfMonarch': 'Crest of Monarch',
+  'item.signOfLord': 'Sign of Lord',
   'options.compare.shift': 'Mantén Shift',
   'options.compare.always': 'Sempre',
+  'item.ringOfWarrior': 'Anell del guerrer',
   'item.ringOfGlory': 'Anell de la glòria',
   'item.darkStone': 'Pedra fosca',
   'item.starOfSacredBirth': 'Estrella del Sant Naixement',

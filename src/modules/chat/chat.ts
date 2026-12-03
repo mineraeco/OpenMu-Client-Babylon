@@ -24,6 +24,8 @@ export type ChatLine = {
   /** The id of the message's first row; every row it was split into repeats it. */
   messageId: number;
   sender: string;
+  /** Actual character named in a system-authored marketplace announcement or global post. */
+  embeddedSender?: string;
   text: string;
   type: ChatLineType;
   /** Wall clock the line arrived, for the optional timestamp column. */
@@ -352,7 +354,7 @@ export const SYSTEM_LINE_REPEAT_MS = 1000;
 
 /** What the input box sends: `m_iInputMsgType` (NewUIChatInputBox.cpp:520). */
 /** `INPUT_MESSAGE_TYPE`: the four buttons on the left of the input box. */
-export type ChatInputMode = 'normal' | 'party' | 'guild' | 'gens';
+export type ChatInputMode = 'normal' | 'party' | 'guild' | 'gens' | 'post';
 
 export const CHAT_INPUT_MODES: ChatInputMode[] = ['normal', 'party', 'guild', 'gens'];
 
@@ -361,6 +363,7 @@ export const CHAT_INPUT_PREFIX: Record<ChatInputMode, string> = {
   party: '~',
   guild: '@',
   gens: '$',
+  post: '/post ',
 };
 
 /** `SetNumberOfShowingLines`: 3..15 in steps of three; `SetSizeAuto` cycles. */

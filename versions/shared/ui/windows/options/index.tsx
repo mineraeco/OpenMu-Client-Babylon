@@ -44,6 +44,7 @@ import {
 } from './catalogue';
 import { blockerOf, hiddenByStyle, type Blocker } from './gating';
 import { matchesQuery } from './search';
+import { serverSetting } from '@/modules/servers/serverManifest';
 import { OptionsFrame } from './frame';
 import { FitText, OptionsButton } from './controls';
 import { PageTree, SearchField } from './nav';
@@ -352,14 +353,14 @@ export const OptionsWindow = observer(() => {
     <div className="options-window-page">
       <div
         ref={chrome.ref as React.Ref<HTMLDivElement>}
-        className="options-window"
+        className={serverSetting('communityHud') ? 'options-window community-options' : 'options-window'}
         style={{
           ...chrome.style,
           position: chrome.anchored ? 'relative' : 'absolute',
           transformOrigin: chrome.anchored ? 'center' : '0 0',
         }}
       >
-        <OptionsFrame width={WIN_WIDTH} height={WIN_HEIGHT} />
+        {!serverSetting('communityHud') && <OptionsFrame width={WIN_WIDTH} height={WIN_HEIGHT} />}
 
         {/* The whole title bar is the handle, so the grab point stays put. */}
         <div

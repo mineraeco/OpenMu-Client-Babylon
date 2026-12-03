@@ -3,7 +3,15 @@
 import type en from './en';
 
 export default {
+  'muHelper.movement': 'Mugimendua',
+  'muHelper.skills': 'Trebetasunak',
+  'muHelper.recovery': 'Suspertzea',
+  'muHelper.collectOff': 'Desgaituta',
+  'muHelper.collectSelected': 'Hautatuak',
+  'muHelper.collectAll': 'Guztiak',
   'muHelper.title': 'MU Helper',
+  'muHelper.huntOffline': 'Ehizatu fitxa itxita',
+  'muHelper.minSockets': 'Gutxieneko socket kopurua',
   'muHelper.tabHunt': 'Ehiza',
   'muHelper.tabObtain': 'Bilketa',
   'muHelper.huntRange': 'Ehiza-eremua',
@@ -23,7 +31,11 @@ export default {
   'muHelper.buffDuration': 'Bota berriro indargarria amaitzean soilik',
   'muHelper.buffDurationParty': 'Berdin taldeko indargarrietarako',
   'muHelper.buffInterval': 'Bota berriro maiztasun honekin (s)',
-  'muHelper.supportParty': 'Lagundu taldekideei',
+  'muHelper.resources': 'Baliabideak',
+  'muHelper.level380': '380ko objektuak',
+  'muHelper.socketItems': 'Zulodun objektuak',
+  'muHelper.equipmentHint': 'Eskatu hautatutako hobariak ekipamenduan, baita izenez ere. Edozein Option mailak balio du. Biak markatuz gero, biak behar dira.',
+  'muHelper.supportParty': 'Indartu gertuko taldekideak',
   'muHelper.autoHeal': 'Sendatze automatikoa',
   'muHelper.partyHeal': 'Sendatu taldekideak',
   'muHelper.potion': 'Erabili HP edabea',

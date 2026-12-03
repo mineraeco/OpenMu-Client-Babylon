@@ -164,6 +164,11 @@ export const Merchant = new (class {
   /** The NPC a TalkToNpcRequest went out for, until the server answers. */
   private pendingNpcTalk: NpcTarget | null = null;
 
+  /** Object that the hero most recently addressed. */
+  get pendingNpcId(): number | undefined {
+    return this.pendingNpcTalk?.netId;
+  }
+
   /** Monster type of the NPC whose `NpcWindowResponse` is pending (0 = none). */
   get pendingNpcType(): number {
     return this.pendingNpcTalk?.npcType ?? 0;

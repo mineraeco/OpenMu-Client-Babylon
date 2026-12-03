@@ -7,6 +7,8 @@ export default {
   'login.createAccount': 'Crea account',
   'login.rememberMe': 'Ricordami?',
 
+  'register.email': 'E-mail',
+  'register.invalidEmail': 'Inserisci un indirizzo e-mail valido.',
   'register.id': 'ID',
   'register.password': 'Password',
   'register.confirm': 'Conferma',
@@ -19,6 +21,7 @@ export default {
   'register.mismatch': 'Le password non coincidono.',
   'register.unreachable': 'Impossibile raggiungere il server.',
   'register.failed': 'Registrazione non riuscita ({status}).',
+  'register.idTaken': 'Questo nome account è già in uso.',
   'register.created': 'Account creato. Ora puoi accedere.',
   'login.savedLogin': 'Accesso salvato',
 } satisfies Partial<Record<keyof typeof en, string>>;

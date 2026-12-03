@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'party.online': "Online",
+  'party.go': "Vai",
+  'party.goTo': "Raggiungi {name}",
+  'party.recruit': "Apri AutoParty",
+  'party.guildOnly': "Solo membri della gilda",
+  'party.openGroups': "Gruppi aperti",
+  'party.noOpenGroups': "Nessun gruppo aperto in questo canale.",
+  'party.transfer': "Trasferire la guida a {name}?",
+  'party.unavailable': "Il gruppo è cambiato o l’azione non è disponibile.",
   'party.title': 'Gruppo',
   'party.leader': 'Capogruppo',
   'party.leave': 'Lascia il gruppo',

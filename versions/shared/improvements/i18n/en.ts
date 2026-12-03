@@ -26,7 +26,7 @@ const en = {
     'Street lamps, candles, hearths and braziers glow with a flare, candles burn, and some lamps and fires light the floor around them. Classic: only what the original draws.',
   'fidelity.roofFade': 'See-through roofs',
   'fidelity.roofFade.hint':
-    'Roofs fade away while you stand under them, so you can see inside. Classic: roofs always stay drawn.',
+    'Outdoor covers also fade when you stand beneath them.',
   'fidelity.openRooms': 'Open rooms',
   'fidelity.openRooms.hint':
     'Inside a room the town stays visible around it instead of going black. Classic: everything outside the room is black.',

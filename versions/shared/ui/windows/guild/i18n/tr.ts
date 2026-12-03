@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'guild.editNotice': "Düzenle",
+  'guild.applications': "Başvurular",
+  'guild.directory': "Lonca ara",
+  'guild.refresh': "Yenile",
+  'guild.acceptApplications': "Başvuruları kabul et",
+  'guild.apply': "Başvur",
+  'guild.noApplications': "Bekleyen başvuru yok.",
+  'guild.noOpenGuilds': "Açık lonca yok.",
+  'guild.transfer': "Liderliği devret",
   'guild.title': 'Lonca',
   'guild.tab.info': 'Lonca',
   'guild.tab.members': 'Üyeler',

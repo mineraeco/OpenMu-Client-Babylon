@@ -3,7 +3,7 @@
 import type en from './en';
 
 export default {
-  'vault.depositJewels': 'Juwelen',
+  'vault.depositJewels': "Juwelen verschieben",
   'vault.depositJewelsHint': 'Alle Juwelen aus dem Inventar ins Lager legen',
 
   'vault.title': 'Lager',

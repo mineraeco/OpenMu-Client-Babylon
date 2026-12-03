@@ -29,6 +29,7 @@ import { SetupView } from './setupView';
 import { DownloadView } from './downloadView';
 import { LoadingRunner } from './loadingRunner';
 import { LogoLight } from './logoLight';
+import { isMekkaHost, MekkaLogo } from '../mekkaLogo';
 import { LightningLine } from './lightningLine';
 import { Hellfire } from './hellfire';
 import { FooterStrike } from './footerStrike';
@@ -268,6 +269,7 @@ export const PreloaderPage = observer(({ onPlayOffline }: { onPlayOffline: () =>
 
   const playable = playableHere(selected);
   const reach = ServerProbe.of(selected.id);
+  const community = DirectLogin.communityHud;
   const current = SECTIONS.find(entry => entry.key === section) ?? SECTIONS[0];
   const canEnter = playable && reach !== 'down' && !ServerConfig.isEmpty && !leaving;
 
@@ -362,7 +364,7 @@ export const PreloaderPage = observer(({ onPlayOffline }: { onPlayOffline: () =>
 
   return (
     <div
-      className={`ws-page${loaded ? ' is-loaded' : ''}${open ? ' is-open' : ''}${open && panelHidden ? ' is-panel-hidden' : ''}${leaving ? ' is-leaving' : ''}`}
+      className={`ws-page${community ? ' ws-community' : ''}${loaded ? ' is-loaded' : ''}${open ? ' is-open' : ''}${open && panelHidden ? ' is-panel-hidden' : ''}${leaving ? ' is-leaving' : ''}`}
     >
       <Backdrop />
       {open && <Hellfire />}
@@ -392,7 +394,11 @@ export const PreloaderPage = observer(({ onPlayOffline }: { onPlayOffline: () =>
       </header>
 
       <main className="ws-main">
-        <LogoLight />
+        {isMekkaHost(community) ? (
+          <div className="ws-logo ws-logo-mekka">
+            <MekkaLogo className="ws-logo-art" allowLocal={community} />
+          </div>
+        ) : <LogoLight />}
 
         <div className="ws-stage">
           <LightningLine phase={phase} />
@@ -422,13 +428,13 @@ export const PreloaderPage = observer(({ onPlayOffline }: { onPlayOffline: () =>
                 <i />
               </div>
               <section className="ws-card">
-                <MuFrame />
+                {!community && <MuFrame />}
                 {/* The landing's panel section: its head and a vertical tab
                     list on the left, the product window on the right. */}
                 <div className="ws-side">
-                  <span className="ws-marker ws-mono">{current.marker}</span>
+                  {!community && <span className="ws-marker ws-mono">{current.marker}</span>}
                   <h2 className="ws-headline">{t('worlds.headline')}</h2>
-                  <p className="ws-lead">{t('worlds.lead')}</p>
+                  {!community && <p className="ws-lead">{t('worlds.lead')}</p>}
 
                   <nav
                     className="ws-tabs"

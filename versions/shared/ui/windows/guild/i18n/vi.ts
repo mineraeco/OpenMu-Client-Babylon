@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'guild.editNotice': "Sửa",
+  'guild.applications': "Đơn xin vào",
+  'guild.directory': "Tìm bang hội",
+  'guild.refresh': "Làm mới",
+  'guild.acceptApplications': "Nhận đơn gia nhập",
+  'guild.apply': "Nộp đơn",
+  'guild.noApplications': "Không có đơn đang chờ.",
+  'guild.noOpenGuilds': "Không có bang hội mở.",
+  'guild.transfer': "Chuyển quyền bang chủ",
   'guild.title': 'Bang hội',
   'guild.tab.info': 'Bang hội',
   'guild.tab.members': 'Thành viên',

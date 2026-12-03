@@ -29,7 +29,7 @@ export default {
     'Os postes, velas, lareiras e braseiros ganham um brilho, as velas ardem e alguns lampiões e fogos iluminam o chão à sua volta. Clássica: só o que o original desenha.',
   'fidelity.roofFade': 'Telhados transparentes',
   'fidelity.roofFade.hint':
-    'Os telhados somem enquanto você está embaixo deles, para ver o interior. Clássica: os telhados sempre aparecem.',
+    'As coberturas externas também desaparecem quando você passa por baixo delas.',
   'fidelity.openRooms': 'Salas abertas',
   'fidelity.openRooms.hint':
     'Dentro de uma sala a cidade continua visível ao redor em vez de ficar preta. Clássica: tudo fora da sala fica preto.',

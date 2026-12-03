@@ -86,3 +86,23 @@
     }
   }
 }
+
+.player-window.vault {
+  --vault-items-left: 119px;
+  .vault-tools { position: absolute; top: 40px; left: var(--vault-items-left); width: 160px; display: flex; align-items: center; gap: 4px; }
+  .vault-tools .item-search { position: static; box-sizing: border-box; flex: 1; min-width: 0; height: 25px;
+    background: #15171a; color: #eee7db; border: 1px solid #625541; border-radius: 3px; padding: 0 5px; font: inherit; }
+  .vault-tools .item-search:focus { border-color: #dcc08b; }
+  .mu-grid-square { background: #202223 !important; box-shadow: inset 0 0 0 1px #4b4438; }
+  .mu-grid-square.used::after { background: #8e764126; }
+  .mu-grid-square.hovered::after { background: #ba95634d; }
+  .vault-actions {
+    position: absolute; inset: 36px auto 8px 8px; width: calc(var(--vault-items-left) - 18px); box-sizing: border-box; display: flex; flex-direction: column; align-items: stretch;
+    gap: 6px; padding: 5px 8px 5px 0; border-right: 1px solid var(--panel-line); overflow-y: auto;
+    button { min-height: 25px; width: 100%; padding: 3px; font-size: 10px; }
+    small, span { color: var(--panel-muted); font-size: 10px; overflow-wrap: anywhere; }
+  }
+  .vault-balance, .vault-security { display: grid; gap: 3px; }
+  .vault-balance strong { color: var(--panel-gold); overflow-wrap: anywhere; }
+  .vault-security { border-block: 1px solid var(--panel-line); padding-block: 7px; margin-block: 3px; }
+}

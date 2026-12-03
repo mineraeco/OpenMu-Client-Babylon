@@ -1,3 +1,4 @@
+import { Capacity } from '@/modules/inventory/capacity';
 import { MuWindows } from '@/controllers/interface/windowManager';
 import { t, type TextKey } from '../../i18n';
 import { makeObservable, observable, action, computed, runInAction } from 'mobx';
@@ -357,9 +358,9 @@ export const Economy = new (class _Economy {
 
   setVaultItems(entries: { slot: number; item: Item }[]): void {
     runInAction(() => {
-      const items = emptyGrid(VAULT_SLOTS);
+      const items = emptyGrid(Capacity.vaultRows * InventoryConstants.RowSize);
       for (const entry of entries) {
-        if (entry.slot >= 0 && entry.slot < VAULT_SLOTS) items[entry.slot] = entry.item;
+        if (entry.slot >= 0 && entry.slot < items.length) items[entry.slot] = entry.item;
       }
       this.vaultItems = items;
     });

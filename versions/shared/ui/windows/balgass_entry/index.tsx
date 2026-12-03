@@ -1,3 +1,5 @@
+import { serverSetting } from '@/modules/servers/serverManifest';
+import { NpcPrompt } from '../_shared/npcPanel';
 import './style.less';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { observer } from 'mobx-react-lite';
@@ -117,6 +119,13 @@ const EntryBox = observer(({ kind, canEnter }: BalgassEntryBox) => {
 
   const middle = Math.max(0, textLines - FRAME_LINES);
   const buttonTop = msgBoxHeight(middle) - BUTTON_BOTTOM;
+
+  if (serverSetting('communityHud')) {
+    return <NpcPrompt title={texts[0]} actions={<>
+      <button type="button" onClick={cancelBalgassEntry}>{t('common.close')}</button>
+      <button type="button" disabled={!canEnter} onClick={enterBalgass}>{t('event.enter')}</button>
+    </>}>{texts.slice(1).filter(Boolean).map((line, i) => <p key={i}>{line}</p>)}</NpcPrompt>;
+  }
 
   return (
     <div className="balgass-entry-layer">

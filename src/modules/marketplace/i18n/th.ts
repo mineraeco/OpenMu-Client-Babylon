@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'item.ancientPrefix': '{name} โบราณ',
+  'marketplace.saleNotice': "คุณมีรายได้จากการขายให้รับที่ตลาด",
   'marketplace.cat.all': 'ทั้งหมด',
   'marketplace.cat.weapons': 'อาวุธ',
   'marketplace.cat.shields': 'โล่',
@@ -18,6 +19,8 @@ export default {
   'marketplace.sort.priceAsc': 'ราคา: ต่ำไปสูง',
   'marketplace.sort.priceDesc': 'ราคา: สูงไปต่ำ',
   'marketplace.sort.deal': 'คุ้มที่สุด',
+  'serverMessage.marketListed': '[ตลาด] {0} ประกาศขาย {1} ราคา {2}',
+  'serverMessage.marketNegotiable': '[ตลาด] {0} ประกาศขาย {1} ต่อรองราคาได้',
   'marketplace.you': 'คุณ',
   'marketplace.bought': 'ซื้อ {name} แล้ว',
   'marketplace.cancelled': 'ถอน {name} แล้ว',

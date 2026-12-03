@@ -1,3 +1,4 @@
+import { maps } from '../maps';
 import { assetWorldNum } from '../assets/worldAssets';
 import type { ENUM_WORLD } from '@/core/types';
 import {
@@ -17,8 +18,8 @@ import { fetchAssetBytes, prefetchAsset } from '../assets/compressedAssets';
 
 /**
  * The minimap assets of one world, the way `CNewUIMiniMap::LoadImages` finds
- * them: `Data/World{n}/mini_map.ozt` is the map picture (its absence means
- * "this map has no minimap" - `m_bSuccess = false`, TAB does nothing), and the
+ * them: `Data/World{n}/mini_map.ozt` is the map picture, with map-layer artwork
+ * for worlds such as Arena that ship without it. The
  * markers come from the localised `Data/Local/{lang}/Minimap/Minimap_World{n}_{lang}.bmd`.
  * This Data folder also carries the older per-world `World{n}/Minimap.bmd`,
  * whose names are Shift-JIS; it is the fallback when no localised file exists.
@@ -88,7 +89,7 @@ export function loadWorldMinimap(map: ENUM_WORLD): Promise<WorldMinimap | null> 
 
 /** Warm the HTTP cache for the picture; the TGA decode waits for the first TAB. */
 export function prefetchWorldMinimap(map: ENUM_WORLD): void {
-  if (cache.has(map) || !hasDataFile(minimapImagePath(map))) return;
+  if (cache.has(map) || maps.layerFor(map)?.minimapImage || !hasDataFile(minimapImagePath(map))) return;
   void prefetchAsset(resolveDataUrl(minimapImagePath(map)));
 }
 
@@ -115,14 +116,15 @@ async function fetchDataBytes(path: string): Promise<Uint8Array | null> {
 
 async function readWorldMinimap(map: ENUM_WORLD): Promise<WorldMinimap | null> {
   const worldNum = assetWorldNum(map);
-  // A tree without the picture has no minimap: the sprite loader would hand back an empty pixel.
-  if (!hasDataFile(minimapImagePath(map))) return null;
-
-  let image: MuSprite;
-  try {
-    image = await loadMuSprite(minimapImagePath(map));
-  } catch {
-    return null;
+  let image = maps.layerFor(map)?.minimapImage;
+  if (!image) {
+    const path = minimapImagePath(map);
+    if (!hasDataFile(path)) return null;
+    try {
+      image = await loadMuSprite(path);
+    } catch {
+      return null;
+    }
   }
 
   return { image, markers: await readMarkers(worldNum) };

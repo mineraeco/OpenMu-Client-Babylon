@@ -28,6 +28,7 @@ export default {
   'emote.hustle': 'তাড়াতাড়ি',
   'emote.provocation': 'উসকানি',
   'emote.lookAround': 'চারপাশে দেখা',
+  'emote.dance': 'নাচ',
   'emote.cheers': 'চিয়ার্স',
   'notify.pointNotAdded': 'পয়েন্ট যোগ করা যায়নি',
   'notify.levelUp': 'লেভেল {level}',

@@ -3,8 +3,13 @@
 import type en from './en';
 
 export default {
+  'item.darkHorseSpirit': 'Πνεύμα του Dark Horse',
+  'item.darkRavenSpirit': 'Πνεύμα του Dark Raven',
+  'item.crestOfMonarch': 'Crest of Monarch',
+  'item.signOfLord': 'Sign of Lord',
   'options.compare.shift': 'Με Shift πατημένο',
   'options.compare.always': 'Πάντα',
+  'item.ringOfWarrior': 'Δαχτυλίδι πολεμιστή',
   'item.ringOfGlory': 'Δαχτυλίδι της δόξας',
   'item.darkStone': 'Σκοτεινή πέτρα',
   'item.starOfSacredBirth': 'Αστέρι της Ιερής Γέννησης',

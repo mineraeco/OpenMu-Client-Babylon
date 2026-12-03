@@ -3,10 +3,15 @@
 import type en from './en';
 
 export default {
+  'chat.channel': 'チャンネル',
+  'chat.global': '全体',
+  'chat.optimized': '最適化モード（メッセージを非表示）',
   'chat.normal': '通常',
   'chat.gens': 'ゲンス',
   'chat.blockWhisper': 'ささやきを拒否',
   'chat.system': 'システムメッセージ',
+  'chat.minimize': 'チャットを折りたたむ',
+  'chat.expand': 'チャットを展開する',
   'chat.log': 'チャットログ',
   'chat.frame': '枠',
   'chat.size': 'サイズ',

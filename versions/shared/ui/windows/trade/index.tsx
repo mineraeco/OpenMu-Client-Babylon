@@ -2,6 +2,8 @@ import { MuWindows } from '@/controllers/interface/windowManager';
 import './style.less';
 import { t } from '@/i18n';
 import { observer } from 'mobx-react-lite';
+import { PlayerWindow } from '../_shared/playerWindow';
+import { serverSetting } from '@/modules/servers/serverManifest';
 import { Bag } from '@/modules/inventory';
 import { Hero } from '@/modules/hero';
 import { Economy } from '@/modules/economy/economy';
@@ -96,6 +98,46 @@ export const TradeWindow = observer(() => {
 
   const column = 1 + (MuWindows.isOpen('inventory') ? 1 : 0) + (MuWindows.isOpen('character_info') ? 1 : 0);
 
+  const community = serverSetting('communityHud');
+  const ownGrid = <ItemGrid
+        items={Economy.myTradeItems}
+        columns={COLUMNS}
+        rows={ROWS}
+        left={community ? 0 : MY_GRID_X}
+        top={community ? 0 : MY_GRID_Y}
+        disabled={!!Bag.pendingItemMove}
+        dropTint={picked ? (banned ? 'ban' : 'ok') : 'none'}
+        onPick={square => Bag.pickItem(StorageKind.Trade, square)}
+        onPlace={square => {
+          // `SendRequestItemToTrade`: putting anything in withdraws our accept.
+          if (Economy.myTradeConfirm) Economy.setMyConfirm(false);
+          Bag.placePickedItem(square, StorageKind.Trade);
+        }}
+        onUse={square => {
+          if (Economy.myTradeConfirm) Economy.setMyConfirm(false);
+          Bag.autoMoveItem(StorageKind.Trade, square, StorageKind.Inventory);
+        }}
+        onQuickAction={square => {
+          if (Economy.myTradeConfirm) Economy.setMyConfirm(false);
+          QuickItemActions.toInventory(StorageKind.Trade, square);
+        }}
+      />;
+  if (community) return <PlayerWindow id={WINDOW_ID} column={column} community className="community-trade"
+    label={t(TITLE)} pair={{other: 'inventory', side: 'left'}} onClose={() => Economy.cancelTrade()}>
+    <div className="trade-content" data-no-drag>
+      <section><header><strong>{partner?.name}</strong><span>Lv. {band.text}</span></header>
+        <div className="trade-grid"><ItemGrid items={Economy.yourTradeItems} columns={COLUMNS} rows={ROWS}
+          left={0} top={0} viewOnly marked={square => Economy.yourTradeChanged.has(square)} /></div>
+        <div className="trade-amount"><span aria-label={t(ACCEPT_TOOLTIP)}>{Economy.yourTradeConfirm ? '✓' : '…'}</span>
+          {Economy.yourTradeMoney.toLocaleString()} Zen</div></section>
+      <section><header><strong>{Hero.name}</strong></header><div className="trade-grid">{ownGrid}</div>
+        <div className="trade-amount">{Economy.myTradeMoney.toLocaleString()} Zen
+          <button onClick={() => Economy.openPrompt({kind: 'trade-money'})}>{t(ZEN_TOOLTIP)}</button></div></section>
+      <small>{t('trade.warnCheck')}</small>
+      <footer><button onClick={() => Economy.cancelTrade()}>{t('common.cancel')}</button>
+        <button aria-pressed={Economy.myTradeConfirm} onClick={() => Economy.toggleMyConfirm()}>
+          {Economy.myTradeConfirm && '✓ '}{t(ACCEPT_TOOLTIP)}</button></footer>
+    </div></PlayerWindow>;
   return (
     <MuItemWindow
       id={WINDOW_ID}
@@ -211,29 +253,7 @@ export const TradeWindow = observer(() => {
         {Hero.name}
       </div>
 
-      <ItemGrid
-        items={Economy.myTradeItems}
-        columns={COLUMNS}
-        rows={ROWS}
-        left={MY_GRID_X}
-        top={MY_GRID_Y}
-        disabled={!!Bag.pendingItemMove}
-        dropTint={picked ? (banned ? 'ban' : 'ok') : 'none'}
-        onPick={square => Bag.pickItem(StorageKind.Trade, square)}
-        onPlace={square => {
-          // `SendRequestItemToTrade`: putting anything in withdraws our accept.
-          if (Economy.myTradeConfirm) Economy.setMyConfirm(false);
-          Bag.placePickedItem(square, StorageKind.Trade);
-        }}
-        onUse={square => {
-          if (Economy.myTradeConfirm) Economy.setMyConfirm(false);
-          Bag.autoMoveItem(StorageKind.Trade, square, StorageKind.Inventory);
-        }}
-        onQuickAction={square => {
-          if (Economy.myTradeConfirm) Economy.setMyConfirm(false);
-          QuickItemActions.toInventory(StorageKind.Trade, square);
-        }}
-      />
+      {ownGrid}
 
       <MuSpriteFrame
         file={MONEY_SPRITE}

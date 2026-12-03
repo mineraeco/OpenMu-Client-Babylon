@@ -6,6 +6,8 @@ export default {
   'login.enterCredentials': 'Введіть назву акаунта та пароль',
   'login.createAccount': 'Створити акаунт',
   'login.rememberMe': 'Запам’ятати мене?',
+  'register.email': 'Ел. пошта',
+  'register.invalidEmail': 'Введіть дійсну адресу електронної пошти.',
   'register.id': 'ID',
   'register.password': 'Пароль',
   'register.confirm': 'Повтор',
@@ -17,6 +19,7 @@ export default {
   'register.mismatch': 'Паролі не збігаються.',
   'register.unreachable': 'Не вдалося зв’язатися з сервером.',
   'register.failed': 'Не вдалося зареєструватися ({status}).',
+  'register.idTaken': 'Це ім’я облікового запису вже зайняте.',
   'register.created': 'Акаунт створено. Тепер можна увійти.',
   'login.savedLogin': 'Збережений вхід',
 } satisfies Partial<Record<keyof typeof en, string>>;

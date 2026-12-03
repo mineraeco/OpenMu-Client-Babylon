@@ -1,6 +1,15 @@
 /** English text of the `guild` window. See src/i18n/readme.md. */
 
 const en = {
+  'guild.editNotice': "Edit",
+  'guild.applications': "Applications",
+  'guild.directory': "Find a guild",
+  'guild.refresh': "Refresh",
+  'guild.acceptApplications': "Accept applications",
+  'guild.apply': "Apply",
+  'guild.noApplications': "No pending applications.",
+  'guild.noOpenGuilds': "No open guilds.",
+  'guild.transfer': "Transfer leadership",
   'guild.title': 'Guild',
   'guild.tab.info': 'Guild',
   'guild.tab.members': 'Members',

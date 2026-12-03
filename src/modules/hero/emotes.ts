@@ -38,6 +38,7 @@ export type EmoteId =
   | 'hustle'
   | 'provocation'
   | 'lookAround'
+  | 'dance'
   | 'cheers';
 
 export type EmoteDefinition = {
@@ -103,11 +104,12 @@ export const EMOTES: readonly EmoteDefinition[] = [
   // 348.
   { id: 'lookAround', labelKey: 'emote.lookAround', glyph: 'Look', serverAction: S.LookAround, action: A.PLAYER_LOOK_AROUND, words: ['Look around'] },
   // 317.
+  { id: 'dance', labelKey: 'emote.dance', glyph: '♫', serverAction: S.PointDance, action: A.PLAYER_POINT_DANCE },
   { id: 'cheers', labelKey: 'emote.cheers', glyph: 'Chr', serverAction: S.Cheers, action: A.PLAYER_CHEERS, words: ['Great'] },
 ];
 
 /** Wedges per ring of the radial menu, innermost first. */
-export const EMOTE_RINGS = [9, 16] as const;
+export const EMOTE_RINGS = [9, 17] as const;
 
 export function emoteById(id: EmoteId): EmoteDefinition {
   const def = EMOTES.find(e => e.id === id);
@@ -162,6 +164,7 @@ const EMOTE_WORD_CHAIN: readonly EmoteId[] = [
 export function matchEmoteWord(text: string): EmoteId | null {
   const line = text.toLowerCase();
   if (!line) return null;
+  if (/\b(?:dance|dança|dancar|dançar)\b/iu.test(line)) return 'dance';
 
   for (const id of EMOTE_WORD_CHAIN) {
     const words = emoteById(id).words;

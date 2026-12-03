@@ -3,7 +3,15 @@
 import type en from './en';
 
 export default {
+  'muHelper.movement': 'Κίνηση',
+  'muHelper.skills': 'Δεξιότητες',
+  'muHelper.recovery': 'Ανάκτηση',
+  'muHelper.collectOff': 'Ανενεργή',
+  'muHelper.collectSelected': 'Επιλεγμένα',
+  'muHelper.collectAll': 'Όλα',
   'muHelper.title': 'MU Helper',
+  'muHelper.huntOffline': 'Κυνήγι με κλειστή καρτέλα',
+  'muHelper.minSockets': 'Ελάχιστες υποδοχές',
   'muHelper.tabHunt': 'Κυνήγι',
   'muHelper.tabObtain': 'Μάζεμα',
   'muHelper.huntRange': 'Εμβέλεια κυνηγιού',
@@ -23,7 +31,11 @@ export default {
   'muHelper.buffDuration': 'Νέα χρήση μόνο όταν λήξει η ενίσχυση',
   'muHelper.buffDurationParty': 'Το ίδιο για ενισχύσεις ομάδας',
   'muHelper.buffInterval': 'Νέα χρήση κάθε (δευτ.)',
-  'muHelper.supportParty': 'Υποστήριξη μελών ομάδας',
+  'muHelper.resources': 'Πόροι',
+  'muHelper.level380': 'Αντικείμενα 380',
+  'muHelper.socketItems': 'Αντικείμενα με υποδοχές',
+  'muHelper.equipmentHint': 'Απαιτεί τα επιλεγμένα μπόνους στον εξοπλισμό, ακόμη και με όνομα. Μετρά κάθε επίπεδο Option. Αν επιλεγούν και τα δύο, απαιτούνται και τα δύο.',
+  'muHelper.supportParty': 'Ενίσχυση κοντινών μελών ομάδας',
   'muHelper.autoHeal': 'Αυτόματη θεραπεία',
   'muHelper.partyHeal': 'Θεραπεία μελών ομάδας',
   'muHelper.potion': 'Χρήση φίλτρου HP',

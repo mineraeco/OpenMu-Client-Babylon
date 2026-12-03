@@ -81,8 +81,8 @@ The entity world (miniplex) and the systems that step it every frame, in a fixed
 - `systems/restObjectSystem.test.ts`: arriving at a pose box or seat sends the walk stop on its tile
   with the new facing before the action (none for a healing spot); a seat on a mount outside town is refused.
   `restAnyWall`: a click on a straight wall leans beside it on Enhanced and nowhere on Classic.
-- `systems/ceilingHideSystem.test.ts`: the roof over the hero fades on Enhanced, stays drawn but
-  detected on Classic, and comes back when `roofFade` is turned off.
+- `systems/ceilingHideSystem.test.ts`: whole building roofs follow the hero on every preset, including newly loaded
+  pieces. The optional outdoor fade restores scenery when switched off.
 - `systems/attackSystem.test.ts`: a swing sends the walk stop (`LetHeroStop`) before its hit, on the
   cut step's destination tile. `autoQuiver` puts the next quiver in when the server takes the empty
   one, only where the server and the player allow it, and never one the player lifted. On Enhanced
@@ -138,13 +138,10 @@ original's `SetAttackSpeed` writes `CharacterAttribute` into the one `MODEL_PLAY
 in `controllers/anim/readme.md`.
 
 ### ceilingHideSystem.ts, roofDetection.ts
-`roofDetection.ts` finds the roof of the building the hero is in (Lorencia, Devias): a mesh is a
-ceiling piece when its world AABB is a thin slab above head height; the piece over the hero seeds a
-flood fill through touching pieces at the same height. While a room is the active area, every slab
-inside the room seeds the set. It runs on every Fidelity preset: `isHeroUnderRoof` keeps the
-weather and the indoor ambience out. `ceilingHideSystem.ts` steps it each frame and fades those
-meshes so the fixed camera still sees inside (the Lorencia pub uses a hack in `loadMapIntoScene`);
-the fade is the `roofFade` improvement, not in the original.
+Every roof placement in a registered building shares its floor trigger. Entering hides its whole
+model on all presets. Leaving restores it, including pieces newly streamed or rebuilt. Outside
+registered buildings, `roofDetection.ts` checks overhead slabs for shelter and the optional
+`roofFade` effect. The weather uses `isHeroUnderRoof` in both cases.
 
 ### deathSystem.ts
 1. Kill packet: Dead = 1, movement stops. `dying.time` counts 25 Hz ticks (`dt * 25` a frame, like

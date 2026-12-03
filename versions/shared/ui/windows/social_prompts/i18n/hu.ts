@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'social.partyInvite': '{name} meghív téged egy csapatba.',
+  'social.guildInvite': '{name} meghívott a céhébe.',
   'social.guildJoin': '{name} csatlakozni szeretne a céhedhez.',
   'social.guildWar': '{name} hadat üzen a céhednek.',
   'social.battleSoccer': '{name} Battle Soccer mérkőzésre hívja a céhedet.',

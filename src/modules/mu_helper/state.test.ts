@@ -48,3 +48,76 @@ describe('extra items past the 14 characters the blob keeps', () => {
     vi.unstubAllGlobals();
   });
 });
+
+describe('world-specific helper settings', () => {
+  it('reloads the manifest if the saved filters arrive before the world settings', async () => {
+    const { receiveLegacyConfig, installHelperPackets } = await import('./state');
+    const manifest = await import('../servers/serverManifest');
+    const setting = vi.spyOn(manifest, 'serverSetting').mockReturnValue(false);
+    const load = vi.spyOn(manifest, 'loadServerManifest').mockResolvedValue({ ...manifest.ORIGINAL_SETTINGS, offlineHunt: true });
+    const send = vi.fn();
+    try {
+      installHelperPackets({ sendPacket: send, onPacket: vi.fn() } as unknown as import('../_api/host').InProcessApi);
+      const prefix = new Uint8Array(257);
+      prefix[29] = 32;
+      await receiveLegacyConfig(prefix);
+      expect(load).toHaveBeenCalledOnce();
+      expect(send).toHaveBeenCalledWith(new Uint8Array());
+    } finally {
+      installHelperPackets();
+      setting.mockRestore();
+      load.mockRestore();
+    }
+  });
+});
+
+describe('offline hunt handoff', () => {
+  it('waits for the matching settings echo before handing the character to the game server', async () => {
+    const { MuHelperState, startOfflineHunt } = await import('./state');
+    const { defaultMuHelperConfig, encodeMuHelperConfig } = await import('./config');
+    const { Social } = await import('../social/social');
+    const manifest = await import('../servers/serverManifest');
+    const allow = vi.spyOn(manifest, 'serverSetting').mockImplementation(key => key === 'offlineHunt');
+    const send = vi.spyOn(Session, 'sendToGS').mockImplementation(() => {});
+    const chat = vi.spyOn(Social, 'sendChat').mockReturnValue(true);
+    try {
+      runInAction(() => {
+        Session.isOffline = false;
+        MuHelper.active = true;
+        MuHelperState.draft = defaultMuHelperConfig();
+        MuHelperState.draft.fallbackBasicAttack = true;
+      });
+      const handoff = startOfflineHunt();
+      expect(send).toHaveBeenCalledOnce();
+      MuHelper.setMuHelperConfig(encodeMuHelperConfig(defaultMuHelperConfig()));
+      await Promise.resolve();
+      expect(chat).not.toHaveBeenCalled();
+      MuHelper.setMuHelperConfig(encodeMuHelperConfig(MuHelperState.draft));
+      await handoff;
+      expect(chat).toHaveBeenCalledTimes(1);
+      expect(chat).toHaveBeenCalledWith('/offlevel');
+    } finally {
+      MuHelper.stop();
+      chat.mockRestore();
+      send.mockRestore();
+      allow.mockRestore();
+    }
+  });
+});
+
+describe('MU Helper session totals', () => {
+  it('counts only the current hunt and keeps its totals across status updates', () => {
+    MuHelper.setMuHelperStatus(true, 0);
+    MuHelper.addExperience(120);
+    MuHelper.addDamage(90);
+    MuHelper.addKill();
+    MuHelper.setMuHelperStatus(true, 0);
+    expect([MuHelper.xp, MuHelper.damage, MuHelper.kills]).toEqual([120, 90, 1]);
+    MuHelper.setMuHelperStatus(false, 0);
+    MuHelper.addKill();
+    expect(MuHelper.kills).toBe(1);
+    MuHelper.setMuHelperStatus(true, 0);
+    expect([MuHelper.xp, MuHelper.damage, MuHelper.kills]).toEqual([0, 0, 0]);
+    MuHelper.setMuHelperStatus(false, 0);
+  });
+});

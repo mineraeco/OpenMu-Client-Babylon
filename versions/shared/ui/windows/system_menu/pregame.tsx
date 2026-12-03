@@ -10,6 +10,9 @@ import { useWindowStackEntry } from '@/controllers/interface/components/mu_windo
 import { AppState, UIState } from '@/controllers/interface/uiState';
 import { PREGAME_MENU } from '@/ecs/systems/keyboardInputSystem';
 import { SessionExit } from '@/modules/session/sessionExit';
+import { serverSetting } from '@/modules/servers/serverManifest';
+import { uiClick } from '@/controllers/sound/sfx';
+import { CommunityMenu } from './communityMenu';
 
 /**
  * `CSysMenuWin` (SysMenuWin.cpp): the server list's and the character screen's system menu, a
@@ -92,6 +95,12 @@ export const PregameSystemMenu = observer(() => {
     ['close', closeY],
   ];
   const left = (width - UI_STAGE_WIDTH * scale) / 2 + ((UI_STAGE_WIDTH - WIDTH) / 2) * scale;
+  if (serverSetting('communityHud')) {
+    return <CommunityMenu closeLabel="common.close" onClose={close}>
+      {buttons.filter(([button]) => button !== 'close').map(([button]) =>
+        <button type="button" key={button} onClick={uiClick(() => chooseSysMenu(button))}>{t(LABEL[button])}</button>)}
+    </CommunityMenu>;
+  }
   const top = (height - UI_STAGE_HEIGHT * scale) / 2 + ((UI_STAGE_HEIGHT - boxHeight) / 2) * scale;
   const sides = LINE * (characters ? 10 : 6);
 

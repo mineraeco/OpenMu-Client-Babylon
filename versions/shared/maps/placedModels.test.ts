@@ -20,6 +20,7 @@ vi.mock('../objects/signs/signPlates', async orig => ({ ...(await orig<object>()
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { NullEngine } from '@babylonjs/core/Engines/nullEngine';
+import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { Scene } from '@babylonjs/core/scene';
 import type { ModelObject } from '@/controllers/render/modelObject';
 import { MapTileObject } from '@/controllers/terrain/mapTileObject';
@@ -77,7 +78,7 @@ describe.skipIf(!existsSync(join(ROOT, 'Data', 'World1')))('every type a world p
 
         const tiles: (typeof ModelObject)[] = [];
         const world = {
-          terrain: { MapTileObjects: tiles },
+          terrain: { MapTileObjects: tiles, mesh: new Mesh('terrain', scene) },
           mapIndex,
           scene,
           add: (entity: object) => entity,
@@ -85,6 +86,8 @@ describe.skipIf(!existsSync(join(ROOT, 'Data', 'World1')))('every type a world p
           getTerrainHeight: () => 0,
         };
         await layer.create?.(world as never);
+
+        world.terrain.mesh.dispose();
 
         const types = new Set(parseTerrainObjects(new Uint8Array(readFileSync(obj))).filter(placesObject).map(r => r.id));
         const missing: string[] = [];

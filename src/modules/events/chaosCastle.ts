@@ -1,9 +1,10 @@
+import { t } from '@/i18n';
 import { observable, runInAction } from 'mobx';
 import { ENUM_WORLD } from '../../core/types';
 import type { Entity, Item } from '../../ecs/world';
 import { EventBus } from '../../core/eventBus';
 import { Session } from '../session';
-import { addNotification, entryRefusalReason } from '../chat';
+import { entryRefusalReason } from '../chat';
 import { Ecs } from '../../ecs/current';
 import {
   ChaosCastleEnterRequestPacket,
@@ -74,8 +75,6 @@ const MAPS: ReadonlySet<ENUM_WORLD> = new Set([
 
 /** `MAX_CHAOS_CASTLE_MEN`: the number the "castle is full" message quotes. */
 const MAX_MEN = 70;
-/** `GlobalText[1156]` third argument: the capacity the prompt shows. */
-const PROMPT_CAPACITY = 100;
 /** `MAX_KILL_MONSTER`: the server sends this when there is no count. */
 const NO_KILL_QUOTA = 65535;
 /** `SetTime`: the clock turns red under this many minutes. */
@@ -84,8 +83,6 @@ const IMMINENT_MINUTES = 5;
 const MAX_RANK_ROWS = 200;
 /** Seconds the rank table stays before it clears itself. */
 const RESULT_SECONDS = 20;
-/** How long the OK-box substitutes stay on screen. */
-const MESSAGE_MS = 5000;
 /**
  * Level asked for when no ticket picked one: every castle level exists from
  * 1 up, and OpenMU only reads the number when the hero fits no level range.
@@ -131,6 +128,7 @@ const state = observable(
 
 /** The ticket the prompt was opened for: `(CastleLevel, inventory slot)`. */
 let ticket: { level: number; slot: number } | null = null;
+let enterRequestedAt: number | undefined;
 let resultLeft = 0;
 /** Seconds to the pillars' next landed thunder roll. */
 let thunderIn = nextThunderSeconds();
@@ -173,18 +171,15 @@ export function enterChaosCastle(): void {
   if (!t) return;
 
   const packet = ChaosCastleEnterRequestPacket.createPacket();
+  enterRequestedAt = performance.now();
   packet.CastleLevel = t.level;
   packet.TicketItemInventoryIndex = t.slot;
   Session.sendToGS(packet.buffer);
 }
 
-/**
- * The HUD row was clicked while the gate is open. Chaos Castle has no NPC
- * window: the same request the ticket sends raises the original's prompt,
- * with the head count on it. No ticket is held, so its OK only closes -
- * entering is still the Armor of Guardsman in the inventory.
- */
+/** A row click lets OpenMU find the eligible ticket in the bag (undefined slot on the wire). */
 export function askChaosCastleOpening(): void {
+  ticket = { level: ASK_EVENT_LEVEL, slot: 0xff };
   noteOpeningStateRequest(OPENING_STATE_GAME.chaosCastle);
   const packet = MiniGameOpeningStateRequestPacket.createPacket();
   packet.EventType = OPENING_STATE_GAME.chaosCastle;
@@ -195,7 +190,7 @@ export function askChaosCastleOpening(): void {
 /** Double-clicked Armor of Guardsman: ask for the opening state first. */
 function useTicket(slot: number, item: Item): boolean {
   const t = TICKETS.armorOfGuardsman;
-  if (item.group !== t.group || item.num !== t.num) return false;
+  if (item.group !== t.group || (item.num !== t.num && item.num !== 121)) return false;
 
   ticket = { level: item.lvl ?? 0, slot };
   noteOpeningStateRequest(OPENING_STATE_GAME.chaosCastle);
@@ -267,6 +262,7 @@ function clearTimer(): void {
 }
 
 function reset(): void {
+  enterRequestedAt = undefined;
   closeChaosCastlePrompt();
   clearTimer();
   runInAction(() => {
@@ -300,25 +296,13 @@ export function installChaosCastle(): void {
       prompt = {
         lines: [
           formatText(EVENT_TEXT.enterNow, zone),
-          formatText(EVENT_TEXT.ccEntered, zone, p.UserCount, PROMPT_CAPACITY),
+          t('gm.group.players') + ': ' + p.UserCount,
         ],
-        canEnter: true,
+        canEnter: ticket !== null,
       };
     } else {
-      const hours = Math.trunc(minutes / 60);
-      // GlobalText[1164] + [851] as `WSclient.cpp:8234` concatenates them; the
-      // "when %d " hour prefix only once there is an hour to name.
-      const afterMinutes = formatText(
-        EVENT_TEXT.enterAfterMinutes,
-        minutes - hours * 60,
-        zone
-      );
       prompt = {
-        lines: [
-          hours > 0
-            ? formatText(EVENT_TEXT.whenHour, hours) + afterMinutes
-            : afterMinutes,
-        ],
+        lines: [formatText(EVENT_TEXT.enterAfterMinutes, minutes, zone)],
         canEnter: false,
       };
     }
@@ -338,8 +322,7 @@ export function installChaosCastle(): void {
       case ChaosCastleEnterResultEnterResultEnum.Success:
         break;
       case ChaosCastleEnterResultEnterResultEnum.Failed:
-        // OpenMU's reason line when it sent one (serverLines.ts), else the original's cloak text.
-        text = entryRefusalReason() ?? EVENT_TEXT.cloakLevelWrong;
+        text = t('serverMessage.miniGameEnterFailed');
         break;
       case ChaosCastleEnterResultEnterResultEnum.NotOpen:
         text = formatText(EVENT_TEXT.timePassed, zone);
@@ -359,7 +342,11 @@ export function installChaosCastle(): void {
           (p.Result as number) === 3 ? EVENT_TEXT.levelTooHigh : EVENT_TEXT.levelTooLow;
         break;
     }
-    if (text) addNotification(text, 'error', MESSAGE_MS);
+    if (text) {
+      const reason = entryRefusalReason(performance.now(), enterRequestedAt) ?? text;
+      runInAction(() => { state.prompt = { lines: [reason], canEnter: false }; });
+    }
+    enterRequestedAt = undefined;
   });
 
   /** `CNewChaosCastleSystem::SetMatchGameCommand`: states 5..10. */

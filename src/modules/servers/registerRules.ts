@@ -33,17 +33,33 @@ const ACCOUNT_RE = /^[A-Za-z0-9]+$/;
  * exists and can never be logged into, which is what this stops.
  */
 const PASSWORD_RE = /^[!-~]+$/;
+export const MAX_EMAIL_LENGTH = 254;
+
+/** A single mailbox, with the original local part preserved for delivery. */
+export function normalizeEmail(value: unknown): string | null {
+  if (typeof value !== 'string' || /[\r\n]/.test(value)) return null;
+  const email = value.trim();
+  const [local, domain, extra] = email.split('@');
+  if (!local || !domain || extra !== undefined || local.length > 64 || email.length > MAX_EMAIL_LENGTH) return null;
+  const atom = /^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+$/;
+  if (!local.split('.').every(part => atom.test(part))) return null;
+  const labels = domain.split('.');
+  if (labels.length < 2 || !labels.every(label => /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/.test(label))) return null;
+  return local + '@' + domain.toLowerCase();
+}
 
 export type SignupProblem =
   | 'empty'
   | 'idShort'
   | 'idChars'
+  | 'email'
   | 'passwordShort'
   | 'passwordChars'
   | 'mismatch';
 
 type Signup = {
   username: string;
+  email: string;
   password: string;
   confirm: string;
 };
@@ -55,6 +71,7 @@ export function validateSignup(signup: Signup): SignupProblem | null {
   if (!username || !password || !confirm) return 'empty';
   if (username.length < MIN_ACCOUNT_LENGTH) return 'idShort';
   if (!ACCOUNT_RE.test(username)) return 'idChars';
+  if (!normalizeEmail(signup.email)) return 'email';
   if (password.length < MIN_ACCOUNT_PASSWORD_LENGTH) return 'passwordShort';
   if (!PASSWORD_RE.test(password)) return 'passwordChars';
   if (password !== confirm) return 'mismatch';

@@ -29,6 +29,7 @@ export default {
   'emote.hustle': 'Grăbește-te',
   'emote.provocation': 'Provoacă',
   'emote.lookAround': 'Privește în jur',
+  'emote.dance': 'Dans',
   'emote.cheers': 'Noroc',
   'notify.pointNotAdded': 'Punctul nu a putut fi adăugat',
   'notify.levelUp': 'Nivel {level}',

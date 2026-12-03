@@ -6,6 +6,8 @@ export default {
   'login.enterCredentials': 'اپنا اکاؤنٹ نام اور پاس ورڈ درج کریں',
   'login.createAccount': 'اکاؤنٹ بنائیں',
   'login.rememberMe': 'مجھے یاد رکھیں؟',
+  'register.email': 'ای میل',
+  'register.invalidEmail': 'ایک درست ای میل پتہ درج کریں۔',
   'register.id': 'ID',
   'register.password': 'پاس ورڈ',
   'register.confirm': 'تصدیق',
@@ -17,6 +19,7 @@ export default {
   'register.mismatch': 'پاس ورڈ میل نہیں کھاتے۔',
   'register.unreachable': 'سرور تک رسائی نہ ہو سکی۔',
   'register.failed': 'رجسٹریشن ناکام ({status})۔',
+  'register.idTaken': 'اکاؤنٹ کا یہ نام پہلے سے استعمال میں ہے۔',
   'register.created': 'اکاؤنٹ بن گیا۔ اب آپ لاگ ان کر سکتے ہیں۔',
   'login.savedLogin': 'محفوظ لاگ ان',
 } satisfies Partial<Record<keyof typeof en, string>>;

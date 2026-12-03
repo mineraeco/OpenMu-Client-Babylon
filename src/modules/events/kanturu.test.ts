@@ -56,3 +56,30 @@ describe('the Maya direction state', () => {
     expect(kanturuMayaState()).toBe(0);
   });
 });
+
+describe('Kanturu phase clock', () => {
+  it('shows the next wave during standby and resets the clock on the next phase', async () => {
+    const { KanturuTimeLimitPacket } = await import('@versions/shared/packets/ServerToClientPackets');
+    const { kanturuHud } = await import('./kanturu');
+    const packet = KanturuStateChangePacket.createPacket();
+    packet.State = State.MayaBattle as never;
+    packet.DetailState = 7;
+    EventBus.emit('KanturuStateChange', packet.buffer);
+    const clock = KanturuTimeLimitPacket.createPacket();
+    clock.TimeLimitMilliseconds = 120000;
+    EventBus.emit('KanturuTimeLimit', clock.buffer);
+    expect(kanturuHud()).toMatchObject({ next: 'wave2', seconds: 120, timed: true });
+    const now = vi.spyOn(performance, 'now').mockReturnValue(performance.now() + 61000);
+    try {
+      kanturuLayer.update?.(ENUM_WORLD.WD_39KANTURU_3RD, 1 / 25);
+      expect(kanturuHud().seconds).toBe(59);
+    } finally {
+      now.mockRestore();
+    }
+    packet.DetailState = 8;
+    EventBus.emit('KanturuStateChange', packet.buffer);
+    expect(kanturuHud()).toMatchObject({ phase: 'wave2', next: 'right', seconds: 0 });
+    kanturuLayer.reset?.();
+    expect(kanturuHud().timed).toBe(false);
+  });
+});

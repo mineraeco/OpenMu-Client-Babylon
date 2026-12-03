@@ -3,7 +3,7 @@
 import type en from './en';
 
 export default {
-  'vault.depositJewels': 'Dragulji',
+  'vault.depositJewels': "Premesti dragulje",
   'vault.depositJewelsHint': 'Premesti sve dragulje iz inventara u skladište',
   'vault.title': 'Skladište',
   'vault.unlocked': 'Otključano',

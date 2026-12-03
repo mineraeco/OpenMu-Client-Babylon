@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'party.online': "在线",
+  'party.go': "前往",
+  'party.goTo': "前往{name}身边",
+  'party.recruit': "开启 AutoParty",
+  'party.guildOnly': "仅限战盟成员",
+  'party.openGroups': "招募中的队伍",
+  'party.noOpenGroups': "此频道没有正在招募的队伍。",
+  'party.transfer': "将队长转让给 {name}？",
+  'party.unavailable': "队伍已变更或无法执行此操作。",
   'party.title': '队伍',
   'party.leader': '队长',
   'party.leave': '离开队伍',

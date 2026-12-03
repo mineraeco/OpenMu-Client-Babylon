@@ -44,6 +44,14 @@ function serve(body: string | Error, status = 200) {
 }
 
 describe('parseServerManifest', () => {
+  it('accepts only complete Arena entrance rectangles inside the terrain', () => {
+    const manifest = (arenaEntrances: unknown) => parseServerManifest({ version: 1, settings: {}, arenaEntrances });
+    expect(manifest([[16, 38, 1, 2]])?.arenaEntrances).toEqual([[16, 38, 1, 2]]);
+    for (const entrances of [[[255, 38, 2, 2]], [[0, 0, 0, 2]], [[16, 38, 1.5, 2]], [[16, 38]]]) {
+      expect(manifest(entrances)).toBeNull();
+    }
+  });
+
   it('reads a version 1 document', () => {
     expect(parseServerManifest({ version: 1, settings: { heldHitRequest: true } })).toEqual({
       version: 1,

@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'guild.editNotice': "Editar",
+  'guild.applications': "Solicitudes",
+  'guild.directory': "Buscar gremio",
+  'guild.refresh': "Actualizar",
+  'guild.acceptApplications': "Recibir solicitudes",
+  'guild.apply': "Solicitar ingreso",
+  'guild.noApplications': "No hay solicitudes pendientes.",
+  'guild.noOpenGuilds': "No hay gremios abiertos.",
+  'guild.transfer': "Transferir liderazgo",
   'guild.title': 'Gremio',
   'guild.tab.info': 'Gremio',
   'guild.tab.members': 'Miembros',

@@ -3,6 +3,11 @@
 import type en from './en';
 
 export default {
+  'charInfo.short.criticalRate': "Cop crític",
+  'charInfo.short.excellentRate': "Cop excel·lent",
+  'charInfo.short.doubleDamage': "Dany doble",
+  'charInfo.short.ignoreDefense': "Ignora defensa",
+  'charInfo.speedAtCap': '{value} (màx.)',
   'stat.short.strength': 'FOR',
   'stat.short.agility': 'AGI',
   'stat.short.vitality': 'VIT',
@@ -26,6 +31,8 @@ export default {
   'charInfo.aoeDamage': 'Dany en àrea (Dark Side): {value}%',
   'charInfo.addAmount': 'Punts a afegir',
   'charInfo.stopAdding': 'Atura',
+  'charInfo.magicSpeed': 'Velocitat de conjur {value}',
+  'charInfo.statistics': 'Estadístiques',
   'characterInfo.title': 'Personatge',
   'characterInfo.close': 'Tanca (C)',
   'characterInfo.quest': 'Missió (T)',

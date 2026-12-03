@@ -196,6 +196,8 @@ function applyObjectHit(p: ObjectHitView) {
   if (obj.localPlayer) playBuffHits(world.scene, obj, lastAttacker);
 
   const totalDamage = p.HealthDamage + p.ShieldDamage;
+  // OpenMU sends monster hit packets to the responsible player (including summons).
+  if (obj.npcType !== undefined && totalDamage > 0) EventBus.emit('huntDamage', totalDamage);
   combat.observeRageHit(p.IsRageFighterStreakHit, p.IsRageFighterStreakFinalHit);
 
   // AttackEffect (ZzzCharacter.cpp:5250-5307): a landed blow clinks; the
@@ -496,6 +498,7 @@ export function installNet(): void {
     // the hero's killing swing connects - WSclient.cpp:5362-5384).
     const killerId = p.KillerId & 0x7fff;
     const heroKill = killerId === Hero.playerId;
+    if (heroKill && obj.npcType !== undefined && !obj.dying) EventBus.emit('huntKill', undefined);
     markKilled(world, obj, heroKill, p.SkillId, killerId);
     if (heroKill && obj.npcType !== undefined) playKillEnergy(world, obj, p.SkillId);
   });

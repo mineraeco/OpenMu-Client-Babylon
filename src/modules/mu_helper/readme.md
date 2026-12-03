@@ -17,7 +17,8 @@ the two server packets, with its running state and the raw config blob (`MuHelpe
 - `MuHelper` (`state.ts`, through `index.ts`, the door): `active`, `lastMoneyConsumed`,
   `totalMoneyConsumed`, `config` blob), `setMuHelperStatus`, `setMuHelperConfig` and
   `toggleMuHelper()` (sends `MuHelperStatusChangeRequest`; refused in a safe zone; local flip offline),
-  `stop()` (the session ended; no packet), `triggerStop()` (`CMuHelper::TriggerStop`: the pause request alone).
+  `resetCharacter()` discards the raw configuration, the draft and hunt totals when leaving the character. The next character starts with empty skill slots until its saved configuration arrives.
+  `stop()` (stop locally without a packet), `triggerStop()` (`CMuHelper::TriggerStop`: the pause request alone).
 - `config.ts` encodes and decodes the 257-byte blob. The layout is `PRECEIVE_MUHELPER_DATA`
   (`WSclient.h:3592-3642`) as `ConfigDataSerDe` (`MuHelperData.cpp`) writes it, so configs move
   between this client and the reference client.
@@ -31,8 +32,9 @@ the two server packets, with its running state and the raw config blob (`MuHelpe
 - It never builds packets. It writes the same seams as the player's clicks: `world.castRequest`,
   `world.pickupTarget`, `hero.playerMoveTo` and the commands a click calls (`HeroSkills.selectSkill`,
   `consumeItemRequest`, `repairItemRequest`, `Pets.sendPetCommand`).
-- Entering a safe zone calls `MuHelper.toggleMuHelper()` (stop). A warp, or a jump of more than 3
-  tiles, re-anchors the regroup point.
+- Character selection clears the previous skill list. The Helper reconciles both saved and edited slots with the server's complete list and subsequent equipment changes. Removing a Summoner book clears any slots that used its skill. Session experience is displayed as average XP per minute.
+- Entering a safe zone calls `MuHelper.toggleMuHelper()` (stop). Walking within the map can re-anchor the regroup point. Death ends the helper session and its rate counters, including a respawn on the same map. OpenMU sends a helper stop when a Move succeeds, including between floors on the same map. Community worlds also stop the helper locally when a different map starts loading.
+- Collector pets search for Zen within the pet's own radius, independently of the Helper's filters and obtaining range. They share the hero's pickup marker so neither can repeat a failed automatic request. Manual pickup stays available.
 - A drop is asked for once: the pickup system marks it `pickupAsked` when the request goes out and the
   helper never goes for it again, as the original takes it off its list (`DeleteItem`, MuHelper.cpp:1252).
 - Switching it off clears `world.castRequest`, `attackTarget` and `pickupTarget`, so the hero does not
@@ -54,6 +56,24 @@ the two server packets, with its running state and the raw config blob (`MuHelpe
   as the server's ended with the old session. Where the world's `server.json` sets
   `muHelperAfterReconnect`, it is asked to start again (`toggleMuHelper`) 3 s after the resume is
   back in, if it was running at the drop.
+
+With the world's `offlineHunt` setting, the hunt tab also offers physical attacks when
+no configured skill is available, mana potions at the configured MP threshold (30% by default) and a handoff button.
+Start the Helper first. The button saves the current draft, waits for the matching server
+acknowledgement, then sends `/offlevel`. The server closes the game connection. A new
+login stops the server-side hunt and loads its XP and inventory.
+
+The browser extension uses the existing `mu_helper` module packet. An enhanced save
+contains the regular 257 bytes followed by up to 12 newline-separated UTF-8 rules of
+up to 40 characters each. Bits 3, 4 and 5 of byte 29 enable physical fallback, mana
+potions and enhanced rules. Byte 30 carries the minimum socket count. On login the
+server sends the standard settings packet. If it carries the enhanced-rules bit, the
+browser requests the full saved settings with an empty module packet.
+
+For extra-item pickup, the browser matches a substring of the name shown for the
+dropped item's level. Heart of Love, Silver Medal and Gold Medal also accept
+their English and Portuguese names in either language. Offline hunting applies
+the same aliases. The saved entry “Hear of Love” also matches Heart of Love.
 
 ## Packets
 - `MuHelperStatusUpdate` (BF 51): starts or pauses the helper; reports the zen it cost.
@@ -88,5 +108,5 @@ the two server packets, with its running state and the raw config blob (`MuHelpe
   a save only with the filters on.
 - `resume.test.ts`: a drop stops it; after the resume it stays off by default and is asked for again
   only where the world allows it and only when it was running. Switch Character, Select Server and
-  a drop nothing resumes stop it; a warp does not. Exit Game, Select Server and Switch Character send
+  a drop nothing resumes stop it. The community map-load listener also stops it on a change of map. A same-map Move receives the stop through the server status packet. Exit Game, Select Server and Switch Character send
   the stop request before the LogOut only when it runs.

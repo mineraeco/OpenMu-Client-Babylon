@@ -3,8 +3,13 @@
 import type en from './en';
 
 export default {
+  'item.darkHorseSpirit': 'Dark Horse আত্মা',
+  'item.darkRavenSpirit': 'Dark Raven আত্মা',
+  'item.crestOfMonarch': 'Crest of Monarch',
+  'item.signOfLord': 'Sign of Lord',
   'options.compare.shift': 'Shift চেপে ধরে',
   'options.compare.always': 'সবসময়',
+  'item.ringOfWarrior': 'যোদ্ধার আংটি',
   'item.ringOfGlory': 'গৌরবের আংটি',
   'item.darkStone': 'অন্ধকার পাথর',
   'item.starOfSacredBirth': 'Star of Sacred Birth',

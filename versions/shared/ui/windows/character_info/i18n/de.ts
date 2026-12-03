@@ -3,6 +3,11 @@
 import type en from './en';
 
 export default {
+  'charInfo.short.criticalRate': "Kritischer Treffer",
+  'charInfo.short.excellentRate': "Exzellenter Treffer",
+  'charInfo.short.doubleDamage': "Doppelschaden",
+  'charInfo.short.ignoreDefense': "Abwehr ignorieren",
+  'charInfo.speedAtCap': '{value} (max.)',
   'stat.short.strength': 'STR',
   'stat.short.agility': 'GES',
   'stat.short.vitality': 'VIT',
@@ -32,6 +37,8 @@ export default {
   'charInfo.addAmount': 'Punkte hinzufügen',
   'charInfo.stopAdding': 'Anhalten',
 
+  'charInfo.magicSpeed': 'Zaubergeschwindigkeit {value}',
+  'charInfo.statistics': 'Statistiken',
   'characterInfo.title': 'Charakter',
   'characterInfo.close': 'Schließen (C)',
   'characterInfo.quest': 'Quest (T)',

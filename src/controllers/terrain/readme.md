@@ -41,7 +41,8 @@ water, ground picks, minimap data and the base class for map objects. There is n
 ## How it works
 - `loadMapIntoScene` sets `world.mapIndex` at once and queues the load; loads run one at a time
   and a newer warp supersedes an older one. `prepareTerrain` does everything that can fail before
-  the old map is torn down, so a failed warp leaves the old map up and retries (400, 1200, 3000 ms).
+  the old map is torn down. On failure the current destination retries from the original files after 400, 1200 and 3000 ms, then every 30 s. Switching character or destination supersedes an earlier retry.
+  A same-map arrival checks the actual ground mesh. The ready signal waits for the geometry and material, including after rebuilding missing terrain.
   Then: `unloadMap`, the map-change hook (`app/lifecycle.ts`), `resetTerrainMask`,
   `getTerrainData`, the map entry's `maps.create(world)`, the objects (the 16x16 block test of
   `CreateObject`, ZzzObject.cpp:4433-4435), the hero placed, `warpCompleted` emitted.

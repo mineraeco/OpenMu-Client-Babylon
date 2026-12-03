@@ -3,6 +3,11 @@
 import type en from './en';
 
 export default {
+  'charInfo.short.criticalRate': "Kritik vuruş",
+  'charInfo.short.excellentRate': "Mükemmel vuruş",
+  'charInfo.short.doubleDamage': "Çift hasar",
+  'charInfo.short.ignoreDefense': "Savunmayı yok say",
+  'charInfo.speedAtCap': '{value} (maks.)',
   'stat.short.strength': 'GÜÇ',
   'stat.short.agility': 'ÇEV',
   'stat.short.vitality': 'CAN',
@@ -26,6 +31,8 @@ export default {
   'charInfo.aoeDamage': 'Alan Hasarı (Dark Side): {value}%',
   'charInfo.addAmount': 'Eklenecek puan',
   'charInfo.stopAdding': 'Dur',
+  'charInfo.magicSpeed': 'Büyü hızı {value}',
+  'charInfo.statistics': 'İstatistikler',
   'characterInfo.title': 'Karakter',
   'characterInfo.close': 'Kapat (C)',
   'characterInfo.quest': 'Görev (T)',

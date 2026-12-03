@@ -29,6 +29,7 @@ export default {
   'emote.hustle': '서두르기',
   'emote.provocation': '도발',
   'emote.lookAround': '둘러보기',
+  'emote.dance': '춤',
   'emote.cheers': '건배',
   'notify.pointNotAdded': '포인트를 올리지 못했습니다',
   'notify.levelUp': '레벨 {level}',

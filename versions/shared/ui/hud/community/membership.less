@@ -1,0 +1,91 @@
+// The game cursor is a canvas overlay. A native modal lives above it in the browser's top layer.
+body.mu-cursor-hidden:has(.vip-membership[open]) .mu-cursor { visibility: hidden; }
+body.mu-cursor-hidden dialog.vip-membership, body.mu-cursor-hidden dialog.vip-membership *,
+body.mu-cursor-hidden dialog.vip-membership::backdrop { cursor: default !important; }
+body.mu-cursor-hidden dialog.vip-membership button:enabled { cursor: pointer !important; }
+
+.vip-membership {
+  --ink: #f5ecde; --muted: #c7b8a4; --gold: #ecc789; --edge: #665744;
+  resize: both; min-width: min(310px, 94vw); max-width: 96vw; min-height: min(220px, 80dvh); box-sizing: border-box; width: min(630px, 94vw); max-height: min(92dvh, 790px); overflow: hidden;
+  padding: 0; color: var(--ink); background: #201c1d; border: 1px solid #9a8056; border-radius: 6px;
+  font: 14px/1.4 'Trebuchet MS', sans-serif; scrollbar-color: #827057 #231f20; color-scheme: dark;
+  &[open] { display: flex; flex-direction: column; }
+  .vip-body { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 0 20px 18px; container-type: inline-size; }
+  &::backdrop { background: #100d12b8; }
+  h2,h3,p,ul,ol { margin: 0; } h2,h3 { font-family: Georgia, serif; }
+  button { font: inherit; color: var(--ink); background: #39322c; border: 1px solid #82725c; border-radius: 4px; padding: 6px 11px; }
+  button:hover:enabled { border-color: #e3c08b; background: #4a3c30; }
+  button:focus-visible { outline: 2px solid #ffe099; outline-offset: 2px; }
+  button:disabled { color: #b7aca0; border-color: #574c42; background: #2b2726; }
+  small,.vip-footnote,.vip-free { color: var(--muted); font-size: 12px; }
+  .vip-heading,.vip-account,.vip-tools,.vip-confirm,.rewards-heading,.reward-week > div,.reward-claim { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .vip-heading { flex: none; padding: 12px 20px; border-bottom: 1px solid var(--edge); background: #292423; } .vip-heading h2 { color: var(--gold); font-size: 25px; } .vip-heading p { color: var(--muted); }
+  .vip-close { min-width: 32px; padding: 2px; font-size: 20px; }
+  .vip-account { padding: 12px 0; margin: 10px 0; border-bottom: 1px solid var(--edge); }
+  .vip-account strong,.vip-tools small,.vip-account small { display: block; }
+  .vip-account strong { font: bold 19px Georgia,serif; }
+  .vip-tools { gap: 6px; } .vip-tools button { font-size: 12px; } .vip-tools small { font-size: 10px; }
+  .vip-confirm { padding: 8px; margin-bottom: 9px; background: #352b27; } .vip-confirm strong { margin-right: auto; }
+  .vip-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; list-style: none; padding: 0; }
+  .vip-plans > li {
+    --metal: #d4a180; background: #292322; padding: 12px; display: flex; flex-direction: column;
+    border: 1px solid #56483c; border-top: 3px solid var(--metal); border-radius: 4px;
+  }
+  .vip-plans .metal-2 { --metal: #c6d1df; background: #25272b; }
+  .vip-plans .metal-3 { --metal: #edca82; background: #30291e; }
+  .vip-plans h3 { color: var(--metal); font-size: 20px; }
+  .vip-plans .current h3::after { content: ' ✓'; color: #a4e4af; font-size: 14px; }
+  .vip-price { margin: 4px 0 12px; }
+  .vip-price strong { font-size: 21px; font-variant-numeric: tabular-nums; }
+  .vip-coins { display: grid; gap: 6px; padding-block: 9px; margin: 0; border-block: 1px solid #675a49; }
+  .vip-coins dt { color: var(--muted); font-size: 12px; }
+  .vip-coins dd { margin: 0; font-weight: bold; font-variant-numeric: tabular-nums; }
+  .vip-benefits { list-style: none; padding: 11px 0; display: grid; gap: 4px; font-size: 12px; }
+  .vip-benefits li { display: grid; grid-template-columns: 1em 1fr; gap: 5px; }
+  .vip-benefits li::before { content: '✓'; color: var(--metal); }
+  .vip-plans footer { margin-top: auto; }
+  .vip-plans footer button { width: 100%; }
+  .vip-plans footer button:enabled,.reward-claim button:enabled,.reward-week button:enabled { background: #28513c; border-color: #7ba98a; color: white; }
+  .vip-free { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; margin: 12px 0 5px; }
+  .vip-cap-note { color: var(--ink); font-size: 13px; }
+  .vip-footnote { margin-top: 5px; }
+  @container (max-width: 470px) {
+    .vip-plans { grid-template-columns: 1fr; }
+    .vip-plans > li { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; }
+    .vip-price { margin: 0; text-align: end; }
+    .vip-coins { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; margin-top: 7px; }
+    .vip-plans footer { align-self: end; padding-bottom: 8px; }
+  }
+  .play-rewards { margin-top: 15px; padding-top: 12px; border-top: 1px solid var(--edge); }
+  .play-rewards h3 { font-size: 18px; color: var(--gold); }
+  .reward-path { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0; list-style: none; margin: 12px 0 8px; border-block: 1px solid var(--edge); }
+  .reward-path li { min-width: 0; display: grid; justify-items: center; align-content: start; gap: 4px; padding: 10px 4px; text-align: center; }
+  .reward-path li + li { border-inline-start: 1px solid #4a4036; }
+  .reward-path time { font-weight: bold; color: var(--gold); }
+  .reward-art { width: 48px; height: 46px; display: grid; place-items: center; overflow: hidden; }
+  .reward-art img { width: 82%; height: 82%; object-fit: contain; }
+  .reward-path .reward-name { color: var(--ink); line-height: 1.25; }
+  .reward-path .reward-state { font-size: 11px; color: var(--muted); }
+  .reward-path .claimed .reward-state { color: #ade2b7; }
+  .reward-path .ready { background: #332d24; }
+  .reward-path .ready .reward-state { color: #f0cf91; }
+  @container (max-width: 420px) {
+    .reward-path { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .reward-path li:nth-child(odd) { border-inline-start: 0; }
+    .reward-path li:nth-child(n+3) { border-top: 1px solid #4a4036; }
+  }
+  .reward-claim,.reward-week { margin-top: 9px; } .reward-claim span,.reward-week span { color: var(--muted); }
+  .reward-week { padding-top: 9px; border-top: 1px solid var(--edge); }
+  progress { display: block; width: 100%; height: 8px; margin: 6px 0; accent-color: #d8aa60; }
+  .play-rewards [role=status] { color: #afdcb7; margin-top: 8px; }
+}
+@media (max-width: 480px) {
+  .vip-membership { width: 96vw; }
+  .vip-membership .vip-tools button { padding: 5px; }
+}
+
+.vip-membership {
+  .login-rewards { padding-top: 14px; }
+  .login-rewards ol { padding: 0; margin: 8px 0; list-style: none; }
+  .login-rewards li { display: grid; grid-template-columns: 4em 1fr auto; align-items: center; gap: 8px; min-height: 32px; border-top: 1px solid var(--edge); }
+}

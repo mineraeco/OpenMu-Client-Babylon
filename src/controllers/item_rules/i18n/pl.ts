@@ -3,8 +3,13 @@
 import type en from './en';
 
 export default {
+  'item.darkHorseSpirit': 'Duch Dark Horse',
+  'item.darkRavenSpirit': 'Duch Dark Raven',
+  'item.crestOfMonarch': 'Crest of Monarch',
+  'item.signOfLord': 'Sign of Lord',
   'options.compare.shift': 'Z Shift',
   'options.compare.always': 'Zawsze',
+  'item.ringOfWarrior': 'Pierścień wojownika',
   'item.ringOfGlory': 'Pierścień Chwały',
   'item.darkStone': 'Mroczny Kamień',
   'item.starOfSacredBirth': 'Gwiazda Świętych Narodzin',

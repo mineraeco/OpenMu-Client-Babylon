@@ -1,10 +1,14 @@
-import { action, makeObservable, observable, reaction, runInAction } from 'mobx';
+import { action, makeObservable, observable, reaction, runInAction, when } from 'mobx';
 import { t } from '@/i18n';
 import { Ecs } from '@/ecs/current';
 import { addNotification } from '../chat';
+import { loadServerManifest, serverSetting } from '../servers/serverManifest';
+import { Social } from '../social/social';
+import type { InProcessApi } from '../_api/host';
 import { Session } from '../session';
 import { moduleOn } from '../module';
 import { Hero } from '../hero';
+import { HeroSkills } from '../skills/state';
 import { GameOptions } from '@/controllers/settings';
 import { LocalStorage } from '@/core/localStorage';
 import { restoreExtraItems } from './itemFilters';
@@ -26,6 +30,10 @@ import {
 export const MuHelper = new (class {
   /** Running (`Start`) vs paused (`Stop`). */
   active = false;
+  startedAt = 0;
+  xp = 0;
+  damage = 0;
+  kills = 0;
   /** The last zen the server charged for it (`ConsumeMoney`). */
   lastMoneyConsumed = 0;
   /** Zen charged since the helper last started (`m_iTotalCost`). */
@@ -36,19 +44,29 @@ export const MuHelper = new (class {
   constructor() {
     makeObservable(this, {
       active: observable,
+      startedAt: observable, xp: observable, damage: observable, kills: observable,
+      addExperience: action, addDamage: action, addKill: action,
       lastMoneyConsumed: observable,
       totalMoneyConsumed: observable,
       config: observable,
       setMuHelperStatus: action,
       setMuHelperConfig: action,
       stop: action,
+      resetCharacter: action,
     });
   }
+
+  addExperience(value: number) { if (this.active) this.xp += value; }
+  addDamage(value: number) { if (this.active) this.damage += value; }
+  addKill() { if (this.active) this.kills++; }
 
   setMuHelperStatus(active: boolean, moneyConsumed: number) {
     const changed = this.active !== active;
     this.active = active;
-    if (changed && active) this.totalMoneyConsumed = 0;
+    if (changed && active) {
+      this.startedAt = Date.now();
+      this.xp = this.damage = this.kills = this.totalMoneyConsumed = 0;
+    }
     if (moneyConsumed > 0) {
       this.lastMoneyConsumed = moneyConsumed;
       // The running-total line of `ReceiveMuHelperStatusUpdate`
@@ -108,9 +126,20 @@ export const MuHelper = new (class {
     Session.sendToGS(packet.buffer);
   }
 
-  /** `CMuHelper::Stop` without the server's answer: the session it ran in is over (`resume.ts`). */
+  /** Stop locally without sending a request on a closed connection. */
   stop() {
     this.active = false;
+  }
+
+  /** Forget the previous character before the next one receives its configuration. */
+  resetCharacter() {
+    this.stop();
+    this.config = null;
+    this.startedAt = this.xp = this.kills = this.damage = 0;
+    this.lastMoneyConsumed = this.totalMoneyConsumed = 0;
+    MuHelperState.windowOpen = false;
+    MuHelperState.config = defaultMuHelperConfig();
+    MuHelperState.draft = defaultMuHelperConfig();
   }
 
   setMuHelperConfig(config: Uint8Array) {
@@ -144,8 +173,20 @@ function typedItems(): string[] {
 /** The blob's config; with the player's item filters on, each extra item's whole text put back. */
 function decodeMuHelperConfig(blob: Uint8Array): MuHelperConfig {
   const config = decodeBlob(blob);
-  if (GameOptions.helperItemFilters) config.extraItems = restoreExtraItems(config.extraItems, typedItems());
+  if (HeroSkills.listReady) clearUnavailableSkills(config, new Set(HeroSkills.skills.map(skill => skill.number)));
+  if (config.advancedItemFilters) return config;
+  if (serverSetting('offlineHunt')) config.advancedItemFilters = false;
+  else if (GameOptions.helperItemFilters) config.extraItems = restoreExtraItems(config.extraItems, typedItems());
   return config;
+}
+
+/** Equipment grants skills only while worn. Keep unrelated settings and unsaved edits intact. */
+function clearUnavailableSkills(config: MuHelperConfig, known: Set<number>): void {
+  for (const slots of [config.skills, config.buffs]) {
+    slots.forEach((skill, index) => {
+      if (skill && !known.has(skill)) slots[index] = 0;
+    });
+  }
 }
 
 /** Canonical clone: what survives the wire is what the copy holds. */
@@ -158,14 +199,26 @@ let stopWatching: (() => void) | null = null;
 /** Start following the stored blob. Safe to call every frame/render. */
 export function ensureMuHelperWatching(): void {
   if (stopWatching) return;
+  reaction(
+    () => Hero.name,
+    () => MuHelper.resetCharacter()
+  );
+  reaction(
+    () => HeroSkills.listReady ? new Set(HeroSkills.skills.map(skill => skill.number)) : null,
+    known => {
+      if (!known) return;
+      clearUnavailableSkills(MuHelperState.config, known);
+      clearUnavailableSkills(MuHelperState.draft, known);
+    }
+  );
   stopWatching = reaction(
     () => MuHelper.config,
-    blob => {
+    (blob, previous) => {
       if (!blob) return;
       runInAction(() => {
         MuHelperState.config = decodeMuHelperConfig(blob);
         // A save echo while the window is up must not stomp live edits.
-        if (!MuHelperState.windowOpen) {
+        if (!previous || !MuHelperState.windowOpen) {
           MuHelperState.draft = cloneConfig(MuHelperState.config);
         }
       });
@@ -187,6 +240,7 @@ export function toggleMuHelperWindow(open?: boolean): void {
 export function resetMuHelperDraft(): void {
   runInAction(() => {
     MuHelperState.draft = defaultMuHelperConfig();
+    if (serverSetting('offlineHunt')) MuHelperState.draft.advancedItemFilters = false;
   });
 }
 
@@ -195,15 +249,68 @@ export function resetMuHelperDraft(): void {
  * `MuHelperSaveDataRequest`; the server echoes `MuHelperConfigurationData`.
  * Offline the config only applies locally.
  */
-export function saveMuHelperConfig(): void {
-  if (GameOptions.helperItemFilters) LocalStorage.save(typedItemsKey(), JSON.stringify(MuHelperState.draft.extraItems));
-  const blob = encodeMuHelperConfig(MuHelperState.draft);
+let moduleApi: InProcessApi | undefined;
+
+export function installHelperPackets(api?: InProcessApi): void {
+  moduleApi = api;
+  api?.onPacket(blob => {
+    if (serverSetting('offlineHunt') && blob.length >= 257) MuHelper.setMuHelperConfig(blob);
+  });
+}
+
+export async function receiveLegacyConfig(blob: Uint8Array): Promise<void> {
+  if ((blob[29] & 32) && moduleApi) {
+    const socket = Session.gsSocket;
+    const character = Hero.name;
+    const supported = serverSetting('offlineHunt') || (await loadServerManifest()).offlineHunt;
+    if (Session.gsSocket !== socket || Hero.name !== character) return;
+    if (supported) {
+      moduleApi?.sendPacket(new Uint8Array());
+      return;
+    }
+    // A classic world can still read the names in the fixed-size slots.
+    blob[29] &= ~32;
+  }
+  MuHelper.setMuHelperConfig(blob);
+}
+
+export function saveMuHelperConfig(): Uint8Array {
+  const draft = MuHelperState.draft;
+  const extended = Boolean(moduleApi && serverSetting('offlineHunt') && draft.advancedItemFilters);
+  if (!serverSetting('offlineHunt') && GameOptions.helperItemFilters) LocalStorage.save(typedItemsKey(), JSON.stringify(draft.extraItems));
+  const blob = encodeMuHelperConfig(extended ? draft : { ...draft, advancedItemFilters: false });
+  if (MuHelper.config) blob[29] |= MuHelper.config[29] & 7;
   runInAction(() => {
     MuHelperState.config = decodeMuHelperConfig(blob);
     MuHelperState.windowOpen = false;
   });
-  if (Session.isOffline) return;
+  if (Session.isOffline) return blob;
+  if (extended && moduleApi) {
+    moduleApi.sendPacket(blob);
+    return blob;
+  }
   const packet = MuHelperSaveDataRequestPacket.createPacket();
   packet.setHelperData(blob);
   Session.sendToGS(packet.buffer);
+  return blob;
+}
+
+/** Hand off only after this character's save is acknowledged on the same game connection. */
+export async function startOfflineHunt(): Promise<void> {
+  if (!serverSetting('offlineHunt') || Session.isOffline || !MuHelper.active) return;
+  const socket = Session.gsSocket;
+  const character = Hero.name;
+  const previous = MuHelper.config;
+  const saved = saveMuHelperConfig();
+  try {
+    await when(() => {
+      const echo = MuHelper.config;
+      return echo !== previous && echo?.length === saved.length && echo.every((b, i) => b === saved[i]);
+    }, { timeout: 5000 });
+    if (Session.gsSocket !== socket || Hero.name !== character || !MuHelper.active) return;
+    if (Social.sendChat('/offlevel')) return;
+  } catch {
+    // A missing acknowledgement leaves this session in the world.
+  }
+  addNotification(t('serverMessage.offlineLevelingFailed'), 'error');
 }

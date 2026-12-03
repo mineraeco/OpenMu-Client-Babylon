@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'item.ancientPrefix': '{name} Ancient',
+  'marketplace.saleNotice': "لديك عائدات مبيعات لاستلامها في السوق.",
   'marketplace.cat.all': 'الكل',
   'marketplace.cat.weapons': 'الأسلحة',
   'marketplace.cat.shields': 'التروس',
@@ -18,6 +19,8 @@ export default {
   'marketplace.sort.priceAsc': 'السعر: من الأقل إلى الأعلى',
   'marketplace.sort.priceDesc': 'السعر: من الأعلى إلى الأقل',
   'marketplace.sort.deal': 'أفضل صفقة',
+  'serverMessage.marketListed': '[السوق] عرض {0} ‏{1} مقابل {2}.',
+  'serverMessage.marketNegotiable': '[السوق] عرض {0} ‏{1}. السعر قابل للتفاوض.',
   'marketplace.you': 'أنت',
   'marketplace.bought': 'تم شراء الغرض {name}',
   'marketplace.cancelled': 'تم إلغاء عرض الغرض {name}',

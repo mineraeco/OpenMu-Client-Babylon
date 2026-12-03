@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { PlayerAction } from '@versions/shared/objects/enum';
-import { magicSpeedFactor, playerFrameSpeedScale, playerPlaySpeed } from './playSpeed';
+import { magicSpeedFactor, playerFrameSpeedScale, playerPlaySpeed, serverMinAttackInterval } from './playSpeed';
+
+describe('server attack timing', () => {
+  it('uses the reported speed limit and preserves the minimum interval', () => {
+    expect(serverMinAttackInterval(2531)).toBeCloseTo(0.231);
+    expect(serverMinAttackInterval(2531, 400)).toBeCloseTo(0.066);
+    expect(serverMinAttackInterval(100, 400)).toBeCloseTo(0.363);
+    expect(serverMinAttackInterval(2531, 250)).toBeCloseTo(0.165);
+  });
+});
 
 describe('Dark Lord clip speeds', () => {
   it('holds the party teleport pose at a tenth after key 5.5', () => {

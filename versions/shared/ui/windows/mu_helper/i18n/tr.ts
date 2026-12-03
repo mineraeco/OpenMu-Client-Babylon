@@ -3,7 +3,15 @@
 import type en from './en';
 
 export default {
+  'muHelper.movement': 'Hareket',
+  'muHelper.skills': 'Yetenekler',
+  'muHelper.recovery': 'Yenilenme',
+  'muHelper.collectOff': 'Kapalı',
+  'muHelper.collectSelected': 'Seçilenler',
+  'muHelper.collectAll': 'Tümü',
   'muHelper.title': 'MU Helper',
+  'muHelper.huntOffline': 'Sekme kapalıyken avlan',
+  'muHelper.minSockets': 'En az yuva sayısı',
   'muHelper.tabHunt': 'Av',
   'muHelper.tabObtain': 'Toplama',
   'muHelper.huntRange': 'Av menzili',
@@ -23,7 +31,11 @@ export default {
   'muHelper.buffDuration': 'Yalnızca güçlendirme bitince yeniden kullan',
   'muHelper.buffDurationParty': 'Grup güçlendirmeleri için de aynısı',
   'muHelper.buffInterval': 'Yeniden kullanma aralığı (sn)',
-  'muHelper.supportParty': 'Grup üyelerini destekle',
+  'muHelper.resources': 'Kaynaklar',
+  'muHelper.level380': '380 eşyaları',
+  'muHelper.socketItems': 'Soketli eşyalar',
+  'muHelper.equipmentHint': 'Adıyla seçilenler dahil ekipmanda işaretli bonuslar aranır. Her Option seviyesi geçerlidir. İkisi de işaretliyse ikisi de gerekir.',
+  'muHelper.supportParty': 'Yakındaki grup üyelerine güçlendirme uygula',
   'muHelper.autoHeal': 'Otomatik iyileştirme',
   'muHelper.partyHeal': 'Grup üyelerini iyileştir',
   'muHelper.potion': 'HP iksiri kullan',

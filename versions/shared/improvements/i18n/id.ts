@@ -29,7 +29,7 @@ export default {
     'Lampu jalan, lilin, perapian, dan anglo bersinar dengan kilau, lilin menyala, dan beberapa lampu serta api menerangi lantai di sekitarnya. Klasik: hanya yang digambar versi aslinya.',
   'fidelity.roofFade': 'Atap tembus pandang',
   'fidelity.roofFade.hint':
-    'Atap memudar saat kamu berdiri di bawahnya, sehingga kamu bisa melihat ke dalam. Klasik: atap selalu tetap digambar.',
+    'Kanopi di luar ruangan juga memudar saat kamu berdiri di bawahnya.',
   'fidelity.openRooms': 'Ruangan terbuka',
   'fidelity.openRooms.hint':
     'Di dalam ruangan, kota di sekitarnya tetap terlihat alih-alih menjadi hitam. Klasik: semua di luar ruangan berwarna hitam.',

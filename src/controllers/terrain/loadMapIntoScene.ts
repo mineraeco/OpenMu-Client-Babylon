@@ -98,7 +98,7 @@ async function loadWorld(world: World) {
 function createObjects(world: World, objs: MapObjectRecord[]) {
   const batching = propBatchingActive();
 
-  for (const data of objs) {
+  for (const [index, data] of objs.entries()) {
     if (!placesObject(data)) continue;
 
     // AngleMatrix is Rz·Ry·Rx in a Z-up right-handed frame; our model-root
@@ -154,8 +154,10 @@ function createObjects(world: World, objs: MapObjectRecord[]) {
       continue;
     }
 
+    const roofArea = world.terrain!.roofAreas?.get(index);
     world.add({
       worldIndex: world.mapIndex,
+      ...(roofArea && { roofArea }),
       transform: {
         pos,
         rot: angles,
@@ -181,7 +183,8 @@ function unloadMap(world: World, oldMap: ENUM_WORLD, newMap: ENUM_WORLD) {
   const entities = [...world.with('worldIndex')];
 
   for (const e of entities) {
-    if (e === world.playerEntity) continue;
+    // Same-map recovery replaces scenery. Keep the actors already sent by the server.
+    if (e === world.playerEntity || (oldMap === newMap && e.netId !== undefined)) continue;
     if (e.worldIndex === oldMap) {
       world.remove(e);
       e.onDispose?.();
@@ -213,37 +216,50 @@ function unloadMap(world: World, oldMap: ENUM_WORLD, newMap: ENUM_WORLD) {
   }
 }
 
-/**
- * A warp whose terrain cannot be loaded (a missing world folder, a corrupt
- * file, the dev server answering HTML) leaves the client on the map it was
- * on, out of the loading screen, with the failure logged - not on a loading
- * screen forever with a half-torn scene behind it. That is where it waits,
- * never where it stops: the destination is retried on a short backoff so the
- * client ends up where the server has already put the character.
- */
+/** The last destination id alone cannot confirm a scene survived a character switch. */
+function sceneGround(world: World, map: ENUM_WORLD) {
+  const mesh = world.terrain?.mesh;
+  if (mesh && mesh.metadata?.worldIndex === map && !mesh.isDisposed()
+    && mesh.getScene() === world.scene && world.scene.meshes.includes(mesh)
+    && mesh.getTotalVertices() > 0 && mesh.getTotalIndices() > 0 && !!mesh.material
+    && mesh.isEnabled() && (mesh.isVisible || maps.layerFor(map)?.terrain?.hidden === true)) return mesh;
+  return null;
+}
+
+/** A stalled download or worker must release the queue for a newer character. */
+function prepareWarpTerrain(world: World, map: ENUM_WORLD, fresh: boolean): Promise<PreparedTerrain> {
+  return new Promise((resolve, reject) => {
+    let expired = false;
+    const timeout = setTimeout(() => {
+      expired = true;
+      reject(new Error(`Timed out preparing world ${map}`));
+    }, 60_000);
+    prepareTerrain(world.scene, map, fresh).then(prepared => {
+      clearTimeout(timeout);
+      if (expired) disposePreparedTerrain(prepared);
+      else resolve(prepared);
+    }, error => { clearTimeout(timeout); reject(error); });
+  });
+}
+
 function failWarp(
   world: World,
   map: ENUM_WORLD,
-  oldMap: ENUM_WORLD,
   error: unknown,
-  pos?: { x: number; y: number },
-  attempt = 0
+  pos: { x: number; y: number } | undefined,
+  attempt: number,
+  serial: number
 ) {
-  console.error(`Could not load world ${map}; staying on ${oldMap}:`, error);
-  world.mapIndex = oldMap;
-  setShadowWorld(oldMap);
-  Loading.setSceneLoading(false);
+  if (serial !== warpSerial) return;
+  console.error(`Could not load world ${map}; retrying:`, error);
+  Loading.setSceneLoading(true);
   EventBus.emit('warpFailed', { map, error });
 
-  const delay = WARP_RETRY_DELAYS_MS[attempt];
-  if (delay === undefined) return;
-
+  // Leave mapIndex at the server's destination so incoming actors keep their map.
+  // A later warp, even to the same id on another character, supersedes this retry.
   setTimeout(() => {
-    // A warp of its own since, or the map arrived some other way: that one
-    // owns the scene now.
-    if (world.mapIndex !== oldMap || sceneMap === map) return;
-    loadMapIntoScene(world, map, pos, attempt + 1);
-  }, delay);
+    if (serial === warpSerial) void loadMapIntoScene(world, map, pos, attempt + 1);
+  }, WARP_RETRY_DELAYS_MS[attempt] ?? 30_000);
 }
 
 /**
@@ -293,7 +309,7 @@ export function loadMapIntoScene(
     // Unexpected failures (a map entry's `create`, object creation) used to
     // be unhandled rejections that also left the loading screen up: same
     // recovery as a failed terrain build.
-    .catch(error => failWarp(world, map, sceneMap, error, pos, attempt));
+    .catch(error => failWarp(world, map, error, pos, attempt, serial));
   return loadQueue;
 }
 
@@ -321,16 +337,9 @@ async function runLoad(
   // clones for the objects it is about to create.
   setShadowWorld(map);
 
-  if (oldMap !== map) {
-    // Download and parse first, while the old map is still whole: every
-    // failure that can be recovered from happens here.
-    let prepared: PreparedTerrain;
-    try {
-      prepared = await prepareTerrain(world.scene, map);
-    } catch (error) {
-      if (serial === warpSerial) failWarp(world, map, oldMap, error, pos, attempt);
-      return;
-    }
+  if (oldMap !== map || sceneWorld !== world || !sceneGround(world, map)) {
+    Loading.setSceneLoading(true);
+    const prepared = await prepareWarpTerrain(world, map, attempt > 0);
 
     // Another warp was requested while this one downloaded; it owns the
     // scene now.
@@ -339,7 +348,10 @@ async function runLoad(
       return;
     }
 
+    sceneWorld = null;
+    sceneObjects = [];
     unloadMap(world, oldMap, map);
+    sceneMap = map;
 
     // Controllers and features drop everything that belonged to the old map (app/lifecycle.ts).
     mapChangeHook();
@@ -347,15 +359,7 @@ async function runLoad(
     // first frames of a snow map would be masked by the last map's roofs.
     resetTerrainMask();
 
-    let built: Awaited<ReturnType<typeof getTerrainData>>;
-    try {
-      built = await getTerrainData(world, map, prepared);
-    } catch (error) {
-      // The old map is already gone; the client is at least out of the
-      // loading screen and can be warped again.
-      failWarp(world, map, oldMap, error, pos, attempt);
-      return;
-    }
+    const built = await getTerrainData(world, map, prepared);
 
     // Superseded during the terrain build: nothing of this map has reached
     // the world yet, so only the build's own mesh has to go. The newer load
@@ -410,24 +414,38 @@ async function runLoad(
     };
 
     await loadWorld(world);
+    if (serial !== warpSerial) return;
 
     const filteredObjects = objects;
 
     applyMapObjectFixups(map, filteredObjects);
 
     sceneObjects = filteredObjects;
-    sceneWorld = world;
 
     if (!DISABLE_OBJECTS_LOADING) createObjects(world, filteredObjects);
   }
 
-  sceneMap = map;
+  const mesh = sceneGround(world, map);
+  if (!mesh) throw new Error(`Missing ground for world ${map}`);
+  // GPU textures and shaders can finish after the geometry. Confirm that this ground can draw.
+  const deadline = performance.now() + 20_000;
+  while (!maps.layerFor(map)?.terrain?.hidden && !mesh.isReady(true)) {
+    if (serial !== warpSerial) return;
+    if (performance.now() >= deadline) {
+      sceneWorld = null;
+      throw new Error(`Ground material is not ready for world ${map}`);
+    }
+    await new Promise(resolve => setTimeout(resolve, 100));
+  }
 
   // A newer warp was requested while this map's own setup ran: it owns the
   // hero's position and the ready handshake, and tears this scene down once
   // its files are in. Saying the warp completed here would send the server's
   // `ClientReadyAfterMapChange` for the wrong map.
   if (serial !== warpSerial) return;
+
+  if (!sceneGround(world, map)) throw new Error(`Ground was removed while loading world ${map}`);
+  sceneWorld = world;
 
   if (world.playerEntity) {
     world.playerEntity.worldIndex = map;

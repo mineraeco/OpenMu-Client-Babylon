@@ -3,10 +3,14 @@
 import type en from './en';
 
 export default {
+  'marketplace.loadMore': "Tải thêm",
   'marketplace.title': 'Chợ',
   'marketplace.tab.browse': 'Duyệt',
   'marketplace.tab.mine': 'Hàng của tôi',
   'marketplace.tab.sell': 'Bán',
+  'marketplace.filters': 'Bộ lọc',
+  'marketplace.equipClass': 'Lớp nhân vật có thể trang bị',
+  'marketplace.autoCredit': 'Đang chờ tự động ghi có {amount} Zen',
   'marketplace.search': 'Tìm vật phẩm hoặc người bán',
   'marketplace.listView': 'Dạng danh sách',
   'marketplace.gridView': 'Dạng lưới',
@@ -26,6 +30,7 @@ export default {
   'marketplace.colItem': 'Vật phẩm',
   'marketplace.colSeller': 'Người bán',
   'marketplace.colListed': 'Đăng lúc',
+  'marketplace.currency': 'Tiền tệ',
   'marketplace.price': 'Giá',
   'marketplace.onTheMarket': 'Đang bán trên chợ',
   'marketplace.listedCount': '{count} món đang bán',

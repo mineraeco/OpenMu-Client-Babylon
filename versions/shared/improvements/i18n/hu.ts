@@ -29,7 +29,7 @@ export default {
     'Az utcai lámpák, gyertyák, kandallók és parázstartók fényfolttal ragyognak, a gyertyák égnek, és néhány lámpa és tűz megvilágítja a környező talajt. Klasszikus: csak az, amit az eredeti kirajzol.',
   'fidelity.roofFade': 'Átlátszó tetők',
   'fidelity.roofFade.hint':
-    'A tetők elhalványulnak, amíg alattuk állsz, így beláthatsz. Klasszikus: a tetők mindig látszanak.',
+    'A kültéri előtetők is eltűnnek, amikor alájuk állsz.',
   'fidelity.openRooms': 'Nyitott szobák',
   'fidelity.openRooms.hint':
     'Egy szobán belül a város látható marad körülötte, ahelyett hogy elsötétülne. Klasszikus: a szobán kívül minden fekete.',

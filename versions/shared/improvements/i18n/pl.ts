@@ -29,7 +29,7 @@ export default {
     'Latarnie, świece, kominki i paleniska świecą blaskiem, świece płoną, a niektóre lampy i ognie oświetlają podłogę wokół siebie. Klasyczne: tylko to, co rysuje oryginał.',
   'fidelity.roofFade': 'Przezroczyste dachy',
   'fidelity.roofFade.hint':
-    'Dachy znikają, gdy stoisz pod nimi, więc widzisz wnętrze. Klasyczne: dachy są zawsze widoczne.',
+    'Zadaszenia na zewnątrz również znikają, gdy pod nimi stoisz.',
   'fidelity.openRooms': 'Otwarte pokoje',
   'fidelity.openRooms.hint':
     'W pokoju miasto wokół pozostaje widoczne zamiast robić się czarne. Klasyczne: wszystko poza pokojem jest czarne.',

@@ -23,6 +23,11 @@ event is one entry file with its own MobX state and packet handlers, behind the 
   `bloodCastleQuestItem` (`questItemSystem.ts`), `duelEnemyId` (`attackSystem.ts`), `invasionEvent`
   (`boidSystem.ts`), `crywolfHud` (`maps/crywolf/eventObjects.ts`), plus each entry's window readers.
 
+The community HUD uses `worldSchedule.ts` when the world enables `worldEventSchedule`. Below Events it shows up to two fixed-time activities, from five minutes before opening until the server ends the activity. The full list reports live Raklion egg counts while the hatchery is open.
+Its module packet reads a snapshot on the character's channel every five seconds.
+Countdowns advance from the server timestamp, and only a server reply can mark
+an event open or active. The classic rows continue using the opening-state packets.
+
 ## How it works
 - `layers.ts` is the only list of events (`EventLayer`, `layer.ts`). The facade runs `update`,
   `reset`, `state`, `useTicket` and `useNpc` over it in order; the first `true` takes the input.

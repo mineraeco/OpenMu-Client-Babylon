@@ -3,10 +3,14 @@
 import type en from './en';
 
 export default {
+  'marketplace.loadMore': "Muat lainnya",
   'marketplace.title': 'Pasar',
   'marketplace.tab.browse': 'Jelajahi',
   'marketplace.tab.mine': 'Daganganku',
   'marketplace.tab.sell': 'Jual',
+  'marketplace.filters': 'Filter',
+  'marketplace.equipClass': 'Kelas yang dapat memakai',
+  'marketplace.autoCredit': 'Kredit otomatis tertunda: {amount} Zen',
   'marketplace.search': 'Cari item atau penjual',
   'marketplace.listView': 'Tampilan daftar',
   'marketplace.gridView': 'Tampilan kisi',
@@ -26,6 +30,7 @@ export default {
   'marketplace.colItem': 'Item',
   'marketplace.colSeller': 'Penjual',
   'marketplace.colListed': 'Dipasang',
+  'marketplace.currency': 'Mata uang',
   'marketplace.price': 'Harga',
   'marketplace.onTheMarket': 'Di pasar',
   'marketplace.listedCount': '{count} dipasang',

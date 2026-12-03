@@ -38,7 +38,8 @@ public enum EscrowOperation : byte
 /// </remarks>
 public sealed class EscrowToken
 {
-    private const byte Version = 1;
+    private const byte ZenVersion = 1;
+    private const byte CurrencyVersion = 2;
     private const int MacLength = 32;
     private const int FixedLength = 1 + 1 + 8 + 16 + 16 + 16 + 8 + 8 + 1;
 
@@ -62,6 +63,12 @@ public sealed class EscrowToken
     /// <summary>The listing fee on List, the commission on Buy.</summary>
     public long Fee { get; private set; }
 
+    public MarketCurrency Currency { get; private set; }
+
+    public MarketCurrency? LotCurrency { get; private set; }
+
+    public int LotAmount { get; private set; }
+
     public byte Slot { get; private set; }
 
     public string Account { get; private set; } = string.Empty;
@@ -74,7 +81,7 @@ public sealed class EscrowToken
     /// </summary>
     public static EscrowToken? TryParse(ReadOnlySpan<byte> data, byte[] secret)
     {
-        if (data.Length < FixedLength + 2 + MacLength || data[0] != Version)
+        if (data.Length < FixedLength + 2 + MacLength || data[0] is not (ZenVersion or CurrencyVersion or 3))
         {
             return null;
         }
@@ -113,12 +120,32 @@ public sealed class EscrowToken
         token.Account = Encoding.ASCII.GetString(body.Slice(offset, accountLength));
         offset += accountLength;
         var characterLength = body[offset++];
-        if (characterLength > 10 || offset + characterLength != body.Length)
+        if (characterLength > 10 || offset + characterLength + (body[0] == 3 ? 6 : body[0] == CurrencyVersion ? 1 : 0) != body.Length)
         {
             return null;
         }
 
         token.Character = Encoding.ASCII.GetString(body.Slice(offset, characterLength));
+        if (body[0] >= CurrencyVersion)
+        {
+            token.Currency = (MarketCurrency)body[offset + characterLength];
+            if (!Enum.IsDefined(token.Currency))
+            {
+                return null;
+            }
+        }
+
+        if (body[0] == 3)
+        {
+            token.LotCurrency = (MarketCurrency)body[^5];
+            token.LotAmount = BinaryPrimitives.ReadInt32LittleEndian(body[^4..]);
+            if (token.LotCurrency is not (MarketCurrency.Zen or MarketCurrency.WCoinC)
+                || token.Currency == token.LotCurrency || token.LotAmount is <= 0 or > 2_000_000_000)
+            {
+                return null;
+            }
+        }
+
         return token;
     }
 }

@@ -3,6 +3,11 @@
 import type en from './en';
 
 export default {
+  'charInfo.short.criticalRate': "ضربهٔ بحرانی",
+  'charInfo.short.excellentRate': "ضربهٔ عالی",
+  'charInfo.short.doubleDamage': "آسیب دوبرابر",
+  'charInfo.short.ignoreDefense': "نادیده گرفتن دفاع",
+  'charInfo.speedAtCap': '{value} (حداکثر)',
   'stat.short.strength': 'قدرت',
   'stat.short.agility': 'چابکی',
   'stat.short.vitality': 'سرزندگی',
@@ -30,6 +35,8 @@ export default {
   'charInfo.aoeDamage': 'آسیب ناحیه‌ای (Dark Side): {value}%',
   'charInfo.addAmount': 'امتیاز برای افزودن',
   'charInfo.stopAdding': 'توقف',
+  'charInfo.magicSpeed': 'سرعت جادو {value}',
+  'charInfo.statistics': 'آمار',
   'characterInfo.title': 'کاراکتر',
   'characterInfo.close': 'بستن (C)',
   'characterInfo.quest': 'مأموریت(T)',

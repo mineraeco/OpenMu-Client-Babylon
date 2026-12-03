@@ -1,9 +1,12 @@
+import { serverSetting } from '@/modules/servers/serverManifest';
+import { NpcPanel } from '../_shared/npcPanel';
 import './style.less';
 import { t } from '@/i18n';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { observable, runInAction } from 'mobx';
 import { observer } from 'mobx-react-lite';
 import { Hero } from '@/modules/hero';
+import { Merchant } from '@/modules/npc_shop';
 import { Ecs } from '@/ecs/current';
 import { isKey } from '@/controllers/interface/keyBindings';
 import { useEventBus } from '@/controllers/interface/hooks';
@@ -302,6 +305,17 @@ const NpcQuestWindow = observer(() => {
   const objectives = inProgress ? legacyQuestObjectives(index, false) : [];
   const proceed = t('quest.proceed');
 
+  if (serverSetting('communityHud')) {
+    return <NpcPanel id={NPC_WINDOW_ID} title={quest ? monsterName(quest.npcType) : t('quest.npc')} onClose={closeLegacyQuestWindow}>
+      <h3>{quest?.name}</h3>
+      <p>{lines.join(' ')}</p>
+      {objectives.map((objective, i) => <div key={i} className="npc-meta">{objective.name} · {objectiveProgress(objective)}</div>)}
+      {notStarted && needZen > 0 && <div className="npc-meta">{t('common.zen')} · {needZen.toLocaleString()}</div>}
+      {answers.map((answer, i) => <button type="button" key={i} onClick={() => answerLegacyQuest(i)}>{answer.text}</button>)}
+      {inProgress && <button type="button" disabled={!legacyQuestCanComplete()} onClick={completeLegacyQuest}>{proceed}</button>}
+    </NpcPanel>;
+  }
+
   return (
     <MuItemWindow id={NPC_WINDOW_ID} className="quest-window" column={1} onClose={closeLegacyQuestWindow}>
       <Line y={NPC_NAME_Y} text={quest ? monsterName(quest.npcType) : ''} color={COLOR.npcName} />
@@ -397,6 +411,14 @@ const QuestListDialog = observer(() => {
   const entries = questListEntries();
   const busy = questProgressBusy();
 
+  if (serverSetting('communityHud')) {
+    return <NpcPanel id={LIST_WINDOW_ID} title={monsterName(questListNpcNumber())} onClose={closeQuestList}>
+      <p>{t('quest.whichQuest')}</p>
+      {entries.map(entry => <button type="button" key={entry.key} disabled={busy}
+        onClick={() => selectQuest(entry.number, entry.group)}>{entry.subject}</button>)}
+    </NpcPanel>;
+  }
+
   return (
     <MuItemWindow id={LIST_WINDOW_ID} className="quest-window" column={1} onClose={closeQuestList}>
       <div className="window-title" style={{ top: TITLE_Y, color: COLOR.title }}>
@@ -463,6 +485,22 @@ const QuestProgressWindow = observer(() => {
     if (shownPage < maxPage) setPage(shownPage + 1);
     else advanceQuestWords();
   };
+
+  if (serverSetting('communityHud')) {
+    return <NpcPanel id={PROGRESS_WINDOW_ID} title={npcName} onClose={closeQuestProgress}>
+      <h3>{questSubject(key)}</h3>
+      {questProgressNpcLines().map((line, i) => <p key={i}>{line}</p>)}
+      {mode === 'npcWords' && <button type="button" disabled={busy} onClick={advanceQuestWords}>{t('quest.proceed')}</button>}
+      {mode === 'playerWords' && <>
+        {questProgressPlayerLines().map((line, i) => <p key={i}>{line}</p>)}
+        {answers.map((answer, i) => <button type="button" key={i} disabled={busy} onClick={() => answerQuestStep(i)}>{answer}</button>)}
+      </>}
+      {mode === 'requestReward' && <>
+        {progress?.lines.map((line, i) => <p key={i} style={{ color: lineColor(line) }}>{line.text}</p>)}
+        <button type="button" disabled={!progress?.complete || busy} onClick={() => completeQuest(key)}>{t('quest.complete')}</button>
+      </>}
+    </NpcPanel>;
+  }
 
   return (
     <MuItemWindow id={PROGRESS_WINDOW_ID} className="quest-window" column={1} onClose={closeQuestProgress}>
@@ -598,6 +636,15 @@ const NpcDialogueWindow = observer(() => {
     blockY += answer.lines.length * ND_TEXT_GAP;
     return { ...answer, top };
   });
+
+  if (serverSetting('communityHud')) {
+    return <NpcPanel id={NPC_DIALOGUE_WINDOW_ID} title={npcDialogueNpcName()} onClose={closeNpcDialogue}>
+      {contribution !== null && <div className="npc-meta">{t('quest.contribution', { value: contribution.toLocaleString() })}</div>}
+      {npcDialogueLines().map((line, i) => <p key={i}>{line}</p>)}
+      {npcDialogueAnswers().map((answer, i) => <button type="button" key={i} disabled={busy}
+        onClick={() => answerNpcDialogue(i)}>{answer.text}</button>)}
+    </NpcPanel>;
+  }
 
   return (
     <MuItemWindow id={NPC_DIALOGUE_WINDOW_ID} className="quest-window" column={1} onClose={closeNpcDialogue}>
@@ -972,8 +1019,25 @@ const GiveUpPrompt = observer(() => {
 export { QuestTracker } from './tracker';
 
 /** Every quest window; registered by `window.ts`. */
+/** An ineligible character receives an NPC speech packet instead of a quest dialog. */
+const QuestNpcReply = observer(function QuestNpcReply() {
+  const [reply, setReply] = useState<{ title: string; message: string } | null>(null);
+  useEventBus('objectMessage', ({ netId, message }) => {
+    if (!serverSetting('communityHud') || Merchant.pendingNpcId !== netId) return;
+    if (![t('serverMessage.npcNoQuestsForYou'), t('serverMessage.npcComeBackWithMorePower'),
+      t('serverMessage.npcAllQuestsSolved')].includes(message)) return;
+    setReply({ title: monsterName(Merchant.pendingNpcType), message });
+    Merchant.dropNpcTalk();
+  });
+  useEventBus('warpCompleted', () => setReply(null));
+  return reply ? <NpcPanel id="quest-npc-reply" title={reply.title} onClose={() => setReply(null)}>
+    <p>{reply.message}</p>
+  </NpcPanel> : null;
+});
+
 export const QuestWindows = () => (
   <>
+    <QuestNpcReply />
     <NpcQuestWindow />
     <NpcDialogueWindow />
     <QuestListDialog />

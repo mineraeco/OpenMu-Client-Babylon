@@ -3,6 +3,11 @@
 import type en from './en';
 
 export default {
+  'charInfo.short.criticalRate': "暴击率",
+  'charInfo.short.excellentRate': "卓越一击",
+  'charInfo.short.doubleDamage': "双倍伤害",
+  'charInfo.short.ignoreDefense': "无视防御",
+  'charInfo.speedAtCap': '{value} (上限)',
   'stat.short.strength': '力',
   'stat.short.agility': '敏',
   'stat.short.vitality': '体',
@@ -32,6 +37,8 @@ export default {
   'charInfo.addAmount': '要加的点数',
   'charInfo.stopAdding': '停止',
 
+  'charInfo.magicSpeed': '施法速度 {value}',
+  'charInfo.statistics': '属性统计',
   'characterInfo.title': '角色',
   'characterInfo.close': '关闭（C）',
   'characterInfo.quest': '任务（T）',

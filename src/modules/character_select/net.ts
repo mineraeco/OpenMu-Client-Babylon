@@ -1,5 +1,6 @@
 import { CREATE_MESSAGES } from './messages';
 import { CharacterClassCreationUnlockPacket, CharacterCreationSuccessfulPacket, CharacterDeleteResponseCharacterDeleteResultEnum, CharacterDeleteResponsePacket } from '@versions/shared/packets/ServerToClientPackets';
+import { NetStats } from '@/controllers/net/roundTrip';
 import { EventBus } from '@/core/eventBus';
 import { MsgWinCode } from '@/controllers/interface/msgWin';
 import { CharSelect } from './state';
@@ -10,6 +11,8 @@ import { runInAction } from 'mobx';
 
 /** Registers this module's packet listeners (see ../module.ts). */
 export function installNet(): void {
+  EventBus.on('CharacterList', () => NetStats.markAnswered('characterList'));
+
   EventBus.on('CharacterDeleteResponse', bytes => {
     const p = new CharacterDeleteResponsePacket(bytes);
 

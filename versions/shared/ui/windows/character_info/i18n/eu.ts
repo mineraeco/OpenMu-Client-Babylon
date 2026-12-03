@@ -3,6 +3,11 @@
 import type en from './en';
 
 export default {
+  'charInfo.short.criticalRate': "Kolpe kritikoa",
+  'charInfo.short.excellentRate': "Kolpe bikaina",
+  'charInfo.short.doubleDamage': "Kalte bikoitza",
+  'charInfo.short.ignoreDefense': "Defentsa baztertu",
+  'charInfo.speedAtCap': '{value} (geh.)',
   'stat.short.strength': 'IND',
   'stat.short.agility': 'ARI',
   'stat.short.vitality': 'BIZ',
@@ -26,6 +31,8 @@ export default {
   'charInfo.aoeDamage': 'Eremuko kaltea (Dark Side): {value}%',
   'charInfo.addAmount': 'Gehitzeko puntuak',
   'charInfo.stopAdding': 'Gelditu',
+  'charInfo.magicSpeed': 'Sorginkeria-abiadura {value}',
+  'charInfo.statistics': 'Estatistikak',
   'characterInfo.title': 'Pertsonaia',
   'characterInfo.close': 'Itxi (C)',
   'characterInfo.quest': 'Misioa (T)',

@@ -22,6 +22,8 @@ type BoxItem = {
   number: number;
   level: number;
   durability: number;
+  excellentFlags?: number;
+  wingOptions?: number;
 };
 
 export type BoxState = {
@@ -35,6 +37,9 @@ export const NO_BOX: BoxState = { exists: false, money: 0, item: null };
 
 /** What the service needs from Postgres; tests hand in a map instead. */
 export interface Boxes {
+  wcoinBalance?(account: string): Promise<number | null>;
+  inventoryId?(account: string, character: string): Promise<string | null>;
+  withLock?<T>(boxId: string, work: () => Promise<T>): Promise<T>;
   state(boxId: string): Promise<BoxState>;
   /** Whether the character named is on the account, both spelt as OpenMU stores them. */
   ownsCharacter(account: string, character: string): Promise<boolean>;
@@ -47,6 +52,8 @@ type BoxRow = {
   number: number | null;
   level: number | null;
   durability: number | null;
+  excellent_flags: number;
+  wing_options: number;
 };
 
 type PostgresBoxes = Boxes & {
@@ -58,16 +65,34 @@ type PostgresBoxes = Boxes & {
 
 export function postgresBoxes(url = DATABASE_URL): PostgresBoxes {
   const sql = postgres(url);
+  const locks = postgres(url, { max: 4 });
 
   return {
     sql,
 
+    async withLock<T>(boxId: string, work: () => Promise<T>): Promise<T> {
+      return locks.begin(async tx => {
+        await tx`SELECT pg_advisory_xact_lock(hashtextextended(${boxId}::text, 0))`;
+        return await work();
+      }) as Promise<T>;
+    },
+
     async state(boxId: string): Promise<BoxState> {
       const rows = await sql<BoxRow[]>`
         SELECT s."Money" AS money, i."Id" AS item_id, d."Group" AS "group",
-               d."Number" AS "number", i."Level" AS level, i."Durability" AS durability
+               d."Number" AS "number", i."Level" AS level, i."Durability" AS durability,
+               COALESCE(options.excellent_flags, 0) AS excellent_flags,
+               COALESCE(options.wing_options, 0) AS wing_options
         FROM data."ItemStorage" s
-        LEFT JOIN data."Item" i ON i."ItemStorageId" = s."Id"
+        LEFT JOIN data."Item" i ON i."ItemStorageId" = s."Id" AND i."ItemSlot" = 0
+        LEFT JOIN LATERAL (
+          SELECT bit_or(1 << (opt."Number" - 1)) FILTER (WHERE opt."OptionTypeId" = '6487c498-58e0-48e5-b409-35d7598313fc') AS excellent_flags,
+                 bit_or(1 << (opt."Number" - 1)) FILTER (WHERE opt."OptionTypeId" = '55cb57a7-4fc6-47bb-9fee-84e6c4ebce95') AS wing_options
+          FROM data."ItemOptionLink" link
+          JOIN (SELECT "Id", "OptionTypeId", "Number" FROM config."IncreasableItemOption"
+                UNION ALL SELECT "Id", "OptionTypeId", "Number" FROM config."ItemOption") opt ON opt."Id" = link."ItemOptionId"
+          WHERE link."ItemId" = i."Id" AND opt."Number" BETWEEN 1 AND 6
+        ) options ON true
         LEFT JOIN config."ItemDefinition" d ON d."Id" = i."DefinitionId"
         WHERE s."Id" = ${boxId}
         ORDER BY i."ItemSlot"`;
@@ -88,9 +113,24 @@ export function postgresBoxes(url = DATABASE_URL): PostgresBoxes {
               number: Number(first.number ?? -1),
               level: Number(first.level ?? 0),
               durability: Number(first.durability ?? 0),
+              excellentFlags: Number(first.excellent_flags),
+              wingOptions: Number(first.wing_options),
             }
           : null,
       };
+    },
+
+    async wcoinBalance(account: string) {
+      const [row] = await sql<{ balance: number }[]>`
+        SELECT "WCoinC" AS balance FROM data."Account" WHERE "LoginName" = ${account}`;
+      return row?.balance ?? null;
+    },
+
+    async inventoryId(account: string, character: string) {
+      const [row] = await sql<{ id: string }[]>`
+        SELECT c."InventoryId" AS id FROM data."Character" c JOIN data."Account" a ON a."Id" = c."AccountId"
+        WHERE c."Name" = ${character} AND a."LoginName" = ${account}`;
+      return row?.id ?? null;
     },
 
     async ownsCharacter(account: string, character: string): Promise<boolean> {
@@ -113,6 +153,6 @@ export function postgresBoxes(url = DATABASE_URL): PostgresBoxes {
       return rows.map(r => ({ id: r.id, money: Number(r.money), items: Number(r.items) }));
     },
 
-    end: () => sql.end({ timeout: 5 }),
+    end: async () => { await Promise.all([sql.end({ timeout: 5 }), locks.end({ timeout: 5 })]); },
   };
 }

@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'guild.editNotice': "تعديل",
+  'guild.applications': "طلبات الانضمام",
+  'guild.directory': "البحث عن نقابة",
+  'guild.refresh': "تحديث",
+  'guild.acceptApplications': "استقبال الطلبات",
+  'guild.apply': "تقديم طلب",
+  'guild.noApplications': "لا توجد طلبات معلقة.",
+  'guild.noOpenGuilds': "لا توجد نقابات مفتوحة.",
+  'guild.transfer': "نقل القيادة",
   'guild.title': 'النقابة',
   'guild.tab.info': 'النقابة',
   'guild.tab.members': 'الأعضاء',

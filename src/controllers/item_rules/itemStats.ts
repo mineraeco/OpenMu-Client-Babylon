@@ -1,3 +1,4 @@
+import { InventoryConstants } from '@/core/inventoryConstants';
 import type { Item } from '../../ecs/world';
 import { ItemsDatabase } from '@versions/shared/items/itemsDatabase';
 import { learnableSkillNumber } from './skillItems';
@@ -462,11 +463,9 @@ function calcRequirements(
   const scaled = (req: number, mul: number) =>
     req ? 20 + idiv(req * (itemLevel + level * 3) * mul, 100) : 0;
 
-  // OpenMU asks four more strength per level of the item's option (+4
-  // damage, defense, ...) of anything that needs strength at all
-  // (`ItemExtensions.GetRequirement`); that is what the equip is checked
-  // against, not the original's `Option3 * 5` (ZzzInfomation.cpp:1191).
-  const reqStr = def.reqStr ? scaled(def.reqStr, 3) + optionLevel * 4 : 0;
+  // OpenMU's armor profile overrides the default strength surcharge per option level.
+  const armor = def.slot >= InventoryConstants.HelmSlot && def.slot <= InventoryConstants.BootsSlot;
+  const reqStr = def.reqStr ? scaled(def.reqStr, 3) + optionLevel * (armor ? 5 : 4) : 0;
   const reqAgi = scaled(def.reqAgi, 3);
   const reqVit = scaled(def.reqVit, 3);
 
@@ -635,7 +634,7 @@ export function classUnrestricted(def: ItemDef): boolean {
 }
 
 /** `RequireClass`: the item's class entry for the hero is set and at or below the hero's step. */
-export function classCanUse(def: ItemDef, hero: HeroStats): boolean {
+export function classCanUse(def: ItemDef, hero: Pick<HeroStats, 'baseClass' | 'stepClass'>): boolean {
   if (classUnrestricted(def)) return true;
   if (hero.baseClass < 0) return false;
   const required = def.classes[hero.baseClass] ?? 0;

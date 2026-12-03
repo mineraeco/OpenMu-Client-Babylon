@@ -29,6 +29,7 @@ export default {
   'emote.hustle': '急ぐ',
   'emote.provocation': '挑発',
   'emote.lookAround': '見回す',
+  'emote.dance': 'ダンス',
   'emote.cheers': '乾杯',
   'notify.pointNotAdded': 'ポイントを振り分けられませんでした',
   'notify.levelUp': 'レベル {level}',

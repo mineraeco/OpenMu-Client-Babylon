@@ -1,10 +1,12 @@
+import { serverSetting } from '@/modules/servers/serverManifest';
+import { useEffect, useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import { isOn } from '@/controllers/fidelity';
 import { MuButton } from '@/controllers/interface/components/mu_button';
 import { GameOptions, uiScaleFactor } from '@/controllers/settings';
 import { Ecs } from '@/ecs/current';
 import { MuHelper } from '@/modules/mu_helper';
-import { toggleMuHelperWindow } from '@/modules/mu_helper/state';
+import { MuHelperState, toggleMuHelperWindow } from '@/modules/mu_helper/state';
 import { eventSchedule } from '@/modules/events/schedule';
 import { t } from '@/i18n';
 import {
@@ -14,6 +16,18 @@ import {
   MINIMAP_SLOT_TOP,
 } from '../../windows/events/layout';
 
+const HelperRates = observer(function HelperRates() {
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+  const seconds = Math.max(1, (now - MuHelper.startedAt) / 1000);
+  const format = (n: number) => Math.round(n).toLocaleString();
+  return <div className="helper-rates"><span>XP/min {format(MuHelper.xp * 60 / seconds)}</span>
+    <span>DPS {format(MuHelper.damage / seconds)}</span><span>{t('session.kills')} {MuHelper.kills}</span></div>;
+});
+
 const RIGHT = 10;
 const GAP = 6;
 
@@ -21,8 +35,25 @@ const GAP = 6;
  * Ours (`muHelperButtons`): the Home and End keys as buttons, top right under the minimap slot
  * and the event timers. Draws nothing on Classic.
  */
-export const MuHelperButtons = observer(() => {
-  if (!isOn('muHelperButtons') || !Ecs.world?.playerEntity) return null;
+export const MuHelperButtons = observer(({ inline = false }: { inline?: boolean }) => {
+  if (serverSetting('communityHud') !== inline) return null;
+  if (!Ecs.world?.playerEntity) return null;
+
+  if (inline) {
+    const action = t(MuHelper.active ? 'muHelperButtons.stop' : 'muHelperButtons.start');
+    return <div className="community-helper-wrap"><section className="community-helper" aria-label={t('muHelper.title')}>
+      <button type="button" className="helper-toggle" aria-label={action} aria-pressed={MuHelper.active}
+        onClick={() => MuHelper.toggleMuHelper()}>
+        <span className="helper-play" aria-hidden="true">{MuHelper.active ? 'Ⅱ' : null}</span>
+        <span><strong>{t('muHelper.title')}</strong><small>{action}</small></span>
+      </button>
+      <button type="button" className="helper-settings" aria-label={t('muHelperButtons.settings')}
+        title={t('muHelperButtons.settings')} aria-expanded={MuHelperState.windowOpen}
+        onClick={() => toggleMuHelperWindow()}>⚙</button>
+    </section>{MuHelper.active && <HelperRates />}</div>;
+  }
+
+  if (!isOn('muHelperButtons')) return null;
 
   const ui = uiScaleFactor(GameOptions.uiScale);
   // The event timers' slot (`events/eventTimers.tsx`), then below their rows.

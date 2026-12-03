@@ -7,5 +7,6 @@ export default {
   'inventory.close': 'Bezárás (I,V)',
   'inventory.repair': 'Javítás (L)',
   'inventory.personalShop': 'Saját bolt',
-  'inventory.expand': 'Bővített leltár megnyitása (K)',
+  'inventory.extension': 'Kiegészítő táska',
+  'inventory.expand': "Bővítés vásárlása",
 } satisfies Partial<Record<keyof typeof en, string>>;

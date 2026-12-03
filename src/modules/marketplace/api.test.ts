@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { SESSION_NONCE_RE, sessionNonce } from '../../controllers/net/sessionNonce';
 import type { Item } from '../../ecs/world';
-import { cancel, claim, list, offer, payout, release, removeOffer, settle, settlePayout } from './api';
+import { clearMarketTicket, mine, cancel, claim, list, payout, release, removeOffer, settle, settlePayout } from './api';
 
 /**
  * The service refuses to sign an escrow token for a body that does not carry
@@ -46,7 +46,6 @@ const commits: [string, () => Promise<unknown>][] = [
   ['cancel', () => cancel('listing-1', 'Hero')],
   ['payout', () => payout('Hero')],
   ['payout settle', () => settlePayout()],
-  ['advert', () => offer({ character: 'Hero', slot: 12, category: 'misc', item, note: '' })],
   ['advert removal', () => removeOffer('offer-1')],
 ];
 
@@ -66,4 +65,26 @@ describe('a commit body', () => {
 
     expect(calls.at(-1)?.body.ticket).toBe(TICKET);
   });
+});
+
+it('exchanges a new ticket before reading private listings after a session change', async () => {
+  clearMarketTicket();
+  await mine();
+  clearMarketTicket();
+  await mine();
+  expect(calls.filter(call => call.url.endsWith('/session'))).toHaveLength(2);
+});
+
+it('discards a ticket exchange that finishes after switching accounts', async () => {
+  clearMarketTicket();
+  const fetchForNewSession = globalThis.fetch;
+  let finish!: (response: Response) => void;
+  globalThis.fetch = () => new Promise<Response>(resolve => { finish = resolve; });
+  const oldRead = mine();
+  clearMarketTicket();
+  globalThis.fetch = fetchForNewSession;
+  finish(new Response(JSON.stringify({ ticket: 'retired-ticket' })));
+  await expect(oldRead).rejects.toThrow();
+  await mine();
+  expect(calls.filter(call => call.url.endsWith('/session'))).toHaveLength(1);
 });

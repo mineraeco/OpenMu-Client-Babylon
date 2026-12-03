@@ -3,7 +3,15 @@
 import type en from './en';
 
 export default {
+  'muHelper.movement': 'Kretanje',
+  'muHelper.skills': 'Veštine',
+  'muHelper.recovery': 'Oporavak',
+  'muHelper.collectOff': 'Isključeno',
+  'muHelper.collectSelected': 'Izabrano',
+  'muHelper.collectAll': 'Sve',
   'muHelper.title': 'MU Helper',
+  'muHelper.huntOffline': 'Lovi i sa zatvorenom karticom',
+  'muHelper.minSockets': 'Najmanje ležišta',
   'muHelper.tabHunt': 'Lov',
   'muHelper.tabObtain': 'Sakupljanje',
   'muHelper.huntRange': 'Domet lova',
@@ -23,7 +31,11 @@ export default {
   'muHelper.buffDuration': 'Ponovo baci tek kada pojačanje istekne',
   'muHelper.buffDurationParty': 'Isto za pojačanja grupe',
   'muHelper.buffInterval': 'Ponovo baci svakih (s)',
-  'muHelper.supportParty': 'Podrži članove grupe',
+  'muHelper.resources': 'Resursi',
+  'muHelper.level380': 'Predmeti 380',
+  'muHelper.socketItems': 'Predmeti sa ležištima',
+  'muHelper.equipmentHint': 'Zahtevaj označene bonuse na opremi, uključujući izbor po imenu. Važi svaki nivo Option. Ako označiš oba, potrebna su oba.',
+  'muHelper.supportParty': 'Pojačaj obližnje članove grupe',
   'muHelper.autoHeal': 'Automatsko lečenje',
   'muHelper.partyHeal': 'Leči članove grupe',
   'muHelper.potion': 'Koristi HP napitke',

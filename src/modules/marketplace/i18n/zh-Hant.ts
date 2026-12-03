@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'item.ancientPrefix': '套裝{name}',
+  'marketplace.saleNotice': "市場有待領取的銷售款。",
   'marketplace.cat.all': '全部',
   'marketplace.cat.weapons': '武器',
   'marketplace.cat.shields': '盾牌',
@@ -18,6 +19,8 @@ export default {
   'marketplace.sort.priceAsc': '價格：由低到高',
   'marketplace.sort.priceDesc': '價格：由高到低',
   'marketplace.sort.deal': '最划算',
+  'serverMessage.marketListed': '[市場] {0} 以 {2} 出售 {1}。',
+  'serverMessage.marketNegotiable': '[市場] {0} 出售 {1}，價格面議。',
   'marketplace.you': '你',
   'marketplace.bought': '已購買{name}',
   'marketplace.cancelled': '已下架{name}',

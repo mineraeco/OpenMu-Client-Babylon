@@ -3,7 +3,7 @@
 import type en from './en';
 
 export default {
-  'vault.depositJewels': '寶石',
+  'vault.depositJewels': "移動寶石",
   'vault.depositJewelsHint': '把背包裡的所有寶石移入倉庫',
   'vault.title': '倉庫',
   'vault.unlocked': '已解鎖',

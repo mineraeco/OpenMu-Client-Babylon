@@ -1,3 +1,6 @@
+import { requestPartyCast } from '../../hud/party_list/cast';
+import { CommunityParty } from './community';
+import { serverSetting } from '@/modules/servers/serverManifest';
 import { isKey } from '@/controllers/interface/keyBindings';
 import { t } from '@/i18n';
 import './style.less';
@@ -149,7 +152,7 @@ const MemberRow = observer(({ index }: { index: number }) => {
   );
 });
 
-const NearbyList = observer(() => {
+const NearbyList = observer(({ community = false }: { community?: boolean }) => {
   const players = useNearbyPlayers();
   const canInvite =
     (!Social.inParty || Social.isPartyLeader) &&
@@ -161,7 +164,7 @@ const NearbyList = observer(() => {
     <div
       className="party-nearby"
       data-no-drag="true"
-      style={{ left: NEARBY.x + 8, top: NEARBY.y + 8, width: NEARBY.width - 16 }}
+      style={community ? undefined : { left: NEARBY.x + 8, top: NEARBY.y + 8, width: NEARBY.width - 16 }}
     >
       <div className="party-nearby-title">{t('party.nearby')}</div>
       {candidates.length === 0 && (
@@ -218,6 +221,7 @@ export const PartyWindow = observer(() => {
   });
 
   if (!Social.partyWindowEnabled) return null;
+  if (serverSetting('communityHud')) return <CommunityParty close={close} cast={name => requestPartyCast(Ecs.world, Hero.charClass, HeroSkills.currentSkill, name)} nearby={<NearbyList community />} />;
 
   return (
     <MuItemWindow

@@ -28,6 +28,14 @@ const KNIGHT: HeroStats = { level: 400, str: 1000, agi: 1000, vit: 1000, ene: 10
 const lines = (item: Item, ancient?: Parameters<typeof buildItemTooltip>[3]) =>
   (buildItemTooltip(item, KNIGHT, null, ancient)?.lines ?? []).filter(l => !l.blank);
 
+it('shows remaining days for a rental Panda and durability for a regular Angel', () => {
+  const days = 7;
+  const panda = lines({ group: 13, num: 80, durability: 1, expiresAt: Date.now() + days * 86_400_000 });
+  expect(panda.some(line => line.text.includes('7 days'))).toBe(true);
+  expect(panda.some(line => /durability/i.test(line.text))).toBe(false);
+  expect(lines({ group: 13, num: 0, durability: 30 }).some(line => /durability/i.test(line.text))).toBe(true);
+});
+
 const TYPES = 'Data/Local/itemsettype.bmd';
 const OPTIONS = 'Data/Local/Eng/itemsetoption_eng.bmd';
 // Data/ is not checked out everywhere (CI without assets).
@@ -354,4 +362,9 @@ describe('a jewel bundle', () => {
     expect(lines({ group: 14, num: 13, durability: 1 }).map(l => l.text)).not.toContain('Can be used after dismantling');
     expect(lines({ group: 12, num: 3, durability: 200 }).map(l => l.text)).not.toContain('Can be used after dismantling');
   });
+});
+
+it.each([1, 2, 4])('shows %i of five Kundun symbols independently of the Kalima tier', count => {
+  const text = lines({ group: 14, num: 29, lvl: 6, durability: count }).map(l => l.text);
+  expect(text).toContain(`Number of items: ${count}/5`);
 });

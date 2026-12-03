@@ -3,10 +3,15 @@
 import type en from './en';
 
 export default {
+  'chat.channel': 'Kanál',
+  'chat.global': 'Globální',
+  'chat.optimized': 'Optimalizovaný režim (skrýt zprávy)',
   'chat.normal': 'Běžný',
   'chat.gens': 'Gens',
   'chat.blockWhisper': 'Blokovat šepot',
   'chat.system': 'Systémové zprávy',
+  'chat.minimize': 'Sbalit chat',
+  'chat.expand': 'Rozbalit chat',
   'chat.log': 'Historie chatu',
   'chat.frame': 'Rámeček',
   'chat.size': 'Velikost',

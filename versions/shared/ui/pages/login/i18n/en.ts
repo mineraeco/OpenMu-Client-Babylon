@@ -8,6 +8,8 @@ const en = {
   // The register window, which takes the login window's place on the same
   // screen. Its rows are the login window's, plus the confirmation a password
   // needs when it is being set rather than typed back.
+  'register.email': 'Email',
+  'register.invalidEmail': 'Enter a valid email address.',
   'register.id': 'ID',
   'register.password': 'Password',
   'register.confirm': 'Confirm',
@@ -20,6 +22,7 @@ const en = {
   'register.mismatch': 'Passwords do not match.',
   'register.unreachable': 'Could not reach the server.',
   'register.failed': 'Registration failed ({status}).',
+  'register.idTaken': 'That account name is already in use.',
   'register.created': 'Account created. You can log in now.',
   /** The password field's placeholder when the saved login will be sent instead. Short: the field is narrow. */
   'login.savedLogin': 'Saved login',

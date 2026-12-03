@@ -1,10 +1,14 @@
 /** English text of the `marketplace` window. See src/i18n/readme.md. */
 
 const en = {
+  'marketplace.loadMore': "Load more",
   'marketplace.title': 'Marketplace',
   'marketplace.tab.browse': 'Browse',
   'marketplace.tab.mine': 'My listings',
   'marketplace.tab.sell': 'Sell',
+  'marketplace.filters': 'Filters',
+  'marketplace.equipClass': 'Equippable by',
+  'marketplace.autoCredit': 'Automatic credit pending: {amount} Zen',
   'marketplace.search': 'Search items or sellers',
   'marketplace.listView': 'List view',
   'marketplace.gridView': 'Grid view',
@@ -24,6 +28,7 @@ const en = {
   'marketplace.colItem': 'Item',
   'marketplace.colSeller': 'Seller',
   'marketplace.colListed': 'Listed',
+  'marketplace.currency': 'Currency',
   'marketplace.price': 'Price',
   'marketplace.onTheMarket': 'On the market',
   'marketplace.listedCount': '{count} listed',

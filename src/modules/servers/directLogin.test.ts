@@ -58,6 +58,12 @@ describe('directChannel', () => {
 });
 
 describe('checkDirectLogin', () => {
+  it('uses the host theme in the directory without pinning a game server', async () => {
+    await checkDirectLogin(served({ 'server.json': JSON.stringify({ version: 1, directLogin: false, settings: { communityHud: true } }) }));
+    expect(DirectLogin.communityHud).toBe(true);
+    expect(DirectLogin.on).toBe(false);
+  });
+
   it('makes the world the only one, and selected', async () => {
     expect(DirectLogin.on).toBe(false);
     await checkDirectLogin(served({ 'server.json': '{"version":1,"settings":{},"directLogin":true}', 'serverlist.md': LIST }));

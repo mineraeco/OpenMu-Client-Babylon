@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { planLayout, type Square } from './inventoryLayout';
+import { planLayout, squareFits, type Square } from './inventoryLayout';
 import type { Item } from '../../ecs/world';
 
 const item = (group: number, num: number): Item => ({ group, num });
@@ -17,6 +17,15 @@ const ROWS = 8;
 const FIRST = 12;
 
 describe('inventory auto-arrange', () => {
+  it('keeps tall items inside each unlocked inventory page', () => {
+    const cells = new Uint8Array(8 * 16);
+    for (const row of [7, 11]) {
+      expect(squareFits(cells, 8, 16, row * 8, 1, 2, true)).toBe(false);
+      expect(squareFits(cells, 8, 16, row * 8, 1, 2)).toBe(true);
+    }
+    expect(squareFits(cells, 8, 16, 12 * 8, 1, 4, true)).toBe(true);
+  });
+
   it('packs scattered items into the top-left', () => {
     const targets = planLayout(
       [square(FIRST + 40, 1, 1), square(FIRST + 63, 1, 1), square(FIRST + 17, 1, 1)],

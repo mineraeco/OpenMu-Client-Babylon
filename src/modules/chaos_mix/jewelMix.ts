@@ -1,3 +1,5 @@
+import { JEWELS } from '@/core/jewels';
+export { JEWELS } from '@/core/jewels';
 import { makeObservable, observable, runInAction } from 'mobx';
 import { t } from '@/i18n';
 import { InventoryConstants } from '@/core/inventoryConstants';
@@ -21,20 +23,6 @@ import {
  * (`CGemIntegration*MsgBox`, NewUICustomMessageBox.cpp:1112-2160, NewUICommonMessageBox.cpp:1593-1720).
  * The window is versions/shared/ui/windows/lahap; the readme says what OpenMU answers.
  */
-
-/** The ten jewels in `eGEMTYPE` order (_enum.h:3770-3805): the single one, the packed one (group 12). */
-export const JEWELS: readonly { readonly single: readonly [number, number]; readonly packed: number }[] = [
-  { single: [14, 13], packed: 30 }, // Bless
-  { single: [14, 14], packed: 31 }, // Soul
-  { single: [14, 16], packed: 136 }, // Life
-  { single: [14, 22], packed: 137 }, // Creation
-  { single: [14, 31], packed: 138 }, // Guardian
-  { single: [14, 41], packed: 139 }, // Gemstone
-  { single: [14, 42], packed: 140 }, // Harmony
-  { single: [12, 15], packed: 141 }, // Chaos
-  { single: [14, 43], packed: 142 }, // Lower Refine Stone
-  { single: [14, 44], packed: 143 }, // Higher Refine Stone
-];
 
 /** `FIRST`, `SECOND`, `THIRD`: the stack sizes of the three combine buttons. */
 export const STACK_SIZES = [10, 20, 30] as const;
@@ -133,13 +121,16 @@ export const JewelMix = new (class _JewelMix {
 
   /** The menu's Jewel combination (`UnityBtnDown`). */
   chooseCombine(): void {
-    runInAction(() => (this.box = 'combine'));
+    runInAction(() => {
+      this.jewel = -1;
+      this.box = 'combine';
+    });
   }
 
   /** The menu's Dismantle jewel (`DisjointBtnDown`): only with a packed jewel in the bag. */
-  chooseDismantle(): void {
+  chooseDismantle(showEmpty = false): void {
     const packed = packedJewels(Hero.items);
-    if (!packed.length) {
+    if (!packed.length && !showEmpty) {
       Social.errorMessage(t('jewelMix.cannotDismantle'));
       return;
     }

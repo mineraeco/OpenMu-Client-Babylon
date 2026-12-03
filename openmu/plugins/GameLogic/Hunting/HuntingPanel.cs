@@ -1,0 +1,127 @@
+// <copyright file="HuntingPanel.cs" company="MUnique">
+// Licensed under the MIT License. See LICENSE file in the project root for full license information.
+// </copyright>
+
+namespace MUnique.OpenMU.GameLogic.Hunting;
+
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using MUnique.OpenMU.GameLogic.WaitingItems;
+using MUnique.OpenMU.GameLogic.NPC;
+using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.Views.Modules;
+using MUnique.OpenMU.Persistence;
+using Npgsql;
+using MUnique.OpenMU.DataModel.Entities;
+using MUnique.OpenMU.GameLogic.CashShop;
+
+/// <summary>Account-bound playtime actions and the monster levels from this channel's configuration.</summary>
+internal static class HuntingPanel
+{
+    private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
+    private static readonly HashSet<short> Bosses =
+    [
+        18, 25, 38, 43, 44, 49, 53, 54, 59, 63, 66, 77, 78, 79, 80, 81, 82, 83, 135,
+        161, 181, 189, 197, 267, 275, 295, 309, 338, 340, 349, 361, 362, 363, 364, 459,
+        504, 505, 506, 507, 508, 509, 510, 511, 520, 521, 522, 529, 530, 531,
+    ];
+
+    public static async ValueTask HandleAsync(Player player, ReadOnlyMemory<byte> payload)
+    {
+        if (player.Account is not { } account ||
+            player.SelectedCharacter is not { } actor || payload.Length > 192) return;
+        Request? req;
+        try { req = JsonSerializer.Deserialize<Request>(payload.Span, Json); }
+        catch (JsonException) { return; }
+        if (req is null || (req.Op != "rewards" && player.PlayerState.CurrentState != PlayerState.EnteredWorld)) return;
+        object response;
+        if (req.Op == "target")
+        {
+            var monster = player.CurrentMap?.GetObject(req.Target) as Monster;
+            var target = monster is not null && monster.Observers.Contains(player)
+                ? new { type = monster.Definition.Number, level = (int)monster.Attributes[Stats.Level], hp = monster.Health,
+                    max = monster.SpawnArea.MaximumHealthOverride ?? (int)monster.Attributes[Stats.MaximumHealth], boss = Bosses.Contains(monster.Definition.Number) }
+                : null;
+            response = new { req.Id, target };
+        }
+        else if (req.Op == "ranking")
+        {
+            await using var db = new NpgsqlConnection(PlaytimeRewardsPlugIn.ConnectionString.Value);
+            await db.OpenAsync().ConfigureAwait(false);
+            await using var cmd = new NpgsqlCommand("SELECT mu_plugins.character_leaderboard(@actor,@classes,@level,@master,@resets)::text", db);
+            cmd.Parameters.AddWithValue("actor", actor.Id);
+            cmd.Parameters.AddWithValue("classes", req.Classes?.Select(number => (short)number).ToArray() ?? Array.Empty<short>());
+            cmd.Parameters.AddWithValue("level", Stats.Level.Id);
+            cmd.Parameters.AddWithValue("master", Stats.MasterLevel.Id);
+            cmd.Parameters.AddWithValue("resets", Stats.Resets.Id);
+            var board = JsonNode.Parse((string)(await cmd.ExecuteScalarAsync().ConfigureAwait(false))!)!.AsObject();
+            board["id"] = req.Id;
+            response = board;
+        }
+        else if (req.Op == "rewards" && req.Milestone is (>= -7 and <= 0) or 30 or 60 or 120 or 240 or 600)
+        {
+            var rewards = await player.RunPersistenceExclusiveAsync(async () =>
+            {
+                if (player.SelectedCharacter != actor || player.ShopStorage is not { } storage) return null;
+                await using var db = new NpgsqlConnection(PlaytimeRewardsPlugIn.ConnectionString.Value);
+                await db.OpenAsync().ConfigureAwait(false);
+                await using var cmd = new NpgsqlCommand("SELECT mu_plugins.play_rewards(@account,@actor,@step,@gem)::text", db);
+                cmd.Parameters.AddWithValue("account", account.GetId());
+                cmd.Parameters.AddWithValue("actor", actor.Id);
+                cmd.Parameters.AddWithValue("step", req.Milestone);
+                cmd.Parameters.AddWithValue("gem", req.Gem ?? string.Empty);
+                var status = JsonNode.Parse((string)(await cmd.ExecuteScalarAsync().ConfigureAwait(false))!)!.AsObject();
+                var pending = status["pending"]?.Deserialize<Guid[]>() ?? [];
+                // The HUD also polls during NPC interactions and trades. Defer delivery
+                // while another operation owns the inventory, but still return the clock.
+                var state = player.PlayerState.CurrentState;
+                if (state != PlayerState.EnteredWorld && state != PlayerState.NpcDialogOpened)
+                {
+                    status["pending"] = pending.Length + (status["zenBox"] is null ? 0 : 1);
+                    status.Remove("zenBox");
+                    return status;
+                }
+
+                if (pending.Length > 0)
+                {
+                    using var guard = await storage.StoreLock.LockAsync().ConfigureAwait(false);
+                    await player.PersistenceContext.LoadQueuedRewardsAsync(actor, pending, player.GameContext.Configuration.Items).ConfigureAwait(false);
+                    await player.DeliverWaitingItemsAsync().ConfigureAwait(false);
+                    if (!await player.SaveProgressAsync().ConfigureAwait(false))
+                        throw new InvalidOperationException("Failed to persist the reward delivery.");
+                }
+
+                var zenPending = false;
+                if (status["zenBox"]?.GetValue<string>() is { } boxId)
+                {
+                    using var loader = player.GameContext.PersistenceContextProvider.CreateNewTypedContext(typeof(ItemStorage), true, player.GameContext.Configuration);
+                    if (await loader.GetByIdAsync<ItemStorage>(Guid.Parse(boxId)).ConfigureAwait(false) is { Money: > 0 } box)
+                    {
+                        zenPending = true;
+                        if ((long)player.Money + box.Money <= player.GameContext.Configuration.MaximumInventoryMoney)
+                        {
+                            loader.Detach(box);
+                            player.PersistenceContext.Attach(box);
+                            player.Money += box.Money;
+                            await player.PersistenceContext.DeleteAsync(box).ConfigureAwait(false);
+                            if (!await player.SaveProgressAsync().ConfigureAwait(false))
+                                throw new InvalidOperationException("Failed to deliver the login Zen reward.");
+                            zenPending = false;
+                        }
+                    }
+                }
+
+                if (req.Milestone == 600) await player.ApplyPendingCashShopCoinGrantsAsync().ConfigureAwait(false);
+                status.Remove("zenBox");
+                status["pending"] = actor.WaitingItems.Count(w => pending.Contains(w.GetId())) + (zenPending ? 1 : 0);
+                return status;
+            }).ConfigureAwait(false);
+            response = new { req.Id, rewards };
+        }
+        else return;
+        var reply = JsonSerializer.SerializeToUtf8Bytes(response, Json);
+        await player.InvokeViewPlugInAsync<IModulePacketViewPlugIn>(view => view.SendModulePacketAsync("hero", reply)).ConfigureAwait(false);
+    }
+
+    private sealed record Request(int Id, string Op, int Milestone, string? Gem, ushort Target, List<byte>? Classes);
+}

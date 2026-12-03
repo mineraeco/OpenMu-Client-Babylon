@@ -824,7 +824,7 @@ exports[`skill tables golden > skill 63 1`] = `
   "light": "0/0 34728d11f9e864d3",
   "sound": null,
   "stepIn": null,
-  "target": "enemy",
+  "target": "self",
 }
 `;
 

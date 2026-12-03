@@ -3,5 +3,6 @@
 import type en from './en';
 
 export default {
+  'servers.occupancy': 'क्षमता का उपयोग',
   'servers.connectionLost': 'सर्वर से कनेक्शन टूट गया।',
 } satisfies Partial<Record<keyof typeof en, string>>;

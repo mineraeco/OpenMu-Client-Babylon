@@ -1,3 +1,4 @@
+import { mapName } from '@/modules/gm/gmMaps';
 import { MuWindows } from '@/controllers/interface/windowManager';
 import { t } from '@/i18n';
 import './style.less';
@@ -275,6 +276,7 @@ const SheetView = ({
           {hovered && <MarkerTip marker={hovered} center={center} mapSize={mapSize} rotation={rotation} />}
         </div>
         <Frame width={SHEET_WIDTH} height={SHEET_HEIGHT} />
+        <span className="minimap-location">{mapName(map)}</span>
         {isPanned(pan) && (
           <CenterButton
             onClick={() => setPan(NO_PAN)}

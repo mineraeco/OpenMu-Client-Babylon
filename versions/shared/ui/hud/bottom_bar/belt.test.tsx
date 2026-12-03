@@ -5,6 +5,7 @@ import type { ItemHotkeys } from '@/version/contract';
 
 vi.stubGlobal('location', { search: '', hostname: 'localhost', href: 'http://localhost/' });
 const { BottomBar } = await import('.');
+const manifest = await import('@/modules/servers/serverManifest');
 
 const features = gameVersion.features as { itemHotkeys: ItemHotkeys };
 const itemHotkeys = features.itemHotkeys;
@@ -18,6 +19,19 @@ describe('the bottom bar belt', () => {
 
   it('draws the four Q/W/E/R slots on Season 6', () => {
     expect(beltSlots()).toBe(4);
+  });
+
+  it('keeps the belt and exposes the five window controls in the community bar', () => {
+    const setting = vi.spyOn(manifest, 'serverSetting').mockReturnValue(true);
+    try {
+      const html = renderToStaticMarkup(<BottomBar />);
+      expect(html).toContain('community-bottom-bar');
+      expect(html.match(/aria-pressed=/g)).toHaveLength(5);
+      expect(html.match(/class="consumable-item/g)).toHaveLength(4);
+      expect(html).not.toContain('class="frame-piece"');
+    } finally {
+      setting.mockRestore();
+    }
   });
 
   it('draws only the slots the version has', () => {

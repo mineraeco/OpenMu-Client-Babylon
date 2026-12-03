@@ -3,7 +3,15 @@
 import type en from './en';
 
 export default {
+  'muHelper.movement': 'การเคลื่อนที่',
+  'muHelper.skills': 'สกิล',
+  'muHelper.recovery': 'การฟื้นฟู',
+  'muHelper.collectOff': 'ปิด',
+  'muHelper.collectSelected': 'รายการที่เลือก',
+  'muHelper.collectAll': 'ทั้งหมด',
   'muHelper.title': 'MU Helper',
+  'muHelper.huntOffline': 'ล่าต่อเมื่อปิดแท็บ',
+  'muHelper.minSockets': 'จำนวนซ็อกเก็ตขั้นต่ำ',
   'muHelper.tabHunt': 'ล่า',
   'muHelper.tabObtain': 'เก็บของ',
   'muHelper.huntRange': 'ระยะการล่า',
@@ -23,7 +31,11 @@ export default {
   'muHelper.buffDuration': 'ร่ายใหม่เมื่อบัฟหมดเท่านั้น',
   'muHelper.buffDurationParty': 'ใช้แบบเดียวกันกับบัฟปาร์ตี้',
   'muHelper.buffInterval': 'ร่ายใหม่ทุก (วินาที)',
-  'muHelper.supportParty': 'สนับสนุนเพื่อนในปาร์ตี้',
+  'muHelper.resources': 'ทรัพยากร',
+  'muHelper.level380': 'ไอเทม 380',
+  'muHelper.socketItems': 'ไอเทมซ็อกเก็ต',
+  'muHelper.equipmentHint': 'อุปกรณ์ที่เลือก รวมถึงที่ระบุชื่อ ต้องมีโบนัสที่ติ๊กไว้ ใช้ Option ระดับใดก็ได้ หากเลือกทั้งสองอย่างต้องมีทั้งคู่',
+  'muHelper.supportParty': 'บัฟสมาชิกปาร์ตี้ที่อยู่ใกล้',
   'muHelper.autoHeal': 'ฟื้นฟูอัตโนมัติ',
   'muHelper.partyHeal': 'ฟื้นฟูเพื่อนในปาร์ตี้',
   'muHelper.potion': 'ใช้ยาฟื้นฟู HP',

@@ -29,6 +29,7 @@ export default {
   'emote.hustle': '快点',
   'emote.provocation': '挑衅',
   'emote.lookAround': '环顾',
+  'emote.dance': '跳舞',
   'emote.cheers': '干杯',
   'notify.pointNotAdded': '无法分配该点数',
   'notify.levelUp': '等级 {level}',

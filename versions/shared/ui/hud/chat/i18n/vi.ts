@@ -3,10 +3,15 @@
 import type en from './en';
 
 export default {
+  'chat.channel': 'Kênh',
+  'chat.global': 'Toàn máy chủ',
+  'chat.optimized': 'Chế độ tối ưu (ẩn tin nhắn)',
   'chat.normal': 'Thường',
   'chat.gens': 'Gens',
   'chat.blockWhisper': 'Chặn nói riêng',
   'chat.system': 'Tin nhắn hệ thống',
+  'chat.minimize': 'Thu gọn trò chuyện',
+  'chat.expand': 'Mở rộng trò chuyện',
   'chat.log': 'Nhật ký chat',
   'chat.frame': 'Khung',
   'chat.size': 'Cỡ',

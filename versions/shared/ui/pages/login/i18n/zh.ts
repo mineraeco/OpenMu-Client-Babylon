@@ -7,6 +7,8 @@ export default {
   'login.createAccount': '创建账号',
   'login.rememberMe': '记住我？',
 
+  'register.email': '邮箱',
+  'register.invalidEmail': '请输入有效的电子邮箱地址。',
   'register.id': '账号',
   'register.password': '密码',
   'register.confirm': '确认',
@@ -19,6 +21,7 @@ export default {
   'register.mismatch': '两次输入的密码不一致。',
   'register.unreachable': '无法连接到服务器。',
   'register.failed': '注册失败（{status}）。',
+  'register.idTaken': '此账号名已被使用。',
   'register.created': '账号已创建，现在可以登录了。',
   'login.savedLogin': '已保存',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -3,8 +3,13 @@
 import type en from './en';
 
 export default {
+  'item.darkHorseSpirit': 'Duch Dark Horse',
+  'item.darkRavenSpirit': 'Duch Dark Raven',
+  'item.crestOfMonarch': 'Crest of Monarch',
+  'item.signOfLord': 'Sign of Lord',
   'options.compare.shift': 'Držet Shift',
   'options.compare.always': 'Vždy',
+  'item.ringOfWarrior': 'Prsten válečníka',
   'item.ringOfGlory': 'Prsten slávy',
   'item.darkStone': 'Temný kámen',
   'item.starOfSacredBirth': 'Hvězda svatého zrození',

@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'social.partyInvite': 'খেলোয়াড় {name} আপনাকে পার্টিতে আমন্ত্রণ জানিয়েছেন।',
+  'social.guildInvite': '{name} তোমাকে গিল্ডে আমন্ত্রণ জানিয়েছে।',
   'social.guildJoin': 'খেলোয়াড় {name} আপনার গিল্ডে যোগ দিতে চান।',
   'social.guildWar': 'খেলোয়াড় {name} আপনার গিল্ডের বিরুদ্ধে যুদ্ধ ঘোষণা করেছেন।',
   'social.battleSoccer': 'খেলোয়াড় {name} আপনার গিল্ডকে Battle Soccer-এ আহ্বান জানিয়েছেন।',

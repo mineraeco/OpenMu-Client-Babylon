@@ -3,6 +3,11 @@
 import type en from './en';
 
 export default {
+  'charInfo.short.criticalRate': "暴擊率",
+  'charInfo.short.excellentRate': "卓越一擊",
+  'charInfo.short.doubleDamage': "雙倍傷害",
+  'charInfo.short.ignoreDefense': "無視防禦",
+  'charInfo.speedAtCap': '{value} (上限)',
   'stat.short.strength': '力量',
   'stat.short.agility': '敏捷',
   'stat.short.vitality': '體力',
@@ -30,6 +35,8 @@ export default {
   'charInfo.aoeDamage': '範圍傷害（Dark Side）：{value}%',
   'charInfo.addAmount': '要分配的點數',
   'charInfo.stopAdding': '停止',
+  'charInfo.magicSpeed': '施法速度 {value}',
+  'charInfo.statistics': '屬性統計',
   'characterInfo.title': '角色',
   'characterInfo.close': '關閉（C）',
   'characterInfo.quest': '任務（T）',

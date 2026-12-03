@@ -1,3 +1,4 @@
+import { marketCurrencies, validCurrencyLot, type CurrencyLot, type MarketCurrency } from '../../src/core/marketCurrency';
 import { createHmac, randomUUID } from 'node:crypto';
 import {
   EscrowOperation,
@@ -25,6 +26,8 @@ const NIL_UUID = '00000000-0000-0000-0000-000000000000';
 
 export type EscrowClaims = {
   op: EscrowOperationName;
+  currency?: MarketCurrency;
+  lot?: CurrencyLot;
   listingId: string;
   boxId: string;
   /** Nil for a list, where the item does not have a box yet. */
@@ -51,9 +54,12 @@ export function mintEscrowToken(claims: EscrowClaims, secret: Uint8Array): Uint8
   const character = name(claims.character, 'character');
   const expiresAt = claims.expiresAt ?? Math.floor(Date.now() / 1000) + TOKEN_TTL_S;
   const fixed = 1 + 1 + 8 + 16 + 16 + 16 + 8 + 8 + 1;
-  const body = new Uint8Array(fixed + 1 + account.length + 1 + character.length);
+  const currency = marketCurrencies.indexOf(claims.currency ?? 'zen');
+  if (currency < 0) throw new Error('Unknown marketplace currency');
+  if (claims.lot && !validCurrencyLot(claims.lot, claims.currency ?? 'zen')) throw new Error('Invalid currency lot');
+  const body = new Uint8Array(fixed + 1 + account.length + 1 + character.length + (claims.lot ? 6 : Number(currency !== 0)));
   let o = 0;
-  body[o++] = TOKEN_VERSION;
+  body[o++] = claims.lot ? 3 : currency === 0 ? TOKEN_VERSION : 2;
   body[o++] = EscrowOperation[claims.op];
   writeInt64LE(body, o, expiresAt);
   o += 8;
@@ -74,6 +80,12 @@ export function mintEscrowToken(claims: EscrowClaims, secret: Uint8Array): Uint8
   body[o++] = character.length;
   body.set(character, o);
   o += character.length;
+
+  if (claims.lot || currency !== 0) body[o++] = currency;
+  if (claims.lot) {
+    body[o++] = marketCurrencies.indexOf(claims.lot.currency);
+    new DataView(body.buffer).setInt32(o, claims.lot.amount, true);
+  }
 
   const mac = createHmac('sha256', secret).update(body).digest();
   const token = new Uint8Array(body.length + mac.length);

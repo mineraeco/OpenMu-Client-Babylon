@@ -3,5 +3,6 @@
 import type en from './en';
 
 export default {
+  'servers.occupancy': '혼잡도',
   'servers.connectionLost': '서버와의 연결이 끊어졌습니다.',
 } satisfies Partial<Record<keyof typeof en, string>>;

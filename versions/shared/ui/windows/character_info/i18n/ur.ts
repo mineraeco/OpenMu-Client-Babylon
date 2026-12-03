@@ -3,6 +3,11 @@
 import type en from './en';
 
 export default {
+  'charInfo.short.criticalRate': "کریٹیکل وار",
+  'charInfo.short.excellentRate': "عمدہ وار",
+  'charInfo.short.doubleDamage': "دوگنا نقصان",
+  'charInfo.short.ignoreDefense': "دفاع نظر انداز",
+  'charInfo.speedAtCap': '{value} (زیادہ سے زیادہ)',
   'stat.short.strength': 'طاقت',
   'stat.short.agility': 'پھرتی',
   'stat.short.vitality': 'صحت',
@@ -30,6 +35,8 @@ export default {
   'charInfo.aoeDamage': 'علاقائی نقصان (Dark Side): {value}%',
   'charInfo.addAmount': 'کتنے پوائنٹس شامل کریں',
   'charInfo.stopAdding': 'روکیں',
+  'charInfo.magicSpeed': 'جادو کی رفتار {value}',
+  'charInfo.statistics': 'اعداد و شمار',
   'characterInfo.title': 'کردار',
   'characterInfo.close': 'بند کریں (C)',
   'characterInfo.quest': 'مہم (T)',

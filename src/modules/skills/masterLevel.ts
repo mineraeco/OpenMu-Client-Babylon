@@ -16,6 +16,7 @@ import {
   MasterCharacterLevelUpdateExtendedPacket,
   MasterCharacterLevelUpdatePacket,
   MasterStatsUpdatePacket,
+  MasterStatsUpdateExtendedPacket,
 } from '@versions/shared/packets/ServerToClientPackets';
 import type { SkillLayer } from './layer';
 
@@ -76,7 +77,7 @@ export function masterExperience(): { current: number; next: number } {
  * master values instead of the regular ones (`IsMasterLevel`).
  */
 export function inMasterProgression(): boolean {
-  return state.received;
+  return state.received && masterExperienceActive(Hero.charClass, Hero.level);
 }
 
 /**
@@ -141,16 +142,23 @@ function gained(p: { AddedExperience: number }): void {
 
 /** Registers the master level's listeners; the skills module installs it (module.ts). */
 export function installMasterLevel(): void {
-  EventBus.on('MasterStatsUpdate', packet => {
-    const p = new MasterStatsUpdatePacket(packet);
-    runInAction(() => {
-      state.level = p.MasterLevel;
-      state.experience = Number(p.MasterExperience);
-      state.experienceOfNextLevel = Number(p.MasterExperienceOfNextLevel);
-      state.levelUpPoints = p.MasterLevelUpPoints;
-      state.received = true;
-    });
+  EventBus.on('CharacterList', () => runInAction(() => {
+    state.level = 0;
+    state.experience = 0;
+    state.experienceOfNextLevel = 0;
+    state.levelUpPoints = 0;
+    state.received = false;
+  }));
+
+  const receive = (p: MasterStatsUpdatePacket | MasterStatsUpdateExtendedPacket) => runInAction(() => {
+    state.level = p.MasterLevel;
+    state.experience = Number(p.MasterExperience);
+    state.experienceOfNextLevel = Number(p.MasterExperienceOfNextLevel);
+    state.levelUpPoints = p.MasterLevelUpPoints;
+    state.received = true;
   });
+  EventBus.on('MasterStatsUpdate', packet => receive(new MasterStatsUpdatePacket(packet)));
+  EventBus.on('MasterStatsUpdateExtended', packet => receive(new MasterStatsUpdateExtendedPacket(packet)));
 
   EventBus.on('MasterCharacterLevelUpdate', packet =>
     levelUp(new MasterCharacterLevelUpdatePacket(packet))

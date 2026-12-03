@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'guild.editNotice': "Izmeni",
+  'guild.applications': "Prijave",
+  'guild.directory': "Pronađi gildu",
+  'guild.refresh': "Osveži",
+  'guild.acceptApplications': "Primaj prijave",
+  'guild.apply': "Prijavi se",
+  'guild.noApplications': "Nema prijava na čekanju.",
+  'guild.noOpenGuilds': "Nema otvorenih gildi.",
+  'guild.transfer': "Prenesi vođstvo",
   'guild.title': 'Gilda',
   'guild.tab.info': 'Gilda',
   'guild.tab.members': 'Članovi',

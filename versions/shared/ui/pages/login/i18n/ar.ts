@@ -6,6 +6,8 @@ export default {
   'login.enterCredentials': 'أدخل اسم الحساب وكلمة المرور',
   'login.createAccount': 'إنشاء حساب',
   'login.rememberMe': 'تذكرني؟',
+  'register.email': 'البريد الإلكتروني',
+  'register.invalidEmail': 'أدخل عنوان بريد إلكتروني صالحًا.',
   'register.id': 'ID',
   'register.password': 'كلمة المرور',
   'register.confirm': 'تأكيد',
@@ -17,6 +19,7 @@ export default {
   'register.mismatch': 'كلمتا المرور غير متطابقتين.',
   'register.unreachable': 'تعذر الوصول إلى الخادم.',
   'register.failed': 'فشل التسجيل ({status}).',
+  'register.idTaken': 'اسم الحساب هذا مستخدم بالفعل.',
   'register.created': 'تم إنشاء الحساب. يمكنك تسجيل الدخول الآن.',
   'login.savedLogin': 'دخول محفوظ',
 } satisfies Partial<Record<keyof typeof en, string>>;

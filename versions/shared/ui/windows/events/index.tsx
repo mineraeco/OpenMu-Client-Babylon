@@ -1,3 +1,5 @@
+import { serverSetting } from '@/modules/servers/serverManifest';
+import { NpcPanel, NpcPrompt } from '../_shared/npcPanel';
 import './style.less';
 import { observer } from 'mobx-react-lite';
 import { Hero } from '@/modules/hero';
@@ -233,6 +235,14 @@ const EntryWindow = ({
   onEnter,
   onClose,
 }: EntryWindowProps) => {
+  if (serverSetting('communityHud')) {
+    return <NpcPanel title={title} id={id} onClose={onClose}>
+      <p>{intro.join(' ')}</p>
+      {buttons.map(({ label, enabled }, i) => <button type="button" key={i} disabled={!enabled}
+        onClick={() => onEnter(i)}>{label}</button>)}
+    </NpcPanel>;
+  }
+
   return (
     <MuItemWindow id={id} className="event-window" label={title} onClose={onClose}>
       <div
@@ -466,6 +476,13 @@ const DoppelgangerWindow = observer(() => {
 const ChaosCastlePrompt = observer(() => {
   const prompt = chaosCastlePrompt();
   if (!prompt) return null;
+
+  if (serverSetting('communityHud')) {
+    return <NpcPrompt title={EVENT_TEXT.chaosCastle} actions={<>
+      <button type="button" onClick={() => events.closeAll()}>{EVENT_TEXT.close}</button>
+      {prompt.canEnter && <button type="button" onClick={() => events.enterChaosCastle()}>{EVENT_TEXT.enter}</button>}
+    </>}>{prompt.lines.map((line, i) => <p key={i}>{line}</p>)}</NpcPrompt>;
+  }
 
   const okX = prompt.canEnter ? BTN_BOTH_OK_X : BTN_SINGLE_X;
 

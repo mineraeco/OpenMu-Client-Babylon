@@ -8,6 +8,11 @@ export const SESSION_NONCE_RE = /^[0-9a-f]{32}$/;
 
 let nonce: string | null = null;
 
+/** A new game socket will be bound to its own authenticated identity by the proxy. */
+export function resetSessionNonce(): void {
+  nonce = null;
+}
+
 export function sessionNonce(): string {
   if (nonce === null) {
     const bytes = crypto.getRandomValues(new Uint8Array(16));

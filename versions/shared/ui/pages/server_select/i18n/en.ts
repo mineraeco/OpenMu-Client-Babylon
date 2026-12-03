@@ -1,6 +1,7 @@
 /** English text of the `server_select` page. See src/i18n/readme.md. */
 
 const en = {
+  'servers.occupancy': 'Occupancy',
   'servers.connectionLost': 'Connection to the server was lost.',
 };
 

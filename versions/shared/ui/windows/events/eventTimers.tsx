@@ -1,3 +1,6 @@
+import { serverSetting } from '@/modules/servers/serverManifest';
+import { t } from '@/i18n';
+import { RailWindow } from '../../hud/community/railWindow';
 import { observer } from 'mobx-react-lite';
 import { Ecs } from '@/ecs/current';
 import { GameOptions, uiScaleFactor } from '@/controllers/settings';
@@ -9,6 +12,7 @@ import {
   type EventScheduleRow,
 } from '@/modules/events/schedule';
 import { rowText } from '@/modules/events/scheduleClock';
+import { WorldEventRows } from './worldEventRows';
 import { EVENT_TEXT } from '@/modules/events/recipes';
 import { MuText } from '@/controllers/interface/components/mu_text';
 import {
@@ -86,7 +90,20 @@ const Row = observer(({ row }: { row: EventScheduleRow }) => {
   );
 });
 
+export const CommunityEvents = observer(function CommunityEvents({ scope, open, onClose, host }: {
+  scope: string; open: boolean; onClose: () => void; host: HTMLElement | null;
+}) {
+  if (serverSetting('worldEventSchedule')) return <WorldEventRows host={host} scope={scope} open={open} onClose={onClose} />;
+  if (!open) return null;
+  return <RailWindow id="community-events" title={t('gm.section.events')} onClose={onClose}>
+    <div className="world-event-scroll">{eventSchedule().map(row => <button key={row.key} type="button" onClick={() => clickRow(row)}>
+      <span>{LABEL[row.key]()}</span><time>{rowText(row)}</time>
+    </button>)}</div>
+  </RailWindow>;
+});
+
 export const EventTimers = observer(() => {
+  if (serverSetting('communityHud')) return null;
   const rows = eventSchedule();
   if (!GameOptions.eventTimers || !Ecs.world) return null;
 

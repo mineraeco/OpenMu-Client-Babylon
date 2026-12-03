@@ -3,10 +3,14 @@
 import type en from './en';
 
 export default {
+  'marketplace.loadMore': "Завантажити ще",
   'marketplace.title': 'Ринок',
   'marketplace.tab.browse': 'Огляд',
   'marketplace.tab.mine': 'Мої лоти',
   'marketplace.tab.sell': 'Продати',
+  'marketplace.filters': 'Фільтри',
+  'marketplace.equipClass': 'Клас для спорядження',
+  'marketplace.autoCredit': 'Очікується автоматична виплата {amount} Zen',
   'marketplace.search': 'Шукати предмети чи продавців',
   'marketplace.listView': 'Списком',
   'marketplace.gridView': 'Плиткою',
@@ -26,6 +30,7 @@ export default {
   'marketplace.colItem': 'Предмет',
   'marketplace.colSeller': 'Продавець',
   'marketplace.colListed': 'Виставлено',
+  'marketplace.currency': 'Валюта',
   'marketplace.price': 'Ціна',
   'marketplace.onTheMarket': 'На ринку',
   'marketplace.listedCount': 'виставлено: {count}',

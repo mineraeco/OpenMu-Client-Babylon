@@ -86,7 +86,7 @@ export function installNet(): void {
     // OpenMU's `/post` arrives from the pseudo-sender "[POST]" as a Gens-type
     // message; it is a server-wide shout, so it takes the gens colour.
     if (sender === '[POST]') {
-      Social.addChatLine(sender, message, ChatLineType.Gens);
+      Social.addChatLine(sender, message, ChatLineType.Gens, /^([^:\s]{1,10}):/.exec(message)?.[1]);
       return;
     }
 
@@ -160,7 +160,12 @@ export function installNet(): void {
         Social.trackSelfDefense(text);
         // An event entry refused right after explains itself from it (serverLines.ts).
         noteServerLine(text);
-        Social.systemMessage(translateServerText(text));
+        if (/^\[(?:Market|Mercado)\]\s/i.test(text)) {
+          const seller = /^\[[^\]]+\]\s+(\S{1,10})(?=\s)/.exec(text)?.[1];
+          Social.addChatLine('', translateServerText(text), ChatLineType.Chat, seller);
+        } else {
+          Social.systemMessage(translateServerText(text));
+        }
         break;
       case 2:
         Notices.createGuildNotice(text);

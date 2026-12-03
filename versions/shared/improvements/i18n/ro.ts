@@ -29,7 +29,7 @@ export default {
     'Felinarele, lumânările, vetrele și mangalele strălucesc, lumânările ard, iar unele lămpi și focuri luminează podeaua din jur. Clasică: doar ce desenează originalul.',
   'fidelity.roofFade': 'Acoperișuri transparente',
   'fidelity.roofFade.hint':
-    'Acoperișurile dispar cât stai sub ele, ca să vezi înăuntru. Clasică: acoperișurile rămân mereu vizibile.',
+    'Copertinele exterioare dispar și ele când stai sub ele.',
   'fidelity.openRooms': 'Camere deschise',
   'fidelity.openRooms.hint':
     'Într-o cameră orașul rămâne vizibil în jur în loc să devină negru. Clasică: tot ce e în afara camerei e negru.',

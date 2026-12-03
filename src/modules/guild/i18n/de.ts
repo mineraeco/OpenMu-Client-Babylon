@@ -13,8 +13,8 @@ export default {
   'guild.created': 'Die Gilde wurde gegründet.',
   'guild.nameTaken': 'Dieser Gildenname ist bereits vergeben.',
   'guild.createFailed': 'Die Gilde konnte nicht gegründet werden.',
-  'guild.joinRefused': 'Der Gildenmeister hat deine Anfrage abgelehnt.',
-  'guild.joined': 'Du bist der Gilde beigetreten.',
+  'guild.joinRefused': "Gildenanfrage abgelehnt.",
+  'guild.joined': "Gildenanfrage angenommen.",
   'guild.isFull': 'Die Gilde ist voll.',
   'guild.masterUnavailable': 'Der Gildenmeister ist nicht erreichbar.',
   'guild.masterBusy':

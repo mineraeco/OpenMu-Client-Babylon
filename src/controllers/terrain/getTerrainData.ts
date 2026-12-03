@@ -34,7 +34,7 @@ import {
   isFlagInBinaryMask,
   readOJZBufferAsJPEGBuffer,
 } from '../assets/download';
-import { consumeTerrainFile, terrainFilesFor } from '../assets/prefetchWorld';
+import { consumeTerrainFile, reloadTerrainFile, terrainFilesFor } from '../assets/prefetchWorld';
 import { reportLoadFailure } from '../assets';
 import { unpackTerrainLight } from './unpackTerrainLight';
 import {
@@ -87,7 +87,7 @@ function GetTerrainIndex(x: number, y: number) {
  */
 export type PreparedTerrain = Awaited<ReturnType<typeof prepareTerrain>>;
 
-export async function prepareTerrain(scene: Scene, map: ENUM_WORLD) {
+export async function prepareTerrain(scene: Scene, map: ENUM_WORLD, fresh = false) {
   // Blood / Chaos Castle instances all read one folder (worldAssets.ts).
   const worldNum = assetWorldNum(map);
   const textureNames = getTilesList(map);
@@ -101,7 +101,7 @@ export async function prepareTerrain(scene: Scene, map: ENUM_WORLD) {
     terrainLightBytes,
     objsBuffer,
     ...tileBytes
-  ] = await Promise.all(terrainFilesFor(map).map(consumeTerrainFile));
+  ] = await Promise.all(terrainFilesFor(map).map(fresh ? reloadTerrainFile : consumeTerrainFile));
 
   // Height, attributes, tile mapping and the object list are pure typed-array
   // work - no engine, no DOM - so they run in a worker (todo C8) instead of
@@ -314,6 +314,7 @@ export async function getTerrainData(
 
   terrain.metadata = {
     terrain: true,
+    worldIndex: map,
   };
 
   const texturesData = terrainTextures.map(texture => {

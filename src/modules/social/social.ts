@@ -1,5 +1,6 @@
 import { t } from '../../i18n';
 import { action, computed, makeObservable, observable, runInAction } from 'mobx';
+import { serverSetting } from '../servers/serverManifest';
 import { GuildMarks } from '../guild';
 import { Hero } from '../hero';
 import { Session } from '../session';
@@ -323,9 +324,11 @@ export const Social = new (class _Social {
   }
 
   /** Everything is per character: cleared on select / relog. */
-  reset(): void {
-    this.chatLines = [];
-    this.chatLogEndId = null;
+  reset(preserveChat = false): void {
+    if (!preserveChat) {
+      this.chatLines = [];
+      this.chatLogEndId = null;
+    }
     this.pendingChatInsert = null;
     this.lastSystemLine = { text: '', at: 0 };
     this.chatInputOpen = false;
@@ -412,7 +415,7 @@ export const Social = new (class _Social {
   }
 
   /** `CNewUIChatLogWindow::AddText`. */
-  addChatLine(sender: string, text: string, type: ChatLineType): void {
+  addChatLine(sender: string, text: string, type: ChatLineType, embeddedSender?: string): void {
     const at = Date.now();
     const speaker = this.speaker(sender);
     // The optional clock column is ours, and it takes width off the line;
@@ -424,7 +427,7 @@ export const Social = new (class _Social {
     const prefix = chatSenderPrefix({ sender, ...speaker });
     // Only what players say holds emojis and item links; a system line is
     // left as sent. Each is split as one piece, at the width it is drawn.
-    const parts = sender
+    const parts = sender || type === ChatLineType.Chat
       ? splitChatLineAtoms(prefix, text, width, chatTextWidth, [
           ...(GameOptions.chatEmojis
             ? emojiAtoms(
@@ -450,6 +453,7 @@ export const Social = new (class _Social {
       id: this.nextLineId++,
       messageId,
       sender,
+      embeddedSender,
       ...speaker,
       continued: index > 0,
       spaced: spaced[index] || undefined,
@@ -458,10 +462,10 @@ export const Social = new (class _Social {
       at,
     }));
 
-    const next = this.chatLines.concat(rows);
-    // `RemoveFrontLine` once MAX_NUMBER_OF_LINES is reached.
-    this.chatLines =
-      next.length > MAX_CHAT_LINES ? next.slice(next.length - MAX_CHAT_LINES) : next;
+    this.chatLines.push(...rows);
+    if (!serverSetting('communityHud') && this.chatLines.length > MAX_CHAT_LINES) {
+      this.chatLines.splice(0, this.chatLines.length - MAX_CHAT_LINES);
+    }
     // The row the view was held on scrolled out of the log: follow again.
     if (this.chatLogEndId !== null && this.chatLines[0].id > this.chatLogEndId) {
       this.chatLogEndId = null;
@@ -489,6 +493,11 @@ export const Social = new (class _Social {
     this.systemLine(text, ChatLineType.System);
   }
 
+  /** Each server-confirmed gain is a separate entry, even when two rewards have the same value. */
+  rewardMessage(text: string): void {
+    this.addChatLine(SYSTEM_ROW, text, ChatLineType.System);
+  }
+
   /** `g_pSystemLogBox->AddText(..., TYPE_ERROR_MESSAGE)`. */
   errorMessage(text: string): void {
     this.systemLine(text, ChatLineType.Error);
@@ -501,23 +510,16 @@ export const Social = new (class _Social {
   }
 
   /**
-   * The lines the log shows: the current filter tab's types, less the
-   * system / error lines while `m_bShowSystemMessages` is off. Cached until
+   * A named tab keeps its own history. All can hide system / error lines. Cached until
    * a line, the tab or the switch changes, so the log does not filter 200
    * lines per render.
    */
   get visibleChatLines(): ChatLine[] {
     const tab = CHAT_FILTERS.find(f => f.key === this.chatFilter);
     const types = tab?.types ?? null;
-    const showSystem = this.showSystemMessages;
-    if (!types && showSystem) return this.chatLines;
-    return this.chatLines.filter(line => {
-      if (types && !types.includes(line.type)) return false;
-      if (!showSystem && (line.type === ChatLineType.System || line.type === ChatLineType.Error)) {
-        return false;
-      }
-      return true;
-    });
+    if (types) return this.chatLines.filter(line => types.includes(line.type));
+    if (this.showSystemMessages) return this.chatLines;
+    return this.chatLines.filter(line => line.type !== ChatLineType.System && line.type !== ChatLineType.Error);
   }
 
   /** The input box's on/off buttons. */
@@ -658,6 +660,12 @@ export const Social = new (class _Social {
     const now = performance.now();
     if (now - this.lastChatTime < CHAT_COOLDOWN_MS) return false;
     this.lastChatTime = now;
+
+    if (/^\/(?:dance|dança|dancar|dançar)$/iu.test(text.trim()) && Ecs.world) {
+      Ecs.world.emoteRequest = 'dance';
+      this.remember(this.chatHistory, text);
+      return true;
+    }
 
     const heroName = Hero.name;
     // A `/command` is never a whisper, whatever the whisper field holds
@@ -913,23 +921,23 @@ export const Social = new (class _Social {
   }
 
   /** `CommandGuild`: ask a guild master standing next to the hero. */
-  guildJoin(master: {
+  guildJoin(target: {
     netId: number;
     name: string;
     role: GuildMemberRoleEnum | undefined;
   }): void {
-    if (this.myGuild) {
+    if (this.myGuild && !this.isGuildMaster) {
       this.systemMessage(t('guild.alreadyInGuild'));
       return;
     }
-    if (master.role !== GuildMemberRoleEnum.GuildMaster) {
+    if (!this.isGuildMaster && target.role !== GuildMemberRoleEnum.GuildMaster) {
       this.systemMessage(t('guild.notGuildMaster'));
       return;
     }
     const packet = GuildJoinRequestPacket.createPacket();
-    packet.GuildMasterPlayerId = master.netId;
+    packet.GuildMasterPlayerId = target.netId;
     Session.sendToGS(packet.buffer);
-    this.systemMessage(t('guild.joinRequestSent', { name: master.name }));
+    this.systemMessage(t('guild.joinRequestSent', { name: target.name }));
   }
 
   guildJoinRespond(accepted: boolean): void {

@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'guild.editNotice': "Modifica",
+  'guild.applications': "Candidature",
+  'guild.directory': "Cerca gilda",
+  'guild.refresh': "Aggiorna",
+  'guild.acceptApplications': "Accetta candidature",
+  'guild.apply': "Candidati",
+  'guild.noApplications': "Nessuna candidatura in attesa.",
+  'guild.noOpenGuilds': "Nessuna gilda aperta.",
+  'guild.transfer': "Trasferisci comando",
   'guild.title': 'Gilda',
   'guild.tab.info': 'Gilda',
   'guild.tab.members': 'Membri',

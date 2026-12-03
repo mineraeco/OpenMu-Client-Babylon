@@ -31,8 +31,8 @@ export const MenuCluster = observer(() => {
       {MAIN_FRAME_BUTTONS.map(button => (
         <MobileButton
           key={button.file}
-          className="mobile-menu-button"
-          title={t(button.titleKey)}
+          className={`mobile-menu-button${button.hasNotification?.() ? ' has-sale' : ''}`}
+          title={button.hasNotification?.() ? t('marketplace.saleNotice') : t(button.titleKey)}
           onTap={button.toggle}
         >
           {pressed => (

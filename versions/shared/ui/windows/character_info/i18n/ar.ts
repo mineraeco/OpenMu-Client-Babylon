@@ -3,6 +3,11 @@
 import type en from './en';
 
 export default {
+  'charInfo.short.criticalRate': "ضربة حرجة",
+  'charInfo.short.excellentRate': "ضربة ممتازة",
+  'charInfo.short.doubleDamage': "ضرر مضاعف",
+  'charInfo.short.ignoreDefense': "تجاهل الدفاع",
+  'charInfo.speedAtCap': '{value} (الحد الأقصى)',
   'stat.short.strength': 'قوة',
   'stat.short.agility': 'رشاقة',
   'stat.short.vitality': 'حيوية',
@@ -26,6 +31,8 @@ export default {
   'charInfo.aoeDamage': 'ضرر المنطقة (Dark Side): {value}%',
   'charInfo.addAmount': 'النقاط المراد إضافتها',
   'charInfo.stopAdding': 'إيقاف',
+  'charInfo.magicSpeed': 'سرعة الإلقاء {value}',
+  'charInfo.statistics': 'الإحصاءات',
   'characterInfo.title': 'الشخصية',
   'characterInfo.close': 'إغلاق (C)',
   'characterInfo.quest': 'المهمة (T)',

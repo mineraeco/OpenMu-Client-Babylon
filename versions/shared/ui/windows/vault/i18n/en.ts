@@ -1,7 +1,7 @@
 /** English text of the `vault` window. See src/i18n/readme.md. */
 
 const en = {
-  'vault.depositJewels': 'Jewels',
+  'vault.depositJewels': 'Move jewels',
   'vault.depositJewelsHint': 'Move every jewel from the inventory into the vault',
 
   'vault.title': 'Vault',

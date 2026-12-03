@@ -1,3 +1,4 @@
+import { marketJewels, type MarketCurrency } from '../../core/marketCurrency';
 import type { Item } from '../../ecs/world';
 import { itemBaseName } from '@versions/shared/items/itemsDatabase';
 import { t, type TextKey } from '../../i18n';
@@ -48,6 +49,7 @@ const JEWEL_12 = new Set([15, 30, 31]);
 
 export function categoryOf(item: Item): CategoryId {
   const { group, num } = item;
+  if (group === -1) return 'misc';
   if (group <= 5) return 'weapons';
   if (group === 6) return 'shields';
   if (group >= 7 && group <= 11) return 'armour';
@@ -71,10 +73,15 @@ export function categoryOf(item: Item): CategoryId {
 }
 
 export function itemName(item: Item): string {
+  if (item.group === -1) return formatLot(item);
   return (
     itemBaseName(item.group, item.num) ||
     t('quest.itemFallback', { id: item.group * 512 + item.num })
   );
+}
+
+function formatLot(item: Item): string {
+  return (item.lotAmount ?? 0).toLocaleString() + ' ' + currencyName(item.num === 0 ? 'zen' : 'wcoinc');
 }
 
 /**
@@ -87,4 +94,11 @@ export function displayName(item: Item): string {
   if (item.isAncient) return `${t('item.ancientPrefix', { name: base })}${level}`;
   if (item.isExcellent) return `${t('item.excellentPrefix', { name: base })}${level}`;
   return `${base}${level}`;
+}
+
+export function currencyName(currency: MarketCurrency = 'zen'): string {
+  if (currency === 'zen') return t('common.zen');
+  if (currency === 'wcoinc') return 'WCoin C';
+  const [group, num] = marketJewels[currency];
+  return itemBaseName(group, num) || currency[0].toUpperCase() + currency.slice(1);
 }

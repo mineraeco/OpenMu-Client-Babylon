@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'party.online': "Trực tuyến",
+  'party.go': "Đi",
+  'party.goTo': "Đi đến chỗ {name}",
+  'party.recruit': "Mở AutoParty",
+  'party.guildOnly': "Chỉ thành viên bang",
+  'party.openGroups': "Nhóm đang tuyển",
+  'party.noOpenGroups': "Không có nhóm đang tuyển trên kênh này.",
+  'party.transfer': "Chuyển trưởng nhóm cho {name}?",
+  'party.unavailable': "Nhóm đã thay đổi hoặc không thể thực hiện thao tác.",
   'party.title': 'Tổ đội',
   'party.leader': 'Đội trưởng',
   'party.leave': 'Rời tổ đội',

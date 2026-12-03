@@ -17,7 +17,6 @@ import {
   loadRoomRecords,
   registerRooms,
   sameRoom,
-  type RoomHooks,
   type RoomSpec,
 } from '@/controllers/maps/rooms';
 import { createAttributeSystem } from '@/core/attributeSystem';
@@ -86,30 +85,8 @@ const PUB: Room = {
   centre: { x: 125, z: 129 },
 };
 
-/**
- * The rooms: the two roof types lifted out of the way while the hero is in
- * the pub (the original never hides roofs; the lift predates the ceiling fade
- * and keeps Classic's pub frame as it was), the shared room row for the
- * cabin. The tavern dust room (`weather.dust` in `index.ts`) matches the pub
- * footprint. The pub track follows the floor tile under the hero, in both
- * rooms, from the `town` row in `sound.ts`.
- */
 async function createRooms(world: World) {
   const map = world.mapIndex;
-  const roofs = [MODEL_HOUSE_WALL05, MODEL_HOUSE_WALL06];
-  const liftRoof = (offset: { x: number; y: number; z: number } | undefined) => {
-    const query = world.with('transform', 'modelId', 'worldIndex');
-    for (const e of query) {
-      if (e.worldIndex !== map) continue;
-      if (roofs.includes(e.modelId)) e.transform.posOffset = offset;
-    }
-  };
-
-  const pub: RoomHooks = {
-    look: 'lorenciaTavern',
-    onEnter: () => liftRoof({ x: 0, y: 100, z: 0 }),
-    onLeave: () => liftRoof(undefined),
-  };
 
   world.add({
     worldIndex: map,
@@ -117,9 +94,9 @@ async function createRooms(world: World) {
   });
 
   const rooms = enumerateRooms(await loadRoomRecords(map), LORENCIA_ROOM_SPEC);
-  registerRooms(world, rooms, LORENCIA_ROOM_SPEC, room =>
-    sameRoom(room, PUB) ? pub : { look: 'lorenciaCabin' }
-  );
+  registerRooms(world, rooms, LORENCIA_ROOM_SPEC, room => ({
+    look: sameRoom(room, PUB) ? 'lorenciaTavern' : 'lorenciaCabin',
+  }));
 }
 
 export async function createLorencia(world: World) {

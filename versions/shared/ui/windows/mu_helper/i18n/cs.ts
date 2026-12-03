@@ -3,7 +3,15 @@
 import type en from './en';
 
 export default {
+  'muHelper.movement': 'Pohyb',
+  'muHelper.skills': 'Dovednosti',
+  'muHelper.recovery': 'Obnova',
+  'muHelper.collectOff': 'Vypnuto',
+  'muHelper.collectSelected': 'Vybrané',
+  'muHelper.collectAll': 'Vše',
   'muHelper.title': 'MU Helper',
+  'muHelper.huntOffline': 'Lovit i po zavření karty',
+  'muHelper.minSockets': 'Minimální počet otvorů',
   'muHelper.tabHunt': 'Lov',
   'muHelper.tabObtain': 'Sběr',
   'muHelper.huntRange': 'Dosah lovu',
@@ -23,7 +31,11 @@ export default {
   'muHelper.buffDuration': 'Znovu seslat, až posílení vyprší',
   'muHelper.buffDurationParty': 'Totéž pro posílení družiny',
   'muHelper.buffInterval': 'Znovu seslat každých (s)',
-  'muHelper.supportParty': 'Podporovat členy družiny',
+  'muHelper.resources': 'Suroviny',
+  'muHelper.level380': 'Předměty 380',
+  'muHelper.socketItems': 'Předměty se sockety',
+  'muHelper.equipmentHint': 'Vyžadovat označené bonusy na výbavě, i podle názvu. Platí každá úroveň Option. Při označení obou jsou nutné oba.',
+  'muHelper.supportParty': 'Posilovat blízké členy skupiny',
   'muHelper.autoHeal': 'Automatické léčení',
   'muHelper.partyHeal': 'Léčit členy družiny',
   'muHelper.potion': 'Použít lektvar HP',

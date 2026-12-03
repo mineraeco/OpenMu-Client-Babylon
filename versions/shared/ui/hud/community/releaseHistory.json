@@ -1,0 +1,28 @@
+[
+  {
+    "version": "alpha-1.0.0",
+    "notes": {
+      "pt": [
+        "Ao trocar de personagem, o MU Helper usa as habilidades do personagem atual. Retirar um livro da Summoner também limpa a magia que ele concedia.",
+        "A caça continua ao distribuir pontos com /add. A média de experiência no Helper aparece em XP por minuto.",
+        "A Loja WCoin mostra o saldo e permite comprar fora das cidades.",
+        "Todas as classes podem usar Move no mesmo nível que DL, MG e RF para cada destino.",
+        "Os planos VIP mostram quanto WCoin cada reset rende e o máximo que a conta pode ganhar por dia com resets."
+      ],
+      "en": [
+        "When you switch characters, MU Helper uses the current character’s skills. Removing a Summoner book also clears the skill it granted.",
+        "Hunting continues when you spend points with /add. The Helper now shows average XP per minute.",
+        "The WCoin Shop shows your balance and lets you buy items outside towns.",
+        "Every class can use Move at the same level as DL, MG and RF for each destination.",
+        "VIP plans show how much WCoin each reset earns and how much your account can earn from resets per day."
+      ],
+      "es": [
+        "Al cambiar de personaje, el MU Helper usa las habilidades del personaje actual. Al quitar un libro de Summoner, también se elimina la magia que otorgaba.",
+        "La caza continúa al repartir puntos con /add. El Helper muestra la experiencia media por minuto.",
+        "La tienda WCoin muestra tu saldo y permite comprar fuera de las ciudades.",
+        "Todas las clases pueden usar Move al mismo nivel que DL, MG y RF para cada destino.",
+        "Los planes VIP muestran cuánto WCoin ganas por reset y cuánto puede ganar tu cuenta al día con resets."
+      ]
+    }
+  }
+]

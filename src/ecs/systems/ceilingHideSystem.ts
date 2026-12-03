@@ -4,16 +4,12 @@ import { isOn } from '../../controllers/fidelity';
 import type { ISystemFactory } from '../world';
 import { createRoofDetector } from './roofDetection';
 
-/**
- * Fades the ceiling of the building the hero stands in: the `roofFade` improvement. Not in the
- * original (its only object fade is Chaos Castle's, ZzzObject.cpp:228). The roof is found by
- * `roofDetection.ts`, which runs on every preset. See ecs/readme.md.
- */
-
 /** Fade speed, visibility per second. */
 const FADE_SPEED = 5;
 
+/** Building roofs follow their doorway on every preset (ZzzObject.cpp:4304-4326). */
 export const CeilingHideSystem: ISystemFactory = world => {
+  const pieces = world.with('roofArea', 'worldIndex');
   const roofOver = createRoofDetector(world);
 
   /** Meshes currently faded (or fading back in). */
@@ -27,12 +23,20 @@ export const CeilingHideSystem: ISystemFactory = world => {
 
   return {
     update: dt => {
-      const roof = roofOver(dt);
+      let insideBuilding = false;
+      const hasHero = !!world.playerEntity;
+      for (const e of pieces) {
+        if (e.worldIndex !== world.mapIndex) continue;
+        const inside = hasHero && !!e.roofArea.inside;
+        if (inside) insideBuilding = true;
+        if (e.modelObject?.Ready) e.modelObject.setAlpha(inside ? 0 : 1);
+      }
+      const roof = roofOver(dt, insideBuilding);
 
       // Re-assert the hide flag every frame from the carried set: the fade
       // loop below clears it, and a mesh that dropped out of the set on the
       // last scan is simply no longer re-marked, so it fades back in.
-      // Classic: the roof stays drawn (one already faded comes back).
+      // Only unregistered overhead scenery uses the optional geometric fade.
       if (isOn('roofFade')) for (const mesh of roof) markHide(mesh);
 
       if (fading.size === 0) return;

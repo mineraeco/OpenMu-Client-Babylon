@@ -1,5 +1,5 @@
 import './style.less';
-import { useEffect, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import { MuSpriteFrame } from '../mu_sprite';
 import { MuButton } from '../mu_button';
@@ -35,7 +35,9 @@ import {
   WIN_WIDTH,
 } from './layout';
 
-export const MsgWindow = observer(() => {
+type PromptRenderer = (code: MsgWinCode, text: string, onOk: () => void, onCancel: () => void) => ReactNode;
+
+export const MsgWindow = observer(({ renderPrompt }: { renderPrompt?: PromptRenderer }) => {
   const state = MsgBox.msgWin;
   const code = state?.code;
   const type = code === undefined ? null : MSG_WIN_MESSAGES[code].type;
@@ -99,6 +101,9 @@ export const MsgWindow = observer(() => {
 
   const showOk = type === MsgWinType.Ok || type >= MsgWinType.Both;
   const showCancel = type === MsgWinType.Cancel || type >= MsgWinType.Both;
+
+  const custom = renderPrompt?.(state.code, state.text, onOk, onCancel);
+  if (custom) return <>{custom}</>;
 
   let okX = BTN_SINGLE_X;
   let cancelX = BTN_SINGLE_X;

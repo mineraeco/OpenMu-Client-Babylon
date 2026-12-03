@@ -3,7 +3,7 @@
 import type en from './en';
 
 export default {
-  'vault.depositJewels': 'جواہر',
+  'vault.depositJewels': "جواہرات منتقل کریں",
   'vault.depositJewelsHint': 'سامان کے تمام جواہر تجوری میں منتقل کریں',
   'vault.title': 'تجوری',
   'vault.unlocked': 'کھلی',

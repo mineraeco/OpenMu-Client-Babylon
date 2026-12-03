@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'guild.editNotice': "编辑",
+  'guild.applications': "入会申请",
+  'guild.directory': "查找公会",
+  'guild.refresh': "刷新",
+  'guild.acceptApplications': "接受申请",
+  'guild.apply': "申请加入",
+  'guild.noApplications': "暂无待审申请。",
+  'guild.noOpenGuilds': "暂无招募中的公会。",
+  'guild.transfer': "转让会长",
   'guild.title': '公会',
   'guild.tab.info': '公会',
   'guild.tab.members': '成员',

@@ -33,3 +33,21 @@ describe('Box of Luck by level', () => {
     }
   });
 });
+
+it('names only the two starter rings by their opening level', () => {
+  expect(itemLevelName(13, 20, 1, 'Wizard Ring')).toBe('Ring of Warrior (40)');
+  expect(itemLevelName(13, 20, 2, 'Wizard Ring')).toBe('Ring of Warrior (80)');
+  expect(itemLevelName(13, 20, 0, 'Wizard Ring')).toBe('Wizard Ring');
+});
+
+it('names the mount spirits and the Castle Siege sign by variant', () => {
+  expect(itemLevelName(13, 31, 0, 'Spirit')).toBe('Spirit of Dark Horse');
+  expect(itemLevelName(13, 31, 1, 'Spirit')).toBe('Spirit of Dark Raven');
+  expect(itemLevelName(14, 21, 3, 'Rena')).toBe('Sign of Lord');
+  expect(itemLevelName(14, 21, 0, 'Rena')).toBe('Rena');
+});
+
+it("shows the Crest of Monarch's name and icon only at feather level one", () => {
+  expect(itemLevelName(13, 14, 0, "Loch's Feather")).toBe("Loch's Feather");
+  expect(itemLevelName(13, 14, 1)).toBe('Crest of Monarch');
+});

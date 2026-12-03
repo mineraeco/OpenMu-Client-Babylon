@@ -137,7 +137,40 @@ type KanturuDialog = {
   canEnter: boolean;
 };
 
+type Phase = 'entry' | 'wait' | 'wave1' | 'wave2' | 'wave3' | 'left' | 'right'
+  | 'both' | 'guardians' | 'nightmare' | 'refinery' | 'closed';
+
+const mayaPhases: Readonly<Record<number, readonly [Phase, Phase]>> = {
+  [MAYA.standby1]: ['wait', 'wave1'],
+  [MAYA.notify]: ['wait', 'wave1'],
+  [MAYA.monster1]: ['wave1', 'left'],
+  [MAYA.maya1]: ['left', 'wave2'],
+  [MAYA.standby2]: ['wait', 'wave2'],
+  [MAYA.monster2]: ['wave2', 'right'],
+  [MAYA.maya2]: ['right', 'wave3'],
+  [MAYA.standby3]: ['wait', 'wave3'],
+  [MAYA.monster3]: ['wave3', 'both'],
+  [MAYA.maya3]: ['both', 'guardians'],
+  [MAYA.endMaya3]: ['wait', 'guardians'],
+  [MAYA.endCycleMaya3]: ['wait', 'guardians'],
+};
+
+function phaseNames(stage: KanturuState, detail: number): readonly [Phase, Phase] | undefined {
+  if (stage === KanturuState.Standby) return ['entry', 'wait'];
+  if (stage === KanturuState.MayaBattle) return mayaPhases[detail];
+  if (stage === KanturuState.NightmareBattle) {
+    if (detail === NIGHTMARE.idle) return ['guardians', 'nightmare'];
+    if (detail === NIGHTMARE.nightmare) return ['wait', 'nightmare'];
+    if (detail === NIGHTMARE.battle) return ['nightmare', 'refinery'];
+    if (detail === NIGHTMARE.end) return ['wait', 'refinery'];
+  }
+  if (stage === KanturuState.Tower && detail === TOWER.revitalization) return ['refinery', 'closed'];
+}
+
 type KanturuHud = {
+  timed: boolean;
+  phase?: Phase;
+  next?: Phase;
   /** The 99x78 figure is up only during a wave or the Nightmare fight. */
   open: boolean;
   userCount: number;
@@ -172,6 +205,8 @@ const state = observable(
 
 /** Seconds the full banner has been held, so it can clear itself. */
 let resultHeld = 0;
+let deadline = 0;
+let retryDoorAt = 0;
 /** `KanturuSuccessMap`: the Elphis barrier is down. */
 let towerOpen = false;
 /** The state pair last seen in the tower: a resent one restarts no cutscene. */
@@ -318,7 +353,11 @@ export function kanturuDialog(): KanturuDialog {
 
 /** `CNewUIKanturuInfoWindow`: the counts and the clock, on the event map. */
 export function kanturuHud(): KanturuHud {
+  const phase = phaseNames(state.hudState, state.hudDetail);
   return {
+    timed: phase !== undefined,
+    phase: phase?.[0],
+    next: phase?.[1],
     open: state.hudOpen,
     userCount: state.userCount,
     monsterCount: state.monsterCount,
@@ -436,14 +475,11 @@ export function installKanturu(): void {
 
     // `CheckSuccessBattle` (GM_Kanturu_3rd.cpp:59-89): the barrier coming down
     // is heard once, inside the tower.
+    const open = next === KanturuState.Tower && detail === TOWER.revitalization;
     if (Ecs.world?.mapIndex === EVENT_MAP) {
-      const open =
-        next === KanturuState.Tower &&
-        (detail === TOWER.revitalization || detail === TOWER.notify);
       if (open && !towerOpen) {
         playSfx('Sound/w39/kan_boss_disfield', null, { channels: 1 });
       }
-      towerOpen = open;
 
       // Any other pair cuts a cutscene short, as `ResetDirectionState` does.
       const phase = next * 256 + detail;
@@ -460,6 +496,11 @@ export function installKanturu(): void {
     }
 
     runInAction(() => {
+      towerOpen = open;
+      if (state.hudState !== next || state.hudDetail !== detail) {
+        deadline = 0;
+        state.seconds = 0;
+      }
       state.hudState = next;
       state.hudDetail = detail;
       state.hudOpen = inWave;
@@ -483,7 +524,8 @@ export function installKanturu(): void {
   EventBus.on('KanturuTimeLimit', packet => {
     const p = new KanturuTimeLimitPacket(packet);
     runInAction(() => {
-      state.seconds = p.TimeLimitMilliseconds / 1000;
+      deadline = performance.now() + p.TimeLimitMilliseconds;
+      state.seconds = Math.ceil(p.TimeLimitMilliseconds / 1000);
     });
   });
 
@@ -603,10 +645,19 @@ function update(map: ENUM_WORLD, dt: number): void {
   // The Maya scene draws no shadow (ZzzObject.cpp:9382, :786, :853, :978, ZzzCharacter.cpp:8405).
   setShadowlessScene(map === EVENT_MAP && !SHADOWED_STATES.has(state.state));
 
-  if (state.seconds > 0 && map === EVENT_MAP) {
-    runInAction(() => {
-      state.seconds = Math.max(0, state.seconds - dt);
-    });
+  if (map === EVENT_MAP) {
+    const now = performance.now();
+    if (deadline > 0) {
+      const seconds = Math.max(0, Math.ceil((deadline - now) / 1000));
+      if (state.seconds !== seconds) runInAction(() => { state.seconds = seconds; });
+    }
+
+    // Object 73 spans the doorway at (78, 146). The server verifies the tile and victory.
+    const pos = towerOpen ? Ecs.world?.playerEntity?.transform?.pos : undefined;
+    if (pos && pos.x >= 76 && pos.x < 81 && pos.z >= 145 && pos.z < 148 && !Session.isOffline && now >= retryDoorAt) {
+      retryDoorAt = now + 1500;
+      Session.sendToGS(KanturuEnterRequestPacket.createPacket().buffer);
+    }
   }
 
   if (rainLeft > 0) {
@@ -652,11 +703,17 @@ function reset(): void {
   rainLeft = 0;
   resultHeld = 0;
   towerOpen = false;
+  deadline = 0;
+  retryDoorAt = 0;
   lastPhase = -1;
   cue = null;
   runInAction(() => {
     state.open = false;
     state.hudOpen = false;
+    state.hudState = KanturuState.None;
+    state.hudDetail = 0;
+    state.monsterCount = 0;
+    state.userCount = 0;
     state.seconds = 0;
     state.result = null;
     state.resultAlpha = 0;

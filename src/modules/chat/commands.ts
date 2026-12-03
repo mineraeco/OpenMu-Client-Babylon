@@ -1,5 +1,6 @@
 import { t } from '../../i18n';
 import { action, makeObservable, observable, runInAction } from 'mobx';
+import { PartyVisit } from '../party/visit';
 import { Hero } from '../hero';
 import { Session } from '../session';
 import { Ecs } from '../../ecs/current';
@@ -106,6 +107,7 @@ export const Commands = new (class _Commands {
   }
 
   reset(): void {
+    PartyVisit.cancel();
     runInAction(() => {
       this.windowOpen = false;
       this.pending = null;
@@ -369,6 +371,7 @@ export const Commands = new (class _Commands {
    * as this when the party dissolves and the honest rule when it does not.
    */
   stopFollowingOutside(memberNames: readonly string[]): void {
+    if (PartyVisit.target && !memberNames.includes(PartyVisit.target)) PartyVisit.cancel();
     const target = this.following;
     if (!target) return;
     const name = target.objectNameInWorld;
@@ -381,6 +384,7 @@ export const Commands = new (class _Commands {
    * (pointer and controller systems), on top of the tick's own tests.
    */
   stopFollowing(): void {
+    PartyVisit.cancel();
     if (!this.following) return;
     runInAction(() => {
       this.following = null;

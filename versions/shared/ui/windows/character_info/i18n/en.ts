@@ -1,6 +1,10 @@
 /** English text of the `character_info` window. See src/i18n/readme.md. */
 
 const en = {
+  'charInfo.short.criticalRate': "Critical hit",
+  'charInfo.short.excellentRate': "Excellent hit",
+  'charInfo.short.doubleDamage': "Double damage",
+  'charInfo.short.ignoreDefense': "Ignore defense",
   'stat.short.strength': 'STR',
   'stat.short.agility': 'AGI',
   'stat.short.vitality': 'STA',
@@ -14,6 +18,7 @@ const en = {
   'charInfo.defenseFull': 'Defense: {defense} (+{bonus})',
   'charInfo.defense': 'Defense: {defense}',
   'charInfo.attackSpeed': 'Attack speed: {value}',
+  'charInfo.speedAtCap': '{value} (max)',
   'charInfo.defenseRatePvp': 'Defense rate: {value}',
   'charInfo.defenseRatePvpBonus': 'Defense rate: {value} (+{bonus})',
   'charInfo.hp': 'HP: {current} / {max}',
@@ -29,6 +34,8 @@ const en = {
   'charInfo.addAmount': 'Points to add',
   'charInfo.stopAdding': 'Stop',
 
+  'charInfo.magicSpeed': 'Casting speed {value}',
+  'charInfo.statistics': 'Statistics',
   'characterInfo.title': 'Character',
   'characterInfo.close': 'Close (C)',
   'characterInfo.quest': 'Quest(T)',

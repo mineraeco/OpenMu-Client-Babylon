@@ -1,3 +1,9 @@
+import { MsgWindow } from '@/controllers/interface/components/msg_window';
+import { MsgWinCode } from '@/controllers/interface/msgWin';
+import { serverSetting } from '@/modules/servers/serverManifest';
+import { COMMUNITY_MIX_WIDTH } from './layout';
+import { PlayerWindow } from '../_shared/playerWindow';
+import { NpcPrompt } from '../_shared/npcPanel';
 import { MuWindows } from '@/controllers/interface/windowManager';
 import './style.less';
 import { t, type TextKey } from '@/i18n';
@@ -163,7 +169,9 @@ const SOURCE_COLOR = { yes: '#ffff30', partly: '#d2e6ff', no: '#ff3214' } as con
 /** `RenderFrame`'s recipe block (NewUIMixInventory.cpp:421-640). */
 const RecipeText = observer(({ check, type }: { check: MixCheck; type: number }) => {
   const ready = !!check.recipe;
-  const names = check.recipe ? recipeNameLines(check.recipe, check.firstItemType) : [t('chaos.improper')];
+  const community = serverSetting('communityHud');
+  const names = check.recipe ? recipeNameLines(check.recipe, check.firstItemType)
+    : [t(community && check.empty ? 'chaos.uploadItems' : 'chaos.improper')];
   // The rate shows for the goblin and the Seed Master; the zen for them and the Seed Researcher too.
   const rated = isGoblin(type) || type === MIX_TYPE.extractSeed || type === MIX_TYPE.seedSphere;
   const priced = rated || isSocketTray(type);
@@ -200,7 +208,8 @@ const RecipeText = observer(({ check, type }: { check: MixCheck; type: number })
               </div>
             )}
             {similar.sources.map((source, i) => (
-              <div key={i} className="chaos-plate" style={{ color: SOURCE_COLOR[sourceStatus(check, i)] }}>
+              <div key={i} className="chaos-plate mix-ingredient" data-status={sourceStatus(check, i)}
+                style={community ? undefined : { color: SOURCE_COLOR[sourceStatus(check, i)] }}>
                 {sourceName(source)}
               </div>
             ))}
@@ -274,6 +283,12 @@ const SeedMenu = observer(({ npc }: { npc: 'master' | 'researcher' }) => {
   const trays = master
     ? ([['seed.extract', MIX_TYPE.extractSeed], ['seed.sphere', MIX_TYPE.seedSphere]] as const)
     : ([['seed.apply', MIX_TYPE.attachSocket], ['seed.destroy', MIX_TYPE.detachSocket]] as const);
+  if (serverSetting('communityHud')) {
+    return <NpcPrompt title={t(master ? 'seed.master' : 'seed.researcher')} actions={<>
+      <button onClick={() => Economy.closeSeedMenu()}>{t('common.close')}</button>
+      {trays.map(([key, type]) => <button key={key} onClick={() => Economy.chooseSeedMix(type)}>{t(key)}</button>)}
+    </>}>{lines.map(key => <p key={key}>{t(key)}</p>)}</NpcPrompt>;
+  }
   const button = (file: string, width: number, label: string, top: number, onClick: () => void) => (
     <MuButton
       key={label}
@@ -389,6 +404,11 @@ const MixNotice = observer(({ text }: { text: string }) => {
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
   }, []);
+  if (serverSetting('communityHud')) {
+    return <NpcPrompt title={t('chaos.regular')} actions={<button onClick={() => Economy.closeMixNotice()}>{t('common.ok')}</button>}>
+      <p>{text}</p>
+    </NpcPrompt>;
+  }
   const middle = Math.max(0, lines - 2);
   return (
     <div className="chaos-menu-layer" data-no-drag="true">
@@ -435,6 +455,57 @@ export const ChaosMachine = observer(() => {
 
   const column = 1 + (MuWindows.isOpen('inventory') ? 1 : 0) + (MuWindows.isOpen('character_info') ? 1 : 0);
 
+  const community = serverSetting('communityHud');
+  const grid = (
+    <ItemGrid
+      items={Economy.mixItems}
+      columns={COLUMNS}
+      rows={ROWS}
+      left={community ? (COMMUNITY_MIX_WIDTH - COLUMNS * 20) / 2 : GRID_X}
+      top={community ? 46 : GRID_Y}
+      disabled={Economy.mixPending || !!Bag.pendingItemMove}
+      dropTint={picked ? (accepts ? 'ok' : 'ban') : 'none'}
+      onPick={square => Bag.pickItem(StorageKind.ChaosMachine, square)}
+      onPlace={square => {
+        if (accepts) Bag.placePickedItem(square, StorageKind.ChaosMachine);
+      }}
+      onUse={square => Bag.autoMoveItem(StorageKind.ChaosMachine, square, StorageKind.Inventory)}
+      onQuickAction={square => QuickItemActions.toInventory(StorageKind.ChaosMachine, square)}
+    />
+  );
+  if (community) {
+    const choose = Economy.mixMenuOpen;
+    const close = () => choose ? Economy.cancelMixMenu() : Economy.closeMix();
+    return <>
+      <PlayerWindow id={WINDOW_ID} className="community-mix" community column={column - 1} width={COMMUNITY_MIX_WIDTH} height={choose ? 306 : 425}
+        pair={{ other: 'inventory', side: 'left' }} label={choose ? t('chaos.menu.title') : title} onClose={close}>
+        {choose ? <div className="npc-panel-body mix-choices" data-no-drag>
+          <button onClick={() => Economy.chooseMixType(MIX_TYPE.regular)}>
+            <strong>{t('chaos.regular')}</strong><small>{[t('chaos.menu.regular1'), t('chaos.menu.regular2'), t('chaos.menu.regular3')].join(' ')}</small>
+          </button>
+          <button onClick={() => Economy.chooseMixType(MIX_TYPE.chaosWeapon)}>
+            <strong>{t('chaos.weapon')}</strong><small>{t('chaos.menu.weapon1')} {t('chaos.menu.weapon2')}</small>
+          </button>
+          <button onClick={() => Economy.chooseMixType(MIX_TYPE.option380)}>
+            <strong>{t('chaos.option')}</strong><small>{t('chaos.add380')}</small>
+          </button>
+        </div> : <>
+          {grid}
+          <div className="mix-details" data-no-drag>
+            {goblin && <div className="mix-tax">{t('chaos.taxRate', { rate: Economy.chaosTaxRate })}</div>}
+            {!finished && <RecipeText check={Economy.mixCheck} type={type} />}
+            {card && <CardText />}
+            {isSocketTray(type) && <SocketList type={type} />}
+          </div>
+          <footer className="player-window-actions" data-no-drag>
+            <button disabled={Economy.mixPending || finished} onClick={() => Economy.mix()}>{t(MIX_TOOLTIP)}</button>
+          </footer>
+        </>}
+      </PlayerWindow>
+      {notice}
+    </>;
+  }
+
   return (
     <>
       <MuItemWindow id={WINDOW_ID} className="chaos-machine" column={column} label={title} onClose={() => Economy.closeMix()}>
@@ -458,21 +529,7 @@ export const ChaosMachine = observer(() => {
         {card && <CardText />}
         {isSocketTray(type) && <SocketList type={type} />}
 
-        <ItemGrid
-          items={Economy.mixItems}
-          columns={COLUMNS}
-          rows={ROWS}
-          left={GRID_X}
-          top={GRID_Y}
-          disabled={Economy.mixPending || !!Bag.pendingItemMove}
-          dropTint={picked ? (accepts ? 'ok' : 'ban') : 'none'}
-          onPick={square => Bag.pickItem(StorageKind.ChaosMachine, square)}
-          onPlace={square => {
-            if (accepts) Bag.placePickedItem(square, StorageKind.ChaosMachine);
-          }}
-          onUse={square => Bag.autoMoveItem(StorageKind.ChaosMachine, square, StorageKind.Inventory)}
-          onQuickAction={square => QuickItemActions.toInventory(StorageKind.ChaosMachine, square)}
-        />
+        {grid}
 
         <div className="window-button" data-no-drag="true" style={{ left: MIX_BUTTON_X, top: MIX_BUTTON_Y }}>
           <MuButton
@@ -491,4 +548,22 @@ export const ChaosMachine = observer(() => {
       {notice}
     </>
   );
+});
+
+/** World dialogs retain the common keyboard and confirmation lifecycle. */
+export const WorldMsgWindow = observer(function WorldMsgWindow() {
+  return <MsgWindow renderPrompt={(code, text, onOk, onCancel) => {
+    if (!serverSetting('communityHud')) return null;
+    const titles: Partial<Record<MsgWinCode, TextKey>> = {
+      [MsgWinCode.ConfirmMix]: MIX_TOOLTIP,
+      [MsgWinCode.ConfirmAddPoints]: 'characterInfo.title',
+      [MsgWinCode.ConfirmSellItem]: 'shop.title',
+      [MsgWinCode.ConfirmDropItem]: 'inventory.title',
+    };
+    const title = titles[code];
+    return title ? <NpcPrompt title={t(title)} actions={<>
+      <button type="button" onClick={onCancel}>{t('common.cancel')}</button>
+      <button type="button" onClick={onOk}>{t('common.ok')}</button>
+    </>}><p>{text}</p></NpcPrompt> : null;
+  }} />;
 });

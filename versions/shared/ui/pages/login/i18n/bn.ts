@@ -6,6 +6,8 @@ export default {
   'login.enterCredentials': 'আপনার অ্যাকাউন্টের নাম ও পাসওয়ার্ড লিখুন',
   'login.createAccount': 'অ্যাকাউন্ট তৈরি করুন',
   'login.rememberMe': 'আমাকে মনে রাখবেন?',
+  'register.email': 'ইমেইল',
+  'register.invalidEmail': 'একটি সঠিক ইমেইল ঠিকানা লিখুন।',
   'register.id': 'ID',
   'register.password': 'পাসওয়ার্ড',
   'register.confirm': 'নিশ্চিত করুন',
@@ -17,6 +19,7 @@ export default {
   'register.mismatch': 'পাসওয়ার্ড দুটি মেলেনি।',
   'register.unreachable': 'সার্ভারে পৌঁছানো যায়নি।',
   'register.failed': 'নিবন্ধন ব্যর্থ হয়েছে ({status})।',
+  'register.idTaken': 'এই অ্যাকাউন্টের নামটি ইতিমধ্যেই ব্যবহৃত হচ্ছে।',
   'register.created': 'অ্যাকাউন্ট তৈরি হয়েছে। এখন আপনি লগইন করতে পারেন।',
   'login.savedLogin': 'সংরক্ষিত লগইন',
 } satisfies Partial<Record<keyof typeof en, string>>;

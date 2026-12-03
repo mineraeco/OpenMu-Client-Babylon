@@ -3,7 +3,15 @@
 import type en from './en';
 
 export default {
+  'muHelper.movement': 'Движение',
+  'muHelper.skills': 'Умения',
+  'muHelper.recovery': 'Възстановяване',
+  'muHelper.collectOff': 'Изключено',
+  'muHelper.collectSelected': 'Избрани',
+  'muHelper.collectAll': 'Всички',
   'muHelper.title': 'MU Helper',
+  'muHelper.huntOffline': 'Лов при затворен раздел',
+  'muHelper.minSockets': 'Минимум гнезда',
   'muHelper.tabHunt': 'Лов',
   'muHelper.tabObtain': 'Събиране',
   'muHelper.huntRange': 'Обхват на лова',
@@ -23,7 +31,11 @@ export default {
   'muHelper.buffDuration': 'Пускай отново само когато buff-ът падне',
   'muHelper.buffDurationParty': 'Същото и за buff-овете на групата',
   'muHelper.buffInterval': 'Пускай отново на всеки (с)',
-  'muHelper.supportParty': 'Подкрепяй групата',
+  'muHelper.resources': 'Ресурси',
+  'muHelper.level380': 'Предмети 380',
+  'muHelper.socketItems': 'Предмети с гнезда',
+  'muHelper.equipmentHint': 'Изисквай избраните бонуси за екипировката, включително по име. Всяко ниво на Option се брои. Ако са избрани и двата, се изискват и двата.',
+  'muHelper.supportParty': 'Подсилвай близките членове на групата',
   'muHelper.autoHeal': 'Автоматично лекуване',
   'muHelper.partyHeal': 'Лекувай групата',
   'muHelper.potion': 'Използвай HP отвара',

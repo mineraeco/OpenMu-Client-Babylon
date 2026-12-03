@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'social.partyInvite': '{name}님이 파티에 초대했습니다.',
+  'social.guildInvite': '{name}님이 길드에 초대했습니다.',
   'social.guildJoin': '{name}님이 길드 가입을 요청했습니다.',
   'social.guildWar': '{name}님이 길드에 선전포고했습니다.',
   'social.battleSoccer': '{name}님이 길드에 배틀 사커를 신청했습니다.',

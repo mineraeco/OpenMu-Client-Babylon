@@ -27,6 +27,7 @@ const en = {
   'emote.hustle': 'Hustle',
   'emote.provocation': 'Provoke',
   'emote.lookAround': 'Look around',
+  'emote.dance': 'Dance',
   'emote.cheers': 'Cheers',
   'notify.pointNotAdded': 'Could not add the point',
   'notify.levelUp': 'Level {level}',

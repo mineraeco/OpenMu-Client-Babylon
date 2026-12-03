@@ -13,26 +13,26 @@ async function bootstrap() {
     import('@/modules/marketplace/mockService'),
     import('@versions/shared/ui/windows/marketplace'),
   ]);
-  const { Marketplace } = state;
+  const { marketSession } = state;
 
   // The harness exists to look at the window, so it always has fixtures.
-  Marketplace.seedFixtures();
+  marketSession.current.seedFixtures();
   // Drawn off the catalogue rather than generated apart from it, so every item
   // in the bag has something to compare against on the sell tab.
-  const inventory = Marketplace.listings
+  const inventory = marketSession.current.listings
     .filter((_, i) => i % 7 === 0)
     .slice(0, 24)
     .map((l, i) => ({ item: l.item, slot: 12 + i }));
 
-  Marketplace.attach(
-    mock.createMockMarket(Marketplace, {
-      listings: Marketplace.listings,
-      history: Marketplace.history,
+  marketSession.current.attach(
+    mock.createMockMarket(marketSession.current, {
+      listings: marketSession.current.listings,
+      history: marketSession.current.history,
     })
   );
-  Marketplace.syncFromGame(184_500_000, inventory, 'Harness');
-  Marketplace.open = true;
-  void Marketplace.refresh();
+  marketSession.current.syncFromGame(184_500_000, inventory, 'Harness');
+  marketSession.current.open = true;
+  void marketSession.current.refresh();
 
   ReactDOM.createRoot(document.getElementById('root')!).render(
     <React.StrictMode>

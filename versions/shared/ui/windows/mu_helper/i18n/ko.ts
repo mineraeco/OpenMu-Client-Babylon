@@ -3,7 +3,15 @@
 import type en from './en';
 
 export default {
+  'muHelper.movement': '이동',
+  'muHelper.skills': '스킬',
+  'muHelper.recovery': '회복',
+  'muHelper.collectOff': '끄기',
+  'muHelper.collectSelected': '선택한 항목',
+  'muHelper.collectAll': '모두',
   'muHelper.title': 'MU 헬퍼',
+  'muHelper.huntOffline': '탭을 닫고 사냥하기',
+  'muHelper.minSockets': '최소 소켓 수',
   'muHelper.tabHunt': '사냥',
   'muHelper.tabObtain': '획득',
   'muHelper.huntRange': '사냥 범위',
@@ -23,7 +31,11 @@ export default {
   'muHelper.buffDuration': '버프가 풀렸을 때만 다시 걸기',
   'muHelper.buffDurationParty': '파티 버프도 동일하게',
   'muHelper.buffInterval': '다시 거는 간격 (초)',
-  'muHelper.supportParty': '파티원 지원',
+  'muHelper.resources': '자원',
+  'muHelper.level380': '380 장비',
+  'muHelper.socketItems': '소켓 장비',
+  'muHelper.equipmentHint': '이름으로 고른 장비에도 선택한 보너스를 요구합니다. Option은 모든 등급을 허용합니다. 둘 다 선택하면 둘 다 필요합니다.',
+  'muHelper.supportParty': '가까운 파티원에게 버프 사용',
   'muHelper.autoHeal': '자동 회복',
   'muHelper.partyHeal': '파티원 회복',
   'muHelper.potion': 'HP 물약 사용',

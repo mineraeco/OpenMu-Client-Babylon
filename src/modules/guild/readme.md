@@ -3,11 +3,12 @@
 Guild packets from the game server: guild marks, membership, the member list, join, kick, leave,
 disband and guild creation. The guild state and the guild actions live in the `Social` store
 ([../social/readme.md](../social/readme.md)); the guild mark table is `GuildMarks`
-(`state.ts`, through `index.ts`, the door). This folder only has the handlers. Wars and alliances are in
+(`state.ts`, through `index.ts`, the door). This folder also provides the recruiting directory and its commands. Wars and alliances are in
 [../guild_war/readme.md](../guild_war/readme.md).
 
 ## Public API
-- none. `installNet()` in `net.ts` registers its handlers (`module.ts`, installed by `src/app/logic.ts`).
+- `guildDirectory(command)` reads open guilds, submits applications, and sends guild master decisions over the guild module channel. Pending applications live on the server. The directory requires the `guildRecruitment` server setting.
+- `installNet()` in `net.ts` registers its handlers (`module.ts`, installed by `src/app/logic.ts`).
 
 ## How it works
 - The handlers port `ReceiveGuild*` (`WSclient.cpp:6987`).

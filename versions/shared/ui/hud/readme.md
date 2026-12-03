@@ -28,7 +28,7 @@ Always-on interface elements, one folder per element, same shape as a window. Re
 | `slide_help` | slide_help (hud, 50) | the scrolling help band at the top | options |
 | `buff_bar` | buff_bar (hud, 60) | the hero's buffs and debuffs with tooltips | skills |
 | `bottom_bar` | bottom_bar (hud, 70) | main frame: orbs, potion slots (as many as `features.itemHotkeys.slots`), skill hotkeys and fan, exp bar | Hero, skills, inventory |
-| `chat` | chat (hud, 230) | chat input box and chat log | chat, social, options |
+| `chat` | chat (hud, 230) | chat input box and chat log; the community bar keeps channel and settings visible, and optimized mode hides the log | chat, social, options |
 | `soccer_score` | soccer_score (hud, 420) | Battle Soccer scoreboard (its clock line is `soccerBoardClock`) | GuildMarks, social, options |
 | `match_time` | match_time (hud, 425) | the soccer time at the screen centre (`RenderTournamentInterface`); off with `soccerBoardClock` | social, options |
 | `minimap` | minimap (hud, 450) | full world map on TAB and the corner minimap, turned by the camera heading (`rotation.ts`: the original's 45 degrees counter-clockwise) | Ecs.world, hero, options, social |

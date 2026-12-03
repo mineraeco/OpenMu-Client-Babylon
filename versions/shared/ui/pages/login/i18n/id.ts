@@ -6,6 +6,8 @@ export default {
   'login.enterCredentials': 'Masukkan nama akun dan kata sandimu',
   'login.createAccount': 'Buat akun',
   'login.rememberMe': 'Ingat akun?',
+  'register.email': 'Email',
+  'register.invalidEmail': 'Masukkan alamat email yang valid.',
   'register.id': 'ID',
   'register.password': 'Kata sandi',
   'register.confirm': 'Konfirmasi',
@@ -17,6 +19,7 @@ export default {
   'register.mismatch': 'Kata sandi tidak cocok.',
   'register.unreachable': 'Tidak dapat menghubungi server.',
   'register.failed': 'Pendaftaran gagal ({status}).',
+  'register.idTaken': 'Nama akun ini sudah digunakan.',
   'register.created': 'Akun berhasil dibuat. Sekarang kamu bisa masuk.',
   'login.savedLogin': 'Login tersimpan',
 } satisfies Partial<Record<keyof typeof en, string>>;

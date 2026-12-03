@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'guild.editNotice': "Szerkesztés",
+  'guild.applications': "Jelentkezések",
+  'guild.directory': "Céh keresése",
+  'guild.refresh': "Frissítés",
+  'guild.acceptApplications': "Jelentkezések fogadása",
+  'guild.apply': "Jelentkezés",
+  'guild.noApplications': "Nincs függő jelentkezés.",
+  'guild.noOpenGuilds': "Nincs nyitott céh.",
+  'guild.transfer': "Vezetés átadása",
   'guild.title': 'Céh',
   'guild.tab.info': 'Céh',
   'guild.tab.members': 'Tagok',

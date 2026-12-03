@@ -3,10 +3,15 @@
 import type en from './en';
 
 export default {
+  'chat.channel': 'القناة',
+  'chat.global': 'عام',
+  'chat.optimized': 'الوضع المحسّن (إخفاء الرسائل)',
   'chat.normal': 'عادي',
   'chat.gens': 'Gens',
   'chat.blockWhisper': 'حظر الهمس',
   'chat.system': 'رسائل النظام',
+  'chat.minimize': 'تصغير الدردشة',
+  'chat.expand': 'توسيع الدردشة',
   'chat.log': 'سجل الدردشة',
   'chat.frame': 'الإطار',
   'chat.size': 'الحجم',

@@ -18,6 +18,7 @@ type ItemLevelLook = {
 };
 
 const LEVEL_LOOKS: Record<string, ItemLevelLook> = {
+  '13_14_1': { nameKey: 'item.crestOfMonarch', icon: 'item_13_14_1' },
   '14_23_1': { nameKey: 'item.ringOfGlory', icon: 'item_14_23_1' },
   '14_24_1': { nameKey: 'item.darkStone', icon: 'item_14_24_1' },
 };
@@ -81,11 +82,20 @@ export function itemLevelName(
   group: number,
   num: number,
   lvl: number | undefined,
-  base: string = itemBaseName(group, num)
+  base: string = itemBaseName(group, num),
+  text: typeof t = t
 ): string {
+  if (group === 13 && num === 20 && (lvl === 1 || lvl === 2)) {
+    return `${text('item.ringOfWarrior')} (${lvl === 1 ? 40 : 80})`;
+  }
+  if (group === 13 && num === 31) {
+    if ((lvl ?? 0) === 0) return text('item.darkHorseSpirit');
+    if (lvl === 1) return text('item.darkRavenSpirit');
+  }
+  if (group === 14 && num === 21 && lvl === 3) return text('item.signOfLord');
   const look = itemLevelLook(group, num, lvl);
   if (look?.nameKey) {
-    const name = t(look.nameKey);
+    const name = text(look.nameKey);
     return look.shownLevel ? `${name} +${look.shownLevel}` : name;
   }
   return lvl ? `${base} +${lvl}` : base;

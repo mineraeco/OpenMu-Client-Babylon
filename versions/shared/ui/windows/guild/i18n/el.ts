@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'guild.editNotice': "Επεξεργασία",
+  'guild.applications': "Αιτήσεις",
+  'guild.directory': "Αναζήτηση συντεχνίας",
+  'guild.refresh': "Ανανέωση",
+  'guild.acceptApplications': "Δέξου αιτήσεις",
+  'guild.apply': "Κάνε αίτηση",
+  'guild.noApplications': "Δεν εκκρεμούν αιτήσεις.",
+  'guild.noOpenGuilds': "Δεν υπάρχουν ανοιχτές συντεχνίες.",
+  'guild.transfer': "Μεταβίβαση ηγεσίας",
   'guild.title': 'Συντεχνία',
   'guild.tab.info': 'Συντεχνία',
   'guild.tab.members': 'Μέλη',

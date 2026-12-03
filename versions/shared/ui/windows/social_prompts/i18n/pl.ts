@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'social.partyInvite': '{name} zaprasza cię do drużyny.',
+  'social.guildInvite': '{name} zaprasza cię do swojej gildii.',
   'social.guildJoin': '{name} prosi o dołączenie do twojej gildii.',
   'social.guildWar': '{name} wypowiada wojnę twojej gildii.',
   'social.battleSoccer': '{name} wyzywa twoją gildię na Battle Soccer.',

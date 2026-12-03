@@ -7,6 +7,8 @@ export default {
   'login.createAccount': '계정 만들기',
   'login.rememberMe': '로그인 정보를 저장할까요?',
 
+  'register.email': '이메일',
+  'register.invalidEmail': '올바른 이메일 주소를 입력하세요.',
   'register.id': 'ID',
   'register.password': '비밀번호',
   'register.confirm': '확인',
@@ -19,6 +21,7 @@ export default {
   'register.mismatch': '비밀번호가 일치하지 않습니다.',
   'register.unreachable': '서버에 연결할 수 없습니다.',
   'register.failed': '계정 생성에 실패했습니다({status}).',
+  'register.idTaken': '이미 사용 중인 계정 이름입니다.',
   'register.created': '계정이 생성되었습니다. 이제 로그인할 수 있습니다.',
   'login.savedLogin': '저장된 로그인',
 } satisfies Partial<Record<keyof typeof en, string>>;

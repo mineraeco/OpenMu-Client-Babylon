@@ -49,9 +49,9 @@ the table would import itself.
 - `hasSpecial(item, def)` (`itemSpecials.ts`): `SpecialNum > 0` after `SetItemAttributes` (any skill, luck,
   option or excellent line, by the item kinds that take each), which turns a name blue; `optionSpecials`
   is what the option level adds, by kind.
-- `isPackedJewel(group, num)`, `stackCount(item)` (`packedJewels.ts`): the ten packed jewels and the number every item
-  grid draws on a square (`RenderNumberOfItem`, NewUIInventoryCtrl.cpp:1531-1583): a pack's (level + 1) * 10 jewels
-  (`CalcCompiledCount`), or the pieces of the potions that list names.
+- `isPackedJewel(group, num)` and `stackCount(item)` in `packedJewels.ts` identify the ten packed jewels
+  and calculate stack quantities. A bundle holds (level + 1) × 10 jewels (`CalcCompiledCount`). Its thumbnail
+  already shows the quantity. The inventory draws a separate count for potions that support stacking.
 
 ## How it works
 - `itemSerializer.ts` reads level, luck, skill, option level, excellent, ancient and socket bytes. On wings

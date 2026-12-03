@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'item.ancientPrefix': 'Ancient {name}',
+  'marketplace.saleNotice': "Ai încasări din vânzări de ridicat la piață.",
   'marketplace.cat.all': 'Toate',
   'marketplace.cat.weapons': 'Arme',
   'marketplace.cat.shields': 'Scuturi',
@@ -18,6 +19,8 @@ export default {
   'marketplace.sort.priceAsc': 'Preț: de la mic la mare',
   'marketplace.sort.priceDesc': 'Preț: de la mare la mic',
   'marketplace.sort.deal': 'Cea mai bună ofertă',
+  'serverMessage.marketListed': '[Piață] {0} vinde {1} pentru {2}.',
+  'serverMessage.marketNegotiable': '[Piață] {0} vinde {1}. Preț negociabil.',
   'marketplace.you': 'Tu',
   'marketplace.bought': 'Ai cumpărat {name}',
   'marketplace.cancelled': '{name} retras',

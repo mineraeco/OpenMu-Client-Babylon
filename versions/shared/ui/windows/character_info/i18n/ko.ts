@@ -3,6 +3,11 @@
 import type en from './en';
 
 export default {
+  'charInfo.short.criticalRate': "크리티컬 확률",
+  'charInfo.short.excellentRate': "엑설런트 확률",
+  'charInfo.short.doubleDamage': "더블 대미지",
+  'charInfo.short.ignoreDefense': "방어 무시",
+  'charInfo.speedAtCap': '{value} (최대)',
   'stat.short.strength': '힘',
   'stat.short.agility': '민',
   'stat.short.vitality': '체',
@@ -32,6 +37,8 @@ export default {
   'charInfo.addAmount': '추가할 포인트',
   'charInfo.stopAdding': '중지',
 
+  'charInfo.magicSpeed': '시전 속도 {value}',
+  'charInfo.statistics': '능력치',
   'characterInfo.title': '캐릭터',
   'characterInfo.close': '닫기(C)',
   'characterInfo.quest': '퀘스트(T)',

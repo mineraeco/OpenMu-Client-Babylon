@@ -3,6 +3,11 @@
 import type en from './en';
 
 export default {
+  'charInfo.short.criticalRate': "ক্রিটিক্যাল আঘাত",
+  'charInfo.short.excellentRate': "চমৎকার আঘাত",
+  'charInfo.short.doubleDamage': "দ্বিগুণ ক্ষতি",
+  'charInfo.short.ignoreDefense': "প্রতিরক্ষা উপেক্ষা",
+  'charInfo.speedAtCap': '{value} (সর্বোচ্চ)',
   'stat.short.strength': 'শক্তি',
   'stat.short.agility': 'ক্ষিপ্রতা',
   'stat.short.vitality': 'প্রাণ',
@@ -26,6 +31,8 @@ export default {
   'charInfo.aoeDamage': 'এলাকাজুড়ে ক্ষতি (Dark Side): {value}%',
   'charInfo.addAmount': 'কত পয়েন্ট যোগ করবেন',
   'charInfo.stopAdding': 'থামুন',
+  'charInfo.magicSpeed': 'জাদুর গতি {value}',
+  'charInfo.statistics': 'পরিসংখ্যান',
   'characterInfo.title': 'চরিত্র',
   'characterInfo.close': 'বন্ধ (C)',
   'characterInfo.quest': 'কোয়েস্ট (T)',

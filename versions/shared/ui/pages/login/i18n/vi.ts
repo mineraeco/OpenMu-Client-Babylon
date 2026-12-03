@@ -6,6 +6,8 @@ export default {
   'login.enterCredentials': 'Nhập tên tài khoản và mật khẩu',
   'login.createAccount': 'Tạo tài khoản',
   'login.rememberMe': 'Ghi nhớ?',
+  'register.email': 'Email',
+  'register.invalidEmail': 'Nhập địa chỉ email hợp lệ.',
   'register.id': 'ID',
   'register.password': 'Mật khẩu',
   'register.confirm': 'Xác nhận',
@@ -17,6 +19,7 @@ export default {
   'register.mismatch': 'Mật khẩu không khớp.',
   'register.unreachable': 'Không thể kết nối tới máy chủ.',
   'register.failed': 'Đăng ký thất bại ({status}).',
+  'register.idTaken': 'Tên tài khoản này đã được sử dụng.',
   'register.created': 'Đã tạo tài khoản. Bạn có thể đăng nhập ngay.',
   'login.savedLogin': 'Đã lưu',
 } satisfies Partial<Record<keyof typeof en, string>>;

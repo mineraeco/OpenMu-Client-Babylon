@@ -73,3 +73,5 @@ export const VAULT_SPRITES = [
   UNLOCKED_SPRITE,
   LOCKED_SPRITE,
 ];
+
+export const COMMUNITY_VAULT_WIDTH = 300;

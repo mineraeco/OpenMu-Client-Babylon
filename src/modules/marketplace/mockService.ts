@@ -85,12 +85,6 @@ export function createMockMarket(
       await wait(latency);
       return { offers: adverts.slice() };
     },
-    async offer({ item, category, note }) {
-      await wait(latency);
-      const offer: ApiOffer = { id: uuid(), sellerCharacter: 'You', item, category, note, listedAt: Date.now(), expiresAt: Date.now() + 3 * 86_400_000 };
-      adverts.unshift(offer);
-      return { offer };
-    },
     async removeOffer(id) {
       await wait(latency);
       const at = adverts.findIndex(a => a.id === id);

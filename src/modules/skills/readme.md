@@ -114,6 +114,7 @@ plain map pushed to `onCooldownTick` once a frame, which the hotbar paints into 
 `Master_Level_Data` (`nMLevel`, `lMasterLevel_Experince`, `lNext_MasterLevel_Experince`, `nMLevelUpMPoint`).
 Fed by `MasterStatsUpdate` (F3 50, on entering the game), `MasterCharacterLevelUpdate` (F3 51),
 `ExperienceGained` (C3 16, only in master progression) and `MasterSkillLevelUpdate`'s points (via `masterTree.ts`).
+Character selection clears the previous hero’s master progress. The community XP bar follows regular XP until the current character reaches master progression and receives its own master stats. Master progress survives a warp.
 A master level-up says what was left to the level and, for a master class, plays the flare swirl of
 `masterLevelUpLook.ts` (`Receive_Master_LevelUp`, WSclient.cpp:8218-8236): one BITMAP_FLARE joint of subtype 45 and
 nineteen of 46, spawned through the fx facade (`effects.spawn`), and subtype 45's change-up pop at its end.

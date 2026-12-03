@@ -65,7 +65,7 @@ export function sendRavenCommand(mode: PetCommandModeEnum): void {
   Pets.sendPetCommand(mode, target);
 }
 
-export const PetCommandBar = observer(() => {
+export const PetCommandBar = observer(({ community }: { community: boolean }) => {
   if (!ravenEquipped()) return null;
   const current = Pets.petMode;
 
@@ -85,12 +85,12 @@ export const PetCommandBar = observer(() => {
           onPointerDown={e => e.stopPropagation()}
           onClick={uiClick(() => sendRavenCommand(command.mode))}
         >
-          <MuSpriteFrame
+          {!community && <MuSpriteFrame
             file={current === command.mode ? BOX_USE_SPRITE : BOX_SPRITE}
             width={BOX_WIDTH}
             height={BOX_HEIGHT}
             style={{ position: 'absolute', left: 0, top: 0 }}
-          />
+          />}
           <span>{t(command.labelKey)}</span>
         </div>
       ))}

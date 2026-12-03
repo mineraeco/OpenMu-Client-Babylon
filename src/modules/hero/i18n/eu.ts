@@ -28,6 +28,7 @@ export default {
   'emote.hustle': 'Presaka',
   'emote.provocation': 'Probokatu',
   'emote.lookAround': 'Ingurura begiratu',
+  'emote.dance': 'Dantzatu',
   'emote.cheers': 'Topa',
   'notify.pointNotAdded': 'Ezin izan da puntua gehitu',
   'notify.levelUp': 'Maila {level}',

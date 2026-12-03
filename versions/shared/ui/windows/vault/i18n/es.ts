@@ -3,7 +3,7 @@
 import type en from './en';
 
 export default {
-  'vault.depositJewels': 'Joyas',
+  'vault.depositJewels': "Mover joyas",
   'vault.depositJewelsHint': 'Mover todas las joyas del inventario al almacén',
 
   'vault.title': 'Bóveda',

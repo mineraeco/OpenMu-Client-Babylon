@@ -1,0 +1,111 @@
+import { observer } from 'mobx-react-lite';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
+import { i18n, t } from '@/i18n';
+import { vipStatus, vipCheckout, type VipStatus } from '@/modules/marketplace/api';
+
+import { Social } from '@/modules/social/social';
+import { PlaytimeRewards, usePlaytimeRewards } from './playtimeRewards';
+
+const tierName = (tier: number) => ['FREE', 'Bronze', t('vip.silver'), 'Gold'][tier] ?? '–';
+
+export const VipMembership = observer(({ portrait, experience }: { portrait: ReactNode; experience: ReactNode }) => {
+  const rewards = usePlaytimeRewards();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const attempts = useRef(new Map<number, string>());
+  const [status, setStatus] = useState<VipStatus>();
+  const [open, setOpen] = useState(false);
+  const [refresh, setRefresh] = useState(0);
+  const [failed, setFailed] = useState(false);
+  const [payError, setPayError] = useState(false);
+  const [confirm, setConfirm] = useState<'stats' | 'master' | null>(null);
+  const [buying, setBuying] = useState(false);
+  useEffect(() => {
+    let active = true;
+    const load = () => vipStatus().then(value => {
+      if (active) { setStatus(value); setFailed(false); }
+    }).catch(() => { if (active) setFailed(true); });
+    void load();
+    const timer = window.setInterval(load, 60_000);
+    return () => { active = false; clearInterval(timer); };
+  }, [open, refresh]);
+  const refreshRewards = rewards.refresh;
+  useEffect(() => {
+    if (open) {
+      dialog.current?.showModal();
+      void refreshRewards();
+    }
+  }, [open, refreshRewards]);
+  async function buy(tier: number) {
+    const tab = window.open('about:blank', '_blank');
+    setPayError(false);
+    if (!tab) { setPayError(true); return; }
+    tab.opener = null;
+    setBuying(true);
+    try {
+      const attempt = attempts.current.get(tier) ?? crypto.randomUUID();
+      attempts.current.set(tier, attempt);
+      const { url } = await vipCheckout(tier, attempt);
+      if (new URL(url).origin !== 'https://checkout.stripe.com') throw new Error('Unexpected checkout URL');
+      tab.location.replace(url);
+      attempts.current.delete(tier);
+    } catch {
+      tab.close();
+      setPayError(true);
+    } finally { setBuying(false); }
+  }
+  const money = new Intl.NumberFormat(i18n.language, { style: 'currency', currency: 'BRL' });
+  return <>
+    <button className="vip-portrait-button" aria-label={t('vip.title')} onClick={() => setOpen(true)}>{portrait}{rewards.ready &&
+      <b className="reward-badge" title={t('hunt.claim')} aria-label={t('hunt.claim')}>!</b>}</button>
+    {experience}
+    <button className="vip-tier" onClick={() => setOpen(true)} aria-label={t('vip.current') + ' ' + tierName(status?.tier ?? -1)}>
+      {tierName(status?.tier ?? -1)}
+    </button>
+    {open && createPortal(<dialog ref={dialog} className="vip-membership" aria-labelledby="vip-title" onClose={() => { setOpen(false); setConfirm(null); }}>
+      <header className="vip-heading"><div><h2 id="vip-title">{t('vip.title')}</h2>
+        </div><button className="vip-close" autoFocus aria-label={t('common.close')} onClick={() => dialog.current?.close()}>×</button></header>
+      <div className="vip-body">
+      {failed && <p role="alert">{t('vip.failed')} <button onClick={() => setRefresh(n => n + 1)}>{t('vip.retry')}</button></p>}
+      {!status && !failed && <p aria-busy="true">{t('common.loading')}</p>}
+      {status && <>
+        <div className="vip-account"><div><small>{t('vip.current')}</small><strong>{tierName(status.tier)}</strong></div>
+          <div className="vip-tools">{(['stats', 'master'] as const).map(action => {
+            const allowed = status.plans.find(p => p.tier === status.tier)?.[action] === true;
+            return <button key={action} disabled={!allowed} onClick={() => setConfirm(action)}>
+              <b>{t(action === 'stats' ? 'hunt.stats' : 'hunt.master')}</b><small>{action === 'stats' ? tierName(3) : 'VIP'}</small></button>;
+          })}</div></div>
+        {confirm && <div className="vip-confirm" role="group" aria-label={t('hunt.confirm')}>
+          <strong>{t(confirm === 'stats' ? 'hunt.stats' : 'hunt.master')}?</strong>
+          <button onClick={() => setConfirm(null)}>{t('common.cancel')}</button>
+          <button onClick={() => {
+            if (Social.sendChat(confirm === 'stats' ? '/resetstats' : '/resetmaster')) dialog.current?.close();
+          }}>{t('hunt.confirm')}</button></div>}
+        <ul className="vip-plans">{status.plans.filter(plan => plan.tier > 0).map(plan =>
+          <li key={plan.tier} className={'metal-' + plan.tier + (status.tier === plan.tier ? ' current' : '')}>
+            <h3>{tierName(plan.tier)}</h3>
+            <div className="vip-price"><strong>{money.format(plan.cents / 100)}</strong><small> / {t('vip.days')}</small></div>
+            <dl className="vip-coins">
+              <div><dt>{t('vip.coinsPerReset')}</dt><dd>{plan.coinsPerReset}</dd></div>
+              <div><dt>{t('vip.dailyCap')}</dt><dd>{plan.dailyCoinLimit} WCoin</dd></div>
+            </dl>
+            <ul className="vip-benefits">
+              <li>+{Math.round(100 * (plan.xp - 1))}% XP</li>
+              <li>{t('vip.reset')} {plan.level}</li>
+              {plan.master && <li>{t('hunt.master')}</li>}
+              {plan.stats && <li>{t('hunt.stats')}</li>}
+            </ul>
+            <footer><button disabled={!status.checkout || buying} onClick={() => void buy(plan.tier)}>{t('marketplace.buy')}</button></footer>
+          </li>)}</ul>
+        {status.plans.filter(plan => plan.tier === 0).map(plan => <div key={plan.tier} className="vip-free">
+          <b>{tierName(plan.tier)}</b><span>{t('vip.reset')} {plan.level}</span><span>{plan.coinsPerReset} {t('vip.coinsPerReset')}</span>
+          <span>{t('vip.dailyCap')} · {plan.dailyCoinLimit} WCoin</span>
+        </div>)}
+        <p className="vip-cap-note">{t('vip.resetCap')}</p>
+        <p className="vip-footnote">{t(status.checkout ? 'vip.relogin' : 'vip.soon')}</p></>}
+      <PlaytimeRewards rewards={rewards} />
+      {payError && <p role="alert">{t('vip.checkoutError')}</p>}
+      </div>
+    </dialog>, document.fullscreenElement ?? document.body)}
+  </>;
+});

@@ -106,9 +106,7 @@ export const DEVIAS_GUARD_ROOM: Room = {
  * standing on the slope outside it (black hall base 1.42, white 1.57, both
  * against a 1.65 floor). Measured absolutes: roof underside 4.85, pillar tops
  * 4.80, the highest banner 4.98. Rounding both heights up puts the volume's
- * ceiling over the banners instead of cutting their tops off, and still
- * leaves the roof slabs above `roofY - ROOF_SLACK` so the ceiling lift finds
- * them.
+ * ceiling over the banners instead of cutting their tops off.
  */
 export const DEVIAS_CASTLE_SPEC: RoomSpec = {
   roofTypes: [98, 99],

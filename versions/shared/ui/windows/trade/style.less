@@ -89,3 +89,13 @@
     }
   }
 }
+
+.community-trade .trade-content {
+  display: grid; gap: 8px; padding: 8px; max-height: calc(100% - 34px); overflow: auto; box-sizing: border-box;
+  section { padding: 5px; border: 1px solid var(--panel-line); border-radius: 3px; background: #1e2022; }
+  header, .trade-amount, footer { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+  header strong, .trade-amount { color: var(--panel-gold); }
+  .trade-grid { position: relative; width: 160px; height: 80px; margin: 4px auto; }
+  footer button { flex: 1; }
+  button[aria-pressed=true] { color: #c9ecb8; border-color: #659259; }
+}

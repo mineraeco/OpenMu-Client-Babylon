@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'item.ancientPrefix': 'Ancient {name}',
+  'marketplace.saleNotice': "Você tem vendas a receber no mercado.",
   'marketplace.cat.all': 'Tudo',
   'marketplace.cat.weapons': 'Armas',
   'marketplace.cat.shields': 'Escudos',
@@ -18,6 +19,8 @@ export default {
   'marketplace.sort.priceAsc': 'Preço: do menor ao maior',
   'marketplace.sort.priceDesc': 'Preço: do maior ao menor',
   'marketplace.sort.deal': 'Melhor oferta',
+  'serverMessage.marketListed': '[Mercado] {0} anunciou {1} por {2}.',
+  'serverMessage.marketNegotiable': '[Mercado] {0} anunciou {1}. Preço a combinar.',
   'marketplace.you': 'Você',
   'marketplace.bought': 'Você comprou {name}',
   'marketplace.cancelled': '{name} cancelado',

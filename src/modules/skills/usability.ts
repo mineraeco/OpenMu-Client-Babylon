@@ -153,7 +153,7 @@ export function skillUsability(num: number): SkillUsability {
   // already passed this; the rule matters for lists of skills not yet held.
   const learned = HeroSkills.skills.some(s => s.number === num);
   if (!learned && !skillClasses(def).has(pd.charClass)) blocks.push('class');
-  if (def.level > 0 && pd.level < def.level) blocks.push('level');
+  if (!learned && def.level > 0 && pd.level < def.level) blocks.push('level');
   if (def.energy > 0 && pd.eng < def.energy) blocks.push('energy');
   if (!weaponSkillEquipped(num)) blocks.push('weapon');
   const requirementsMet = blocks.length === 0;

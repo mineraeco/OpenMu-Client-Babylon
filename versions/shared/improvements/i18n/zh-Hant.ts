@@ -20,7 +20,7 @@ export default {
   'fidelity.lampFlares': '燈光與光暈',
   'fidelity.lampFlares.hint': '路燈、蠟燭、壁爐與火盆會發出光暈，蠟燭會燃燒，部分燈火會照亮周圍的地面。經典：只顯示原版繪製的內容。',
   'fidelity.roofFade': '透視屋頂',
-  'fidelity.roofFade.hint': '站在屋頂下時屋頂會淡出，讓你看見室內。經典：屋頂永遠顯示。',
+  'fidelity.roofFade.hint': '站在室外雨棚下時，雨棚也會淡出。',
   'fidelity.openRooms': '開放式房間',
   'fidelity.openRooms.hint': '在房間內時，周圍的城鎮仍然可見，不會變黑。經典：房間外的一切都是黑的。',
   'fidelity.requestTimeout': '請求20秒後逾期',

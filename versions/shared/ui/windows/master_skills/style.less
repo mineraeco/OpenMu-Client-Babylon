@@ -101,3 +101,34 @@
   position: absolute;
   pointer-events: auto;
 }
+
+.community-master {
+  background: #07080942;
+  display: grid; place-items: center;
+  .master-sheet { max-width: calc(100% - 16px); max-height: calc(100% - 16px); box-sizing: border-box;
+    display: flex; flex-direction: column; overflow: hidden; border: 1px solid #927749;
+    border-radius: 6px; background: #1c1e21; box-shadow: 0 8px 28px #0009; color: #f5ead6; }
+  .master-heading { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+    padding: 10px 14px; border-bottom: 1px solid #65543a; background: linear-gradient(100deg,#393128,#232426);
+    font: 13px/1.25 'Trebuchet MS', sans-serif; }
+  .master-heading h2 { margin: 0 auto 0 0; font: bold 20px/1.1 Georgia,serif; color: #edcc90; }
+  .master-heading dl { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; }
+  .master-heading dt { color: #c7bdac; font-size: 11px; }
+  .master-heading dd { margin: 2px 0 0; font-weight: bold; font-variant-numeric: tabular-nums; }
+  .master-heading button { cursor: pointer; padding: 5px 8px; border: 1px solid #796345; border-radius: 4px;
+    background: #332e28; color: #f1d49f; font: inherit; }
+  .master-heading button:disabled { opacity: .5; cursor: default; }
+  .master-tree-scroll { overflow: auto; min-height: 0; scrollbar-color: #766348 #202125; }
+  .master-tree-canvas { position: relative; overflow: hidden; }
+  .master-skills-stage { left: 0; top: 0; transform-origin: top left;
+    background: repeating-linear-gradient(to right,#1c1e21 0 32.9%,#60543d 33%,#24262a 33.2%); }
+  @media (max-width: 620px) {
+    .master-heading dl { order: 1; width: 100%; }
+    .master-heading { gap: 6px 9px; }
+  }
+  .master-text { font-family: 'Trebuchet MS',sans-serif; color: #f6da9a; }
+  .master-node > :first-child { background-image: none !important; background-color: #292a2b;
+    box-shadow: inset 0 0 0 1px #64573f; border-radius: 4px; }
+  .master-tip, .master-dialog { background: #1a1b1e !important; border: 1px solid #8f764c;
+    border-radius: 4px; box-shadow: 0 3px 12px #0008; }
+}

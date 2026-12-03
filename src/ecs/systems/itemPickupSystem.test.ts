@@ -71,6 +71,22 @@ describe('autoGetItem', () => {
     expect(world.pickupTarget).toBe(first);
   });
 
+  it('rechecks an automated pickup and still allows a manual request after the filter changes', () => {
+    const pile = drop(10, 11);
+    const world = worldWith(pile);
+    Object.assign(world, { pickupTarget: pile, pickupAllowed: () => false, has: () => true });
+    Object.assign(world.playerEntity ?? {}, { pathfinding: { path: null } });
+    const asked = vi.spyOn(Drops, 'pickupItemRequest').mockImplementation(() => {});
+    asked.mockClear();
+    const { update } = ItemPickupSystem(world);
+    update?.(0.1);
+    expect(asked).not.toHaveBeenCalled();
+    expect(world.pickupTarget).toBeNull();
+    expect(autoGetItem(world)).toBe(true);
+    update?.(0.1);
+    expect(asked).toHaveBeenCalledWith(pile.netId);
+  });
+
   it('leaves items 3 tiles away or out of sight', () => {
     const world = worldWith(drop(13, 10), drop(11, 10, { visibility: { state: 'hidden' } } as Partial<Entity>));
     expect(autoGetItem(world)).toBe(false);

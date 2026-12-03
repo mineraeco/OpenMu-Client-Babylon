@@ -1,3 +1,4 @@
+import { mapName } from '@/modules/gm/gmMaps';
 import { MuWindows } from '@/controllers/interface/windowManager';
 import './style.less';
 import { useLayoutEffect, useRef, useState } from 'react';
@@ -216,6 +217,7 @@ export const MinimapCorner = observer(() => {
         </div>
       </div>
       <Frame width={PANEL} height={PANEL} />
+      {map !== undefined && <span className="minimap-location">{mapName(map)}</span>}
       <div className="minimap-corner-bar" style={{ transform: `scale(${1 / PANEL_SCALE})` }}>
         {isPanned(pan) && <CenterButton onClick={() => setPan(NO_PAN)} />}
         <div ref={coordsRef} className="minimap-corner-coords" />

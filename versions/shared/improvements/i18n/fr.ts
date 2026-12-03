@@ -29,7 +29,7 @@ export default {
     'Les réverbères, bougies, âtres et braseros brillent d\'un halo, les bougies brûlent et certaines lampes et certains feux éclairent le sol autour d\'eux. Classique : seulement ce que dessine l\'original.',
   'fidelity.roofFade': 'Toits transparents',
   'fidelity.roofFade.hint':
-    'Les toits s\'effacent quand vous êtes dessous, pour voir l\'intérieur. Classique : les toits restent toujours affichés.',
+    'Les auvents extérieurs s’effacent aussi quand vous passez dessous.',
   'fidelity.openRooms': 'Pièces ouvertes',
   'fidelity.openRooms.hint':
     'Dans une pièce, la ville reste visible autour au lieu de devenir noire. Classique : tout ce qui est hors de la pièce est noir.',

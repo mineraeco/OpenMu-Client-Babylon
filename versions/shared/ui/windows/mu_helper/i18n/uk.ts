@@ -3,7 +3,15 @@
 import type en from './en';
 
 export default {
+  'muHelper.movement': 'Рух',
+  'muHelper.skills': 'Уміння',
+  'muHelper.recovery': 'Відновлення',
+  'muHelper.collectOff': 'Вимкнено',
+  'muHelper.collectSelected': 'Вибрані',
+  'muHelper.collectAll': 'Усі',
   'muHelper.title': 'MU Helper',
+  'muHelper.huntOffline': 'Полювати із закритою вкладкою',
+  'muHelper.minSockets': 'Мінімум гнізд',
   'muHelper.tabHunt': 'Полювання',
   'muHelper.tabObtain': 'Збирання',
   'muHelper.huntRange': 'Радіус полювання',
@@ -23,7 +31,11 @@ export default {
   'muHelper.buffDuration': 'Оновлювати, лише коли посилення спадає',
   'muHelper.buffDurationParty': 'Те саме для посилень групи',
   'muHelper.buffInterval': 'Оновлювати кожні (с)',
-  'muHelper.supportParty': 'Підтримувати членів групи',
+  'muHelper.resources': 'Ресурси',
+  'muHelper.level380': 'Предмети 380',
+  'muHelper.socketItems': 'Предмети з гніздами',
+  'muHelper.equipmentHint': 'Вибрані бонуси обов’язкові для спорядження, зокрема за назвою. Підходить будь-який рівень Option. Якщо вибрати обидва, потрібні обидва.',
+  'muHelper.supportParty': 'Накладати бафи на членів групи поруч',
   'muHelper.autoHeal': 'Автолікування',
   'muHelper.partyHeal': 'Лікувати членів групи',
   'muHelper.potion': 'Пити зілля HP',

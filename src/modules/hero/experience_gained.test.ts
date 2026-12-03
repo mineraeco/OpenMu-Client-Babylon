@@ -10,8 +10,9 @@ import { CharacterClassNumber } from '@/core/types';
 // The whole app, for the hero listeners it installs.
 import '@/app/logic';
 import { Hero } from './state';
-import { ExperienceGainedPacket, MasterStatsUpdatePacket } from '@versions/shared/packets/ServerToClientPackets';
-import { masterExperience } from '@/modules/skills/masterLevel';
+import { experienceForLevel } from './experience';
+import { CharacterListPacket, ExperienceGainedPacket, MasterStatsUpdatePacket } from '@versions/shared/packets/ServerToClientPackets';
+import { inMasterProgression, masterExperience } from '@/modules/skills/masterLevel';
 import './net';
 
 // ReceiveDieExp (WSclient.cpp:5719-5743): a kill feeds master experience OR normal
@@ -43,6 +44,36 @@ describe('experience from a kill', () => {
     expect(Hero.exp).toBe(1050);
   });
 
+  it('shows regular XP after a reset even with master stats on file', () => {
+    runInAction(() => { Hero.charClass = CharacterClassNumber.BladeMaster; Hero.level = 400; });
+    masterStats(5, 5000);
+    expect(inMasterProgression()).toBe(true);
+    runInAction(() => { Hero.level = 1; });
+    gain(50);
+    expect(Hero.exp).toBe(1050);
+    expect(inMasterProgression()).toBe(false);
+  });
+
+  it('clears master progress at character selection before another account enters', () => {
+    runInAction(() => { Hero.charClass = CharacterClassNumber.BladeMaster; Hero.level = 400; });
+    masterStats(5, 5000);
+    EventBus.emit('CharacterList', CharacterListPacket.createPacket(8).buffer);
+    expect(inMasterProgression()).toBe(false);
+    expect(masterExperience()).toEqual({ current: 0, next: 0 });
+    runInAction(() => {
+      Hero.charClass = CharacterClassNumber.DarkWizard;
+      Hero.level = 10;
+      Hero.currentLvlExp = experienceForLevel(10);
+      Hero.expToNextLvl = experienceForLevel(11);
+      Hero.exp = Hero.currentLvlExp;
+    });
+    expect(Hero.expPercent).toBe(0);
+    gain(80);
+    expect(Hero.exp).toBe(Hero.currentLvlExp + 80);
+    expect(Hero.expPercent).toBeGreaterThan(0);
+    expect(inMasterProgression()).toBe(false);
+  });
+
   it('goes to master experience only for a third class at level 400', () => {
     runInAction(() => {
       Hero.charClass = CharacterClassNumber.BladeMaster;
@@ -61,7 +92,7 @@ describe('experience from a kill', () => {
 describe('the kill share line', () => {
   it('says the experience obtained', async () => {
     const { Social } = await import('@/modules/social/social');
-    const said = vi.spyOn(Social, 'systemMessage').mockImplementation(() => undefined);
+    const said = vi.spyOn(Social, 'rewardMessage').mockImplementation(() => undefined);
     runInAction(() => {
       Hero.charClass = CharacterClassNumber.BladeKnight;
       Hero.level = 200;

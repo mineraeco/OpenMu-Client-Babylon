@@ -28,6 +28,7 @@ export default {
   'emote.hustle': 'Ayo cepat',
   'emote.provocation': 'Provokasi',
   'emote.lookAround': 'Lihat sekeliling',
+  'emote.dance': 'Menari',
   'emote.cheers': 'Bersulang',
   'notify.pointNotAdded': 'Poin tidak dapat ditambahkan',
   'notify.levelUp': 'Level {level}',

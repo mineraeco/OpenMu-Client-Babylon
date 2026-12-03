@@ -47,6 +47,7 @@
 
   .messenger-body {
     position: absolute;
+    left: 20px; top: 104px; width: 150px; height: 234px;
     display: flex;
     flex-direction: column;
     text-shadow: 1px 1px 0 #000;
@@ -149,6 +150,7 @@
 
   .messenger-buttons {
     position: absolute;
+    top: 352px;
     left: 14px;
     right: 14px;
     display: flex;
@@ -209,6 +211,39 @@
       cursor: default;
     }
   }
+}
+
+.player-window.messenger-window {
+  .player-window-header button { flex: none; }
+  .messenger-workspace { position: absolute; inset: 34px 1px 1px; display: grid;
+    grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+    min-width: 0; overflow: hidden; > * { min-width: 0; box-sizing: border-box; } }
+  .messenger-workspace[hidden] { display: none; }
+  .messenger-tabs { display: flex; gap: 3px; padding: 7px; border-bottom: 1px solid var(--panel-line); }
+  .messenger-tabs button { height: 21px; min-width: 0; }
+  .messenger-body { position: static; width: auto; height: auto; min-height: 0; padding: 8px; text-shadow: none; }
+  .messenger-head { color: var(--panel-gold); font-weight: bold; margin: 0 0 6px; }
+  .messenger-list { border: 1px solid #514735; border-radius: 3px; background: #15171a; scrollbar-color: #79674b transparent; }
+  .messenger-empty { padding: 9px; line-height: 1.5; color: var(--panel-muted); }
+  .messenger-row { height: 21px; padding: 0 5px; }
+  .messenger-row.selected { background: #463a29; color: #ffe2ac; }
+  .messenger-add { margin-top: 6px; }
+  .messenger-add input { width: 0; }
+  .messenger-add button { flex: none; max-width: 50%; overflow-wrap: anywhere; }
+  .messenger-workspace button, .letter-sheet button { height: auto; min-height: 21px;
+    padding: 2px 5px; border-radius: 3px; background: #302e2b; line-height: 1.2; }
+  .messenger-tabs button[aria-pressed=true] { border-color: #a08149; color: #ffe1a6; background: #483d2c; }
+  .messenger-buttons { position: static; display: flex; flex-wrap: wrap; gap: 3px; padding: 6px 8px;
+    border-top: 1px solid var(--panel-line); }
+  .messenger-hide { width: 100%; margin-top: 2px; gap: 5px; color: var(--panel-muted); }
+  input[type=checkbox] { accent-color: #dbb572; }
+  input:not([type]), textarea { box-sizing: border-box; height: 22px; border-radius: 3px; background: #17191c; }
+  .letter-sheet { inset: 36px 1px 1px; width: auto; height: auto; padding: 9px;
+    gap: 6px; background: none; border: none; text-shadow: none; }
+  .letter-sheet-title { color: var(--panel-gold); font: bold 13px Georgia, serif; }
+  .letter-field { display: grid; gap: 2px; }
+  .letter-field input { width: 100%; }
+  .letter-text { min-height: 28px; }
 }
 
 // The read / write sheet sits over the list, like the original's child window.

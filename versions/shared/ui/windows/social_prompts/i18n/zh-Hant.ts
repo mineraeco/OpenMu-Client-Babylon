@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'social.partyInvite': '玩家{name}邀請你加入隊伍。',
+  'social.guildInvite': '{name} 邀請你加入戰盟。',
   'social.guildJoin': '玩家{name}申請加入你的戰盟。',
   'social.guildWar': '玩家{name}向你的戰盟宣戰。',
   'social.battleSoccer': '玩家{name}向你的戰盟發起戰盟足球賽。',

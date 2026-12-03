@@ -213,3 +213,7 @@ connect server's own list (`Servers.serverList`) is filled by `session/net.ts`.
   `liteAssets.ts` (`liteAssetsAllowed`; `liteAssetsReady`, the same once the file answered, for the
   first-run download; `liteAssets.test.ts`) is that check; `module.ts` installs it
   as the assets gate.
+
+The opt-in `communityHud` setting gives players persistent chat filters, separate marketplace and Season 6 item shop buttons, and a collapsible live event list. The installer writes it from `MU_COMMUNITY_HUD`.
+
+Worlds that apply the MG, DL and RF Move levels to every class set `settings.sharedMoveLevels` in `server.json`. Level 400 destinations keep their full requirement.

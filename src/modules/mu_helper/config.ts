@@ -59,6 +59,10 @@ export interface MuHelperConfig {
   autoHealParty: boolean;
   healPartyThreshold: number;
 
+  fallbackBasicAttack: boolean;
+  useManaPotion: boolean;
+  manaThreshold: number;
+  advancedItemFilters?: boolean;
   useHealPotion: boolean;
   potionThreshold: number;
   useDrainLife: boolean;
@@ -75,6 +79,10 @@ export interface MuHelperConfig {
   pickZen: boolean;
   pickAncient: boolean;
   pickExcellent: boolean;
+  pickLevel380: boolean;
+  requireLuck: boolean;
+  requireOption: boolean;
+  minimumSockets: number;
   pickExtraItems: boolean;
   extraItems: string[];
 }
@@ -107,6 +115,9 @@ export function defaultMuHelperConfig(): MuHelperConfig {
     supportParty: false,
     autoHealParty: false,
     healPartyThreshold: 60,
+    fallbackBasicAttack: false,
+    useManaPotion: false,
+    manaThreshold: 30,
     useHealPotion: false,
     potionThreshold: 40,
     useDrainLife: false,
@@ -120,12 +131,18 @@ export function defaultMuHelperConfig(): MuHelperConfig {
     pickZen: false,
     pickAncient: false,
     pickExcellent: false,
+    pickLevel380: false,
+    requireLuck: false,
+    requireOption: false,
+    minimumSockets: 0,
     pickExtraItems: false,
     extraItems: [],
   };
 }
 
 const bit = (v: boolean, n: number) => (v ? 1 << n : 0);
+// Browser equipment filters use signed padding; a classic client can leave arbitrary bytes here.
+const equipmentFilterMarker = [0x4d, 0x48] as const;
 const nib = (v: number) => v & 0x0f;
 
 /** A name fits a slot when every char survives the ANSI narrowing. */
@@ -208,7 +225,14 @@ export function encodeMuHelperConfig(config: MuHelperConfig): Uint8Array {
     bit(config.pickAllItems, 6) |
     bit(config.pickSelectedItems, 7);
 
+  const equipmentFlags = bit(config.pickLevel380, 0) | bit(config.requireLuck, 1) | bit(config.requireOption, 2);
+  if (equipmentFlags) out.set([...equipmentFilterMarker, equipmentFlags], 31);
+
+  // Zero is reserved for legacy profiles (30% MP).
+  out[34] = config.manaThreshold === 30 ? 0 : 1 + Math.round(Math.max(0, Math.min(100, config.manaThreshold)) / 10);
   out[28] = config.darkRavenMode & 0xff;
+  out[30] = Math.min(5, Math.max(0, config.minimumSockets));
+  out[29] = bit(config.fallbackBasicAttack, 3) | bit(config.useManaPotion, 4) | bit(config.advancedItemFilters === true, 5);
 
   for (let slot = 0; slot < MAX_EXTRA_ITEMS; slot++) {
     const name = config.extraItems[slot];
@@ -218,6 +242,13 @@ export function encodeMuHelperConfig(config: MuHelperConfig): Uint8Array {
     out.set(bytes, 65 + slot * 15);
   }
 
+  if (config.advancedItemFilters) {
+    const expressions = new TextEncoder().encode(config.extraItems.join('\n'));
+    const extended = new Uint8Array(out.length + expressions.length);
+    extended.set(out);
+    extended.set(expressions, out.length);
+    return extended;
+  }
   return out;
 }
 
@@ -289,9 +320,23 @@ export function decodeMuHelperConfig(blob: Uint8Array): MuHelperConfig {
   config.pickAllItems = (blob[27] & 0x40) !== 0;
   config.pickSelectedItems = (blob[27] & 0x80) !== 0;
 
+  if (blob[31] === equipmentFilterMarker[0] && blob[32] === equipmentFilterMarker[1]) {
+    config.pickLevel380 = (blob[33] & 1) !== 0;
+    config.requireLuck = (blob[33] & 2) !== 0;
+    config.requireOption = (blob[33] & 4) !== 0;
+  }
+  config.manaThreshold = blob[34] >= 1 && blob[34] <= 11 ? (blob[34] - 1) * 10 : 30;
+  config.minimumSockets = Math.min(5, blob[30]);
+  config.fallbackBasicAttack = (blob[29] & 8) !== 0;
+  config.useManaPotion = (blob[29] & 16) !== 0;
   const raven = blob[28];
   config.darkRavenMode = raven === 1 || raven === 2 ? raven : 0;
 
+  if ((blob[29] & 32) !== 0 && blob.length >= MU_HELPER_BLOB_SIZE) {
+    config.advancedItemFilters = true;
+    config.extraItems = new TextDecoder().decode(blob.subarray(MU_HELPER_BLOB_SIZE)).split('\n').filter(Boolean);
+    return config;
+  }
   config.extraItems = [];
   for (let slot = 0; slot < MAX_EXTRA_ITEMS; slot++) {
     const from = 65 + slot * 15;

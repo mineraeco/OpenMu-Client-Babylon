@@ -19,12 +19,19 @@ const OPENMU_MASTER_EFFECTS: Readonly<Record<number, number>> = {
   155: 130, // Increase Health Strengthener
 };
 
+const heroEffectSources = new Map<number, number>();
+export function serverEffectId(id: number): number { return heroEffectSources.get(id) ?? id; }
+
 /** An effect packet's object and effect (MagicEffectStatus, a scope add's list): the buff bar for the hero, then the body. */
 export function setObjectEffect(objectId: number, received: number, active: boolean): void {
   const effectId = OPENMU_MASTER_EFFECTS[received] ?? received;
   const maskedId = objectId & 0x7fff;
   // First: the hero object outlives a map load in the original, so the bar takes it during a warp too.
-  if (maskedId === Hero.playerId) HeroSkills.setBuff(effectId, active);
+  if (maskedId === Hero.playerId) {
+    if (active) heroEffectSources.set(effectId, received);
+    else heroEffectSources.delete(effectId);
+    HeroSkills.setBuff(effectId, active);
+  }
   const world = Ecs.world;
   if (!world) return;
   const obj = world.getByNetId(maskedId);

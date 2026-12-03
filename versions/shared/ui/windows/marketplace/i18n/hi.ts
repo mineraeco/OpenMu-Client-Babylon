@@ -3,10 +3,14 @@
 import type en from './en';
 
 export default {
+  'marketplace.loadMore': "और लोड करें",
   'marketplace.title': 'बाज़ार',
   'marketplace.tab.browse': 'देखें',
   'marketplace.tab.mine': 'मेरी लिस्टिंग',
   'marketplace.tab.sell': 'बेचें',
+  'marketplace.filters': 'फ़िल्टर',
+  'marketplace.equipClass': 'उपयोग करने वाला वर्ग',
+  'marketplace.autoCredit': 'स्वचालित भुगतान लंबित: {amount} Zen',
   'marketplace.search': 'आइटम या विक्रेता खोजें',
   'marketplace.listView': 'सूची दृश्य',
   'marketplace.gridView': 'ग्रिड दृश्य',
@@ -26,6 +30,7 @@ export default {
   'marketplace.colItem': 'आइटम',
   'marketplace.colSeller': 'विक्रेता',
   'marketplace.colListed': 'लिस्ट हुआ',
+  'marketplace.currency': 'मुद्रा',
   'marketplace.price': 'कीमत',
   'marketplace.onTheMarket': 'बाज़ार में',
   'marketplace.listedCount': '{count} लिस्ट',

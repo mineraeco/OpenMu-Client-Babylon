@@ -3,10 +3,15 @@
 import type en from './en';
 
 export default {
+  'chat.channel': 'Channel',
+  'chat.global': 'Global',
+  'chat.optimized': 'Optimisadong mode (itago ang mga mensahe)',
   'chat.normal': 'Karaniwan',
   'chat.gens': 'Gens',
   'chat.blockWhisper': 'I-block ang bulong',
   'chat.system': 'Mensahe ng sistema',
+  'chat.minimize': 'Paliitin ang chat',
+  'chat.expand': 'Palawakin ang chat',
   'chat.log': 'Talaan ng chat',
   'chat.frame': 'Frame',
   'chat.size': 'Laki',

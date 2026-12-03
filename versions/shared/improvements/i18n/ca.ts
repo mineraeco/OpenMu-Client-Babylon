@@ -29,7 +29,7 @@ export default {
     'Els fanals, les espelmes, les llars de foc i els braserons brillen amb un resplendor, les espelmes cremen i algunes làmpades i fogueres il·luminen el terra del voltant. Clàssic: només el que dibuixa l\'original.',
   'fidelity.roofFade': 'Teulades transparents',
   'fidelity.roofFade.hint':
-    'Les teulades s\'esvaeixen quan hi ets a sota, perquè puguis veure l\'interior. Clàssic: les teulades sempre es dibuixen.',
+    'Les cobertes exteriors també s’esvaeixen quan t’hi poses a sota.',
   'fidelity.openRooms': 'Sales obertes',
   'fidelity.openRooms.hint':
     'Dins d\'una sala, el poble del voltant continua visible en lloc de tornar-se negre. Clàssic: tot el que hi ha fora de la sala és negre.',

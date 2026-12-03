@@ -7,6 +7,14 @@ afterEach(() => resetLiteAssets());
 describe('itemIconPackChain with lighter copies', () => {
   const kris = { group: 0, num: 0, lvl: 0 } as Parameters<typeof itemIconPackChain>[0];
 
+  it('selects the artwork bearing the actual bundle size, without falling back to ten', () => {
+    for (const num of [30, 31, 136, 137, 138, 139, 140, 141, 142, 143]) {
+      for (const lvl of [0, 1, 2]) {
+        expect(itemIconPackChain({ group: 12, num, lvl })).toEqual([`/items/item_12_${num}_${lvl}.png`]);
+      }
+    }
+  });
+
   it('tries the WebP copy before its PNG only where it is wanted and listed', () => {
     const plain = itemIconPackChain(kris);
     expect(plain[0]).toBe('/items/item_0_0_0.png');

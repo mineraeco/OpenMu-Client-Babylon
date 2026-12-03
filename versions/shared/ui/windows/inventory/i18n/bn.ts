@@ -7,5 +7,6 @@ export default {
   'inventory.close': 'বন্ধ (I,V)',
   'inventory.repair': 'মেরামত (L)',
   'inventory.personalShop': 'ব্যক্তিগত দোকান',
-  'inventory.expand': 'বর্ধিত ইনভেন্টরি খুলুন (K)',
+  'inventory.extension': 'অতিরিক্ত ব্যাগ',
+  'inventory.expand': "সম্প্রসারণ কিনুন",
 } satisfies Partial<Record<keyof typeof en, string>>;

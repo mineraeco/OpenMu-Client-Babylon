@@ -25,6 +25,7 @@ live in the `Social` store ([../social/readme.md](../social/readme.md)).
 - `chatTextWidth(text)`: a line's width in log pixels (canvas, or an average without a DOM).
 
 ## How it works
+- Select a speaker, global post author or marketplace seller in the log to address a whisper. Changing the recipient preserves the current draft.
 - `net.ts` ports `ReceiveChat` / `ReceiveChatWhisper` (`WSclient.cpp:1435`) and `ReceiveNotice`
   (`WSclient.cpp:1605`). Lines go to `Social.addChatLine`; a head balloon is the `chatMessage` event
   (`AssignChat`, `ZzzInterface.cpp:1183`), drawn by `nameTagSystem`.

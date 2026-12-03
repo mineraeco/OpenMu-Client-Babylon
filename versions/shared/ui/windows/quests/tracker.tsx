@@ -13,6 +13,7 @@
  */
 import { observer } from 'mobx-react-lite';
 import { t } from '@/i18n';
+import { serverSetting } from '@/modules/servers/serverManifest';
 import { GameOptions, uiScaleFactor } from '@/controllers/settings';
 import { devQueryNumber } from '@/core/devSeams';
 import { uiClick } from '@/controllers/sound/sfx';
@@ -118,8 +119,8 @@ const TrackerQuest = observer(({ row, folded }: { row: TrackerRow; folded: boole
   </div>
 ));
 
-export const QuestTracker = observer(() => {
-  if (!GameOptions.questTracker) return null;
+export const QuestTracker = observer(({ inline = false }: { inline?: boolean }) => {
+  if (!GameOptions.questTracker || inline !== serverSetting('communityHud')) return null;
 
   const rows = trackerRows();
   if (rows.length === 0) return null;
@@ -130,7 +131,7 @@ export const QuestTracker = observer(() => {
   const devFolded = devQueryNumber('trackerCollapsed') ?? 0;
 
   return (
-    <div className="quest-tracker" style={{ top, width: WIDTH, transform: `scale(${scale})` }}>
+    <div className="quest-tracker" style={inline ? undefined : { top, width: WIDTH, transform: `scale(${scale})` }}>
       {rows.map((row, i) => (
         <TrackerQuest key={row.id} row={row} folded={trackerFolded(row.id) || i < devFolded} />
       ))}

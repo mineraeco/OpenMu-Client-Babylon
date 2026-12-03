@@ -1,3 +1,4 @@
+import { observable, runInAction } from 'mobx';
 import { LocalStorage } from '../../core/localStorage';
 import { ServerConfig, onWorldEntered, type ServerProfile } from './serverConfig';
 import { serverManifestUrl } from './serverServices';
@@ -18,6 +19,14 @@ type ServerSettings = {
   readonly retryLoginWhenConnected: boolean;
   /** Ask for the MU Helper again after an automatic reconnect when it was running (ours: the original has no resume). */
   readonly muHelperAfterReconnect: boolean;
+  readonly offlineHunt: boolean;
+  readonly guildRecruitment: boolean;
+  readonly masterSkillReset: boolean;
+  readonly communityHud: boolean;
+  readonly sharedMoveLevels: boolean;
+  readonly wcoinOnlyShop: boolean;
+  readonly vipMembership: boolean;
+  readonly worldEventSchedule: boolean;
   /** Drink a mana potion from the bag when mana runs low (ours: the original never drinks by itself). */
   readonly autoManaPotion: boolean;
   /** Put the next quiver in as soon as one runs out (the original waits for the next shot's CheckArrow, ZzzInterface.cpp:1206). */
@@ -47,7 +56,10 @@ export type StreamedModuleEntry = {
   readonly signature?: string;
 };
 
+type ArenaEntrance = readonly [x: number, y: number, width: number, height: number];
+
 type ServerManifest = {
+  readonly arenaEntrances?: readonly ArenaEntrance[];
   readonly version: 1;
   readonly settings: ServerSettings;
   /** The optional modules the server turned off, by id (`src/modules/modules.ts`). */
@@ -63,7 +75,7 @@ type ServerManifest = {
 };
 
 /** What a manifest puts in force for its world. */
-type InForce = Pick<ServerManifest, 'settings' | 'loginTokens'>;
+type InForce = Pick<ServerManifest, 'settings' | 'loginTokens' | 'arenaEntrances'>;
 
 const SERVER_MANIFEST_VERSION = 1;
 
@@ -71,6 +83,13 @@ export const ORIGINAL_SETTINGS: ServerSettings = {
   heldHitRequest: false,
   retryLoginWhenConnected: false,
   muHelperAfterReconnect: false,
+  offlineHunt: false,
+  guildRecruitment: false, masterSkillReset: false,
+  communityHud: false,
+  sharedMoveLevels: false,
+  wcoinOnlyShop: false,
+  vipMembership: false,
+  worldEventSchedule: false,
   autoManaPotion: false,
   autoQuiver: false,
   restAnyWall: false,
@@ -94,6 +113,14 @@ const SETTING_TYPES: { readonly [K in keyof ServerSettings]: 'boolean' } = {
   heldHitRequest: 'boolean',
   retryLoginWhenConnected: 'boolean',
   muHelperAfterReconnect: 'boolean',
+  offlineHunt: 'boolean',
+  guildRecruitment: 'boolean',
+  masterSkillReset: 'boolean',
+  communityHud: 'boolean',
+  sharedMoveLevels: 'boolean',
+  wcoinOnlyShop: 'boolean',
+  vipMembership: 'boolean',
+  worldEventSchedule: 'boolean',
   autoManaPotion: 'boolean',
   autoQuiver: 'boolean',
   restAnyWall: 'boolean',
@@ -157,6 +184,12 @@ function parseModules(raw: unknown): Pick<ServerManifest, 'modules' | 'modulesDr
   return { modules, modulesDropped };
 }
 
+function isArenaEntrance(value: unknown): value is ArenaEntrance {
+  if (!Array.isArray(value) || value.length !== 4 || !value.every(Number.isInteger)) return false;
+  const [x, y, width, height] = value;
+  return x >= 0 && y >= 0 && width > 0 && height > 0 && x + width <= 256 && y + height <= 256;
+}
+
 /**
  * A `server.json` body, or null. It must be an object with `version` 1 and a `settings` object
  * whose known keys have their type, and may carry `modulesOff`, `loginTokens`, `directLogin` and `modules`; a wrong
@@ -164,6 +197,9 @@ function parseModules(raw: unknown): Pick<ServerManifest, 'modules' | 'modulesDr
  */
 export function parseServerManifest(raw: unknown): ServerManifest | null {
   if (!isObject(raw) || raw.version !== SERVER_MANIFEST_VERSION || !isObject(raw.settings)) return null;
+
+  const entrances = raw.arenaEntrances;
+  if (entrances !== undefined && (!Array.isArray(entrances) || !entrances.every(isArenaEntrance))) return null;
 
   const settings: Record<string, unknown> = { ...ORIGINAL_SETTINGS };
 
@@ -189,15 +225,16 @@ export function parseServerManifest(raw: unknown): ServerManifest | null {
     modulesOff,
     loginTokens,
     directLogin,
+    ...(entrances ? { arenaEntrances: entrances } : {}),
     ...parseModules(raw.modules),
   };
 }
 
 const inForce = (manifest: ServerManifest | null): InForce =>
-  manifest ? { settings: manifest.settings, loginTokens: manifest.loginTokens } : ORIGINAL;
+  manifest ? { settings: manifest.settings, loginTokens: manifest.loginTokens, arenaEntrances: manifest.arenaEntrances } : ORIGINAL;
 
 /** What is in force, by manifest URL. */
-const current = new Map<string, InForce>();
+const current = observable.map<string, InForce>(undefined, { deep: false });
 /** URLs fetched (or being fetched) this launch. */
 const asked = new Set<string>();
 
@@ -263,11 +300,11 @@ export async function loadServerManifest(
 
   asked.add(url);
   const cached = cachedManifest(url);
-  if (!current.has(url)) current.set(url, inForce(cached));
+  if (!current.has(url)) runInAction(() => current.set(url, inForce(cached)));
   setServerModulesOff(cached?.modulesOff ?? []);
 
   const manifest = await fetchManifest(url);
-  current.set(url, inForce(manifest));
+  runInAction(() => current.set(url, inForce(manifest)));
   setServerModulesOff(manifest?.modulesOff ?? []);
   writeCache(url, manifest);
   for (const fn of modulesListeners) fn(profile.id, url, manifest?.modules ?? [], manifest?.modulesDropped ?? []);
@@ -287,14 +324,15 @@ function worldInForce(): InForce {
   const url = serverManifestUrl(ServerConfig.active);
   if (!url) return ORIGINAL;
 
-  let found = current.get(url);
-  if (!found) {
-    found = inForce(cachedManifest(url));
-    current.set(url, found);
-  }
+  const found = current.get(url) ?? inForce(cachedManifest(url));
   if (!asked.has(url)) void loadServerManifest(ServerConfig.active);
 
   return found;
+}
+
+/** Passages opened on the server's Arena terrain. */
+export function serverArenaEntrances(): readonly ArenaEntrance[] | undefined {
+  return worldInForce().arenaEntrances;
 }
 
 /** One setting of the world being played. */
@@ -309,7 +347,7 @@ export function serverOffersLoginTokens(): boolean {
 
 /** Tests only: forget what this launch fetched. */
 export function resetServerManifests(): void {
-  current.clear();
+  runInAction(() => current.clear());
   asked.clear();
 }
 

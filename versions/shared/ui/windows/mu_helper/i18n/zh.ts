@@ -3,7 +3,15 @@
 import type en from './en';
 
 export default {
+  'muHelper.movement': '移动',
+  'muHelper.skills': '技能',
+  'muHelper.recovery': '恢复',
+  'muHelper.collectOff': '关闭',
+  'muHelper.collectSelected': '已选',
+  'muHelper.collectAll': '全部',
   'muHelper.title': '自动挂机',
+  'muHelper.huntOffline': '关闭标签页后继续狩猎',
+  'muHelper.minSockets': '最少镶孔数',
   'muHelper.tabHunt': '狩猎',
   'muHelper.tabObtain': '拾取',
   'muHelper.huntRange': '狩猎范围',
@@ -23,7 +31,11 @@ export default {
   'muHelper.buffDuration': '仅在增益消失时重新施放',
   'muHelper.buffDurationParty': '队伍增益同样处理',
   'muHelper.buffInterval': '重新施放间隔（秒）',
-  'muHelper.supportParty': '支援队伍成员',
+  'muHelper.resources': '资源',
+  'muHelper.level380': '380 装备',
+  'muHelper.socketItems': '带孔装备',
+  'muHelper.equipmentHint': '所选装备（包括按名称选择的装备）必须具有勾选的属性。Option 等级不限。两项都勾选时必须同时具备。',
+  'muHelper.supportParty': '为附近队友施加增益',
   'muHelper.autoHeal': '自动治疗',
   'muHelper.partyHeal': '治疗队伍成员',
   'muHelper.potion': '使用生命药水',

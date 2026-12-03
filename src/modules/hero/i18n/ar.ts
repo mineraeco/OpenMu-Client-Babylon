@@ -28,6 +28,7 @@ export default {
   'emote.hustle': 'أسرع',
   'emote.provocation': 'استفزاز',
   'emote.lookAround': 'تلفّت',
+  'emote.dance': 'رقص',
   'emote.cheers': 'نخب',
   'notify.pointNotAdded': 'تعذرت إضافة النقطة',
   'notify.levelUp': 'المستوى {level}',

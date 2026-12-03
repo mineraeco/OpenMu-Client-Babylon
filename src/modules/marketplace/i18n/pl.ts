@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'item.ancientPrefix': 'Ancient {name}',
+  'marketplace.saleNotice': "Na rynku czekają środki z twojej sprzedaży.",
   'marketplace.cat.all': 'Wszystko',
   'marketplace.cat.weapons': 'Broń',
   'marketplace.cat.shields': 'Tarcze',
@@ -18,6 +19,8 @@ export default {
   'marketplace.sort.priceAsc': 'Cena: rosnąco',
   'marketplace.sort.priceDesc': 'Cena: malejąco',
   'marketplace.sort.deal': 'Najlepsza okazja',
+  'serverMessage.marketListed': '[Rynek] {0} sprzedaje {1} za {2}.',
+  'serverMessage.marketNegotiable': '[Rynek] {0} sprzedaje {1}. Cena do uzgodnienia.',
   'marketplace.you': 'Ty',
   'marketplace.bought': 'Kupiono: {name}',
   'marketplace.cancelled': 'Anulowano: {name}',

@@ -1,3 +1,6 @@
+import { serverPlayerCount } from './playerCount';
+import { vipService } from './vip';
+import { shopCatalog } from './shopCatalog';
 import { createApp } from './app';
 import { postgresBoxes } from './boxes';
 
@@ -29,12 +32,18 @@ const boxes = postgresBoxes();
 
 const app = createApp({
   boxes,
+  vip: vipService(boxes.sql),
+  multipleCurrencies: process.env.MARKETPLACE_MULTI_CURRENCY === 'true',
+  automaticPayout: process.env.MARKETPLACE_AUTO_PAYOUT === 'true',
+  playersOnline: serverPlayerCount(process.env.OPENMU_STATUS_URL ?? 'http://127.0.0.1:8080/api/status'),
+  shopCatalog: version => shopCatalog(boxes.sql, version),
   secret: new TextEncoder().encode(secret),
   listingFee: Number(process.env.MARKETPLACE_LISTING_FEE ?? 0),
   commissionPercent: Number(process.env.MARKETPLACE_COMMISSION_PERCENT ?? 0),
 });
 
 Bun.serve({
+  maxRequestBodySize: 1024 * 1024,
   port: PORT,
   hostname: HOSTNAME,
   fetch: (req, server) => app.fetch(req, server),

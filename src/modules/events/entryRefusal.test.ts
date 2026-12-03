@@ -9,7 +9,7 @@ vi.hoisted(() => {
 await import('@versions/shared/skills/skillVisuals');
 const { installNet: installChat } = await import('../chat/net');
 const { installBloodCastle } = await import('./bloodCastle');
-const { installChaosCastle } = await import('./chaosCastle');
+const { installChaosCastle, chaosCastlePrompt, enterChaosCastle, askChaosCastleOpening } = await import('./chaosCastle');
 const { setNotificationSink } = await import('../chat/notify');
 const { EventBus } = await import('@/core/eventBus');
 const { t } = await import('@/i18n');
@@ -19,6 +19,7 @@ const {
   ChaosCastleEnterResultPacket,
   ChaosCastleEnterResultEnterResultEnum,
   ServerMessagePacket,
+  MiniGameOpeningStatePacket,
 } = await import('@versions/shared/packets/ServerToClientPackets');
 
 installChat();
@@ -58,7 +59,7 @@ describe('a refused event entry', () => {
     const p = ChaosCastleEnterResultPacket.createPacket();
     p.Result = ChaosCastleEnterResultEnterResultEnum.Failed;
     EventBus.emit('ChaosCastleEnterResult', p.buffer);
-    expect(errors).toEqual([FENRIR, FENRIR]);
+    expect(chaosCastlePrompt()).toEqual({ lines: [FENRIR], canEnter: false });
   });
 
   it('keeps the original cloak text when the server gave no reason', () => {
@@ -67,4 +68,24 @@ describe('a refused event entry', () => {
     bloodCastleFailed();
     expect(errors).toEqual([t('event.cloakLevelWrong')]);
   });
+});
+
+it('enters from the HUD by asking the server to find the ticket in the inventory', async () => {
+  const { Session } = await import('../session');
+  const { ChaosCastleEnterRequestPacket } = await import('@versions/shared/packets/ClientToServerPackets');
+  const send = vi.spyOn(Session, 'sendToGS').mockImplementation(() => {});
+  try {
+    askChaosCastleOpening();
+    const opening = MiniGameOpeningStatePacket.createPacket();
+    opening.GameType = 4;
+    EventBus.emit('MiniGameOpeningState', opening.buffer);
+    expect(chaosCastlePrompt()?.canEnter).toBe(true);
+    enterChaosCastle();
+    const sent = new ChaosCastleEnterRequestPacket(send.mock.calls.at(-1)![0]);
+    expect(sent.buffer.getUint8(2)).toBe(ChaosCastleEnterRequestPacket.Code);
+    expect(sent.TicketItemInventoryIndex).toBe(0xff);
+    expect(chaosCastlePrompt()).toBeNull();
+  } finally {
+    send.mockRestore();
+  }
 });

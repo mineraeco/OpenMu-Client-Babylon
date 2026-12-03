@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'item.ancientPrefix': 'Ancient {name}',
+  'marketplace.saleNotice': "Merkatuan salmentak dituzu kobratzeko.",
   'marketplace.cat.all': 'Denak',
   'marketplace.cat.weapons': 'Armak',
   'marketplace.cat.shields': 'Ezkutuak',
@@ -18,6 +19,8 @@ export default {
   'marketplace.sort.priceAsc': 'Prezioa: merkeenetik garestienera',
   'marketplace.sort.priceDesc': 'Prezioa: garestienetik merkeenera',
   'marketplace.sort.deal': 'Eskaintzarik onena',
+  'serverMessage.marketListed': '[Merkatua] {0} jokalariak {1} salgai jarri du. Prezioa: {2}.',
+  'serverMessage.marketNegotiable': '[Merkatua] {0} jokalariak {1} salgai jarri du. Prezioa negoziagarria da.',
   'marketplace.you': 'Zu',
   'marketplace.bought': 'Erosita: {name}',
   'marketplace.cancelled': 'Bertan behera utzita: {name}',

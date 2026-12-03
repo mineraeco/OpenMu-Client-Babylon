@@ -90,10 +90,14 @@ export function localisedItemName(
   // moment it is switched.
   if (GameOptions.englishItemNames) return undefined;
   // A name the pack itself gets wrong, replaced before the table is read.
-  return (
+  const label = (
     i18n.itemNameFixes?.[`${group}/${index}`] ??
     names.get().get(group * GROUP_STRIDE + index)
   );
+  if ((group === 14 && index === 41) || (group === 12 && index === 139)) {
+    return label?.replace(/jewel stone|gemstone/ig, 'Genstone');
+  }
+  return label;
 }
 
 onLanguageChanged(() => {

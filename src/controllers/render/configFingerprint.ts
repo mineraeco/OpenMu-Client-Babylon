@@ -19,7 +19,7 @@ import { texturePacks } from '@/controllers/assets';
  */
 
 /** Bumped whenever the layout below changes shape. */
-export const CONFIG_FINGERPRINT_VERSION = 1;
+export const CONFIG_FINGERPRINT_VERSION = 2;
 
 type OptionValue = boolean | number | string;
 

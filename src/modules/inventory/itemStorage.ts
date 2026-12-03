@@ -1,3 +1,4 @@
+import { Capacity } from '@/modules/inventory/capacity';
 import type { Item } from '../../ecs/world';
 import type { TextKey } from '../../i18n';
 import { ItemGroup } from '@/controllers/item_rules';
@@ -102,9 +103,9 @@ export function storageColumns(storage: StorageKind): number {
 export function storageRows(storage: StorageKind): number {
   switch (storage) {
     case StorageKind.Inventory:
-      return InventoryConstants.InventoryRows;
+      return Capacity.bagRows;
     case StorageKind.Vault:
-      return VAULT_ROWS;
+      return Capacity.vaultRows;
     case StorageKind.Trade:
       return TRADE_ROWS;
     case StorageKind.ChaosMachine:

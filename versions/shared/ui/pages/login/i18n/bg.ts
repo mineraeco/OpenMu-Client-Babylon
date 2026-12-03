@@ -7,6 +7,8 @@ export default {
   'login.createAccount': 'Регистрация',
   'login.rememberMe': 'Запомни ме?',
 
+  'register.email': 'Имейл',
+  'register.invalidEmail': 'Въведете валиден имейл адрес.',
   'register.id': 'ID',
   'register.password': 'Парола',
   'register.confirm': 'Потвърди',
@@ -19,6 +21,7 @@ export default {
   'register.mismatch': 'Паролите не съвпадат.',
   'register.unreachable': 'Няма връзка със сървъра.',
   'register.failed': 'Регистрацията се провали ({status}).',
+  'register.idTaken': 'Това име на акаунт вече се използва.',
   'register.created': 'Акаунтът е създаден. Вече можеш да влезеш.',
   'login.savedLogin': 'Запазен вход',
 } satisfies Partial<Record<keyof typeof en, string>>;

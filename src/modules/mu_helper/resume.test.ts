@@ -7,16 +7,22 @@ vi.stubGlobal('location', { search: '', hostname: 'localhost', href: 'http://loc
 const world = vi.hoisted(() => ({ restart: false }));
 vi.mock('../servers/serverManifest', async importOriginal => ({
   ...(await importOriginal<typeof import('../servers/serverManifest')>()),
-  serverSetting: (key: string) => (key === 'muHelperAfterReconnect' ? world.restart : false),
+  serverSetting: (key: string) => (key === 'muHelperAfterReconnect' ? world.restart : key === 'communityHud'),
 }));
 vi.mock('../module', async importOriginal => ({
   ...(await importOriginal<typeof import('../module')>()),
   moduleOn: () => true,
 }));
 
-const { MuHelper } = await import('./state');
+const { MuHelper, MuHelperState, toggleMuHelperWindow } = await import('./state');
+const { defaultMuHelperConfig, encodeMuHelperConfig } = await import('./config');
 const { installResume } = await import('./resume');
 const { Session } = await import('../session');
+const { EventBus } = await import('@/core/eventBus');
+const { SkillRemovedPacket, SkillAddedPacket } = await import('@versions/shared/packets/ServerToClientPackets');
+const { installNet: installSkillPackets } = await import('../skills/net');
+const { HeroSkills } = await import('../skills/state');
+const { CharSelect } = await import('../character_select/state');
 const { SessionResume } = await import('../session/sessionResume');
 const { SessionExit } = await import('../session/sessionExit');
 const { Ecs } = await import('@/ecs/current');
@@ -24,10 +30,12 @@ const { AppState, UIState } = await import('@/controllers/interface/uiState');
 const { MuHelperStatusChangeRequestPacket } = await import('@versions/shared/packets/ClientToServerPackets');
 
 installResume();
+installSkillPackets();
 
 /** The hero in the world, outside a safe zone. */
 runInAction(() => {
   Ecs.world = {
+    mapIndex: 0,
     playerEntity: { attributeSystem: { isAboveZero: () => false } },
     removeHero: () => {},
   } as unknown as typeof Ecs.world;
@@ -90,6 +98,70 @@ describe('the MU Helper when the session ends', () => {
     runInAction(() => {
       AppState.uiState = UIState.World;
     });
+  });
+
+  it('starts a new character without the previous skills and loads its own saved setup', () => {
+    runInAction(() => { AppState.uiState = UIState.World; });
+    const elf = defaultMuHelperConfig();
+    elf.skills[0] = 24;
+    MuHelper.setMuHelperConfig(encodeMuHelperConfig(elf));
+    toggleMuHelperWindow(true);
+    expect(MuHelperState.draft.skills[0]).toBe(24);
+
+    runInAction(() => { AppState.uiState = UIState.Characters; });
+    expect(MuHelper.config).toBeNull();
+    expect(MuHelperState.windowOpen).toBe(false);
+    toggleMuHelperWindow(true);
+    expect(MuHelperState.draft.skills).toEqual([0, 0, 0]);
+
+    const wizard = defaultMuHelperConfig();
+    wizard.skills[0] = 9;
+    MuHelper.setMuHelperConfig(encodeMuHelperConfig(wizard));
+    expect(MuHelperState.draft.skills[0]).toBe(9);
+    toggleMuHelperWindow(false);
+  });
+
+  it('checks saved slots against each character after its complete skill list arrives', () => {
+    vi.spyOn(Session, 'sendToGS').mockImplementation(() => undefined);
+    const list = (...numbers: number[]) => numbers.map((number, index) => ({ number, index, level: 0 }));
+    CharSelect.selectCharacterRequest('Elf');
+    HeroSkills.setSkillList(list(24, 77, 27, 28));
+    const settings = defaultMuHelperConfig();
+    settings.skills[0] = 24;
+    settings.buffs = [77, 27, 28];
+    MuHelper.setMuHelperConfig(encodeMuHelperConfig(settings));
+    toggleMuHelperWindow(true);
+    expect(MuHelperState.draft.buffs).toEqual([77, 27, 28]);
+
+    CharSelect.selectCharacterRequest('DW');
+    settings.skills[0] = 9;
+    MuHelper.setMuHelperConfig(encodeMuHelperConfig(settings));
+    HeroSkills.setSkillList(list(9, 16));
+    toggleMuHelperWindow(true);
+    expect(MuHelperState.draft.skills[0]).toBe(9);
+    expect(MuHelperState.draft.buffs).toEqual([0, 0, 0]);
+
+    CharSelect.selectCharacterRequest('Summoner');
+    HeroSkills.setSkillList(list(223, 214));
+    settings.skills = [223, 214, 223];
+    MuHelper.setMuHelperConfig(encodeMuHelperConfig(settings));
+    toggleMuHelperWindow(true);
+    runInAction(() => { MuHelperState.draft.huntingRange = 4; });
+    // The server removes Explosion from the Book of Sahamutt, then adds Requiem from the Book of Neil.
+    const remove = SkillRemovedPacket.createPacket();
+    remove.Flag = 0xff;
+    remove.SkillNumber = 223;
+    EventBus.emit('SkillRemoved', remove.buffer);
+    const add = SkillAddedPacket.createPacket();
+    add.Flag = 0xfe;
+    add.SkillNumber = 224;
+    EventBus.emit('SkillAdded', add.buffer);
+    expect(MuHelperState.config.skills).toEqual([0, 214, 0]);
+    expect(MuHelperState.draft.skills).toEqual([0, 214, 0]);
+    expect(MuHelperState.draft.huntingRange).toBe(4);
+    HeroSkills.setSkillList([]);
+    expect(MuHelperState.draft.skills).toEqual([0, 0, 0]);
+    toggleMuHelperWindow(false);
   });
 
   it('stops on Switch Character and Select Server, and keeps running through a warp', () => {
@@ -164,4 +236,18 @@ describe('leaving through the system menu', () => {
     expect(exitPackets('characters', false)).toEqual(['f1 2 1']);
     expect(exitPackets('quit', false)).toEqual(['f1 2 0']);
   });
+});
+
+it('pauses once when warping to another map, but keeps hunting on the same map', async () => {
+  const { EventBus } = await import('@/core/eventBus');
+  const pause = vi.spyOn(MuHelper, 'triggerStop').mockImplementation(() => undefined);
+  try {
+    MuHelper.setMuHelperStatus(true, 0);
+    EventBus.emit('requestWarp', { map: 0 });
+    expect(MuHelper.active).toBe(true);
+    EventBus.emit('requestWarp', { map: 3 });
+    EventBus.emit('requestWarp', { map: 3 });
+    expect(MuHelper.active).toBe(false);
+    expect(pause).toHaveBeenCalledTimes(1);
+  } finally { pause.mockRestore(); }
 });

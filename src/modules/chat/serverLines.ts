@@ -15,10 +15,11 @@ export function noteServerLine(text: string, now = performance.now()): void {
  * and says why in a system line just before (an item the event bars, a map requirement). That
  * line, translated, when it came a moment ago; null otherwise.
  */
-export function entryRefusalReason(now = performance.now()): string | null {
+export function entryRefusalReason(now = performance.now(), since?: number): string | null {
   const line = last;
   last = null;
   if (!line || now - line.at > FRESH_MS) return null;
+  if (since !== undefined && line.at >= since) return translateServerText(line.text);
   const key = matchServerText(line.text)?.key;
   if (key !== 'serverMessage.cantEnterEventWithItem' && key !== 'serverMessage.missingMapRequirement') return null;
   return translateServerText(line.text);

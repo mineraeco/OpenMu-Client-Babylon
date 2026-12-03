@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   MAX_ACCOUNT_LENGTH,
   MAX_ACCOUNT_PASSWORD_LENGTH,
+  MAX_EMAIL_LENGTH,
   MIN_ACCOUNT_LENGTH,
   MIN_ACCOUNT_PASSWORD_LENGTH,
   validateSignup,
@@ -20,7 +21,7 @@ import { MuButton } from './muButton';
  * against the art and must never reflow.
  *
  * The coordinates below were derived from the client's login window
- * (`ui/pages/loginPage`, inputs at y=106/131) and re-spaced to fit three rows.
+ * (`ui/pages/loginPage`, inputs at y=106/131) and re-spaced to fit four rows.
  * They are a starting point: nudge them against the actual art rather than
  * trusting the arithmetic.
  */
@@ -34,7 +35,7 @@ const INPUT_X = 109;
 const LABEL_X = 22;
 
 /** First row, then one row every `ROW_STEP` px. */
-const FIRST_ROW_Y = 100;
+const FIRST_ROW_Y = 80;
 const ROW_STEP = 24;
 
 /** The label sits a few px below the input's top edge to look centred. */
@@ -52,14 +53,9 @@ const CANCEL_X = 211;
 /** Where the account actually gets created. See `register/server/main.ts`. */
 const API = import.meta.env.VITE_REGISTER_API || '/api/register';
 
-/**
- * The login window's two rows, plus the confirmation a password needs when it
- * is being set rather than typed back. No e-mail: nothing sends one, and a
- * field the server stores as the empty string is a field that asks for a
- * stranger's address for nothing.
- */
 const ROWS = [
   { key: 'username', label: 'ID', type: 'text' },
+  { key: 'email', label: 'Email', type: 'email' },
   { key: 'password', label: 'Password', type: 'password' },
   { key: 'confirm', label: 'Confirm', type: 'password' },
 ] as const;
@@ -74,6 +70,7 @@ type Status =
 
 const EMPTY: Record<Field, string> = {
   username: '',
+  email: '',
   password: '',
   confirm: '',
 };
@@ -85,6 +82,7 @@ const EMPTY: Record<Field, string> = {
  */
 const PROBLEM_TEXT: Record<SignupProblem, string> = {
   empty: 'Please fill in every field.',
+  email: 'Enter a valid email address.',
   idShort: `ID must be at least ${MIN_ACCOUNT_LENGTH} characters.`,
   idChars: 'ID may contain only letters and numbers.',
   passwordShort: `Password must be at least ${MIN_ACCOUNT_PASSWORD_LENGTH} characters.`,
@@ -117,6 +115,7 @@ export const RegisterPage = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           username: values.username,
+          email: values.email.trim(),
           password: values.password,
         }),
       });
@@ -149,6 +148,7 @@ export const RegisterPage = () => {
         className="register-win"
       >
         <form
+          noValidate
           onSubmit={e => {
             e.preventDefault();
             submit();
@@ -174,15 +174,17 @@ export const RegisterPage = () => {
                 >
                   <input
                     className="register-input"
+                    required
                     type={row.type}
                     autoFocus={i === 0}
-                    autoComplete="off"
+                    aria-label={row.label}
+                    autoComplete={row.type === 'password' ? 'new-password' : row.key}
                     value={values[row.key]}
                     onChange={e => set(row.key, e.target.value)}
                     maxLength={
                       row.key === 'username'
                         ? MAX_ACCOUNT_LENGTH
-                        : MAX_ACCOUNT_PASSWORD_LENGTH
+                        : row.key === 'email' ? MAX_EMAIL_LENGTH : MAX_ACCOUNT_PASSWORD_LENGTH
                     }
                     style={{
                       paddingLeft: TEXT_INSET_X,

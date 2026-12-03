@@ -3,6 +3,11 @@
 import type en from './en';
 
 export default {
+  'charInfo.short.criticalRate': "Крит. удар",
+  'charInfo.short.excellentRate': "Відмінний удар",
+  'charInfo.short.doubleDamage': "Подвійна шкода",
+  'charInfo.short.ignoreDefense': "Ігнор захисту",
+  'charInfo.speedAtCap': '{value} (макс.)',
   'stat.short.strength': 'СИЛ',
   'stat.short.agility': 'СПР',
   'stat.short.vitality': 'ВИТ',
@@ -26,6 +31,8 @@ export default {
   'charInfo.aoeDamage': 'Шкода по площі (Dark Side): {value}%',
   'charInfo.addAmount': 'Скільки очок додати',
   'charInfo.stopAdding': 'Зупинити',
+  'charInfo.magicSpeed': 'Швидкість заклинань {value}',
+  'charInfo.statistics': 'Характеристики',
   'characterInfo.title': 'Персонаж',
   'characterInfo.close': 'Закрити (C)',
   'characterInfo.quest': 'Завдання (T)',

@@ -127,6 +127,20 @@ describe('direct login on', () => {
     expect(AppState.uiState).toBe(UIState.Login);
   });
 
+  it('opens the channel picker on request without automatically taking its first entry', () => {
+    vi.spyOn(Session, 'connectToConnectServer').mockImplementation(() => undefined);
+    const pick = vi.spyOn(Servers, 'getConnectionInfoRequest').mockImplementation(() => undefined);
+    Session.cancelLogin(true);
+    expect(AppState.uiState).toBe(UIState.Servers);
+    EventBus.emit('ServerListResponse', serverList([0, 1]));
+    expect(pick).not.toHaveBeenCalled();
+    const socket = {} as WebSocket;
+    Session.csSocket = socket;
+    Session.onSocketLost(socket);
+    expect(AppState.uiState).toBe(UIState.Servers);
+    Session.csSocket = undefined;
+  });
+
   it('keeps the world the only one', () => {
     expect(ServerConfig.all.map(w => w.id)).toEqual(['list:example.com']);
   });

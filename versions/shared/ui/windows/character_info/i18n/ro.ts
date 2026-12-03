@@ -3,6 +3,11 @@
 import type en from './en';
 
 export default {
+  'charInfo.short.criticalRate': "Lovitură critică",
+  'charInfo.short.excellentRate': "Lovitură excelentă",
+  'charInfo.short.doubleDamage': "Daune duble",
+  'charInfo.short.ignoreDefense': "Ignoră apărarea",
+  'charInfo.speedAtCap': '{value} (max.)',
   'stat.short.strength': 'FOR',
   'stat.short.agility': 'AGI',
   'stat.short.vitality': 'VIT',
@@ -32,6 +37,8 @@ export default {
   'charInfo.addAmount': 'Puncte de adăugat',
   'charInfo.stopAdding': 'Oprește',
 
+  'charInfo.magicSpeed': 'Viteză de magie {value}',
+  'charInfo.statistics': 'Statistici',
   'characterInfo.title': 'Personaj',
   'characterInfo.close': 'Închide (C)',
   'characterInfo.quest': 'Misiune (T)',

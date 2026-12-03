@@ -9,7 +9,7 @@ describe('the packed jewels', () => {
     [136, 'Jewel of Life Bundle', 'Jewel03.glb'],
     [137, 'Jewel of Creation Bundle', 'jewel22.glb'],
     [138, 'Jewel of Guardian Bundle', 'suho.glb'],
-    [139, 'Gemstone Bundle', 'rs.glb'],
+    [139, 'Genstone Bundle', 'rs.glb'],
     [140, 'Jewel of Harmony Bundle', 'jos.glb'],
     [141, 'Jewel of Chaos Bundle', 'Jewel15.glb'],
     [142, 'Lower Refining Stone Bundle', 'LowRefineStone.glb'],
@@ -35,4 +35,20 @@ describe('the Rage Fighter parchments', () => {
     expect(itemDef(15, index)).toMatchObject({ name, modelName: 'rollofpaper.glb', classes: [0, 0, 0, 0, 0, 0, 1] });
     expect(learnableSkillNumber(15, index)).toBe(skill);
   });
+});
+
+it('reads the Summon scroll requirements and keeps online attribute validation on the server', async () => {
+  const { itemStats } = await import('./itemStats');
+  const { learnSkillError } = await import('../../modules/skills/skillItems');
+  const scroll = { group: 12, num: 22 };
+  const stats = itemStats(scroll);
+  if (!stats) throw new Error('Missing Scroll of Summon definition');
+  const lord = { level: 100, str: 26, agi: 20, vit: 20, ene: 153, cmd: 400, baseClass: 4, stepClass: 2 };
+  expect(stats).toMatchObject({ reqEne: 153, reqCmd: 400 });
+  expect(learnableSkillNumber(12, 22)).toBe(63);
+  expect(learnSkillError(scroll, stats, lord, [])).toBeNull();
+  expect(learnSkillError(scroll, stats, { ...lord, cmd: 399 }, [])).toBeTruthy();
+  expect(learnSkillError(scroll, stats, { ...lord, cmd: 399 }, [], 'server')).toBeNull();
+  expect(learnSkillError(scroll, stats, { ...lord, baseClass: 0 }, [], 'server')).toBeTruthy();
+  expect(learnSkillError(scroll, stats, lord, [63], 'server')).toBeTruthy();
 });

@@ -3,6 +3,11 @@
 const en = {
   'options.compare.shift': 'Hold Shift',
   'options.compare.always': 'Always',
+  'item.darkHorseSpirit': 'Spirit of Dark Horse',
+  'item.darkRavenSpirit': 'Spirit of Dark Raven',
+  'item.crestOfMonarch': 'Crest of Monarch',
+  'item.signOfLord': 'Sign of Lord',
+  'item.ringOfWarrior': 'Ring of Warrior',
   'item.ringOfGlory': 'Ring of Glory',
   'item.darkStone': 'Dark Stone',
   'item.starOfSacredBirth': 'Star of Sacred Birth',

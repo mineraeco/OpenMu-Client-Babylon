@@ -29,6 +29,7 @@ export default {
   'emote.hustle': 'Rápido',
   'emote.provocation': 'Provocar',
   'emote.lookAround': 'Olhar em volta',
+  'emote.dance': 'Dançar',
   'emote.cheers': 'Saúde',
   'notify.pointNotAdded': 'Não foi possível adicionar o ponto',
   'notify.levelUp': 'Nível {level}',

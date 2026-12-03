@@ -1,3 +1,4 @@
+import { fitsInventoryPage } from './inventoryLayout';
 import { makeObservable, observable, runInAction } from 'mobx';
 import { t } from '@/i18n';
 import type { Item } from '@/ecs/world';
@@ -275,6 +276,7 @@ export const Bag = new (class {
     }
 
     for (let row = 0; row + h <= rows; row++) {
+      if (storage === StorageKind.Inventory && !fitsInventoryPage(row, h)) continue;
       for (let column = 0; column + w <= columns; column++) {
         let fits = true;
         for (let y = 0; y < h && fits; y++) {
@@ -416,7 +418,8 @@ export const Bag = new (class {
       item,
       stats,
       Hero.heroStats(),
-      HeroSkills.skills.map(s => s.number)
+      HeroSkills.skills.map(s => s.number),
+      number === 63 && !Session.isOffline ? 'server' : 'client'
     );
     if (error) {
       addNotification(error, 'error');

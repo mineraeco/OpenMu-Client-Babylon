@@ -3,10 +3,14 @@
 import type en from './en';
 
 export default {
+  'marketplace.loadMore': "โหลดเพิ่ม",
   'marketplace.title': 'ตลาด',
   'marketplace.tab.browse': 'ดูสินค้า',
   'marketplace.tab.mine': 'ประกาศของฉัน',
   'marketplace.tab.sell': 'ขาย',
+  'marketplace.filters': 'ตัวกรอง',
+  'marketplace.equipClass': 'อาชีพที่สวมใส่ได้',
+  'marketplace.autoCredit': 'รอรับเงินอัตโนมัติ {amount} Zen',
   'marketplace.search': 'ค้นหาไอเทมหรือผู้ขาย',
   'marketplace.listView': 'มุมมองรายการ',
   'marketplace.gridView': 'มุมมองตาราง',
@@ -26,6 +30,7 @@ export default {
   'marketplace.colItem': 'ไอเทม',
   'marketplace.colSeller': 'ผู้ขาย',
   'marketplace.colListed': 'ลงขายเมื่อ',
+  'marketplace.currency': 'สกุลเงิน',
   'marketplace.price': 'ราคา',
   'marketplace.onTheMarket': 'ราคาในตลาด',
   'marketplace.listedCount': 'วางขาย {count} ชิ้น',

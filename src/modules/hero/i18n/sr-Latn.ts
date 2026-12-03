@@ -28,6 +28,7 @@ export default {
   'emote.hustle': 'Požuri',
   'emote.provocation': 'Provokacija',
   'emote.lookAround': 'Osvrtanje',
+  'emote.dance': 'Ples',
   'emote.cheers': 'Živeli',
   'notify.pointNotAdded': 'Poen ne može da se doda',
   'notify.levelUp': 'Nivo {level}',

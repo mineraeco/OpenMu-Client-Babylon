@@ -3,8 +3,13 @@
 import type en from './en';
 
 export default {
+  'item.darkHorseSpirit': 'Dark Horseの魂',
+  'item.darkRavenSpirit': 'Dark Ravenの魂',
+  'item.crestOfMonarch': 'Crest of Monarch',
+  'item.signOfLord': 'Sign of Lord',
   'options.compare.shift': 'Shift 押下中',
   'options.compare.always': '常に',
+  'item.ringOfWarrior': '戦士の指輪',
   'item.ringOfGlory': '栄光の指輪',
   'item.darkStone': 'ダークストーン',
   'item.starOfSacredBirth': '聖誕の星',

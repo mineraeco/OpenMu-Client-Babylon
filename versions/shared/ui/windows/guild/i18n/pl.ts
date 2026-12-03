@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'guild.editNotice': "Edytuj",
+  'guild.applications': "Podania",
+  'guild.directory': "Znajdź gildię",
+  'guild.refresh': "Odśwież",
+  'guild.acceptApplications': "Przyjmuj podania",
+  'guild.apply': "Złóż podanie",
+  'guild.noApplications': "Brak oczekujących podań.",
+  'guild.noOpenGuilds': "Brak otwartych gildii.",
+  'guild.transfer': "Przekaż przywództwo",
   'guild.title': 'Gildia',
   'guild.tab.info': 'Gildia',
   'guild.tab.members': 'Członkowie',

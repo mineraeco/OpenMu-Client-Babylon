@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'guild.editNotice': "Editatu",
+  'guild.applications': "Eskaerak",
+  'guild.directory': "Bilatu gremioa",
+  'guild.refresh': "Freskatu",
+  'guild.acceptApplications': "Onartu eskaerak",
+  'guild.apply': "Egin eskaera",
+  'guild.noApplications': "Ez dago eskaerarik zain.",
+  'guild.noOpenGuilds': "Ez dago gremio irekirik.",
+  'guild.transfer': "Eskualdatu lidergoa",
   'guild.title': 'Gremioa',
   'guild.tab.info': 'Gremioa',
   'guild.tab.members': 'Kideak',

@@ -3,8 +3,13 @@
 import type en from './en';
 
 export default {
+  'item.darkHorseSpirit': 'Linh hồn Dark Horse',
+  'item.darkRavenSpirit': 'Linh hồn Dark Raven',
+  'item.crestOfMonarch': 'Crest of Monarch',
+  'item.signOfLord': 'Sign of Lord',
   'options.compare.shift': 'Giữ Shift',
   'options.compare.always': 'Luôn luôn',
+  'item.ringOfWarrior': 'Nhẫn Chiến Binh',
   'item.ringOfGlory': 'Nhẫn Vinh Quang',
   'item.darkStone': 'Hắc Thạch',
   'item.starOfSacredBirth': 'Ngôi Sao Giáng Sinh',

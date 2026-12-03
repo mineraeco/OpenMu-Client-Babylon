@@ -4,6 +4,9 @@ import './style.less';
 import { observer } from 'mobx-react-lite';
 import { Bag } from '@/modules/inventory';
 import { MuHelper } from '@/modules/mu_helper';
+import { serverSetting } from '@/modules/servers/serverManifest';
+import { useUiViewport } from '@/controllers/interface/components/ui_stage';
+import { formatMasterText, MASTER_TEXT } from '@/modules/skills/masterTree';
 import { Hero } from '@/modules/hero';
 import { Ecs } from '@/ecs/current';
 import { ItemIcon } from '@/controllers/interface/components/item_icon';
@@ -15,6 +18,7 @@ import {
   MuResizeGrip,
   useWindowStackEntry,
   BOTTOM_BAR_ID,
+  BOTTOM_BAR_HEIGHT,
 } from '@/controllers/interface/components/mu_window';
 import { MuWindows } from '@/controllers/interface/windowManager';
 import { SkillIcon } from '../../components/skill_icon';
@@ -22,6 +26,7 @@ import { MasterExpBar } from '../../windows/master_skills/masterExpBar';
 import { PetCommandBar } from './petCommands';
 import {
   MAIN_FRAME_BUTTONS,
+  MAIN_FRAME_WIDTH,
   MAIN_FRAME_BUTTON_FRAMES,
   MAIN_FRAME_BUTTON_HEIGHT,
   MAIN_FRAME_BUTTON_PRESSED_FRAMES,
@@ -57,8 +62,8 @@ const BAR_ID = BOTTOM_BAR_ID;
 /** The skill fan is a window for Escape's purposes, nothing more. */
 const SKILL_FAN_ID = 'skill-fan';
 
-const BAR_WIDTH = 640;
-const BAR_HEIGHT = 51;
+const BAR_WIDTH = MAIN_FRAME_WIDTH;
+const BAR_HEIGHT = BOTTOM_BAR_HEIGHT;
 const BAR_TOP = 480 - BAR_HEIGHT;
 
 const local = (screenY: number) => screenY - BAR_TOP;
@@ -136,6 +141,7 @@ const Gauge = ({
  * here binds the slot to that kind, the way Ctrl+key over the inventory does.
  */
 const ConsumableItem = observer(({ index, hotKey }: { index: number; hotKey: string }) => {
+  const community = serverSetting('communityHud');
   const items = Hero.items;
   const hotkey = Bag.itemHotkeys[index];
   const slot = findHotkeyItem(items, index, hotkey);
@@ -152,16 +158,17 @@ const ConsumableItem = observer(({ index, hotKey }: { index: number; hotKey: str
     <>
       <div
         className={`consumable-item${canBind ? ' can-bind' : ''}`}
+        data-key={hotKey}
         title={
           name
             ? t('bottomBar.itemSlot', { name, key: hotKey })
             : t('bottomBar.emptySlot', { key: hotKey })
         }
         style={{
-          left: HOTKEY_X + index * HOTKEY_STEP,
-          top: HOTKEY_Y,
-          width: HOTKEY_SIZE,
-          height: HOTKEY_SIZE,
+          left: (community ? 5 : HOTKEY_X) + index * HOTKEY_STEP,
+          top: community ? 4 : HOTKEY_Y,
+          width: community ? 35 : HOTKEY_SIZE,
+          height: community ? 35 : HOTKEY_SIZE,
         }}
         onPointerDown={event => {
           if (event.button !== 0 || !picked) return;
@@ -177,8 +184,9 @@ const ConsumableItem = observer(({ index, hotKey }: { index: number; hotKey: str
         }}
       >
         {!!icon && <ItemIcon item={icon} />}
+        {community && count > 0 && <span className="dock-count">{count}</span>}
       </div>
-      {count > 0 && (
+      {!community && count > 0 && (
         <MuNumber
           value={count}
           x={HOTKEY_COUNT_X + index * HOTKEY_STEP}
@@ -246,8 +254,9 @@ const EXP_HOVER_PAD = 4;
 /** Stopping short of the corner leaves the resize grip its own 12 px. */
 const EXP_HOVER_WIDTH = EXP_WIDTH - 14;
 
-const ExpBar = observer(() => {
-  const progress = Hero.expPercent;
+const ExpBar = observer(({ community }: { community: boolean }) => {
+  const master = community && skills.inMasterProgression;
+  const progress = master ? skills.masterExpPercent : Hero.expPercent;
   const hover = useRef<HTMLDivElement>(null);
   const [tip, setTip] = useState<{ x: number; y: number } | null>(null);
 
@@ -261,25 +270,32 @@ const ExpBar = observer(() => {
 
   return (
     <>
-      <MuSpriteFrame
-        file="newui_Exbar.OZJ"
-        className="exp-fill"
-        style={{
-          left: EXP_X,
-          top: EXP_Y,
-          width: Math.round(progress * EXP_WIDTH),
-          height: EXP_HEIGHT,
-          backgroundSize: '100% 100%',
-        }}
-      />
-      <MuNumber
-        value={Math.trunc(progress * EXP_SUB_BARS)}
-        x={EXP_NUMBER_X}
-        y={EXP_NUMBER_Y}
-      />
+      {community ? <div className={`dock-xp${master ? ' master' : ''}`} role="meter" aria-label={t('exp.title')}
+        aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.trunc(progress * 100)}>
+        <i style={{ width: `${progress * 100}%` }} />
+        <span aria-hidden="true">{master ? 'ML' : 'XP'} {Math.trunc(progress * 100)}%</span>
+      </div> : <>
+        <MuSpriteFrame
+          file="newui_Exbar.OZJ"
+          className="exp-fill"
+          style={{
+            left: EXP_X,
+            top: EXP_Y,
+            width: Math.round(progress * EXP_WIDTH),
+            height: EXP_HEIGHT,
+            backgroundSize: '100% 100%',
+          }}
+        />
+        <MuNumber
+          value={Math.trunc(progress * EXP_SUB_BARS)}
+          x={EXP_NUMBER_X}
+          y={EXP_NUMBER_Y}
+        />
+      </>}
       <div
         ref={hover}
         className="exp-hover"
+        title={master ? formatMasterText(MASTER_TEXT.expTip, skills.masterExperience.current, skills.masterExperience.next) : undefined}
         style={{
           left: EXP_X,
           top: EXP_Y - EXP_HOVER_PAD,
@@ -290,7 +306,7 @@ const ExpBar = observer(() => {
         onPointerMove={e => setTip({ x: e.clientX, y: e.clientY })}
         onPointerLeave={() => setTip(null)}
       />
-      {tip && <ExpTooltip x={tip.x} y={tip.y} />}
+      {tip && !master && <ExpTooltip x={tip.x} y={tip.y} />}
     </>
   );
 });
@@ -389,6 +405,7 @@ const SkillDragGhost = ({ drag }: { drag: SkillDrag }) =>
  * (RenderSkillDelay), and hovering shows RenderSkillInfo.
  */
 const SkillSlots = observer(() => {
+  const community = serverSetting('communityHud');
   const [listOpen, setListOpen] = useState(false);
   /** The slot the open fan is picking for; -1 = it is only browsing. */
   const [assignSlot, setAssignSlot] = useState(-1);
@@ -533,7 +550,7 @@ const SkillSlots = observer(() => {
 
   /** IMAGE_SKILLBOX / IMAGE_SKILLBOX_USE: the box under a fan or lit slot. */
   const boxArt = (lit: boolean) => (
-    <MuSpriteFrame
+    community ? null : <MuSpriteFrame
       file={lit ? SKILLBOX_USE_SPRITE : SKILLBOX_SPRITE}
       className="skill-box-art"
       width={SKILL_SLOT_WIDTH}
@@ -567,6 +584,7 @@ const SkillSlots = observer(() => {
         return (
           <div
             key={slot}
+            data-key={slot}
             className={classes.join(' ')}
             title={
               number >= 0
@@ -612,7 +630,7 @@ const SkillSlots = observer(() => {
                 <div ref={el => (secondsRefs.current[i] = el)} className="skill-delay-left" />
               </>
             )}
-            {number >= 0 && <div className="skill-hotkey">{slot}</div>}
+            {!community && number >= 0 && <div className="skill-hotkey">{slot}</div>}
           </div>
         );
       })}
@@ -791,8 +809,29 @@ const Orbs = observer(() => {
   );
 });
 
+function DockVital({ label, value, max }: { label: string; value: number; max: number }) {
+  return <div className={`dock-vital dock-${label.toLowerCase()}`} title={`${label} ${value}/${max}`}>
+    <meter min={0} max={Math.max(1, max)} value={value} aria-label={label} />
+    <b>{label}</b><span>{value}</span>
+  </div>;
+}
+
+const DockVitals = observer(() => <>
+  <div className="dock-vitals life">
+    <DockVital label="HP" value={Hero.currentHP} max={Hero.maxHP} />
+    <DockVital label="SD" value={Hero.currentSD} max={Hero.maxSD} />
+  </div>
+  <div className="dock-vitals mana">
+    <DockVital label="MP" value={Hero.currentMP} max={Hero.maxMP} />
+    <DockVital label="AG" value={Hero.currentAG} max={Hero.maxAG} />
+  </div>
+</>);
+
 export const BottomBar = observer(() => {
-  const scale = MuWindows.scaleOf(BAR_ID);
+  const community = serverSetting('communityHud');
+  const { width } = useUiViewport();
+  const preferredScale = MuWindows.scaleOf(BAR_ID);
+  const scale = community ? Math.min(preferredScale, width / BAR_WIDTH) : preferredScale;
 
   // `CMuHelper::Toggle`: the Start / Stop button of the position panel, on its key.
   useEventBus('keyPressed', code => {
@@ -801,7 +840,7 @@ export const BottomBar = observer(() => {
 
   return (
     <div
-      className="bottom-bar"
+      className={community ? 'bottom-bar community-bottom-bar' : 'bottom-bar'}
       style={{
         width: BAR_WIDTH,
         height: BAR_HEIGHT,
@@ -809,7 +848,7 @@ export const BottomBar = observer(() => {
         transformOrigin: '50% 100%',
       }}
     >
-      {FRAME_PIECES.map(piece => (
+      {!community && FRAME_PIECES.map(piece => (
         <MuSpriteFrame
           key={piece.file}
           file={piece.file}
@@ -820,13 +859,19 @@ export const BottomBar = observer(() => {
         />
       ))}
 
-      <Orbs />
+      {community ? <DockVitals /> : <Orbs />}
 
       <ConsumableItems />
 
       <SkillSlots />
 
-      {MAIN_FRAME_BUTTONS.map((button, index) => (
+      {MAIN_FRAME_BUTTONS.map((button, index) => community ? (
+        <button type="button" key={button.file} className="dock-button" style={{ left: BUTTON_X + index * BUTTON_STEP }}
+          aria-label={t(button.titleKey)} title={t(button.titleKey)} aria-pressed={button.pressed()} onClick={uiClick(button.toggle)}>
+          <i className={`dock-icon icon-${button.icon}`} aria-hidden="true" />
+          {button.hasNotification?.() && <b className="market-sale-badge" aria-label={t('marketplace.saleNotice')}>!</b>}
+        </button>
+      ) : (
         <BarButton
           key={button.file}
           index={index}
@@ -837,9 +882,9 @@ export const BottomBar = observer(() => {
         />
       ))}
 
-      <ExpBar />
-      <MasterExpBar />
-      <PetCommandBar />
+      <ExpBar community={community} />
+      {!community && <MasterExpBar />}
+      <PetCommandBar community={community} />
 
       <MuResizeGrip id={BAR_ID} width={BAR_WIDTH} />
     </div>

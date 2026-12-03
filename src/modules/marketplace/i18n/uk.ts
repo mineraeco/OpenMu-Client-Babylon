@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'item.ancientPrefix': 'Ancient {name}',
+  'marketplace.saleNotice': "На ринку можна забрати виручку з продажів.",
   'marketplace.cat.all': 'Усе',
   'marketplace.cat.weapons': 'Зброя',
   'marketplace.cat.shields': 'Щити',
@@ -18,6 +19,8 @@ export default {
   'marketplace.sort.priceAsc': 'Ціна: за зростанням',
   'marketplace.sort.priceDesc': 'Ціна: за спаданням',
   'marketplace.sort.deal': 'Найвигідніші',
+  'serverMessage.marketListed': '[Ринок] {0} продає {1} за {2}.',
+  'serverMessage.marketNegotiable': '[Ринок] {0} продає {1}. Ціна договірна.',
   'marketplace.you': 'Ви',
   'marketplace.bought': 'Куплено: {name}',
   'marketplace.cancelled': 'Знято з продажу: {name}',

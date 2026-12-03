@@ -121,7 +121,8 @@ for (const name of readdirSync(ITEMS_DIR)) {
 const fits = new Map<string, Box>();
 
 for (const [key, { file, group, num }] of candidates) {
-  const box = fitOf(group, num, file);
+  // The single Chaos jewel should fill its cell like the Bless and Soul icons.
+  const box = fitOf(group, num, file, group === 12 && num === 15 ? 0.004 : undefined);
   if (!box || box.zoom < MIN_ZOOM) continue;
   fits.set(key, box);
 }
@@ -132,7 +133,8 @@ for (const [key, { file, group, num }] of candidates) {
  * (ZzzInventory.cpp:9268-9275).
  */
 const LEVEL_ICON_SCALE: Record<string, number | { file: string; scale: number }> = {
-  '14_23_1': 0.0012,
+  '13_14_1': 0.004,
+  '14_23_1': 0.004,
   '14_24_1': 0.0025,
   // The Weapon of Archangel drawn as its Divine staff, sword and crossbow, at
   // `SmallArchangelWeaponScale` / `SmallArchangelCrossbowScale`.

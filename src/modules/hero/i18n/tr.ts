@@ -28,6 +28,7 @@ export default {
   'emote.hustle': 'Acele et',
   'emote.provocation': 'Kışkırt',
   'emote.lookAround': 'Etrafa bak',
+  'emote.dance': 'Dans',
   'emote.cheers': 'Şerefe',
   'notify.pointNotAdded': 'Puan eklenemedi',
   'notify.levelUp': 'Seviye {level}',

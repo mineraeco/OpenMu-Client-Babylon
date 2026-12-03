@@ -3,10 +3,15 @@
 import type en from './en';
 
 export default {
+  'chat.channel': 'ช่อง',
+  'chat.global': 'ทั่วโลก',
+  'chat.optimized': 'โหมดปรับประสิทธิภาพ (ซ่อนข้อความ)',
   'chat.normal': 'ทั่วไป',
   'chat.gens': 'เก็นส์',
   'chat.blockWhisper': 'ปิดกั้นข้อความกระซิบ',
   'chat.system': 'ข้อความระบบ',
+  'chat.minimize': 'ย่อแชต',
+  'chat.expand': 'ขยายแชต',
   'chat.log': 'บันทึกแชท',
   'chat.frame': 'กรอบ',
   'chat.size': 'ขนาด',

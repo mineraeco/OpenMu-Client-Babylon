@@ -7,5 +7,6 @@ export default {
   'inventory.close': 'Închide (I,V)',
   'inventory.repair': 'Repară (L)',
   'inventory.personalShop': 'Magazin personal',
-  'inventory.expand': 'Deschide inventarul extins (K)',
+  'inventory.extension': 'Inventar suplimentar',
+  'inventory.expand': "Cumpără extindere",
 } satisfies Partial<Record<keyof typeof en, string>>;

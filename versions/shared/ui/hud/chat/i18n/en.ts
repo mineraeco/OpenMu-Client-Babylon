@@ -1,10 +1,15 @@
 /** English text of the `chat` HUD element. See src/i18n/readme.md. */
 
 const en = {
+  'chat.channel': 'Channel',
+  'chat.global': 'Global',
+  'chat.optimized': 'Optimized mode (hide messages)',
   'chat.normal': 'Normal',
   'chat.gens': 'Gens',
   'chat.blockWhisper': 'Block whisper',
   'chat.system': 'System messages',
+  'chat.minimize': 'Minimize chat',
+  'chat.expand': 'Expand chat',
   'chat.log': 'Chat log',
   'chat.frame': 'Frame',
   'chat.size': 'Size',

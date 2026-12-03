@@ -10,7 +10,7 @@ export default defineItem({
   Serial: 1,
   Opt: 1,
   Drop: 1,
-  ItemName: 'Gemstone Bundle',
+  ItemName: 'Genstone Bundle',
   Lvl: 25,
   Def: 0,
   Dur: 0,

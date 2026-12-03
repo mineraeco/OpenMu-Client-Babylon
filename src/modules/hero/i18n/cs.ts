@@ -28,6 +28,7 @@ export default {
   'emote.hustle': 'Pospěš si',
   'emote.provocation': 'Provokace',
   'emote.lookAround': 'Rozhlížení',
+  'emote.dance': 'Tanec',
   'emote.cheers': 'Na zdraví',
   'notify.pointNotAdded': 'Bod nelze přidat',
   'notify.levelUp': 'Úroveň {level}',

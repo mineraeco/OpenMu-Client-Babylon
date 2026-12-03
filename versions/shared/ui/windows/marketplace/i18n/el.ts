@@ -3,10 +3,14 @@
 import type en from './en';
 
 export default {
+  'marketplace.loadMore': "Φόρτωση επιπλέον",
   'marketplace.title': 'Παζάρι',
   'marketplace.tab.browse': 'Περιήγηση',
   'marketplace.tab.mine': 'Οι αγγελίες μου',
   'marketplace.tab.sell': 'Πώληση',
+  'marketplace.filters': 'Φίλτρα',
+  'marketplace.equipClass': 'Κατάλληλη κλάση',
+  'marketplace.autoCredit': 'Εκκρεμεί αυτόματη πίστωση {amount} Zen',
   'marketplace.search': 'Αναζήτηση αντικειμένων ή πωλητών',
   'marketplace.listView': 'Προβολή λίστας',
   'marketplace.gridView': 'Προβολή πλέγματος',
@@ -27,6 +31,7 @@ export default {
   'marketplace.colItem': 'Αντικείμενο',
   'marketplace.colSeller': 'Πωλητής',
   'marketplace.colListed': 'Καταχώριση',
+  'marketplace.currency': 'Νόμισμα',
   'marketplace.price': 'Τιμή',
   'marketplace.onTheMarket': 'Στο παζάρι',
   'marketplace.listedCount': 'Σε πώληση: {count}',

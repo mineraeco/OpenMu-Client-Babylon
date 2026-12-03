@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 import { defineWindow, registerWindows, type WindowDef } from '@/controllers/interface/windows';
-import { MsgWindow } from '@/controllers/interface/components/msg_window';
+import { WorldMsgWindow } from './windows/chaos_machine';
 import { PickedItemCursor } from './components/picked_item';
 import { loadVersionUi } from '@/version';
 
@@ -13,7 +13,7 @@ registerWindows(Object.values(files).flatMap(m => m.default));
 
 // The interface controller's own pieces, placed in the shared layout.
 registerWindows([
-  defineWindow({ id: 'msg_window', slot: 'hud', order: 360, component: MsgWindow }),
+  defineWindow({ id: 'msg_window', slot: 'hud', order: 360, component: WorldMsgWindow }),
   defineWindow({ id: 'picked_item', slot: 'hud', order: 500, component: PickedItemCursor }),
 ]);
 

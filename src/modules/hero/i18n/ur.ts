@@ -28,6 +28,7 @@ export default {
   'emote.hustle': 'رقص',
   'emote.provocation': 'للکار',
   'emote.lookAround': 'ادھر ادھر دیکھیں',
+  'emote.dance': 'رقص',
   'emote.cheers': 'جام صحت',
   'notify.pointNotAdded': 'پوائنٹ شامل نہ ہو سکا',
   'notify.levelUp': 'لیول {level}',

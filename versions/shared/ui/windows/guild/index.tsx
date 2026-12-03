@@ -1,3 +1,6 @@
+import { GuildNotice, GuildRecruitment } from './recruitment';
+import { serverSetting } from '@/modules/servers/serverManifest';
+import { PlayerWindow } from '../_shared/playerWindow';
 import { isKey } from '@/controllers/interface/keyBindings';
 import { t, type TextKey } from '@/i18n';
 import './style.less';
@@ -16,7 +19,7 @@ import { useEventBus } from '@/controllers/interface/hooks';
 import { playUiSound, uiClick } from '@/controllers/sound/sfx';
 import { MuButton } from '@/controllers/interface/components/mu_button';
 import { MuSpriteFrame } from '@/controllers/interface/components/mu_sprite';
-import { MuItemWindow, MuTableFrame } from '@/controllers/interface/components/mu_window';
+import { MuTableFrame } from '@/controllers/interface/components/mu_window';
 import { GuildMemberRoleEnum } from '@versions/shared/packets/ServerToClientPackets';
 import { GuildRelationshipTypeEnum } from '@versions/shared/packets/ClientToServerPackets';
 import {
@@ -124,7 +127,7 @@ const frameOf = (r: { x: number; y: number; width: number; height: number }) => 
   </>
 );
 
-const GuildButton = ({
+const GuildButton = observer(({
   x,
   y,
   label,
@@ -138,62 +141,72 @@ const GuildButton = ({
   disabled?: boolean;
   title?: string;
   onClick: () => void;
-}) => (
-  <div
-    data-no-drag="true"
-    title={title}
-    style={{ position: 'absolute', left: x, top: y }}
-  >
-    <MuButton
-      file={BUTTON_SPRITE}
-      width={BUTTON.width}
-      height={BUTTON.height}
-      frames={{ up: 0, active: 1, down: 2 }}
-      color={TEXT_COLOR.brightGray}
-      activeColor={TEXT_COLOR.white}
-      label={label}
-      disabled={disabled}
-      onClick={onClick}
-      labelStyle={{ fontSize: 10 }}
-    />
-  </div>
-);
+}) => {
+  if (serverSetting('communityHud')) return <button type="button" data-no-drag className="player-guild-action"
+    title={title} disabled={disabled} style={{ left: x, top: y }} onClick={uiClick(onClick)}>{label}</button>;
+  return (
+    <div
+      data-no-drag="true"
+      title={title}
+      style={{ position: 'absolute', left: x, top: y }}
+    >
+      <MuButton
+        file={BUTTON_SPRITE}
+        width={BUTTON.width}
+        height={BUTTON.height}
+        frames={{ up: 0, active: 1, down: 2 }}
+        color={TEXT_COLOR.brightGray}
+        activeColor={TEXT_COLOR.white}
+        label={label}
+        disabled={disabled}
+        onClick={onClick}
+        labelStyle={{ fontSize: 10 }}
+      />
+    </div>
+  );
+});
 
-const TabStrip = observer(() => (
-  <>
-    <MuSpriteFrame
-      file={TAB_STRIP_SPRITE}
-      width={TAB.width}
-      height={TAB.height}
-      className="guild-tab-strip"
-      style={{ left: TAB.x, top: TAB.y, backgroundSize: '100% 100%' }}
-    />
-    {TABS.map((tab, i) => (
-      <div
-        key={tab.key}
-        className={`guild-tab${Social.guildTab === tab.key ? ' active' : ''}`}
-        data-no-drag="true"
-        style={{
-          left: TAB.x + i * TAB_WIDTH,
-          top: TAB.y,
-          width: TAB_WIDTH,
-          height: TAB.height,
-        }}
-        onClick={uiClick(() => selectTab(tab.key))}
-      >
-        {Social.guildTab === tab.key && (
-          <MuSpriteFrame
-            file={TAB_ON_SPRITE}
-            width={TAB_WIDTH}
-            height={TAB.height}
-            style={{ position: 'absolute', left: 0, top: 0, backgroundSize: '100% 100%' }}
-          />
-        )}
-        <span style={{ top: TAB_LABEL_Y - TAB.y - 8 }}>{t(tab.labelKey)}</span>
-      </div>
-    ))}
-  </>
-));
+const TabStrip = observer(() => {
+  if (serverSetting('communityHud')) return <div className="player-guild-tabs" data-no-drag>
+    {TABS.map(tab => <button type="button" key={tab.key} className="guild-tab"
+      aria-pressed={Social.guildTab === tab.key} onClick={uiClick(() => selectTab(tab.key))}>{t(tab.labelKey)}</button>)}
+  </div>;
+  return (
+    <>
+      <MuSpriteFrame
+        file={TAB_STRIP_SPRITE}
+        width={TAB.width}
+        height={TAB.height}
+        className="guild-tab-strip"
+        style={{ left: TAB.x, top: TAB.y, backgroundSize: '100% 100%' }}
+      />
+      {TABS.map((tab, i) => (
+        <div
+          key={tab.key}
+          className={`guild-tab${Social.guildTab === tab.key ? ' active' : ''}`}
+          data-no-drag="true"
+          style={{
+            left: TAB.x + i * TAB_WIDTH,
+            top: TAB.y,
+            width: TAB_WIDTH,
+            height: TAB.height,
+          }}
+          onClick={uiClick(() => selectTab(tab.key))}
+        >
+          {Social.guildTab === tab.key && (
+            <MuSpriteFrame
+              file={TAB_ON_SPRITE}
+              width={TAB_WIDTH}
+              height={TAB.height}
+              style={{ position: 'absolute', left: 0, top: 0, backgroundSize: '100% 100%' }}
+            />
+          )}
+          <span style={{ top: TAB_LABEL_Y - TAB.y - 8 }}>{t(tab.labelKey)}</span>
+        </div>
+      ))}
+    </>
+  );
+});
 
 function selectTab(tab: GuildTab): void {
   runInAction(() => {
@@ -272,7 +285,7 @@ const InfoTab = observer(() => {
           height: NOTICE_BOX.height - 16,
         }}
       >
-        {war ? (
+        {war && (
           <>
             <div className="guild-war">
               {war.soccer ? t('guild.battleSoccer') : t('guild.war')} vs{' '}
@@ -282,9 +295,9 @@ const InfoTab = observer(() => {
               {war.ownScore} : {war.enemyScore}
             </div>
           </>
-        ) : (
-          <div className="guild-hint">{t('guild.noAnnouncement')}</div>
         )}
+        {serverSetting('guildRecruitment') ? <GuildNotice key={mine.id} master={Social.isGuildMaster} />
+          : !war && <div className="guild-hint">{t('guild.noAnnouncement')}</div>}
       </div>
 
       <GuildButton
@@ -300,6 +313,7 @@ const InfoTab = observer(() => {
 /** `Render_Guild_Enum`: name / position / server, with the master's buttons. */
 const MembersTab = observer(() => {
   const master = Social.isGuildMaster;
+  const memberBox = serverSetting('communityHud') ? { ...MEMBER_BOX, height: 210 } : MEMBER_BOX;
   const me = Hero.name;
   const [selected, setSelected] = useState('');
   const row = Social.guildMembers.find(m => m.name === selected);
@@ -317,15 +331,15 @@ const MembersTab = observer(() => {
         {t('guild.col.server')}
       </div>
 
-      {frameOf(MEMBER_BOX)}
+      {frameOf(memberBox)}
       <div
         className="guild-list"
         data-no-drag="true"
         style={{
-          left: MEMBER_BOX.x + 8,
-          top: MEMBER_BOX.y + 8,
-          width: MEMBER_BOX.width - 16,
-          height: MEMBER_BOX.height - 16,
+          left: memberBox.x + 8,
+          top: memberBox.y + 8,
+          width: memberBox.width - 16,
+          height: memberBox.height - 16,
         }}
       >
         {Social.guildMembers.map(m => {
@@ -351,48 +365,50 @@ const MembersTab = observer(() => {
       </div>
 
       {/* GlobalText 1307 / 1308 / 1309: appoint, demote, kick. */}
-      <GuildButton
-        x={3}
-        y={BUTTON_ROW_Y}
-        label={t('guild.position')}
-        title={t('guild.appointAssistant')}
-        disabled={!canAct}
-        onClick={() =>
-          Social.guildAssignRole(selected, GuildMemberRoleEnum.AssistantMaster)
-        }
-      />
-      <GuildButton
-        x={64}
-        y={BUTTON_ROW_Y}
-        label={t('guild.dissolve')}
-        title={t('guild.cannotAppoint')}
-        disabled={!canAct}
-        onClick={() =>
-          Social.guildAssignRole(selected, GuildMemberRoleEnum.NormalMember)
-        }
-      />
-      <GuildButton
-        x={125}
-        y={BUTTON_ROW_Y}
-        label={t('guild.release')}
-        title={t('guild.kick', {
-          name: selected || t('guild.selectedMember'),
-        })}
-        disabled={!canAct}
-        onClick={() => Social.promptGuildKick(selected)}
-      />
-      {master && (
+      <div className="guild-member-actions" data-no-drag>
         <GuildButton
           x={3}
-          y={BUTTON_ROW_Y - 31}
-          label={t('guild.role.battleMaster')}
-          title={t('guild.appointBattleMaster')}
+          y={BUTTON_ROW_Y}
+          label={t('guild.position')}
+          title={t('guild.appointAssistant')}
           disabled={!canAct}
           onClick={() =>
-            Social.guildAssignRole(selected, GuildMemberRoleEnum.BattleMaster)
+            Social.guildAssignRole(selected, GuildMemberRoleEnum.AssistantMaster)
           }
         />
-      )}
+        <GuildButton
+          x={64}
+          y={BUTTON_ROW_Y}
+          label={t('guild.dissolve')}
+          title={t('guild.cannotAppoint')}
+          disabled={!canAct}
+          onClick={() =>
+            Social.guildAssignRole(selected, GuildMemberRoleEnum.NormalMember)
+          }
+        />
+        <GuildButton
+          x={125}
+          y={BUTTON_ROW_Y}
+          label={t('guild.release')}
+          title={t('guild.kick', {
+            name: selected || t('guild.selectedMember'),
+          })}
+          disabled={!canAct}
+          onClick={() => Social.promptGuildKick(selected)}
+        />
+        {master && (
+          <GuildButton
+            x={3}
+            y={BUTTON_ROW_Y - 31}
+            label={t('guild.role.battleMaster')}
+            title={t('guild.appointBattleMaster')}
+            disabled={!canAct}
+            onClick={() =>
+              Social.guildAssignRole(selected, GuildMemberRoleEnum.BattleMaster)
+            }
+          />
+        )}
+      </div>
     </>
   );
 });
@@ -523,12 +539,37 @@ const AllianceTab = observer(() => {
 });
 
 /** `RenderNoneGuild`: GlobalText 185-187, plus the masters we can ask. */
-const NoGuild = observer(() => {
+const NoGuild = observer(({ community }: { community: boolean }) => {
   const players = useNearbyPlayers();
   const masters = players.filter(
     p => p.guildRole === GuildMemberRoleEnum.GuildMaster && p.guildId !== undefined
   );
 
+  const nearbyMasters = <>
+    <div className="guild-hint">{t('guild.joinHint')}</div>
+    {masters.map(p => (
+      <div key={p.netId} className="guild-row">
+        <span className="guild-row-name">{p.name}</span>
+        <span className="guild-row-role">
+          {GuildMarks.get(p.guildId!)?.name ?? ''}
+        </span>
+        <button
+          type="button"
+          onClick={uiClick(() =>
+            Social.guildJoin({ netId: p.netId, name: p.name, role: p.guildRole })
+          )}
+        >
+          {t('guild.join')}
+        </button>
+      </div>
+    ))}
+  </>;
+  if (community) return <section className="player-guild-empty" data-no-drag>
+    <span className="guild-crest" aria-hidden="true" />
+    <h3>{t('guild.notInGuild')}</h3>
+    {serverSetting('guildRecruitment') && <GuildRecruitment manage={false} />}
+    {nearbyMasters}
+  </section>;
   return (
     <>
       {frameOf(MEMBER_BOX)}
@@ -542,29 +583,18 @@ const NoGuild = observer(() => {
           height: MEMBER_BOX.height - 16,
         }}
       >
-        <div className="guild-hint">{t('guild.joinHint')}</div>
-        {masters.map(p => (
-          <div key={p.netId} className="guild-row">
-            <span className="guild-row-name">{p.name}</span>
-            <span className="guild-row-role">
-              {GuildMarks.get(p.guildId!)?.name ?? ''}
-            </span>
-            <button
-              type="button"
-              onClick={uiClick(() =>
-                Social.guildJoin({ netId: p.netId, name: p.name, role: p.guildRole })
-              )}
-            >
-              {t('guild.join')}
-            </button>
-          </div>
-        ))}
+        {nearbyMasters}
       </div>
     </>
   );
 });
 
 export const GuildWindow = observer(() => {
+  const [managing, setManaging] = useState(false);
+  const recruitment = serverSetting('guildRecruitment') && serverSetting('communityHud');
+  const mayManage = recruitment && Social.guildWindowEnabled && Social.isGuildMaster;
+  const manage = mayManage && managing;
+  useEffect(() => { if (!mayManage) setManaging(false); }, [mayManage]);
   const toggle = () => {
     runInAction(() => {
       Social.guildWindowEnabled = !Social.guildWindowEnabled;
@@ -581,25 +611,30 @@ export const GuildWindow = observer(() => {
   });
 
   if (!Social.guildWindowEnabled) return null;
+  const community = serverSetting('communityHud');
 
   const mine = Social.myGuild;
   const guild = mine ? GuildMarks.get(mine.id) : undefined;
   const tab = Social.guildTab;
 
   return (
-    <MuItemWindow
+    <PlayerWindow
+      community={community}
       id={WINDOW_ID}
       className="guild-window"
+      height={mine || recruitment ? 404 : 208}
       column={2}
       label={t('guild.title')}
       onClose={close}
     >
-      <div className="guild-title" style={{ top: TITLE_Y }}>
-        {t('guild.title')}
-      </div>
-      <div className="head-close" data-no-drag="true" style={HEAD_CLOSE} onClick={close} />
+      {!community && <>
+        <div className="guild-title" style={{ top: TITLE_Y }}>
+          {t('guild.title')}
+        </div>
+        <div className="head-close" data-no-drag="true" style={HEAD_CLOSE} onClick={close} />
+      </>}
 
-      {mine ? (
+      {manage ? <div className="player-guild-empty"><GuildRecruitment manage back={() => setManaging(false)} /></div> : mine ? (
         <>
           {/* `%ls ( Score:%d )` in (200, 255, 100). */}
           <div
@@ -613,22 +648,24 @@ export const GuildWindow = observer(() => {
           </div>
           <TabStrip />
           {tab === 'info' && <InfoTab />}
+          {tab === 'info' && recruitment && Social.isGuildMaster && <GuildButton x={18} y={350}
+            label={t('guild.applications')} onClick={() => { Social.requestGuildList(); setManaging(true); }} />}
           {tab === 'members' && <MembersTab />}
           {tab === 'alliance' && <AllianceTab />}
         </>
       ) : (
         <>
-          <div
+          {!community && <div
             className="guild-name-line"
             style={{ left: NAME_LINE.x, top: NAME_LINE.y, width: NAME_LINE.width }}
           >
             {t('guild.notInGuild')}
-          </div>
-          <NoGuild />
+          </div>}
+          <NoGuild community={community} />
         </>
       )}
 
-      <div
+      {!community && <div
         data-no-drag="true"
         style={{ position: 'absolute', left: EXIT_BUTTON.x, top: EXIT_BUTTON.y }}
       >
@@ -639,8 +676,8 @@ export const GuildWindow = observer(() => {
           frames={{ up: 0, down: 1 }}
           onClick={close}
         />
-      </div>
-    </MuItemWindow>
+      </div>}
+    </PlayerWindow>
   );
 });
 

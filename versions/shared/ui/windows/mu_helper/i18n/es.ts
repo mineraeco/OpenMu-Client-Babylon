@@ -3,7 +3,15 @@
 import type en from './en';
 
 export default {
+  'muHelper.movement': 'Movimiento',
+  'muHelper.skills': 'Habilidades',
+  'muHelper.recovery': 'Recuperación',
+  'muHelper.collectOff': 'Desactivada',
+  'muHelper.collectSelected': 'Seleccionados',
+  'muHelper.collectAll': 'Todo',
   'muHelper.title': 'MU Helper',
+  'muHelper.huntOffline': 'Cazar con la pestaña cerrada',
+  'muHelper.minSockets': 'Engarces mínimos',
   'muHelper.tabHunt': 'Caza',
   'muHelper.tabObtain': 'Recogida',
   'muHelper.huntRange': 'Radio de caza',
@@ -23,7 +31,11 @@ export default {
   'muHelper.buffDuration': 'Relanzar solo cuando caiga el buff',
   'muHelper.buffDurationParty': 'Igual para los buffs del grupo',
   'muHelper.buffInterval': 'Relanzar cada (s)',
-  'muHelper.supportParty': 'Apoyar al grupo',
+  'muHelper.resources': 'Recursos',
+  'muHelper.level380': 'Objetos 380',
+  'muHelper.socketItems': 'Objetos con sockets',
+  'muHelper.equipmentHint': 'Exige los bonos marcados en el equipo, incluso por nombre. Vale cualquier nivel de Option. Si marcas ambos, se exigen los dos.',
+  'muHelper.supportParty': 'Aplicar buffs a los miembros cercanos',
   'muHelper.autoHeal': 'Curación automática',
   'muHelper.partyHeal': 'Curar al grupo',
   'muHelper.potion': 'Usar poción de HP',

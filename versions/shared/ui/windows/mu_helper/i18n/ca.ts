@@ -3,7 +3,15 @@
 import type en from './en';
 
 export default {
+  'muHelper.movement': 'Moviment',
+  'muHelper.skills': 'Habilitats',
+  'muHelper.recovery': 'Recuperació',
+  'muHelper.collectOff': 'Desactivada',
+  'muHelper.collectSelected': 'Seleccionats',
+  'muHelper.collectAll': 'Tot',
   'muHelper.title': 'MU Helper',
+  'muHelper.huntOffline': 'Caça amb la pestanya tancada',
+  'muHelper.minSockets': 'Sòcols mínims',
   'muHelper.tabHunt': 'Caça',
   'muHelper.tabObtain': 'Recollida',
   'muHelper.huntRange': 'Radi de caça',
@@ -23,7 +31,11 @@ export default {
   'muHelper.buffDuration': 'Torna a llançar només quan s\'acabi el benefici',
   'muHelper.buffDurationParty': 'El mateix per als beneficis de grup',
   'muHelper.buffInterval': 'Torna a llançar cada (s)',
-  'muHelper.supportParty': 'Dona suport al grup',
+  'muHelper.resources': 'Recursos',
+  'muHelper.level380': 'Objectes 380',
+  'muHelper.socketItems': 'Objectes amb sòcols',
+  'muHelper.equipmentHint': 'Exigeix els bons marcats a l’equip, també per nom. Qualsevol nivell d’Option compta. Marca tots dos per exigir-los tots dos.',
+  'muHelper.supportParty': 'Aplica buffs als membres propers',
   'muHelper.autoHeal': 'Curació automàtica',
   'muHelper.partyHeal': 'Cura els membres del grup',
   'muHelper.potion': 'Fes servir poció de PV',

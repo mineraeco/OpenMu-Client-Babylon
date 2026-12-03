@@ -3,7 +3,7 @@
 import type en from './en';
 
 export default {
-  'vault.depositJewels': 'Klejnoty',
+  'vault.depositJewels': "Przenieś klejnoty",
   'vault.depositJewelsHint': 'Przenieś wszystkie klejnoty z ekwipunku do magazynu',
   'vault.title': 'Magazyn',
   'vault.unlocked': 'Odblokowany',

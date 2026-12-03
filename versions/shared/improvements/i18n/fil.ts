@@ -29,7 +29,7 @@ export default {
     'Kumikislap ang mga poste ng ilaw, kandila, apuyan at siga, nagliliyab ang mga kandila, at iniilawan ng ilang lampara at apoy ang sahig sa paligid nila. Klasiko: ang iginuguhit lamang ng orihinal.',
   'fidelity.roofFade': 'Bubong na tagusan',
   'fidelity.roofFade.hint':
-    'Naglalaho ang bubong habang nakatayo ka sa ilalim nito, kaya nakikita mo ang loob. Klasiko: laging nakaguhit ang bubong.',
+    'Naglalaho rin ang mga silungan sa labas kapag nakatayo ka sa ilalim ng mga ito.',
   'fidelity.openRooms': 'Bukas na mga silid',
   'fidelity.openRooms.hint':
     'Sa loob ng silid, nananatiling nakikita ang bayan sa paligid sa halip na umitim. Klasiko: itim ang lahat sa labas ng silid.',

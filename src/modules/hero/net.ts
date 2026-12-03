@@ -1,3 +1,6 @@
+import { Capacity } from '@/modules/inventory/capacity';
+import { ServerConfig } from '../servers/serverConfig';
+import { NetStats } from '@/controllers/net/roundTrip';
 import { BaseStatsExtendedPacket, CharacterInformationExtendedPacket, CharacterInformationPacket, CharacterLevelUpdateExtendedPacket, CharacterLevelUpdatePacket, CharacterStatIncreaseResponseExtendedPacket, CharacterStatIncreaseResponsePacket, CurrentHealthAndShieldPacket, CurrentManaAndAbilityPacket, CurrentStatsExtendedPacket, ExperienceGainedExtendedPacket, ExperienceGainedPacket, FruitConsumptionResponseFruitConsumptionResultEnum, FruitConsumptionResponseFruitStatTypeEnum, FruitConsumptionResponsePacket, HeroStateChangedPacket, MasterCharacterLevelUpdateExtendedPacket, MasterCharacterLevelUpdatePacket, MaximumHealthAndShieldPacket, MaximumManaAndAbilityPacket, MaximumStatsExtendedPacket, PoisonDamagePacket, RespawnAfterDeath075Packet, RespawnAfterDeath095Packet, RespawnAfterDeathExtendedPacket, RespawnAfterDeathPacket } from '@versions/shared/packets/ServerToClientPackets';
 import { Commands } from '../chat/commands';
 import { Economy } from '../economy/economy';
@@ -5,6 +8,7 @@ import { EventBus } from '@/core/eventBus';
 import { GmPanel } from '../gm/gmPanel';
 import { Messenger } from '../friends/messenger';
 import { PlayerAction } from '@versions/shared/objects/enum';
+import { Session } from '../session';
 import { SessionResume } from '../session/sessionResume';
 import { Social } from '../social/social';
 import { StatType, masterExperienceActive } from './characterStats';
@@ -45,7 +49,7 @@ type CharacterInformationView = Pick<
   | 'CurrentAbility'
   | 'MaximumAbility'
   | 'Status'
-> & { AttackSpeed?: number; MagicSpeed?: number };
+> & { InventoryExtensions?: number; AttackSpeed?: number; MagicSpeed?: number; MaximumAttackSpeed?: number };
 
 /**
  * `CharacterStatus.GameMaster`. Tested as a bit rather than compared: the
@@ -61,21 +65,31 @@ const GAME_MASTER_STATUS = 0x20;
  * original's extended protocol reads only the extended layouts (WSclient.cpp:13854).
  */
 let wideStats = false;
+let lastChatOwner = '';
 
 function applyCharacterInformation(p: CharacterInformationView) {
+  NetStats.markAnswered('characterSelect');
   const playerData = Hero;
 
   // Chat, party, guild and messenger state belong to the character: clear on
   // select, before the new values land. MessengerInitialization arrives
   // right after and refills the lists.
-  Social.reset();
-  Messenger.reset();
-  Economy.reset();
-  GmPanel.reset();
-  wideStats = false;
+  const owner = JSON.stringify([ServerConfig.activeId, Session.username, playerData.name]);
+  const sameCharacter = !!playerData.name && lastChatOwner === owner;
+  const entering = !sameCharacter || AppState.uiState !== UIState.World;
+  if (entering) {
+    Social.reset(sameCharacter);
+    Messenger.reset();
+    Economy.reset();
+    GmPanel.reset();
+    wideStats = false;
+  }
+  lastChatOwner = owner;
+  Capacity.setInventory(p.InventoryExtensions ?? 0);
 
   runInAction(() => {
     playerData.money = p.Money;
+    if (entering) playerData.wcoin = null;
 
     playerData.exp = Number(p.CurrentExperience);
     playerData.expToNextLvl = Number(p.ExperienceForNextLevel);
@@ -110,6 +124,8 @@ function applyCharacterInformation(p: CharacterInformationView) {
     // Only the extended packet carries the server's speed values.
     playerData.attackSpeed = p.AttackSpeed ?? null;
     playerData.magicSpeed = p.MagicSpeed ?? null;
+    playerData.maximumAttackSpeed = p.MaximumAttackSpeed ?? null;
+    playerData.maximumMagicSpeed = null;
 
     // No HeroState in this packet; neutral until the scope add carries it.
     playerData.heroState = 3;
@@ -125,7 +141,9 @@ function applyCharacterInformation(p: CharacterInformationView) {
     // Lazy: preloadSprites pulls the window layouts in, and app/logic.ts sits under them.
     void import('@/controllers/assets/preloadSprites').then(m => m.preloadWorldSprites());
 
-    EventBus.emit('requestWarp', { map: p.MapId, pos: { x: p.X, y: p.Y } });
+    if (entering || Ecs.world?.mapIndex !== p.MapId) {
+      EventBus.emit('requestWarp', { map: p.MapId, pos: { x: p.X, y: p.Y } });
+    }
   });
 }
 
@@ -267,7 +285,7 @@ function applyExperienceGained(p: { AddedExperience: number; KilledObjectId: num
   const master = masterExperienceActive(pd.charClass, pd.level);
   if (!master) runInAction(() => (pd.exp += added));
   // GlobalText 486 / 1750 in the system log (WSclient.cpp:5745-5754).
-  Social.systemMessage(t(master ? 'notify.masterExpGained' : 'notify.expGained', { amount: added }));
+  Social.rewardMessage(t(master ? 'notify.masterExpGained' : 'notify.expGained', { amount: added }));
 
   EventBus.emit('experienceGained', {
     added,

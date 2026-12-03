@@ -23,10 +23,15 @@
   bottom: 0;
   color: @mp-ink;
   font-size: 12px;
-  background-repeat: no-repeat;
-  // The art is the window: it stretches as one piece, so every region below
-  // can be a percentage of it and nothing drifts when the window is scaled.
-  background-size: 100% 100%;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / 144px minmax(0, 1fr);
+  gap: 1px;
+  padding: 1px;
+  overflow: hidden;
+  border: 1px solid #897047;
+  border-radius: 7px;
+  background: #514432;
+  box-shadow: 0 8px 32px #000a;
   pointer-events: auto;
   outline: none;
 
@@ -39,8 +44,8 @@
     cursor: pointer;
   }
 
-  // Everything the art already draws a slot for sits on it absolutely.
-  > * {
+  // Overlays sit above the header, sidebar and catalogue grid.
+  > :not(.mp-plaque, .mp-rail, .mp-content) {
     position: absolute;
   }
 
@@ -53,12 +58,14 @@
 // ---- plaque: title, tabs, wallet -----------------------------------------
 
 .mp-plaque {
+  grid-column: 1 / -1;
   display: flex;
+  flex-wrap: wrap;
+  min-height: 44px;
+  background: linear-gradient(110deg, #302a22, #1b1b20 65%);
   gap: 10px;
   align-items: center;
-  // Right padding stays small: the bar tapers to an arrow point just past its
-  // right edge, and the close button must not ride up onto it.
-  padding: 0 10px 0 24px;
+  padding: 6px 10px;
   cursor: move;
 }
 
@@ -98,6 +105,10 @@
 }
 
 .mp-wallet {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
   margin-left: auto;
   font-size: 13px;
   font-weight: 700;
@@ -106,13 +117,23 @@
   white-space: nowrap;
 }
 
-.mp-zen {
-  margin-left: 3px;
-  font-size: 10px;
-  font-weight: 400;
-  color: @mp-dim;
+.mp-currency {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
-
+.mp-currency-icon {
+  display: inline-grid; place-items: center; width: 18px; height: 18px; flex: none;
+  img, canvas { max-width: 18px; max-height: 18px; object-fit: contain; }
+  b { display: grid; place-items: center; width: 15px; height: 15px; border: 1px solid #f3d983;
+    border-radius: 50%; background: radial-gradient(at 35% 25%, #ffdf88, #8f5a16); color: #462b0b;
+    font: bold 10px/1 Georgia, serif; box-shadow: inset 0 0 0 1px #ab782a; }
+}
+[data-currency=wcoinc] .mp-currency-icon b { border-color: #d9c6ff; background: radial-gradient(at 35% 25%, #dbc8ff, #7961a0); color: #332941; box-shadow: inset 0 0 0 1px #9778b8; }
+.mp-rail, .mp-content { position: relative; min-width: 0; min-height: 0; padding: 9px; background: #191a1e; }
+.mp-content { display: flex; flex-direction: column; overflow: hidden; background: linear-gradient(120deg, #202126, #141519); }
 .mp-close {
   display: flex;
   flex: 0 0 auto;
@@ -153,6 +174,20 @@
   gap: 8px;
   align-items: center;
   padding: 8px 10px;
+}
+
+.mp-class-shortcuts {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 0 10px 8px;
+  color: @mp-dim;
+  font-size: 11px;
+
+  > span { margin-right: 3px; }
+  .mp-chip { min-width: 34px; padding: 3px 8px; }
 }
 
 .mp-select,
@@ -322,45 +357,7 @@
   text-align: center;
 }
 
-.mp-pager {
-  display: flex;
-  gap: 5px;
-  align-items: center;
-  justify-content: center;
-}
-
-.mp-page-btn {
-  flex: 1 1 0;
-  padding: 3px 4px;
-  font-size: 11px;
-  color: @mp-ink;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(224, 188, 106, 0.22);
-  border-radius: 3px;
-
-  &:hover:not(:disabled) {
-    background: rgba(224, 188, 106, 0.18);
-  }
-
-  &:disabled {
-    color: fade(@mp-dim, 45%);
-    cursor: default;
-  }
-}
-
-.mp-page-label {
-  font-size: 10px;
-  color: fade(@mp-dim, 80%);
-}
-
-// ---- content -------------------------------------------------------------
-
-.mp-content {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  overflow: hidden;
-}
+.mp-load-more { flex: none; grid-column: 1 / -1; justify-self: center; align-self: center; margin: 8px; }
 
 // ---- list view -----------------------------------------------------------
 
@@ -369,6 +366,7 @@
   flex: 1 1 auto;
   flex-direction: column;
   min-height: 0;
+  overflow-y: auto;
 }
 
 .mp-row {
@@ -378,7 +376,7 @@
   flex: 0 0 34px;
   // The fifth column carries the deal chip, or the seller's own state pill;
   // the last one the row's single button, wide enough for "Cancelar".
-  grid-template-columns: 30px minmax(0, 1fr) 96px 62px 88px 136px 84px;
+  grid-template-columns: 30px minmax(0, 1fr) 90px 62px 84px 94px 80px;
   gap: 10px;
   align-items: center;
   min-height: 0;
@@ -499,7 +497,7 @@
   gap: 7px;
   min-height: 0;
   padding: 6px 8px;
-  overflow: hidden;
+  overflow-y: auto;
 }
 
 .mp-card {
@@ -645,6 +643,12 @@
   gap: 10px;
   min-height: 0;
   padding: 10px 14px;
+  overflow-y: auto;
+
+  &.has-selection .mp-sell-grid {
+    max-height: 100px;
+    overflow-y: auto;
+  }
 }
 
 .mp-panel-head {
@@ -664,31 +668,31 @@
 }
 
 .mp-sell-grid {
+  max-height: 310px;
+  overflow-y: auto;
   display: grid;
-  grid-template-columns: repeat(auto-fill, 42px);
+  grid-template-columns: repeat(auto-fill, minmax(min(112px, 100%), 1fr));
   gap: 5px;
   align-content: start;
-  max-height: 96px;
-  padding-top: 8px;
-  overflow-y: auto;
+  padding-top: 6px;
 }
 
+.mp-bag-head { justify-content: space-between; min-height: 24px; }
+.mp-bag-more { grid-column: 1 / -1; }
+.mp-draft-heading { justify-content: space-between; align-items: center; }
+.mp-bag-icon { position: relative; display: grid; place-items: center; width: 28px; height: 34px;
+  overflow: hidden; pointer-events: none; }
+
+// Keep each icon and its name inside the same native button at every window scale.
 .mp-sell-slot {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(224, 188, 106, 0.18);
-  border-radius: 3px;
-
-  img {
-    max-width: 38px;
-    max-height: 38px;
-    object-fit: contain;
-  }
-
+  position: relative; display: grid; grid-template-columns: 28px minmax(0,1fr);
+  align-items: center; gap: 4px; padding: 3px; height: 42px; overflow: hidden;
+  color: @mp-ink; text-align: left; background: #18191b;
+  border: 1px solid #554b39; border-radius: 3px;
+  span { pointer-events: none; font-size: 10px; line-height: 1.15; }
+  .mp-bag-icon * { pointer-events: none; }
+  img.item-icon { position: static; width: 28px; height: 32px;
+    max-width: 28px; max-height: 32px; object-fit: contain; pointer-events: none; }
   &:hover {
     border-color: fade(@mp-gold, 55%);
   }
@@ -701,7 +705,7 @@
 
 .mp-sell-split {
   display: grid;
-  flex: 1 1 auto;
+  flex: 1 0 auto;
   grid-template-columns: minmax(0, 1fr) 290px;
   gap: 14px;
   min-height: 0;
@@ -935,12 +939,6 @@
     background: fade(@mp-good, 10%);
     border-color: fade(@mp-good, 35%);
   }
-}
-
-/* The Zen a sold row is holding for the seller, inside its pill. */
-.mp-state-amount {
-  margin-left: 4px;
-  font-weight: 400;
 }
 
 /* My Listings: the Zen a sale earned while the seller was away. */
@@ -1262,12 +1260,50 @@
   text-overflow: ellipsis;
 }
 
-.mp-sell-mode {
-  display: flex;
-  gap: 6px;
+.mp-more-filters {
+  position: relative;
+  flex: none;
+
+  summary { cursor: pointer; }
 }
 
-.mp-sell-note {
-  padding: 4px 8px;
-  font-size: 12px;
+.mp-filter-panel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 12;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: min(320px, 68vw);
+  max-height: min(330px, 48vh);
+  padding: 12px;
+  overflow: auto;
+  color: @mp-ink;
+  background: #211e1a;
+  border: 1px solid @mp-gold;
+  border-radius: 4px;
+
+  > label { display: grid; gap: 3px; }
+  select, input { min-width: 0; max-width: 100%; }
+  fieldset { grid-column: span 2; }
+  fieldset label { display: flex; gap: 6px; align-items: center; padding: 2px; }
 }
+
+body.mu-cursor-hidden .mp-sell-grid, body.mu-cursor-hidden .mp-sell-grid * { cursor: default !important; }
+body.mu-cursor-hidden .mp-sell-slot, body.mu-cursor-hidden .mp-sell-slot * { cursor: pointer !important; }
+body:has(.mp-sell-grid:hover) .mu-cursor { visibility: hidden; }
+
+.mp-payout-summary { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-width: 0; }
+.mp-payout-summary > span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+
+.mp-payout-sales {
+  flex-basis: 100%;
+  summary { cursor: pointer; width: fit-content; }
+  ul { margin: 5px 0 0; padding: 0; max-height: 90px; overflow-y: auto; }
+  li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 3px 0; border-top: 1px solid rgba(224, 188, 106, 0.14); }
+  li > span:last-child { white-space: nowrap; }
+}
+
+.mp-wallet-choices { display: inline-flex; gap: 4px; margin-inline: 8px; }
+.wallet-lot-icon { color: #efcc7c; font-size: 18px; }

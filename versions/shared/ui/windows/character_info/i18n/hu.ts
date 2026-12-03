@@ -3,6 +3,11 @@
 import type en from './en';
 
 export default {
+  'charInfo.short.criticalRate': "Kritikus találat",
+  'charInfo.short.excellentRate': "Kiváló találat",
+  'charInfo.short.doubleDamage': "Dupla sebzés",
+  'charInfo.short.ignoreDefense': "Védelem átütése",
+  'charInfo.speedAtCap': '{value} (max.)',
   'stat.short.strength': 'ERŐ',
   'stat.short.agility': 'ÜGY',
   'stat.short.vitality': 'VIT',
@@ -26,6 +31,8 @@ export default {
   'charInfo.aoeDamage': 'Területi sebzés (Dark Side): {value}%',
   'charInfo.addAmount': 'Kiosztandó pontok',
   'charInfo.stopAdding': 'Leállítás',
+  'charInfo.magicSpeed': 'Varázslási sebesség {value}',
+  'charInfo.statistics': 'Statisztikák',
   'characterInfo.title': 'Karakter',
   'characterInfo.close': 'Bezárás (C)',
   'characterInfo.quest': 'Küldetés (T)',

@@ -1,4 +1,6 @@
 import { observer } from 'mobx-react-lite';
+import { NpcPanel } from '../_shared/npcPanel';
+import { serverSetting } from '@/modules/servers/serverManifest';
 import { t } from '@/i18n';
 import { ItemGroup } from '@/controllers/item_rules';
 import {
@@ -57,6 +59,15 @@ export const GoldenArcherWindow = observer(() => {
   ];
   const title = t('goldenArcher.title');
   const close = () => closeGoldenArcher();
+
+  if (serverSetting('communityHud')) {
+    return <NpcPanel id="golden-archer" width={250} height={239} title={title} onClose={close}>
+      <p>{intro.join(' ')}</p>
+      <dl className="golden-archer-counts">{rows.map(({ label, count }) =>
+        <div key={label}><dt>{label}</dt><dd>{count}</dd></div>)}</dl>
+      <button type="button" disabled={w.remaining < 1} onClick={registerRena}>{t('goldenArcher.register')}</button>
+    </NpcPanel>;
+  }
 
   return (
     <MuItemWindow

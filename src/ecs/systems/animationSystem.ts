@@ -288,8 +288,8 @@ export const AnimationSystem: ISystemFactory = world => {
       const bloodCastle = inBloodCastle(mapIndex);
       // Server-computed speeds (CurrentStatsExtended) win over the client-side agility formula.
       const pd = Hero;
-      const heroAttackSpeed = pd.attackSpeed ?? attackSpeedOf(pd.charClass, pd.agi);
-      const heroMagicSpeed = pd.magicSpeed ?? magicSpeedOf(pd.charClass, pd.agi);
+      const heroAttackSpeed = pd.attackSpeed ?? Math.min(attackSpeedOf(pd.charClass, pd.agi), pd.maximumAttackSpeed ?? Infinity);
+      const heroMagicSpeed = pd.magicSpeed ?? Math.min(magicSpeedOf(pd.charClass, pd.agi), pd.maximumMagicSpeed ?? Infinity);
       const ownSpeeds = isOn('otherPlayersOwnSpeed');
 
       for (const entity of playersQuery) {

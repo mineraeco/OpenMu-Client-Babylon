@@ -2,6 +2,7 @@
 
 const en = {
   'item.ancientPrefix': 'Ancient {name}',
+  'marketplace.saleNotice': "You have sales to collect in the marketplace.",
   'marketplace.cat.all': 'All',
   'marketplace.cat.weapons': 'Weapons',
   'marketplace.cat.shields': 'Shields',
@@ -16,6 +17,8 @@ const en = {
   'marketplace.sort.priceAsc': 'Price: low to high',
   'marketplace.sort.priceDesc': 'Price: high to low',
   'marketplace.sort.deal': 'Best deal',
+  'serverMessage.marketListed': '[Market] {0} listed {1} for {2}.',
+  'serverMessage.marketNegotiable': '[Market] {0} listed {1}. Price negotiable.',
   'marketplace.you': 'You',
   'marketplace.bought': 'Bought {name}',
   'marketplace.cancelled': 'Cancelled {name}',

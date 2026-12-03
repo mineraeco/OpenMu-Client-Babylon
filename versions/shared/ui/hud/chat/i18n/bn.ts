@@ -3,10 +3,15 @@
 import type en from './en';
 
 export default {
+  'chat.channel': 'চ্যানেল',
+  'chat.global': 'গ্লোবাল',
+  'chat.optimized': 'অপ্টিমাইজড মোড (বার্তা লুকান)',
   'chat.normal': 'সাধারণ',
   'chat.gens': 'Gens',
   'chat.blockWhisper': 'গোপন বার্তা ব্লক',
   'chat.system': 'সিস্টেম বার্তা',
+  'chat.minimize': 'চ্যাট ছোট করুন',
+  'chat.expand': 'চ্যাট প্রসারিত করুন',
   'chat.log': 'চ্যাট লগ',
   'chat.frame': 'ফ্রেম',
   'chat.size': 'আকার',

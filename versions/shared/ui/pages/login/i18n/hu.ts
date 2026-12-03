@@ -6,6 +6,8 @@ export default {
   'login.enterCredentials': 'Add meg a fióknevedet és a jelszavadat',
   'login.createAccount': 'Fiók létrehozása',
   'login.rememberMe': 'Emlékezz rám?',
+  'register.email': 'E-mail',
+  'register.invalidEmail': 'Adj meg egy érvényes e-mail-címet.',
   'register.id': 'ID',
   'register.password': 'Jelszó',
   'register.confirm': 'Megerősítés',
@@ -18,6 +20,7 @@ export default {
   'register.mismatch': 'A jelszavak nem egyeznek.',
   'register.unreachable': 'A szerver nem érhető el.',
   'register.failed': 'A regisztráció sikertelen ({status}).',
+  'register.idTaken': 'Ez a fióknév már foglalt.',
   'register.created': 'A fiók létrejött. Most már beléphetsz.',
   'login.savedLogin': 'Mentett belépés',
 } satisfies Partial<Record<keyof typeof en, string>>;

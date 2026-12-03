@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'item.ancientPrefix': 'Ancient {name}',
+  'marketplace.saleNotice': "A piacon átveheted az eladásaid bevételét.",
   'marketplace.cat.all': 'Mind',
   'marketplace.cat.weapons': 'Fegyverek',
   'marketplace.cat.shields': 'Pajzsok',
@@ -18,6 +19,8 @@ export default {
   'marketplace.sort.priceAsc': 'Ár: növekvő',
   'marketplace.sort.priceDesc': 'Ár: csökkenő',
   'marketplace.sort.deal': 'Legjobb ajánlat',
+  'serverMessage.marketListed': '[Piac] {0} eladásra kínálja: {1}. Ár: {2}.',
+  'serverMessage.marketNegotiable': '[Piac] {0} eladásra kínálja: {1}. Az ár alkuképes.',
   'marketplace.you': 'Te',
   'marketplace.bought': 'Megvéve: {name}',
   'marketplace.cancelled': 'Visszavonva: {name}',

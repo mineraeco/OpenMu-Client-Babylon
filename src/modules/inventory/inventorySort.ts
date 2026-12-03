@@ -137,7 +137,7 @@ export const InventorySort = new (class _InventorySort {
     // Planned afresh every step: after a move (or a park) the grid is a
     // different grid, and a plan keyed by the old slots would be stale.
     const grid = read(this.storage);
-    const targets = planLayout(grid.squares, grid.columns, grid.rows, grid.first);
+    const targets = planLayout(grid.squares, grid.columns, grid.rows, grid.first, this.storage === StorageKind.Inventory);
 
     const move = this.nextMove(grid, targets) ?? this.parkMove(grid, targets);
     if (!move) {
@@ -186,7 +186,7 @@ export const InventorySort = new (class _InventorySort {
       const used = occupancy(grid, entry.slot);
       for (let square = grid.columns * grid.rows - 1; square >= 0; square--) {
         if (grid.first + square === entry.slot) continue;
-        if (!squareFits(used, grid.columns, grid.rows, square, entry.w, entry.h)) continue;
+        if (!squareFits(used, grid.columns, grid.rows, square, entry.w, entry.h, this.storage === StorageKind.Inventory)) continue;
 
         this.parks++;
         return { from: entry.slot, to: grid.first + square };

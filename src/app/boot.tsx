@@ -19,7 +19,8 @@ import { Session } from '../modules/session';
 import { AppState, UIState } from '../controllers/interface/uiState';
 import { Loading } from '../controllers/loading';
 import { Ecs } from '../ecs/current';
-import { GameOptions } from '@/controllers/settings';
+import { applyTierPreset, TIER_PRESETS } from '@versions/shared/ui/windows/options/presets';
+import { GameOptions, setGameOption } from '@/controllers/settings';
 import { Social } from '../modules/social/social';
 import { Commands } from '../modules/chat/commands';
 import { GmPanel } from '../modules/gm/gmPanel';
@@ -76,6 +77,9 @@ import { installBackgroundTick, noteDrawnFrame } from './backgroundTick';
 if (APP_STAGE === 'dev' || QA_ENABLED) {
   import('@babylonjs/core/Legacy/legacy');
 }
+
+applyTierPreset(TIER_PRESETS[1]);
+setGameOption('cameraFov', 45);
 
 // Durability / full grid / last potion / buff ending, on the notice banner.
 watchStateWarnings();
@@ -172,15 +176,19 @@ window.addEventListener('contextmenu', ev => {
 window.addEventListener(
   'wheel',
   ev => {
-    let p = ev.target as HTMLElement;
-    while (p) {
+    // Leave native scrolling (including trackpads and nested lists) to the browser.
+    // Ctrl+wheel is the game's camera gesture, so suppress browser page zoom.
+    let p = ev.target instanceof Element ? ev.target : null;
+    while (p && !ev.ctrlKey) {
       if (
         p.classList &&
-        (p.classList.contains('scrollable') || ignoredIds.includes(p.id))
+        (p.classList.contains('scrollable') || ignoredIds.includes(p.id)
+          || /^(auto|scroll)$/.test(getComputedStyle(p).overflowY)
+          || /^(auto|scroll)$/.test(getComputedStyle(p).overflowX))
       )
         return;
 
-      p = p.parentElement as any;
+      p = p.parentElement;
     }
 
     ev.preventDefault();

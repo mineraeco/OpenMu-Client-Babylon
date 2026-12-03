@@ -6,6 +6,8 @@ export default {
   'login.enterCredentials': 'Zadej název účtu a heslo',
   'login.createAccount': 'Vytvořit účet',
   'login.rememberMe': 'Zapamatovat si mě?',
+  'register.email': 'E-mail',
+  'register.invalidEmail': 'Zadejte platnou e-mailovou adresu.',
   'register.id': 'ID',
   'register.password': 'Heslo',
   'register.confirm': 'Potvrzení',
@@ -17,6 +19,7 @@ export default {
   'register.mismatch': 'Hesla se neshodují.',
   'register.unreachable': 'Nepodařilo se spojit se serverem.',
   'register.failed': 'Registrace se nezdařila ({status}).',
+  'register.idTaken': 'Tento název účtu se již používá.',
   'register.created': 'Účet vytvořen. Nyní se můžeš přihlásit.',
   'login.savedLogin': 'Uložené přihlášení',
 } satisfies Partial<Record<keyof typeof en, string>>;

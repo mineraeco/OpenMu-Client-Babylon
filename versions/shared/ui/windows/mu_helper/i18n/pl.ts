@@ -3,7 +3,15 @@
 import type en from './en';
 
 export default {
+  'muHelper.movement': 'Ruch',
+  'muHelper.skills': 'Umiejętności',
+  'muHelper.recovery': 'Regeneracja',
+  'muHelper.collectOff': 'Wyłączone',
+  'muHelper.collectSelected': 'Wybrane',
+  'muHelper.collectAll': 'Wszystko',
   'muHelper.title': 'MU Helper',
+  'muHelper.huntOffline': 'Poluj po zamknięciu karty',
+  'muHelper.minSockets': 'Minimum gniazd',
   'muHelper.tabHunt': 'Polowanie',
   'muHelper.tabObtain': 'Zbieranie',
   'muHelper.huntRange': 'Zasięg polowania',
@@ -23,7 +31,11 @@ export default {
   'muHelper.buffDuration': 'Rzucaj ponownie dopiero, gdy buff minie',
   'muHelper.buffDurationParty': 'To samo dla buffów drużyny',
   'muHelper.buffInterval': 'Rzucaj ponownie co (s)',
-  'muHelper.supportParty': 'Wspieraj członków drużyny',
+  'muHelper.resources': 'Zasoby',
+  'muHelper.level380': 'Przedmioty 380',
+  'muHelper.socketItems': 'Przedmioty z gniazdami',
+  'muHelper.equipmentHint': 'Wymagaj zaznaczonych premii na sprzęcie, również wybranym po nazwie. Liczy się każdy poziom Option. Zaznaczenie obu wymaga obu premii.',
+  'muHelper.supportParty': 'Wzmacniaj pobliskich członków drużyny',
   'muHelper.autoHeal': 'Automatyczne leczenie',
   'muHelper.partyHeal': 'Lecz członków drużyny',
   'muHelper.potion': 'Używaj mikstur HP',

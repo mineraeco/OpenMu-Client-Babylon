@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'social.partyInvite': 'Hráč {name} tě zve do družiny.',
+  'social.guildInvite': '{name} tě zve do svého cechu.',
   'social.guildJoin': 'Hráč {name} žádá o vstup do tvého cechu.',
   'social.guildWar': 'Cech {name} vyhlašuje válku tvému cechu.',
   'social.battleSoccer': 'Cech {name} vyzývá tvůj cech k Battle Soccer.',

@@ -13,8 +13,8 @@ export default {
   'guild.created': 'El guild ha sido creado.',
   'guild.nameTaken': 'Ese nombre de guild ya está en uso.',
   'guild.createFailed': 'No se pudo crear el guild.',
-  'guild.joinRefused': 'El máster del guild ha rechazado tu solicitud.',
-  'guild.joined': 'Te has unido al guild.',
+  'guild.joinRefused': "Solicitud de gremio rechazada.",
+  'guild.joined': "Solicitud de gremio aceptada.",
   'guild.isFull': 'El guild está lleno.',
   'guild.masterUnavailable': 'El máster del guild no está disponible.',
   'guild.masterBusy':

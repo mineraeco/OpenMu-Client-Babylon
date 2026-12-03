@@ -52,6 +52,8 @@ export const stadiumLayer: MapLayer = {
   name: 'stadium',
   worlds: WORLDS,
   tiles: TILES,
+  // Top-down World7 terrain and walkable boundaries, with tile Y across the image.
+  minimapImage: { url: new URL('./minimap.webp', import.meta.url).href, width: 1024, height: 1024 },
   spawn: SPAWN,
   outdoor: OUTDOOR,
   blendMeshes: STADIUM_BLEND_MESHES,

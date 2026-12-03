@@ -1,3 +1,4 @@
+import { Capacity } from '@/modules/inventory/capacity';
 import { computed, makeObservable, observable, runInAction } from 'mobx';
 import { CharacterClassNumber } from '@/core/types';
 import { InventoryConstants } from '@/core/inventoryConstants';
@@ -32,6 +33,7 @@ function walkDirection(rotYRadians: number): number {
  */
 class HeroState {
   money = 0;
+  wcoin: number | null = null;
 
   name = '';
   charClass: CharacterClassNumber = CharacterClassNumber.DarkKnight;
@@ -64,6 +66,8 @@ class HeroState {
    */
   attackSpeed: number | null = null;
   magicSpeed: number | null = null;
+  maximumAttackSpeed: number | null = null;
+  maximumMagicSpeed: number | null = null;
 
   /** CharacterHeroState byte (the original's `Hero->PK`); 3 is Normal. */
   heroState = 3;
@@ -145,7 +149,7 @@ class HeroState {
       InventoryConstants.LastEquippableItemSlotIndex + 1,
       InventoryConstants.LastEquippableItemSlotIndex +
         1 +
-        InventoryConstants.InventoryRows * InventoryConstants.RowSize
+        Capacity.bagRows * InventoryConstants.RowSize
     );
   }
 

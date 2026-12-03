@@ -1,7 +1,7 @@
 // `CNewUIMyInventory` draws every piece at an absolute coordinate inside the
 // window, so the layout here is absolute positioning too - the component
 // supplies the original's numbers and this file only says how a piece behaves.
-.inventory {
+:is(.inventory, .inventory-extension) {
   font-size: 11px;
 
   .window-title {
@@ -188,5 +188,22 @@
   .item-icon {
     max-width: 100%;
     max-height: 100%;
+  }
+}
+
+.mu-item-window.player-window.inventory .player-window-header {
+  .expansion-shortcut {
+    display: grid; place-items: center; width: 26px; height: 26px; margin-left: auto; margin-right: 5px;
+    border: 1px solid #edbc5e; border-radius: 5px;
+    background: linear-gradient(155deg, #825226, #36291e);
+    color: #ffdb84;
+    &:hover { background: #765028; }
+  }
+  .expansion-bag-icon {
+    position: relative; width: 16px; height: 15px; margin-top: 4px;
+    border: 2px solid currentColor; border-radius: 5px 5px 3px 3px;
+    &::before, &::after { content: ''; position: absolute; border: 1.5px solid currentColor; }
+    &::before { width: 6px; height: 4px; left: 3px; top: -6px; border-radius: 4px 4px 0 0; }
+    &::after { inset: 6px 2px 1px; border-radius: 2px; }
   }
 }

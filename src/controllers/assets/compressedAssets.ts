@@ -154,8 +154,8 @@ export function sidecarFailed(url: string, reason: unknown): void {
   failed(url, reason);
 }
 
-export async function plainBytes(url: string): Promise<Uint8Array> {
-  const res = await fetch(url);
+export async function plainBytes(url: string, options?: RequestInit): Promise<Uint8Array> {
+  const res = await fetch(url, options);
   // vite's SPA fallback answers a missing path with index.html and HTTP 200;
   // a BMD / OZJ / GLB reader then decodes HTML into plausible-looking garbage
   // (the master tree once showed groups 134-255 that way). Fail loudly instead.

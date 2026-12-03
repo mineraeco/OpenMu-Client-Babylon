@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'item.ancientPrefix': '{name} Ancient',
+  'marketplace.saleNotice': "Hasil penjualanmu dapat diambil di pasar.",
   'marketplace.cat.all': 'Semua',
   'marketplace.cat.weapons': 'Senjata',
   'marketplace.cat.shields': 'Perisai',
@@ -18,6 +19,8 @@ export default {
   'marketplace.sort.priceAsc': 'Harga: rendah ke tinggi',
   'marketplace.sort.priceDesc': 'Harga: tinggi ke rendah',
   'marketplace.sort.deal': 'Penawaran terbaik',
+  'serverMessage.marketListed': '[Pasar] {0} menjual {1} seharga {2}.',
+  'serverMessage.marketNegotiable': '[Pasar] {0} menjual {1}. Harga bisa ditawar.',
   'marketplace.you': 'Kamu',
   'marketplace.bought': 'Dibeli: {name}',
   'marketplace.cancelled': 'Dibatalkan: {name}',

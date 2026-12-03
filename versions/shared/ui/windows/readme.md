@@ -3,6 +3,11 @@
 One folder per in-game window. A window draws; its state and actions belong to its module
 (`src/modules/<module>`, through its door). Recipe: [docs/how_to/change_a_window.md](../../../../docs/how_to/change_a_window.md).
 
+In worlds with the community HUD, the character sheet (C), inventory (V or I), commands (D) and
+guild panel (G) share the shop’s window styling. Expand the XP row on the character sheet to see
+the exact totals. The vault opens next to the inventory with a searchable item grid, Zen transfers
+and PIN controls.
+
 ## Public API
 - Each `window.ts` default-exports one `defineWindow({ id, slot, order, component, module? })` or an
   array of them. All windows here use `slot: 'hud'`; higher `order` draws on top.

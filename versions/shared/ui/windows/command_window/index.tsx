@@ -1,3 +1,5 @@
+import { serverSetting } from '@/modules/servers/serverManifest';
+import { PlayerWindow } from '../_shared/playerWindow';
 import './style.less';
 import { t, type TextKey } from '@/i18n';
 import { useEffect, useState } from 'react';
@@ -10,7 +12,7 @@ import { useEventBus } from '@/controllers/interface/hooks';
 import { uiClick } from '@/controllers/sound/sfx';
 import { MuButton } from '@/controllers/interface/components/mu_button';
 import { MuSpriteFrame } from '@/controllers/interface/components/mu_sprite';
-import { MuItemWindow, WINDOW_WIDTH } from '@/controllers/interface/components/mu_window';
+import { WINDOW_WIDTH } from '@/controllers/interface/components/mu_window';
 import { MuText, TEXT_COLOR } from '@/controllers/interface/components/mu_text';
 
 /**
@@ -147,47 +149,59 @@ export const CommandWindow = observer(() => {
     return () => window.clearInterval(id);
   }, []);
 
+  const community = Commands.windowOpen && serverSetting('communityHud');
   const close = uiClick(() => Commands.closeWindow());
 
   return (
     <>
       {Commands.pending && <CursorIdTag />}
       {Commands.windowOpen && (
-        <MuItemWindow
+        <PlayerWindow
+          community={community}
           id={WINDOW_ID}
           className="command-window"
           column={2}
+          height={344}
           label={t('command.title')}
           // `UpdateKeyEvent`: Escape closes the window (and disarms).
           onClose={() => Commands.closeWindow()}
         >
-          {/* GlobalText 938 in `g_hFontBold`. */}
-          <MuText
-            face="bold"
-            align="center"
-            className="command-title"
-            style={{ left: TITLE.x, top: TITLE.y, width: TITLE.width }}
-            text={t('command.title')}
-          />
-          <div className="head-close" data-no-drag="true" style={HEAD_CLOSE} onClick={close} />
-
-          {ENTRIES.map((entry, i) => (
-            <CommandButton key={entry.kind} kind={entry.kind} labelKey={entry.labelKey} index={i} />
-          ))}
-
-          <div
-            data-no-drag="true"
-            style={{ position: 'absolute', left: EXIT_BUTTON.x, top: EXIT_BUTTON.y }}
-          >
-            <MuButton
-              file={EXIT_SPRITE}
-              width={EXIT_BUTTON.width}
-              height={EXIT_BUTTON.height}
-              frames={{ up: 0, down: 1 }}
-              onClick={() => Commands.closeWindow()}
+          {community ? (
+            <div className="player-command-list" data-no-drag>
+              {ENTRIES.map(({ kind, labelKey }) => (
+                <button key={kind} type="button" aria-pressed={Commands.pending === kind}
+                  onClick={uiClick(() => Commands.arm(kind))}>{t(labelKey)}</button>
+              ))}
+            </div>
+          ) : <>
+            {/* GlobalText 938 in `g_hFontBold`. */}
+            <MuText
+              face="bold"
+              align="center"
+              className="command-title"
+              style={{ left: TITLE.x, top: TITLE.y, width: TITLE.width }}
+              text={t('command.title')}
             />
-          </div>
-        </MuItemWindow>
+            <div className="head-close" data-no-drag="true" style={HEAD_CLOSE} onClick={close} />
+
+            {ENTRIES.map((entry, i) => (
+              <CommandButton key={entry.kind} kind={entry.kind} labelKey={entry.labelKey} index={i} />
+            ))}
+
+            <div
+              data-no-drag="true"
+              style={{ position: 'absolute', left: EXIT_BUTTON.x, top: EXIT_BUTTON.y }}
+            >
+              <MuButton
+                file={EXIT_SPRITE}
+                width={EXIT_BUTTON.width}
+                height={EXIT_BUTTON.height}
+                frames={{ up: 0, down: 1 }}
+                onClick={() => Commands.closeWindow()}
+              />
+            </div>
+          </>}
+        </PlayerWindow>
       )}
     </>
   );

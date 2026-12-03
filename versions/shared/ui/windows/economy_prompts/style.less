@@ -75,3 +75,20 @@
   line-height: 1;
   letter-spacing: 0.2em;
 }
+
+.vault-prompt-layer { background: #0d0e134d; }
+.vault-prompt {
+  box-sizing: border-box; width: min(300px,calc(100% - 24px)); max-height: calc(100dvh - 20px); overflow: auto;
+  padding: 17px 18px; display: grid; gap: 12px; color: #eee6d9;
+  background: linear-gradient(125deg,#302b25,#1c1d20 70%); border: 1px solid #907448; border-radius: 5px;
+  box-shadow: 0 7px 30px #0009; font: 14px/1.35 'Trebuchet MS',sans-serif;
+  h2 { font: bold 20px Georgia,serif; color: #efcf94; margin: 0; }
+  p { margin: 0; color: #d1c5b0; }
+  label { display: grid; gap: 4px; }
+  input { box-sizing: border-box; width: 100%; background: #15171a; color: #f3ebdf; border: 1px solid #76664b; border-radius: 3px; font: inherit; padding: 6px 9px; }
+  footer { display: flex; justify-content: end; gap: 7px; border-top: 1px solid #524837; padding-top: 10px; }
+  button { font: inherit; color: #f3e9d6; border: 1px solid #76664b; border-radius: 3px; background: #302d29; min-width: 64px; padding: 5px 9px; cursor: pointer; }
+  button[type=submit] { background: #d6b374; color: #211b15; }
+  button:disabled { opacity: .5; cursor: default; }
+  :is(input,button):focus-visible { outline: 2px solid #e4c281; outline-offset: 1px; }
+}

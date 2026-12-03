@@ -3,10 +3,14 @@
 import type en from './en';
 
 export default {
+  'marketplace.loadMore': "مزید دکھائیں",
   'marketplace.title': 'بازار',
   'marketplace.tab.browse': 'دیکھیں',
   'marketplace.tab.mine': 'میری فہرستیں',
   'marketplace.tab.sell': 'بیچیں',
+  'marketplace.filters': 'فلٹرز',
+  'marketplace.equipClass': 'استعمال کرنے والی کلاس',
+  'marketplace.autoCredit': 'خودکار ادائیگی زیر التوا: {amount} Zen',
   'marketplace.search': 'آئٹم یا فروخت کنندہ تلاش کریں',
   'marketplace.listView': 'فہرست منظر',
   'marketplace.gridView': 'جالی منظر',
@@ -26,6 +30,7 @@ export default {
   'marketplace.colItem': 'آئٹم',
   'marketplace.colSeller': 'فروخت کنندہ',
   'marketplace.colListed': 'درج کیا',
+  'marketplace.currency': 'کرنسی',
   'marketplace.price': 'قیمت',
   'marketplace.onTheMarket': 'بازار میں',
   'marketplace.listedCount': 'درج: {count}',

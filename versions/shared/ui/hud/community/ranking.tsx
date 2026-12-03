@@ -1,0 +1,52 @@
+import { useEffect, useState } from 'react';
+import { observer } from 'mobx-react-lite';
+import { Hero } from '@/modules/hero';
+import { RailWindow } from './railWindow';
+import type { CharacterClassNumber } from '@/core/types';
+import { t } from '@/i18n';
+import { classFamilyShortcuts, getClassName } from '@/modules/hero/characterStats';
+import { characterRanking, type CharacterLeaderboard } from '@/modules/hero/hunting';
+
+const RankingResults = observer(function RankingResults({ classes }: { classes: CharacterClassNumber[] }) {
+  const [board, setBoard] = useState<CharacterLeaderboard>();
+  const [failed, setFailed] = useState(false);
+  const [attempt, retry] = useState(0);
+  useEffect(() => {
+    let active = true;
+    characterRanking(classes).then(list => { if (active) setBoard(list); })
+      .catch(() => { if (active) setFailed(true); });
+    return () => { active = false; };
+  }, [classes, attempt]);
+  if (failed) return <button onClick={() => { setFailed(false); retry(n => n + 1); }}>{t('vip.retry')}</button>;
+  if (!board) return <p className="ranking-message" role="status">{t('common.loading')}</p>;
+  const { ranking: rows, own } = board;
+  return <>
+    {own && <section className="ranking-own" aria-label={t('ranking.yours')}>
+      <h3>{t('ranking.yours')} <span>{Hero.name}</span></h3>
+      <dl><div><dt>{t('ranking.overall')}</dt><dd>#{own.overall}</dd></div>
+        <div><dt>{getClassName(Hero.charClass)}</dt><dd>#{own.family}</dd></div></dl>
+    </section>}
+    {!rows.length ? <p className="ranking-message" role="status">{t('marketplace.noMatch')}</p> :
+    <div className="ranking-scroll" onWheel={e => e.stopPropagation()} tabIndex={0}><table>
+    <thead><tr><th>#</th><th>{t('characterInfo.title')}</th><th>{t('gm.live.col.class')}</th><th>R</th><th>{t('common.level')}</th><th>ML</th></tr></thead>
+    <tbody>{rows.map((row, i) => <tr key={row.name} className={row.name === Hero.name ? 'is-self' : undefined}>
+      <td>{i + 1}</td><th scope="row">{row.name}</th><td>{getClassName(row.classNumber)}</td><td>{row.resets}</td><td>{row.level}</td><td>{row.masterLevel}</td>
+    </tr>)}</tbody>
+  </table></div>}
+  </>;
+});
+
+export const RankingMenu = observer(function RankingMenu({ onClose }: { onClose: () => void }) {
+  const [classes, setClasses] = useState<CharacterClassNumber[]>([]);
+  return <RailWindow id="community-ranking" title="Ranking" onClose={onClose}>
+      <div className="ranking-classes" role="group" aria-label={t('gm.live.col.class')}>
+        <button type="button" aria-pressed={!classes.length} onClick={() => setClasses([])}>{t('marketplace.cat.all')}</button>
+        {classFamilyShortcuts.map(([label, id]) => <button type="button" key={id}
+          title={getClassName(id)} aria-pressed={classes.includes(id)}
+          onClick={() => setClasses(current => current.includes(id) ? current.filter(c => c !== id) : [...current, id])}>
+          {label}
+        </button>)}
+      </div>
+      <RankingResults key={classes.join(',')} classes={classes} />
+  </RailWindow>;
+});

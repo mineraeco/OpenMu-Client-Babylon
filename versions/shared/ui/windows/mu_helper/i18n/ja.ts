@@ -3,7 +3,15 @@
 import type en from './en';
 
 export default {
+  'muHelper.movement': '移動',
+  'muHelper.skills': 'スキル',
+  'muHelper.recovery': '回復',
+  'muHelper.collectOff': 'オフ',
+  'muHelper.collectSelected': '選択したもの',
+  'muHelper.collectAll': 'すべて',
   'muHelper.title': 'MU ヘルパー',
+  'muHelper.huntOffline': 'タブを閉じて狩りを続ける',
+  'muHelper.minSockets': '最小ソケット数',
   'muHelper.tabHunt': '狩り',
   'muHelper.tabObtain': '取得',
   'muHelper.huntRange': '狩りの範囲',
@@ -23,7 +31,11 @@ export default {
   'muHelper.buffDuration': 'バフが切れたときだけ掛け直す',
   'muHelper.buffDurationParty': 'パーティのバフも同じにする',
   'muHelper.buffInterval': '掛け直す間隔（秒）',
-  'muHelper.supportParty': 'パーティメンバーを支援する',
+  'muHelper.resources': '資源',
+  'muHelper.level380': '380装備',
+  'muHelper.socketItems': 'ソケット装備',
+  'muHelper.equipmentHint': '名前で選んだ装備にもチェックしたボーナスが必要です。Option はレベル不問です。両方を選ぶと両方が必要です。',
+  'muHelper.supportParty': '近くのパーティーメンバーにバフをかける',
   'muHelper.autoHeal': '自動回復',
   'muHelper.partyHeal': 'パーティメンバーを回復する',
   'muHelper.potion': 'HP ポーションを使う',

@@ -4,6 +4,7 @@ import type { Emission } from '../fx/effectParticles';
 import type { MapSound } from '../sound';
 import type { MapLighting } from '../lighting';
 import type { MapWeather } from '../weather';
+import type { MuSprite } from '../assets/mu';
 import type { MapTerrain } from '../terrain';
 import type { MapRender } from '../render';
 import type { MapFx } from '../fx';
@@ -44,6 +45,9 @@ export interface MapLayer {
    * Devil Square 5-7 (map 32) folds into `World10`.
    */
   readonly assetWorld?: number;
+
+  /** Map-provided minimap artwork for worlds shipped without a mini_map.OZT. */
+  readonly minimapImage?: MuSprite;
 
   /**
    * Tile textures by slot - 0 Grass01, 1 Grass02, 2 Ground01, 3 Ground02,

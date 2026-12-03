@@ -7,5 +7,6 @@ export default {
   'inventory.close': 'Schließen (I,V)',
   'inventory.repair': 'Reparieren (L)',
   'inventory.personalShop': 'Eigener Laden',
-  'inventory.expand': 'Erweitertes Inventar öffnen (K)',
+  'inventory.extension': 'Inventarerweiterung',
+  'inventory.expand': "Erweiterung kaufen",
 } satisfies Partial<Record<keyof typeof en, string>>;

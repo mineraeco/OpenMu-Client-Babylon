@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'item.ancientPrefix': 'Ancient {name}',
+  'marketplace.saleNotice': "May kita ka sa bentahan na makukuha sa merkado.",
   'marketplace.cat.all': 'Lahat',
   'marketplace.cat.weapons': 'Mga Armas',
   'marketplace.cat.shields': 'Mga Kalasag',
@@ -18,6 +19,8 @@ export default {
   'marketplace.sort.priceAsc': 'Presyo: mababa pataas',
   'marketplace.sort.priceDesc': 'Presyo: mataas pababa',
   'marketplace.sort.deal': 'Pinakamagandang alok',
+  'serverMessage.marketListed': '[Pamilihan] Ibinebenta ni {0} ang {1} sa halagang {2}.',
+  'serverMessage.marketNegotiable': '[Pamilihan] Ibinebenta ni {0} ang {1}. Maaaring tawaran.',
   'marketplace.you': 'Ikaw',
   'marketplace.bought': 'Nabili: {name}',
   'marketplace.cancelled': 'Kinansela: {name}',

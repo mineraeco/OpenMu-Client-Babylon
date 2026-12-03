@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'guild.editNotice': "Edita",
+  'guild.applications': "Sol·licituds",
+  'guild.directory': "Cerca un gremi",
+  'guild.refresh': "Actualitza",
+  'guild.acceptApplications': "Admet sol·licituds",
+  'guild.apply': "Sol·licita l’ingrés",
+  'guild.noApplications': "Cap sol·licitud pendent.",
+  'guild.noOpenGuilds': "Cap gremi obert.",
+  'guild.transfer': "Transfereix el lideratge",
   'guild.title': 'Gremi',
   'guild.tab.info': 'Gremi',
   'guild.tab.members': 'Membres',

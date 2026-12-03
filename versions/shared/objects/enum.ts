@@ -585,6 +585,7 @@ export enum ServerPlayerActionType {
   Santa1_3 = 160, // AT_SANTA1_3
   Santa2_1 = 161, // AT_SANTA2_1
   Santa2_2 = 162, // AT_SANTA2_2
+  PointDance = 227, // AT_POINT_DANCE (MuMain _enum.h)
   Santa2_3 = 163, // AT_SANTA2_3
 }
 

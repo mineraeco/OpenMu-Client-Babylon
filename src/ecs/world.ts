@@ -52,6 +52,8 @@ export type ISystemFactory = (world: World) => {
 };
 
 export type Item = {
+  /** Wallet lot quantity on a marketplace listing (group -1). */
+  lotAmount?: number;
   num: number;
   group: number;
   lvl?: number;
@@ -78,6 +80,8 @@ export type Item = {
   ancientDiscriminator?: number;
   ancientBonusLevel?: number;
   durability?: number;
+  /** Absolute expiration time supplied by the game server, in milliseconds since the epoch. */
+  expiresAt?: number;
   raw?: number[];
 };
 
@@ -114,6 +118,14 @@ export type DeathMotion =
       /** `o->Direction[2]`: vertical loss a tick. */
       drop: number;
     };
+
+type InteractiveArea = {
+  min: IVector2Like;
+  max: IVector2Like;
+  inside?: boolean;
+  onEnter?: () => void;
+  onLeave?: () => void;
+};
 
 export type Entity = Partial<{
   netId: number;
@@ -411,8 +423,7 @@ export type Entity = Partial<{
     /**
      * A collector pet fetching zen: which of `PetActionCollecter`'s four
      * states it is in, the drop it set out for and where that drop was,
-     * and the two clocks the original keeps (`m_dwRootingTime`, the state's
-     * own patience, and `m_dwSendDelayTime`, the gap between asks).
+     * and the time spent in the current state.
      */
     collect?: {
       state: 'stand' | 'move' | 'get' | 'return';
@@ -420,7 +431,6 @@ export type Entity = Partial<{
       x: number;
       z: number;
       since: number;
-      sent: number;
     };
   };
   /**
@@ -466,13 +476,9 @@ export type Entity = Partial<{
   keyboardInput: {
     pressedKeys: Set<string>;
   };
-  interactiveArea: {
-    min: IVector2Like;
-    max: IVector2Like;
-    inside?: boolean;
-    onEnter?: () => void;
-    onLeave?: () => void;
-  };
+  /** The interior trigger shared by all the pieces of this building's roof. */
+  roofArea: InteractiveArea;
+  interactiveArea: InteractiveArea;
   droppedItem: {
     isMoney: boolean;
     /** Zen in the pile (`isMoney` drops only): what the loot filter weighs. */
@@ -562,6 +568,8 @@ export class World extends ECSWorld<Entity> {
     /** Every ground pick: `pickGround` (terrainPick.ts). */
     picker: TerrainPicker;
     MapTileObjects: (typeof ModelObject)[];
+    /** Indexed by placement in EncTerrain, including after a scenery rebuild. */
+    roofAreas?: Map<number, InteractiveArea>;
     extraHeight: number;
   } | null = null;
 
@@ -576,6 +584,8 @@ export class World extends ECSWorld<Entity> {
 
   /** Drop the hero walks to and picks up (MOVEMENT_GET); ItemPickupSystem. */
   pickupTarget: Entity | null = null;
+  /** Recheck the Helper's saved filters while approaching an automatic pickup. Manual targets clear this guard. */
+  pickupAllowed?: (target: Entity) => boolean;
 
   /** NPC the hero walks to and talks to (MOVEMENT_TALK); NpcTalkSystem. */
   talkTarget: Entity | null = null;

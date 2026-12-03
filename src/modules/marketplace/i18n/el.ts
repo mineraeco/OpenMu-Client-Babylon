@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'item.ancientPrefix': 'Ancient {name}',
+  'marketplace.saleNotice': "Έχεις έσοδα από πωλήσεις προς είσπραξη στην αγορά.",
   'marketplace.cat.all': 'Όλα',
   'marketplace.cat.weapons': 'Όπλα',
   'marketplace.cat.shields': 'Ασπίδες',
@@ -18,6 +19,8 @@ export default {
   'marketplace.sort.priceAsc': 'Τιμή: αύξουσα',
   'marketplace.sort.priceDesc': 'Τιμή: φθίνουσα',
   'marketplace.sort.deal': 'Καλύτερη ευκαιρία',
+  'serverMessage.marketListed': '[Αγορά] Ο παίκτης {0} πουλάει {1} για {2}.',
+  'serverMessage.marketNegotiable': '[Αγορά] Ο παίκτης {0} πουλάει {1}. Τιμή συζητήσιμη.',
   'marketplace.you': 'Εσείς',
   'marketplace.bought': 'Αγοράστηκε: {name}',
   'marketplace.cancelled': 'Ακυρώθηκε: {name}',

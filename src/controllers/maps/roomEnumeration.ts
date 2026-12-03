@@ -34,7 +34,7 @@ export type RoomSpec = {
 export type RoomRecord = { id: number; x: number; y: number; z: number };
 
 /** A room with the height its walls stand at: floor, wall top and roof underside hang off it. */
-export type RoomFrame = Room & { readonly base: number };
+export type RoomFrame = Room & { readonly base: number; readonly roofIndices: readonly number[] };
 
 /** Slabs of one roof sit at one height; a piece on another storey is another roof. */
 const SAME_ROOF_HEIGHT = 0.6;
@@ -49,10 +49,13 @@ export function enumerateRooms(
   records: readonly RoomRecord[],
   spec: RoomSpec
 ): RoomFrame[] {
-  const roofs = records.filter(r => spec.roofTypes.includes(r.id));
+  const roofs: number[] = [];
+  records.forEach((record, i) => {
+    if (spec.roofTypes.includes(record.id)) roofs.push(i);
+  });
   const walls = records.filter(r => spec.wallTypes.includes(r.id));
   const reach = 2 * spec.roofHalf + TOUCH_MARGIN;
-  const used = new Set<RoomRecord>();
+  const used = new Set<number>();
   const rooms: RoomFrame[] = [];
 
   for (const seed of roofs) {
@@ -62,13 +65,14 @@ export function enumerateRooms(
     used.add(seed);
 
     for (let i = 0; i < group.length; i++) {
-      const a = group[i];
-      for (const b of roofs) {
-        if (used.has(b)) continue;
+      const a = records[group[i]];
+      for (const index of roofs) {
+        if (used.has(index)) continue;
+        const b = records[index];
         if (Math.abs(a.x - b.x) > reach || Math.abs(a.y - b.y) > reach) continue;
         if (Math.abs(a.z - b.z) > SAME_ROOF_HEIGHT) continue;
-        group.push(b);
-        used.add(b);
+        group.push(index);
+        used.add(index);
       }
     }
 
@@ -76,7 +80,8 @@ export function enumerateRooms(
     let minY = Infinity;
     let maxX = -Infinity;
     let maxY = -Infinity;
-    for (const p of group) {
+    for (const index of group) {
+      const p = records[index];
       minX = Math.min(minX, p.x - spec.roofHalf);
       maxX = Math.max(maxX, p.x + spec.roofHalf);
       minY = Math.min(minY, p.y - spec.roofHalf);
@@ -112,6 +117,7 @@ export function enumerateRooms(
       max,
       centre: { x: (min.x + max.x) / 2, z: (min.y + max.y) / 2 },
       base,
+      roofIndices: group,
     });
   }
 

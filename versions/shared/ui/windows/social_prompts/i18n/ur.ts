@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'social.partyInvite': 'کھلاڑی {name} آپ کو پارٹی میں بلا رہا ہے۔',
+  'social.guildInvite': '{name} نے آپ کو اپنے گلڈ میں شامل ہونے کی دعوت دی ہے۔',
   'social.guildJoin': 'کھلاڑی {name} آپ کے گلڈ میں شامل ہونا چاہتا ہے۔',
   'social.guildWar': 'کھلاڑی {name} نے آپ کے گلڈ کے خلاف جنگ کا اعلان کیا ہے۔',
   'social.battleSoccer': 'کھلاڑی {name} نے آپ کے گلڈ کو Battle Soccer کا چیلنج دیا ہے۔',

@@ -2,6 +2,7 @@ import {
   useCallback,
   useEffect,
   useRef,
+  useState,
   type CSSProperties,
   type PointerEvent,
   type Ref,
@@ -133,6 +134,29 @@ export function useWindowChrome(
   };
 
   return { style, onPointerDown, ref, scale, anchored };
+}
+
+/** Tracks the natural, unscaled layout so content-sized panels can be moved and resized. */
+export function useContentWindowChrome(id: string, width: number, height: number, onClose: WindowCloser) {
+  const [size, setSize] = useState({ width, height });
+  const [element, setElement] = useState<HTMLElement | null>(null);
+  const chrome = useWindowChrome(id, { ...size, onClose });
+  const register = chrome.ref as (el: HTMLElement | null) => void;
+  const ref = useCallback((el: HTMLElement | null) => {
+    setElement(el);
+    register(el);
+  }, [register]);
+  useEffect(() => {
+    const el = element;
+    if (!el) return;
+    const resize = new ResizeObserver(() => {
+      const width = el.offsetWidth, height = el.offsetHeight;
+      if (width && height) setSize(old => old.width === width && old.height === height ? old : { width, height });
+    });
+    resize.observe(el);
+    return () => resize.disconnect();
+  }, [element]);
+  return { ...chrome, ref, width: size.width };
 }
 
 export const MuResizeGrip = observer(

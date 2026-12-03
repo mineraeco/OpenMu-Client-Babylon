@@ -3,7 +3,7 @@
 import type en from './en';
 
 export default {
-  'vault.depositJewels': 'Joies',
+  'vault.depositJewels': "Mou les joies",
   'vault.depositJewelsHint': 'Mou totes les joies de l\'inventari al magatzem',
   'vault.title': 'Magatzem',
   'vault.unlocked': 'Desbloquejat',

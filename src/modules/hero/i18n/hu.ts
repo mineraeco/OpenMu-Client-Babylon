@@ -28,6 +28,7 @@ export default {
   'emote.hustle': 'Sietség',
   'emote.provocation': 'Provokálás',
   'emote.lookAround': 'Körülnézés',
+  'emote.dance': 'Tánc',
   'emote.cheers': 'Egészségedre',
   'notify.pointNotAdded': 'Nem sikerült kiosztani a pontot',
   'notify.levelUp': '{level}. szint',

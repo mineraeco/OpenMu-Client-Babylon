@@ -1,3 +1,4 @@
+import { InventoryConstants } from '@/core/inventoryConstants';
 import { ItemsDatabase } from '@versions/shared/items/itemsDatabase';
 import {
   isArmorPart,
@@ -78,17 +79,27 @@ export function stampSquares(
   }
 }
 
+/** Items in an inventory cannot span two separately unlocked pages. */
+export function fitsInventoryPage(row: number, height: number): boolean {
+  const { InventoryRows, RowsOfOneExtension } = InventoryConstants;
+  return row < InventoryRows
+    ? row + height <= InventoryRows
+    : (row - InventoryRows) % RowsOfOneExtension + height <= RowsOfOneExtension;
+}
+
 export function squareFits(
   used: Uint8Array,
   columns: number,
   rows: number,
   square: number,
   w: number,
-  h: number
+  h: number,
+  pagedInventory = false
 ): boolean {
   if (square < 0) return false;
   const column = square % columns;
   const row = (square - column) / columns;
+  if (pagedInventory && !fitsInventoryPage(row, h)) return false;
   if (column + w > columns || row + h > rows) return false;
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
@@ -103,14 +114,15 @@ export function planLayout(
   squares: readonly Square[],
   columns: number,
   rows: number,
-  first: number
+  first: number,
+  pagedInventory = false
 ): Map<number, number> {
   const used = new Uint8Array(columns * rows);
   const targets = new Map<number, number>();
 
   for (const entry of [...squares].sort(compareSquares)) {
     for (let square = 0; square < columns * rows; square++) {
-      if (!squareFits(used, columns, rows, square, entry.w, entry.h)) continue;
+      if (!squareFits(used, columns, rows, square, entry.w, entry.h, pagedInventory)) continue;
       stampSquares(used, columns, rows, square, entry.w, entry.h);
       targets.set(entry.slot, first + square);
       break;

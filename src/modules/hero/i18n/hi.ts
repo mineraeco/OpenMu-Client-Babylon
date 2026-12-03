@@ -28,6 +28,7 @@ export default {
   'emote.hustle': 'जल्दी',
   'emote.provocation': 'उकसाना',
   'emote.lookAround': 'चारों ओर देखना',
+  'emote.dance': 'नृत्य',
   'emote.cheers': 'चियर्स',
   'notify.pointNotAdded': 'पॉइंट जोड़ा नहीं जा सका',
   'notify.levelUp': 'लेवल {level}',

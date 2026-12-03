@@ -3,10 +3,14 @@
 import type en from './en';
 
 export default {
+  'marketplace.loadMore': "Зареди още",
   'marketplace.title': 'Пазар',
   'marketplace.tab.browse': 'Разгледай',
   'marketplace.tab.mine': 'Моите обяви',
   'marketplace.tab.sell': 'Продай',
+  'marketplace.filters': 'Филтри',
+  'marketplace.equipClass': 'Подходящ клас',
+  'marketplace.autoCredit': 'Предстоящо автоматично плащане: {amount} Zen',
   'marketplace.search': 'Търси предмети или продавачи',
   'marketplace.listView': 'Изглед списък',
   'marketplace.gridView': 'Изглед мрежа',
@@ -26,6 +30,7 @@ export default {
   'marketplace.colItem': 'Предмет',
   'marketplace.colSeller': 'Продавач',
   'marketplace.colListed': 'Пуснат',
+  'marketplace.currency': 'Валута',
   'marketplace.price': 'Цена',
   'marketplace.onTheMarket': 'На пазара',
   'marketplace.listedCount': '{count} за продан',

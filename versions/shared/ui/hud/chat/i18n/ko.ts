@@ -3,10 +3,15 @@
 import type en from './en';
 
 export default {
+  'chat.channel': '채널',
+  'chat.global': '전체',
+  'chat.optimized': '최적화 모드 (메시지 숨기기)',
   'chat.normal': '일반',
   'chat.gens': '문파',
   'chat.blockWhisper': '귓속말 차단',
   'chat.system': '시스템 메시지',
+  'chat.minimize': '채팅 접기',
+  'chat.expand': '채팅 펼치기',
   'chat.log': '대화 기록',
   'chat.frame': '테두리',
   'chat.size': '크기',

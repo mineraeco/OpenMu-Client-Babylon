@@ -210,6 +210,12 @@ export enum CastleSiegeMiniMapNpcTypeEnum {
   GuardianStatue = 1
 }
 
+export enum GensTypeEnum {
+  Undefined = 0,
+  Duprian = 1,
+  Vanert = 2
+}
+
 export class GameServerEnteredPacket {
   buffer!: DataView;
   static readonly Name = `GameServerEntered`;
@@ -3085,6 +3091,10 @@ export enum TradeButtonStateChangedTradeButtonStateEnum {
     Unchecked = 0,
 Checked = 1,
 Red = 2
+  }export enum TradeButtonStateChangedGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class TradeButtonStateChangedPacket {
   buffer!: DataView;
   static readonly Name = `TradeButtonStateChanged`;
@@ -3376,6 +3386,10 @@ Success = 1,
 FailedByFullInventory = 2,
 TimedOut = 3,
 FailedByItemsNotAllowedToTrade = 4
+  }export enum TradeFinishedGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class TradeFinishedPacket {
   buffer!: DataView;
   static readonly Name = `TradeFinished`;
@@ -3559,6 +3573,10 @@ SubscriptionTimeOver = 11,
 TemporaryBlocked = 14,
 OnlyPlayersOver15Yrs = 17,
 BadCountry = 210
+  }export enum LoginResponseGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class LoginResponsePacket {
   buffer!: DataView;
   static readonly Name = `LoginResponse`;
@@ -3666,6 +3684,10 @@ export class LogoutResponsePacket {
 export enum ChatMessageChatMessageTypeEnum {
     Normal = 0,
 Whisper = 2
+  }export enum ChatMessageGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class ChatMessagePacket {
   buffer!: DataView;
   static readonly Name = `ChatMessage`;
@@ -4383,6 +4405,10 @@ Master = 2,
 MaxLevelReached = 16,
 MaxMasterLevelReached = 32,
 MonsterLevelTooLowForMasterExperience = 33
+  }export enum ExperienceGainedExtendedGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class ExperienceGainedExtendedPacket {
   buffer!: DataView;
   static readonly Name = `ExperienceGainedExtended`;
@@ -5235,6 +5261,10 @@ export enum ItemPickUpRequestFailedItemPickUpFailReasonEnum {
     ItemStacked = 253,
 __MaximumInventoryMoneyReached = 254,
 General = 255
+  }export enum ItemPickUpRequestFailedGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class ItemPickUpRequestFailedPacket {
   buffer!: DataView;
   static readonly Name = `ItemPickUpRequestFailed`;
@@ -6097,6 +6127,10 @@ export enum ConsumeItemWithEffectConsumedItemTypeEnum {
     Ale = 0,
 RedemyOfLove = 1,
 PotionOfSoul = 77
+  }export enum ConsumeItemWithEffectGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class ConsumeItemWithEffectPacket {
   buffer!: DataView;
   static readonly Name = `ConsumeItemWithEffect`;
@@ -6237,6 +6271,10 @@ Vitality = 1,
 Agility = 2,
 Strength = 3,
 Leadership = 4
+  }export enum FruitConsumptionResponseGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class FruitConsumptionResponsePacket {
   buffer!: DataView;
   static readonly Name = `FruitConsumptionResponse`;
@@ -6326,6 +6364,10 @@ Leadership = 13,
 PhysicalDamage = 14,
 WizardryDamage = 15,
 Mobility = 16
+  }export enum EffectItemConsumptionGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class EffectItemConsumptionPacket {
   buffer!: DataView;
   static readonly Name = `EffectItemConsumption`;
@@ -6429,6 +6471,10 @@ LugardDoppelgangerEntry = 35,
 JerintGaionEvententry = 36,
 JuliaWarpMarketServer = 37,
 CombineLuckyItem = 38
+  }export enum NpcWindowResponseGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class NpcWindowResponsePacket {
   buffer!: DataView;
   static readonly Name = `NpcWindowResponse`;
@@ -6484,6 +6530,10 @@ export enum StoreItemListItemWindowEnum {
     Normal = 0,
 ChaosMachine = 3,
 ResurrectionFailed = 5
+  }export enum StoreItemListGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class StoreItemListPacket {
   buffer!: DataView;
   static readonly Name = `StoreItemList`;
@@ -6745,6 +6795,10 @@ ItemNotFound = 3,
 PriceNegative = 4,
 ItemIsBlocked = 5,
 CharacterLevelTooLow = 6
+  }export enum PlayerShopSetItemPriceResponseGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class PlayerShopSetItemPriceResponsePacket {
   buffer!: DataView;
   static readonly Name = `PlayerShopSetItemPriceResponse`;
@@ -6984,6 +7038,10 @@ export class ClosePlayerShopDialogPacket {
 export enum PlayerShopItemListActionKindEnum {
     ByRequest = 5,
 UpdateAfterItemChange = 19
+  }export enum PlayerShopItemListGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class PlayerShopItemListPacket {
   buffer!: DataView;
   static readonly Name = `PlayerShopItemList`;
@@ -7126,6 +7184,10 @@ NameMismatchOrPriceMissing = 6,
 LackOfMoney = 7,
 MoneyOverflowOrNotEnoughSpace = 8,
 ItemBlock = 9
+  }export enum PlayerShopBuyResultGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class PlayerShopBuyResultPacket {
   buffer!: DataView;
   static readonly Name = `PlayerShopBuyResult`;
@@ -7216,6 +7278,10 @@ NameMismatchOrPriceMissing = 6,
 LackOfMoney = 7,
 MoneyOverflowOrNotEnoughSpace = 8,
 ItemBlock = 9
+  }export enum PlayerShopBuyResultExtendedGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class PlayerShopBuyResultExtendedPacket {
   buffer!: DataView;
   static readonly Name = `PlayerShopBuyResultExtended`;
@@ -7298,6 +7364,10 @@ ItemBlock = 9
 export enum PlayerShopItemListExtendedActionKindEnum {
     ByRequest = 5,
 UpdateAfterItemChange = 19
+  }export enum PlayerShopItemListExtendedGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class PlayerShopItemListExtendedPacket {
   buffer!: DataView;
   static readonly Name = `PlayerShopItemListExtended`;
@@ -7759,6 +7829,10 @@ Character = 2,
 Blocked = 4,
 NoGround = 8,
 Water = 16
+  }export enum ChangeTerrainAttributesGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class ChangeTerrainAttributesPacket {
   buffer!: DataView;
   static readonly Name = `ChangeTerrainAttributes`;
@@ -7865,6 +7939,10 @@ export enum ShowEffectEffectTypeEnum {
     ShieldPotion = 3,
 LevelUp = 16,
 ShieldLost = 17
+  }export enum ShowEffectGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class ShowEffectPacket {
   buffer!: DataView;
   static readonly Name = `ShowEffect`;
@@ -9869,6 +9947,10 @@ export enum CharacterDeleteResponseCharacterDeleteResultEnum {
     Unsuccessful = 0,
 Successful = 1,
 WrongSecurityCode = 2
+  }export enum CharacterDeleteResponseGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class CharacterDeleteResponsePacket {
   buffer!: DataView;
   static readonly Name = `CharacterDeleteResponse`;
@@ -10084,11 +10166,19 @@ export class CharacterInformationPacket {
     const oldByte = this.buffer.getUint8(5);
     this.buffer.setUint8(5, SetByteValue(oldByte, value, 8, 0));
   }
-  get MapId(){
-    return this.buffer.getUint16(6, true);
+  get MapId() {
+    return GetByteValue(this.buffer.getUint8(6), 8, 0);
   }
-  set MapId(value: number){
-    this.buffer.setUint16(6, value, true);
+  set MapId(value: number) {
+    const oldByte = this.buffer.getUint8(6);
+    this.buffer.setUint8(6, SetByteValue(oldByte, value, 8, 0));
+  }
+  get Direction() {
+    return GetByteValue(this.buffer.getUint8(7), 8, 0);
+  }
+  set Direction(value: number) {
+    const oldByte = this.buffer.getUint8(7);
+    this.buffer.setUint8(7, SetByteValue(oldByte, value, 8, 0));
   }
   get CurrentExperience(){
     return this.buffer.getBigUint64(8, false);
@@ -12125,6 +12215,10 @@ export enum ServerMessageMessageTypeEnum {
     GoldenCenter = 0,
 BlueNormal = 1,
 GuildNotice = 2
+  }export enum ServerMessageGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class ServerMessagePacket {
   buffer!: DataView;
   static readonly Name = `ServerMessage`;
@@ -12251,6 +12345,10 @@ NotTheGuildMaster = 4,
 AlreadyHaveGuild = 5,
 GuildMasterOrRequesterIsBusy = 6,
 MinimumLevel6 = 7
+  }export enum GuildJoinResponseGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class GuildJoinResponsePacket {
   buffer!: DataView;
   static readonly Name = `GuildJoinResponse`;
@@ -12528,6 +12626,10 @@ KickFailedBecausePlayerIsNotGuildMaster = 2,
 Failed = 3,
 GuildDisband = 4,
 GuildMemberWithdrawn = 5
+  }export enum GuildKickResponseGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class GuildKickResponsePacket {
   buffer!: DataView;
   static readonly Name = `GuildKickResponse`;
@@ -12670,6 +12772,10 @@ export class ShowGuildCreationDialogPacket {
 export enum GuildCreationResultGuildCreationErrorTypeEnum {
     None = 0,
 GuildNameAlreadyTaken = 179
+  }export enum GuildCreationResultGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class GuildCreationResultPacket {
   buffer!: DataView;
   static readonly Name = `GuildCreationResult`;
@@ -12793,6 +12899,10 @@ NotInGuild = 3,
 Failed = 4,
 NotTheGuildMaster = 5,
 AlreadyInWar = 6
+  }export enum GuildWarRequestResultGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class GuildWarRequestResultPacket {
   buffer!: DataView;
   static readonly Name = `GuildWarRequestResult`;
@@ -12990,6 +13100,10 @@ export enum GuildWarEndedGuildWarResultEnum {
 Won = 1,
 OtherGuildMasterCancelledWar = 2,
 CancelledWar = 3
+  }export enum GuildWarEndedGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class GuildWarEndedPacket {
   buffer!: DataView;
   static readonly Name = `GuildWarEnded`;
@@ -13208,6 +13322,10 @@ RequestCancelled = 32,
 AllianceMasterNotInGens = 161,
 GuildMasterNotInGens = 162,
 DifferentGens = 163
+  }export enum GuildRelationshipChangeResultGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class GuildRelationshipChangeResultPacket {
   buffer!: DataView;
   static readonly Name = `GuildRelationshipChangeResult`;
@@ -13987,6 +14105,10 @@ UnlockFailedByWrongPin = 10,
 SetPinFailedBecauseLock = 11,
 Unlocked = 12,
 RemovePinFailedByWrongPassword = 13
+  }export enum VaultProtectionInformationGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class VaultProtectionInformationPacket {
   buffer!: DataView;
   static readonly Name = `VaultProtectionInformation`;
@@ -14050,6 +14172,10 @@ InvalidItemLevel = 8,
 CharacterClassTooLow = 9,
 IncorrectBloodCastleItems = 10,
 NotEnoughMoneyForBloodCastle = 11
+  }export enum ItemCraftingResultGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class ItemCraftingResultPacket {
   buffer!: DataView;
   static readonly Name = `ItemCraftingResult`;
@@ -14395,6 +14521,10 @@ CharacterEvolutionFirstToSecond = 201,
 LevelUpPointsPerLevelIncrease = 202,
 ComboSkill = 203,
 CharacterEvolutionSecondToThird = 204
+  }export enum LegacyQuestRewardGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class LegacyQuestRewardPacket {
   buffer!: DataView;
   static readonly Name = `LegacyQuestReward`;
@@ -14609,6 +14739,10 @@ export class PetModePacket {
 export enum PetAttackPetSkillTypeEnum {
     SingleTarget = 0,
 Range = 1
+  }export enum PetAttackGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class PetAttackPacket {
   buffer!: DataView;
   static readonly Name = `PetAttack`;
@@ -14772,6 +14906,10 @@ Refused = 15,
 FailedByNoFreeRoom = 16,
 FailedBy_ = 28,
 FailedByNotEnoughMoney = 30
+  }export enum DuelStartResultGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class DuelStartResultPacket {
   buffer!: DataView;
   static readonly Name = `DuelStartResult`;
@@ -16941,6 +17079,10 @@ MailboxFull = 2,
 ReceiverNotExists = 3,
 CantSendToYourself = 4,
 NotEnoughMoney = 7
+  }export enum LetterSendResponseGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class LetterSendResponsePacket {
   buffer!: DataView;
   static readonly Name = `LetterSendResponse`;
@@ -17002,6 +17144,10 @@ export enum AddLetterLetterStateEnum {
     Read = 0,
 Unread = 1,
 New = 2
+  }export enum AddLetterGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class AddLetterPacket {
   buffer!: DataView;
   static readonly Name = `AddLetter`;
@@ -18546,6 +18692,10 @@ NotOpen = 2,
 CharacterLevelTooHigh = 3,
 CharacterLevelTooLow = 4,
 Full = 5
+  }export enum DevilSquareEnterResultGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class DevilSquareEnterResultPacket {
   buffer!: DataView;
   static readonly Name = `DevilSquareEnterResult`;
@@ -18682,6 +18832,10 @@ ChaosCastleClosed = 10,
 ChaosCastleOpened = 11,
 ChaosCastleEnding = 12,
 ChaosCastleFinished = 13
+  }export enum UpdateMiniGameStateGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class UpdateMiniGameStatePacket {
   buffer!: DataView;
   static readonly Name = `UpdateMiniGameState`;
@@ -18924,6 +19078,10 @@ NotOpen = 2,
 CharacterLevelTooHigh = 3,
 CharacterLevelTooLow = 4,
 Full = 5
+  }export enum BloodCastleEnterResultGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class BloodCastleEnterResultPacket {
   buffer!: DataView;
   static readonly Name = `BloodCastleEnterResult`;
@@ -18986,6 +19144,10 @@ ChaosCastleEnded = 7,
 ChaosCastleStageOne = 8,
 ChaosCastleStageTwo = 9,
 ChaosCastleStageThree = 10
+  }export enum BloodCastleStateGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class BloodCastleStatePacket {
   buffer!: DataView;
   static readonly Name = `BloodCastleState`;
@@ -19130,6 +19292,10 @@ PlayerKillerCantEnter = 8
 export enum MapEventStateEventsEnum {
     RedDragon = 1,
 GoldenDragon = 3
+  }export enum MapEventStateGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class MapEventStatePacket {
   buffer!: DataView;
   static readonly Name = `MapEventState`;
@@ -22134,6 +22300,10 @@ Ready = 3,
 Started = 4,
 Ended = 5,
 EndCycle = 6
+  }export enum CrywolfStateInfoGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class CrywolfStateInfoPacket {
   buffer!: DataView;
   static readonly Name = `CrywolfStateInfo`;
@@ -22639,6 +22809,10 @@ export enum LoginTokenAnswerLoginTokenStatusEnum {
     Ok = 0,
 Refused = 1,
 Failed = 2
+  }export enum LoginTokenAnswerGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class LoginTokenAnswerPacket {
   buffer!: DataView;
   static readonly Name = `LoginTokenAnswer`;
@@ -22712,6 +22886,10 @@ MayaBattle = 2,
 NightmareBattle = 3,
 Tower = 4,
 End = 5
+  }export enum KanturuStateInfoGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class KanturuStateInfoPacket {
   buffer!: DataView;
   static readonly Name = `KanturuStateInfo`;
@@ -22794,6 +22972,10 @@ End = 5
 export enum KanturuEnterResultEnterResultEnum {
     Failed = 0,
 Success = 1
+  }export enum KanturuEnterResultGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class KanturuEnterResultPacket {
   buffer!: DataView;
   static readonly Name = `KanturuEnterResult`;
@@ -22853,6 +23035,10 @@ MayaBattle = 2,
 NightmareBattle = 3,
 Tower = 4,
 End = 5
+  }export enum KanturuStateChangeGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class KanturuStateChangePacket {
   buffer!: DataView;
   static readonly Name = `KanturuStateChange`;
@@ -22915,6 +23101,10 @@ End = 5
 export enum KanturuBattleResultBattleResultEnum {
     Failure = 0,
 Victory = 1
+  }export enum KanturuBattleResultGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class KanturuBattleResultPacket {
   buffer!: DataView;
   static readonly Name = `KanturuBattleResult`;
@@ -23021,6 +23211,10 @@ export class KanturuTimeLimitPacket {
 export enum KanturuMayaWideAreaAttackAttackTypeEnum {
     Storm = 0,
 Rain = 1
+  }export enum KanturuMayaWideAreaAttackGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class KanturuMayaWideAreaAttackPacket {
   buffer!: DataView;
   static readonly Name = `KanturuMayaWideAreaAttack`;
@@ -23159,6 +23353,10 @@ AllUserDie = 8,
 Notify4 = 9,
 End = 10,
 DetailState = 11
+  }export enum RaklionStateInfoGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class RaklionStateInfoPacket {
   buffer!: DataView;
   static readonly Name = `RaklionStateInfo`;
@@ -23244,6 +23442,10 @@ AllUserDie = 8,
 Notify4 = 9,
 End = 10,
 DetailState = 11
+  }export enum RaklionCurrentStateGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class RaklionCurrentStatePacket {
   buffer!: DataView;
   static readonly Name = `RaklionCurrentState`;
@@ -23316,6 +23518,10 @@ AllUserDie = 8,
 Notify4 = 9,
 End = 10,
 DetailState = 11
+  }export enum RaklionStateChangeGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
   }export class RaklionStateChangePacket {
   buffer!: DataView;
   static readonly Name = `RaklionStateChange`;
@@ -23435,6 +23641,808 @@ export class MonsterSkillAnimationPacket {
   }
   set TargetId(value: number){
     this.buffer.setUint16(8, value, true);
+  }
+}
+export class CashShopPointInfoPacket {
+  buffer!: DataView;
+  static readonly Name = `CashShopPointInfo`;
+  static readonly HeaderType = `C1HeaderWithSubCode`;
+  static readonly HeaderCode = 0xC1;
+  static readonly Direction = 'ServerToClient';
+  static readonly SentWhen = `The player requested the cash shop point information (CashShopPointInfoRequest).`;
+  static readonly CausedReaction = `The client shows the available WCoin (C), WCoin (P) and Goblin Points in the cash shop dialog.`;
+  static readonly Length = 45;
+  static readonly LengthSize = 1;
+  static readonly DataOffset = 2;
+  static readonly Code = 0xD2;
+  static readonly SubCode = 0x01;
+
+  static getRequiredSize(dataSize:number){
+    return CashShopPointInfoPacket.DataOffset + 1 + 1 + dataSize;
+  }
+
+  constructor(buffer?: DataView){
+    buffer && (this.buffer = buffer);
+  }
+
+  writeHeader(){
+    const b = this.buffer;
+    b.setUint8(0, CashShopPointInfoPacket.HeaderCode);
+    b.setUint8(CashShopPointInfoPacket.DataOffset, CashShopPointInfoPacket.Code);
+  b.setUint8(CashShopPointInfoPacket.DataOffset + 1, CashShopPointInfoPacket.SubCode);
+    return this;
+  }
+
+  writeLength(l: number|undefined = CashShopPointInfoPacket.Length){
+    const b = this.buffer;
+    l = l ?? b.byteLength;
+    b.setUint8(1, l);
+    return this;
+  }
+
+  static createPacket(requiredSize: number = 45): CashShopPointInfoPacket {
+    const p = new CashShopPointInfoPacket();
+    p.buffer = new DataView(new ArrayBuffer(requiredSize));
+    p.writeHeader();
+    p.writeLength();
+    return p;
+  }
+  get ViewType() {
+    return GetByteValue(this.buffer.getUint8(4), 8, 0);
+  }
+  set ViewType(value: number) {
+    const oldByte = this.buffer.getUint8(4);
+    this.buffer.setUint8(4, SetByteValue(oldByte, value, 8, 0));
+  }
+  get TotalCash(){
+    return this.buffer.getFloat64(5, true);
+  }
+  set TotalCash(value: number){
+    this.buffer.setFloat64(5, value, true);
+  }
+  get WCoinC(){
+    return this.buffer.getFloat64(13, true);
+  }
+  set WCoinC(value: number){
+    this.buffer.setFloat64(13, value, true);
+  }
+  get WCoinP(){
+    return this.buffer.getFloat64(21, true);
+  }
+  set WCoinP(value: number){
+    this.buffer.setFloat64(21, value, true);
+  }
+  get TotalPoints(){
+    return this.buffer.getFloat64(29, true);
+  }
+  set TotalPoints(value: number){
+    this.buffer.setFloat64(29, value, true);
+  }
+  get GoblinPoints(){
+    return this.buffer.getFloat64(37, true);
+  }
+  set GoblinPoints(value: number){
+    this.buffer.setFloat64(37, value, true);
+  }
+}
+export class CashShopOpenStateResponsePacket {
+  buffer!: DataView;
+  static readonly Name = `CashShopOpenStateResponse`;
+  static readonly HeaderType = `C1HeaderWithSubCode`;
+  static readonly HeaderCode = 0xC1;
+  static readonly Direction = 'ServerToClient';
+  static readonly SentWhen = `The player requested to open the cash shop dialog (CashShopOpenState).`;
+  static readonly CausedReaction = `If the opening is allowed, the client requests the point information and the first storage page, and shows the cash shop dialog. Otherwise, nothing happens.`;
+  static readonly Length = 5;
+  static readonly LengthSize = 1;
+  static readonly DataOffset = 2;
+  static readonly Code = 0xD2;
+  static readonly SubCode = 0x02;
+
+  static getRequiredSize(dataSize:number){
+    return CashShopOpenStateResponsePacket.DataOffset + 1 + 1 + dataSize;
+  }
+
+  constructor(buffer?: DataView){
+    buffer && (this.buffer = buffer);
+  }
+
+  writeHeader(){
+    const b = this.buffer;
+    b.setUint8(0, CashShopOpenStateResponsePacket.HeaderCode);
+    b.setUint8(CashShopOpenStateResponsePacket.DataOffset, CashShopOpenStateResponsePacket.Code);
+  b.setUint8(CashShopOpenStateResponsePacket.DataOffset + 1, CashShopOpenStateResponsePacket.SubCode);
+    return this;
+  }
+
+  writeLength(l: number|undefined = CashShopOpenStateResponsePacket.Length){
+    const b = this.buffer;
+    l = l ?? b.byteLength;
+    b.setUint8(1, l);
+    return this;
+  }
+
+  static createPacket(requiredSize: number = 5): CashShopOpenStateResponsePacket {
+    const p = new CashShopOpenStateResponsePacket();
+    p.buffer = new DataView(new ArrayBuffer(requiredSize));
+    p.writeHeader();
+    p.writeLength();
+    return p;
+  }
+  get IsAllowed(){
+    return GetBoolean(this.buffer.getUint8(4), 0);
+  }
+  set IsAllowed(value: boolean){
+    const oldByte = this.buffer.getUint8(4);
+    this.buffer.setUint8(4, SetBoolean(oldByte, value, 0));
+  }
+}
+export enum CashShopItemBuyResultCashShopBuyResultEnum {
+    Success = 0,
+NotEnoughCoins = 1,
+StorageFull = 2,
+SoldOut = 3,
+NotAvailableCurrently = 4,
+NoLongerAvailable = 5,
+CannotBeBought = 6,
+EventItemCannotBeBought = 7,
+EventItemLimitExceeded = 8,
+WrongCoinType = 9,
+DatabaseAccessFailed = 254,
+DatabaseError = 255
+  }export enum CashShopItemBuyResultGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
+  }export class CashShopItemBuyResultPacket {
+  buffer!: DataView;
+  static readonly Name = `CashShopItemBuyResult`;
+  static readonly HeaderType = `C1HeaderWithSubCode`;
+  static readonly HeaderCode = 0xC1;
+  static readonly Direction = 'ServerToClient';
+  static readonly SentWhen = `The player requested to buy an item in the cash shop (CashShopItemBuyRequest).`;
+  static readonly CausedReaction = `The client shows a message with the result. If the item was bought, it requests the point information and the first storage page again.`;
+  static readonly Length = 9;
+  static readonly LengthSize = 1;
+  static readonly DataOffset = 2;
+  static readonly Code = 0xD2;
+  static readonly SubCode = 0x03;
+
+  static getRequiredSize(dataSize:number){
+    return CashShopItemBuyResultPacket.DataOffset + 1 + 1 + dataSize;
+  }
+
+  constructor(buffer?: DataView){
+    buffer && (this.buffer = buffer);
+  }
+
+  writeHeader(){
+    const b = this.buffer;
+    b.setUint8(0, CashShopItemBuyResultPacket.HeaderCode);
+    b.setUint8(CashShopItemBuyResultPacket.DataOffset, CashShopItemBuyResultPacket.Code);
+  b.setUint8(CashShopItemBuyResultPacket.DataOffset + 1, CashShopItemBuyResultPacket.SubCode);
+    return this;
+  }
+
+  writeLength(l: number|undefined = CashShopItemBuyResultPacket.Length){
+    const b = this.buffer;
+    l = l ?? b.byteLength;
+    b.setUint8(1, l);
+    return this;
+  }
+
+  static createPacket(requiredSize: number = 9): CashShopItemBuyResultPacket {
+    const p = new CashShopItemBuyResultPacket();
+    p.buffer = new DataView(new ArrayBuffer(requiredSize));
+    p.writeHeader();
+    p.writeLength();
+    return p;
+  }
+  get Result():CashShopItemBuyResultCashShopBuyResultEnum{
+    return GetByteValue(this.buffer.getUint8(4), 8, 0);
+  }
+  set Result(value: CashShopItemBuyResultCashShopBuyResultEnum){
+    const oldValue = this.Result;
+    this.buffer.setUint8(4, SetByteValue(oldValue, value, 8, 0));
+  }
+  get LeftCount(){
+    return this.buffer.getUint32(5, true);
+  }
+  set LeftCount(value: number){
+    this.buffer.setUint32(5, value, true);
+  }
+}
+export enum CashShopStorageItemConsumeResultCashShopConsumeResultEnum {
+    Success = 0,
+ItemNotFound = 1,
+PcCafeOnly = 2,
+ColorPlanActive = 3,
+PersonalFixedPlanActive = 4,
+InventoryFull = 21,
+CannotUse = 22,
+ConflictingItemActive = 24,
+DatabaseAccessFailed = 254,
+Error = 255
+  }export enum CashShopStorageItemConsumeResultGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
+  }export class CashShopStorageItemConsumeResultPacket {
+  buffer!: DataView;
+  static readonly Name = `CashShopStorageItemConsumeResult`;
+  static readonly HeaderType = `C1HeaderWithSubCode`;
+  static readonly HeaderCode = 0xC1;
+  static readonly Direction = 'ServerToClient';
+  static readonly SentWhen = `The player requested to use an item of the cash shop storage (CashShopStorageItemConsumeRequest).`;
+  static readonly CausedReaction = `The client shows a message with the result. If the item was used, it requests the shown storage page again.`;
+  static readonly Length = 5;
+  static readonly LengthSize = 1;
+  static readonly DataOffset = 2;
+  static readonly Code = 0xD2;
+  static readonly SubCode = 0x0B;
+
+  static getRequiredSize(dataSize:number){
+    return CashShopStorageItemConsumeResultPacket.DataOffset + 1 + 1 + dataSize;
+  }
+
+  constructor(buffer?: DataView){
+    buffer && (this.buffer = buffer);
+  }
+
+  writeHeader(){
+    const b = this.buffer;
+    b.setUint8(0, CashShopStorageItemConsumeResultPacket.HeaderCode);
+    b.setUint8(CashShopStorageItemConsumeResultPacket.DataOffset, CashShopStorageItemConsumeResultPacket.Code);
+  b.setUint8(CashShopStorageItemConsumeResultPacket.DataOffset + 1, CashShopStorageItemConsumeResultPacket.SubCode);
+    return this;
+  }
+
+  writeLength(l: number|undefined = CashShopStorageItemConsumeResultPacket.Length){
+    const b = this.buffer;
+    l = l ?? b.byteLength;
+    b.setUint8(1, l);
+    return this;
+  }
+
+  static createPacket(requiredSize: number = 5): CashShopStorageItemConsumeResultPacket {
+    const p = new CashShopStorageItemConsumeResultPacket();
+    p.buffer = new DataView(new ArrayBuffer(requiredSize));
+    p.writeHeader();
+    p.writeLength();
+    return p;
+  }
+  get Result():CashShopStorageItemConsumeResultCashShopConsumeResultEnum{
+    return GetByteValue(this.buffer.getUint8(4), 8, 0);
+  }
+  set Result(value: CashShopStorageItemConsumeResultCashShopConsumeResultEnum){
+    const oldValue = this.Result;
+    this.buffer.setUint8(4, SetByteValue(oldValue, value, 8, 0));
+  }
+}
+export class CashShopStorageListResponsePacket {
+  buffer!: DataView;
+  static readonly Name = `CashShopStorageListResponse`;
+  static readonly HeaderType = `C1HeaderWithSubCode`;
+  static readonly HeaderCode = 0xC1;
+  static readonly Direction = 'ServerToClient';
+  static readonly SentWhen = `The player requested a page of the cash shop storage or gift storage (CashShopStorageListRequest).`;
+  static readonly CausedReaction = `The client clears the storage list and expects the items of the page with the following CashShopStorageItem or CashShopGiftStorageItem messages.`;
+  static readonly Length = 12;
+  static readonly LengthSize = 1;
+  static readonly DataOffset = 2;
+  static readonly Code = 0xD2;
+  static readonly SubCode = 0x06;
+
+  static getRequiredSize(dataSize:number){
+    return CashShopStorageListResponsePacket.DataOffset + 1 + 1 + dataSize;
+  }
+
+  constructor(buffer?: DataView){
+    buffer && (this.buffer = buffer);
+  }
+
+  writeHeader(){
+    const b = this.buffer;
+    b.setUint8(0, CashShopStorageListResponsePacket.HeaderCode);
+    b.setUint8(CashShopStorageListResponsePacket.DataOffset, CashShopStorageListResponsePacket.Code);
+  b.setUint8(CashShopStorageListResponsePacket.DataOffset + 1, CashShopStorageListResponsePacket.SubCode);
+    return this;
+  }
+
+  writeLength(l: number|undefined = CashShopStorageListResponsePacket.Length){
+    const b = this.buffer;
+    l = l ?? b.byteLength;
+    b.setUint8(1, l);
+    return this;
+  }
+
+  static createPacket(requiredSize: number = 12): CashShopStorageListResponsePacket {
+    const p = new CashShopStorageListResponsePacket();
+    p.buffer = new DataView(new ArrayBuffer(requiredSize));
+    p.writeHeader();
+    p.writeLength();
+    return p;
+  }
+  get TotalItemCount(){
+    return this.buffer.getUint16(4, true);
+  }
+  set TotalItemCount(value: number){
+    this.buffer.setUint16(4, value, true);
+  }
+  get PageItemCount(){
+    return this.buffer.getUint16(6, true);
+  }
+  set PageItemCount(value: number){
+    this.buffer.setUint16(6, value, true);
+  }
+  get PageIndex(){
+    return this.buffer.getUint16(8, true);
+  }
+  set PageIndex(value: number){
+    this.buffer.setUint16(8, value, true);
+  }
+  get TotalPages(){
+    return this.buffer.getUint16(10, true);
+  }
+  set TotalPages(value: number){
+    this.buffer.setUint16(10, value, true);
+  }
+}
+export class CashShopScriptVersionPacket {
+  buffer!: DataView;
+  static readonly Name = `CashShopScriptVersion`;
+  static readonly HeaderType = `C1HeaderWithSubCode`;
+  static readonly HeaderCode = 0xC1;
+  static readonly Direction = 'ServerToClient';
+  static readonly SentWhen = `The player entered the game.`;
+  static readonly CausedReaction = `The client remembers the version of the cash shop script (product catalog) and unlocks the cash shop. When the dialog is opened, the client loads the script of this version from 'Data\InGameShopScript\[SaleZone].[Year].[YearId]'.`;
+  static readonly Length = 10;
+  static readonly LengthSize = 1;
+  static readonly DataOffset = 2;
+  static readonly Code = 0xD2;
+  static readonly SubCode = 0x0C;
+
+  static getRequiredSize(dataSize:number){
+    return CashShopScriptVersionPacket.DataOffset + 1 + 1 + dataSize;
+  }
+
+  constructor(buffer?: DataView){
+    buffer && (this.buffer = buffer);
+  }
+
+  writeHeader(){
+    const b = this.buffer;
+    b.setUint8(0, CashShopScriptVersionPacket.HeaderCode);
+    b.setUint8(CashShopScriptVersionPacket.DataOffset, CashShopScriptVersionPacket.Code);
+  b.setUint8(CashShopScriptVersionPacket.DataOffset + 1, CashShopScriptVersionPacket.SubCode);
+    return this;
+  }
+
+  writeLength(l: number|undefined = CashShopScriptVersionPacket.Length){
+    const b = this.buffer;
+    l = l ?? b.byteLength;
+    b.setUint8(1, l);
+    return this;
+  }
+
+  static createPacket(requiredSize: number = 10): CashShopScriptVersionPacket {
+    const p = new CashShopScriptVersionPacket();
+    p.buffer = new DataView(new ArrayBuffer(requiredSize));
+    p.writeHeader();
+    p.writeLength();
+    return p;
+  }
+  get SaleZone(){
+    return this.buffer.getUint16(4, true);
+  }
+  set SaleZone(value: number){
+    this.buffer.setUint16(4, value, true);
+  }
+  get Year(){
+    return this.buffer.getUint16(6, true);
+  }
+  set Year(value: number){
+    this.buffer.setUint16(6, value, true);
+  }
+  get YearId(){
+    return this.buffer.getUint16(8, true);
+  }
+  set YearId(value: number){
+    this.buffer.setUint16(8, value, true);
+  }
+}
+export enum CashShopStorageItemCashShopStorageItemTypeEnum {
+    Cash = 67,
+Product = 80
+  }export enum CashShopStorageItemGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
+  }export class CashShopStorageItemPacket {
+  buffer!: DataView;
+  static readonly Name = `CashShopStorageItem`;
+  static readonly HeaderType = `C1HeaderWithSubCode`;
+  static readonly HeaderCode = 0xC1;
+  static readonly Direction = 'ServerToClient';
+  static readonly SentWhen = `After CashShopStorageListResponse of the normal storage, for each item of the requested page.`;
+  static readonly CausedReaction = `The client adds the item to the shown storage list. Name, quantity and period are looked up in the cash shop script by the product and price sequence numbers.`;
+  static readonly Length = 33;
+  static readonly LengthSize = 1;
+  static readonly DataOffset = 2;
+  static readonly Code = 0xD2;
+  static readonly SubCode = 0x0D;
+
+  static getRequiredSize(dataSize:number){
+    return CashShopStorageItemPacket.DataOffset + 1 + 1 + dataSize;
+  }
+
+  constructor(buffer?: DataView){
+    buffer && (this.buffer = buffer);
+  }
+
+  writeHeader(){
+    const b = this.buffer;
+    b.setUint8(0, CashShopStorageItemPacket.HeaderCode);
+    b.setUint8(CashShopStorageItemPacket.DataOffset, CashShopStorageItemPacket.Code);
+  b.setUint8(CashShopStorageItemPacket.DataOffset + 1, CashShopStorageItemPacket.SubCode);
+    return this;
+  }
+
+  writeLength(l: number|undefined = CashShopStorageItemPacket.Length){
+    const b = this.buffer;
+    l = l ?? b.byteLength;
+    b.setUint8(1, l);
+    return this;
+  }
+
+  static createPacket(requiredSize: number = 33): CashShopStorageItemPacket {
+    const p = new CashShopStorageItemPacket();
+    p.buffer = new DataView(new ArrayBuffer(requiredSize));
+    p.writeHeader();
+    p.writeLength();
+    return p;
+  }
+  get StorageIndex(){
+    return this.buffer.getUint32(4, true);
+  }
+  set StorageIndex(value: number){
+    this.buffer.setUint32(4, value, true);
+  }
+  get ItemSequence(){
+    return this.buffer.getUint32(8, true);
+  }
+  set ItemSequence(value: number){
+    this.buffer.setUint32(8, value, true);
+  }
+  get StorageGroupCode(){
+    return this.buffer.getUint32(12, true);
+  }
+  set StorageGroupCode(value: number){
+    this.buffer.setUint32(12, value, true);
+  }
+  get ProductSequence(){
+    return this.buffer.getUint32(16, true);
+  }
+  set ProductSequence(value: number){
+    this.buffer.setUint32(16, value, true);
+  }
+  get PriceSequence(){
+    return this.buffer.getUint32(20, true);
+  }
+  set PriceSequence(value: number){
+    this.buffer.setUint32(20, value, true);
+  }
+  get CashPoints(){
+    return this.buffer.getFloat64(24, true);
+  }
+  set CashPoints(value: number){
+    this.buffer.setFloat64(24, value, true);
+  }
+  get ItemType():CashShopStorageItemCashShopStorageItemTypeEnum{
+    return GetByteValue(this.buffer.getUint8(32), 8, 0);
+  }
+  set ItemType(value: CashShopStorageItemCashShopStorageItemTypeEnum){
+    const oldValue = this.ItemType;
+    this.buffer.setUint8(32, SetByteValue(oldValue, value, 8, 0));
+  }
+}
+export enum GensJoinResponseGensJoinResultEnum {
+    Success = 0,
+AlreadyJoined = 1,
+LeftRecently = 2,
+LevelTooLow = 3,
+GuildInDifferentGens = 4,
+GuildMasterNotInGens = 5,
+InParty = 6,
+GuildAllianceMember = 7
+  }export enum GensJoinResponseGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
+  }export class GensJoinResponsePacket {
+  buffer!: DataView;
+  static readonly Name = `GensJoinResponse`;
+  static readonly HeaderType = `C1HeaderWithSubCode`;
+  static readonly HeaderCode = 0xC1;
+  static readonly Direction = 'ServerToClient';
+  static readonly SentWhen = `After the player requested to join a gens at one of the gens NPCs.`;
+  static readonly CausedReaction = `The npc dialog shows the result. When the player joined, the client assigns the gens to the own character.`;
+  static readonly Length = 6;
+  static readonly LengthSize = 1;
+  static readonly DataOffset = 2;
+  static readonly Code = 0xF8;
+  static readonly SubCode = 0x02;
+
+  static getRequiredSize(dataSize:number){
+    return GensJoinResponsePacket.DataOffset + 1 + 1 + dataSize;
+  }
+
+  constructor(buffer?: DataView){
+    buffer && (this.buffer = buffer);
+  }
+
+  writeHeader(){
+    const b = this.buffer;
+    b.setUint8(0, GensJoinResponsePacket.HeaderCode);
+    b.setUint8(GensJoinResponsePacket.DataOffset, GensJoinResponsePacket.Code);
+  b.setUint8(GensJoinResponsePacket.DataOffset + 1, GensJoinResponsePacket.SubCode);
+    return this;
+  }
+
+  writeLength(l: number|undefined = GensJoinResponsePacket.Length){
+    const b = this.buffer;
+    l = l ?? b.byteLength;
+    b.setUint8(1, l);
+    return this;
+  }
+
+  static createPacket(requiredSize: number = 6): GensJoinResponsePacket {
+    const p = new GensJoinResponsePacket();
+    p.buffer = new DataView(new ArrayBuffer(requiredSize));
+    p.writeHeader();
+    p.writeLength();
+    return p;
+  }
+  get Result():GensJoinResponseGensJoinResultEnum{
+    return GetByteValue(this.buffer.getUint8(4), 8, 0);
+  }
+  set Result(value: GensJoinResponseGensJoinResultEnum){
+    const oldValue = this.Result;
+    this.buffer.setUint8(4, SetByteValue(oldValue, value, 8, 0));
+  }
+  get GensType():GensJoinResponseGensTypeEnum{
+    return GetByteValue(this.buffer.getUint8(5), 8, 0);
+  }
+  set GensType(value: GensJoinResponseGensTypeEnum){
+    const oldValue = this.GensType;
+    this.buffer.setUint8(5, SetByteValue(oldValue, value, 8, 0));
+  }
+}
+export enum GensLeaveResponseGensLeaveResultEnum {
+    Success = 0,
+NotJoined = 1,
+GuildMasterCannotLeave = 2,
+DifferentGensNpc = 3
+  }export enum GensLeaveResponseGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
+  }export class GensLeaveResponsePacket {
+  buffer!: DataView;
+  static readonly Name = `GensLeaveResponse`;
+  static readonly HeaderType = `C1HeaderWithSubCode`;
+  static readonly HeaderCode = 0xC1;
+  static readonly Direction = 'ServerToClient';
+  static readonly SentWhen = `After the player requested to leave the gens at one of the gens NPCs.`;
+  static readonly CausedReaction = `The npc dialog shows the result. When the player left, the client removes the gens of the own character.`;
+  static readonly Length = 5;
+  static readonly LengthSize = 1;
+  static readonly DataOffset = 2;
+  static readonly Code = 0xF8;
+  static readonly SubCode = 0x04;
+
+  static getRequiredSize(dataSize:number){
+    return GensLeaveResponsePacket.DataOffset + 1 + 1 + dataSize;
+  }
+
+  constructor(buffer?: DataView){
+    buffer && (this.buffer = buffer);
+  }
+
+  writeHeader(){
+    const b = this.buffer;
+    b.setUint8(0, GensLeaveResponsePacket.HeaderCode);
+    b.setUint8(GensLeaveResponsePacket.DataOffset, GensLeaveResponsePacket.Code);
+  b.setUint8(GensLeaveResponsePacket.DataOffset + 1, GensLeaveResponsePacket.SubCode);
+    return this;
+  }
+
+  writeLength(l: number|undefined = GensLeaveResponsePacket.Length){
+    const b = this.buffer;
+    l = l ?? b.byteLength;
+    b.setUint8(1, l);
+    return this;
+  }
+
+  static createPacket(requiredSize: number = 5): GensLeaveResponsePacket {
+    const p = new GensLeaveResponsePacket();
+    p.buffer = new DataView(new ArrayBuffer(requiredSize));
+    p.writeHeader();
+    p.writeLength();
+    return p;
+  }
+  get Result():GensLeaveResponseGensLeaveResultEnum{
+    return GetByteValue(this.buffer.getUint8(4), 8, 0);
+  }
+  set Result(value: GensLeaveResponseGensLeaveResultEnum){
+    const oldValue = this.Result;
+    this.buffer.setUint8(4, SetByteValue(oldValue, value, 8, 0));
+  }
+}
+export enum GensRewardResponseGensRewardResultEnum {
+    Success = 0,
+OutsideRewardPeriod = 1,
+NotEligible = 2,
+InventoryFull = 3,
+AlreadyClaimed = 4,
+DifferentGensNpc = 5,
+NotJoined = 6
+  }export enum GensRewardResponseGensTypeEnum {
+    Undefined = 0,
+Duprian = 1,
+Vanert = 2
+  }export class GensRewardResponsePacket {
+  buffer!: DataView;
+  static readonly Name = `GensRewardResponse`;
+  static readonly HeaderType = `C1HeaderWithSubCode`;
+  static readonly HeaderCode = 0xC1;
+  static readonly Direction = 'ServerToClient';
+  static readonly SentWhen = `After the player requested the gens ranking reward at one of the gens NPCs.`;
+  static readonly CausedReaction = `The npc dialog shows the result.`;
+  static readonly Length = 5;
+  static readonly LengthSize = 1;
+  static readonly DataOffset = 2;
+  static readonly Code = 0xF8;
+  static readonly SubCode = 0x0A;
+
+  static getRequiredSize(dataSize:number){
+    return GensRewardResponsePacket.DataOffset + 1 + 1 + dataSize;
+  }
+
+  constructor(buffer?: DataView){
+    buffer && (this.buffer = buffer);
+  }
+
+  writeHeader(){
+    const b = this.buffer;
+    b.setUint8(0, GensRewardResponsePacket.HeaderCode);
+    b.setUint8(GensRewardResponsePacket.DataOffset, GensRewardResponsePacket.Code);
+  b.setUint8(GensRewardResponsePacket.DataOffset + 1, GensRewardResponsePacket.SubCode);
+    return this;
+  }
+
+  writeLength(l: number|undefined = GensRewardResponsePacket.Length){
+    const b = this.buffer;
+    l = l ?? b.byteLength;
+    b.setUint8(1, l);
+    return this;
+  }
+
+  static createPacket(requiredSize: number = 5): GensRewardResponsePacket {
+    const p = new GensRewardResponsePacket();
+    p.buffer = new DataView(new ArrayBuffer(requiredSize));
+    p.writeHeader();
+    p.writeLength();
+    return p;
+  }
+  get Result():GensRewardResponseGensRewardResultEnum{
+    return GetByteValue(this.buffer.getUint8(4), 8, 0);
+  }
+  set Result(value: GensRewardResponseGensRewardResultEnum){
+    const oldValue = this.Result;
+    this.buffer.setUint8(4, SetByteValue(oldValue, value, 8, 0));
+  }
+}
+export class PeriodItemListCountPacket {
+  buffer!: DataView;
+  static readonly Name = `PeriodItemListCount`;
+  static readonly HeaderType = `C1HeaderWithSubCode`;
+  static readonly HeaderCode = 0xC1;
+  static readonly Direction = 'ServerToClient';
+  static readonly SentWhen = `Before the list of period (time limited) items.`;
+  static readonly CausedReaction = `The 1.04d client does not read any payload of this packet.`;
+  static readonly Length = 4;
+  static readonly LengthSize = 1;
+  static readonly DataOffset = 2;
+  static readonly Code = 0xD2;
+  static readonly SubCode = 0x11;
+
+  static getRequiredSize(dataSize:number){
+    return PeriodItemListCountPacket.DataOffset + 1 + 1 + dataSize;
+  }
+
+  constructor(buffer?: DataView){
+    buffer && (this.buffer = buffer);
+  }
+
+  writeHeader(){
+    const b = this.buffer;
+    b.setUint8(0, PeriodItemListCountPacket.HeaderCode);
+    b.setUint8(PeriodItemListCountPacket.DataOffset, PeriodItemListCountPacket.Code);
+  b.setUint8(PeriodItemListCountPacket.DataOffset + 1, PeriodItemListCountPacket.SubCode);
+    return this;
+  }
+
+  writeLength(l: number|undefined = PeriodItemListCountPacket.Length){
+    const b = this.buffer;
+    l = l ?? b.byteLength;
+    b.setUint8(1, l);
+    return this;
+  }
+
+  static createPacket(requiredSize: number = 4): PeriodItemListCountPacket {
+    const p = new PeriodItemListCountPacket();
+    p.buffer = new DataView(new ArrayBuffer(requiredSize));
+    p.writeHeader();
+    p.writeLength();
+    return p;
+  }
+}
+export class PeriodItemInfoPacket {
+  buffer!: DataView;
+  static readonly Name = `PeriodItemInfo`;
+  static readonly HeaderType = `C1HeaderWithSubCode`;
+  static readonly HeaderCode = 0xC1;
+  static readonly Direction = 'ServerToClient';
+  static readonly SentWhen = `For each period (time limited) item of the character.`;
+  static readonly CausedReaction = `The client stores the expiration date for the item at the given slot (inventory slots below 12 are equipped items).`;
+  static readonly Length = 12;
+  static readonly LengthSize = 1;
+  static readonly DataOffset = 2;
+  static readonly Code = 0xD2;
+  static readonly SubCode = 0x12;
+
+  static getRequiredSize(dataSize:number){
+    return PeriodItemInfoPacket.DataOffset + 1 + 1 + dataSize;
+  }
+
+  constructor(buffer?: DataView){
+    buffer && (this.buffer = buffer);
+  }
+
+  writeHeader(){
+    const b = this.buffer;
+    b.setUint8(0, PeriodItemInfoPacket.HeaderCode);
+    b.setUint8(PeriodItemInfoPacket.DataOffset, PeriodItemInfoPacket.Code);
+  b.setUint8(PeriodItemInfoPacket.DataOffset + 1, PeriodItemInfoPacket.SubCode);
+    return this;
+  }
+
+  writeLength(l: number|undefined = PeriodItemInfoPacket.Length){
+    const b = this.buffer;
+    l = l ?? b.byteLength;
+    b.setUint8(1, l);
+    return this;
+  }
+
+  static createPacket(requiredSize: number = 12): PeriodItemInfoPacket {
+    const p = new PeriodItemInfoPacket();
+    p.buffer = new DataView(new ArrayBuffer(requiredSize));
+    p.writeHeader();
+    p.writeLength();
+    return p;
+  }
+  get ItemSlot(){
+    return this.buffer.getUint16(6, true);
+  }
+  set ItemSlot(value: number){
+    this.buffer.setUint16(6, value, true);
+  }
+  get ExpirationDate(){
+    return this.buffer.getUint32(8, true);
+  }
+  set ExpirationDate(value: number){
+    this.buffer.setUint32(8, value, true);
   }
 }
 
@@ -23738,5 +24746,17 @@ export const ServerToClientPackets = [
   RaklionStateInfoPacket,
   RaklionCurrentStatePacket,
   RaklionStateChangePacket,
-  MonsterSkillAnimationPacket
+  MonsterSkillAnimationPacket,
+  CashShopPointInfoPacket,
+  CashShopOpenStateResponsePacket,
+  CashShopItemBuyResultPacket,
+  CashShopStorageItemConsumeResultPacket,
+  CashShopStorageListResponsePacket,
+  CashShopScriptVersionPacket,
+  CashShopStorageItemPacket,
+  GensJoinResponsePacket,
+  GensLeaveResponsePacket,
+  GensRewardResponsePacket,
+  PeriodItemListCountPacket,
+  PeriodItemInfoPacket
 ] as const;

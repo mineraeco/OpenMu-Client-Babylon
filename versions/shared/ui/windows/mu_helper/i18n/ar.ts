@@ -3,7 +3,15 @@
 import type en from './en';
 
 export default {
+  'muHelper.movement': 'الحركة',
+  'muHelper.skills': 'المهارات',
+  'muHelper.recovery': 'الاستشفاء',
+  'muHelper.collectOff': 'متوقف',
+  'muHelper.collectSelected': 'المحدد',
+  'muHelper.collectAll': 'الكل',
   'muHelper.title': 'MU Helper',
+  'muHelper.huntOffline': 'الصيد بعد إغلاق التبويب',
+  'muHelper.minSockets': 'الحد الأدنى للمقابس',
   'muHelper.tabHunt': 'الصيد',
   'muHelper.tabObtain': 'الالتقاط',
   'muHelper.huntRange': 'نطاق الصيد',
@@ -23,7 +31,11 @@ export default {
   'muHelper.buffDuration': 'إعادة الإلقاء فقط عند زوال التعزيز',
   'muHelper.buffDurationParty': 'الأمر نفسه لتعزيزات الفريق',
   'muHelper.buffInterval': 'إعادة الإلقاء كل (ث)',
-  'muHelper.supportParty': 'مساندة أعضاء الفريق',
+  'muHelper.resources': 'الموارد',
+  'muHelper.level380': 'معدات 380',
+  'muHelper.socketItems': 'معدات بمقابس',
+  'muHelper.equipmentHint': 'تُشترط المكافآت المحددة للمعدات حتى عند اختيارها بالاسم. يُقبل أي مستوى من Option. تحديد الاثنين يشترط وجودهما معًا.',
+  'muHelper.supportParty': 'تعزيز أعضاء الفريق القريبين',
   'muHelper.autoHeal': 'علاج تلقائي',
   'muHelper.partyHeal': 'علاج أعضاء الفريق',
   'muHelper.potion': 'استخدام جرعة HP',

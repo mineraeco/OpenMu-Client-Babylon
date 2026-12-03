@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'party.online': "متصل",
+  'party.go': "اذهب",
+  'party.goTo': "الذهاب إلى {name}",
+  'party.recruit': "فتح AutoParty",
+  'party.guildOnly': "أعضاء النقابة فقط",
+  'party.openGroups': "المجموعات المفتوحة",
+  'party.noOpenGroups': "لا توجد مجموعات مفتوحة في هذه القناة.",
+  'party.transfer': "نقل القيادة إلى {name}؟",
+  'party.unavailable': "تغيّرت المجموعة أو الإجراء غير متاح.",
   'party.title': 'الفريق',
   'party.leader': 'قائد الفريق',
   'party.leave': 'مغادرة الفريق',

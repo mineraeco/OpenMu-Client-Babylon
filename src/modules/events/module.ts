@@ -1,4 +1,5 @@
 import { defineModule } from '../module';
+import { installWorldEvents } from './worldSchedule';
 import { installDuel } from './duel';
 import { installMatchNotices } from './matchNotices';
 import { installInvasion } from './invasion';
@@ -14,7 +15,8 @@ import { installRaklion } from './raklion';
 // handle runs them in this order (`MiniGameOpeningState`: Blood Castle, Chaos Castle, Devil Square).
 export default defineModule({
   id: 'events',
-  install() {
+  install(api) {
+    installWorldEvents(api);
     installDuel();
     installMatchNotices();
     installInvasion();

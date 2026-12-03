@@ -3,10 +3,14 @@
 import type en from './en';
 
 export default {
+  'marketplace.loadMore': "Încarcă mai multe",
   'marketplace.title': 'Piață',
   'marketplace.tab.browse': 'Răsfoiește',
   'marketplace.tab.mine': 'Anunțurile mele',
   'marketplace.tab.sell': 'Vinde',
+  'marketplace.filters': 'Filtre',
+  'marketplace.equipClass': 'Clasă compatibilă',
+  'marketplace.autoCredit': 'Plată automată în așteptare: {amount} Zen',
   'marketplace.search': 'Caută obiecte sau vânzători',
   'marketplace.listView': 'Vedere listă',
   'marketplace.gridView': 'Vedere grilă',
@@ -26,6 +30,7 @@ export default {
   'marketplace.colItem': 'Obiect',
   'marketplace.colSeller': 'Vânzător',
   'marketplace.colListed': 'Publicat',
+  'marketplace.currency': 'Monedă',
   'marketplace.price': 'Preț',
   'marketplace.onTheMarket': 'Pe piață',
   'marketplace.listedCount': '{count} la vânzare',

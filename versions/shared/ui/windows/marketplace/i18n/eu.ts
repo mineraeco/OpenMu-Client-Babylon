@@ -3,10 +3,14 @@
 import type en from './en';
 
 export default {
+  'marketplace.loadMore': "Kargatu gehiago",
   'marketplace.title': 'Merkatua',
   'marketplace.tab.browse': 'Arakatu',
   'marketplace.tab.mine': 'Nire iragarkiak',
   'marketplace.tab.sell': 'Saldu',
+  'marketplace.filters': 'Iragazkiak',
+  'marketplace.equipClass': 'Ekipatu dezakeen klasea',
+  'marketplace.autoCredit': 'Ordainketa automatikoa zain: {amount} Zen',
   'marketplace.search': 'Bilatu objektuak edo saltzaileak',
   'marketplace.listView': 'Zerrenda-ikuspegia',
   'marketplace.gridView': 'Sareta-ikuspegia',
@@ -26,6 +30,7 @@ export default {
   'marketplace.colItem': 'Objektua',
   'marketplace.colSeller': 'Saltzailea',
   'marketplace.colListed': 'Iragarrita',
+  'marketplace.currency': 'Moneta',
   'marketplace.price': 'Prezioa',
   'marketplace.onTheMarket': 'Merkatuan',
   'marketplace.listedCount': '{count} iragarrita',

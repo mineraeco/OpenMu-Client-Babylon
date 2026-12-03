@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'item.ancientPrefix': '古代の{name}',
+  'marketplace.saleNotice': "マーケットに受け取り可能な売上があります。",
   'marketplace.cat.all': 'すべて',
   'marketplace.cat.weapons': '武器',
   'marketplace.cat.shields': '盾',
@@ -18,6 +19,8 @@ export default {
   'marketplace.sort.priceAsc': '価格：安い順',
   'marketplace.sort.priceDesc': '価格：高い順',
   'marketplace.sort.deal': 'お買い得順',
+  'serverMessage.marketListed': '[市場] {0} が {1} を {2} で出品しました。',
+  'serverMessage.marketNegotiable': '[市場] {0} が {1} を出品しました。価格は応相談です。',
   'marketplace.you': 'あなた',
   'marketplace.bought': '{name} を購入しました',
   'marketplace.cancelled': '{name} を取り下げました',

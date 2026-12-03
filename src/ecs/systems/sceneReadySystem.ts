@@ -95,6 +95,11 @@ export const SceneReadySystem: ISystemFactory = world => {
 
       waited += deltaTime;
 
+      if (!mapLoaded || !world.terrain) {
+        report(MAP_SHARE * (1 - Math.exp(-waited * MAP_CREEP_PER_SECOND)));
+        return;
+      }
+
       if (waited > MAX_WAIT_SECONDS) {
         const stuck: string[] = [];
 
@@ -116,11 +121,6 @@ export const SceneReadySystem: ISystemFactory = world => {
         );
 
         finish();
-        return;
-      }
-
-      if (!mapLoaded || !world.terrain) {
-        report(MAP_SHARE * (1 - Math.exp(-waited * MAP_CREEP_PER_SECOND)));
         return;
       }
 

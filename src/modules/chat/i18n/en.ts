@@ -120,6 +120,9 @@ const en = {
   // to reword: it is copied from `GameLogic/Properties/PlayerMessage.resx` and
   // is what `serverText.ts` matches the incoming line against. The `{0}` holes
   // are the server's own, filled with whatever it put there.
+  'serverMessage.miniGameTicketRequired': "You need a ticket to enter this event.",
+  'serverMessage.gensBattleZoneMembersOnly': "Only members of a gens can enter the battle zone.",
+  'serverMessage.miniGameEnterFailed': "You cannot enter this event.",
   'serverMessage.playerEnteredGame': '{0} entered the game.',
   'serverMessage.characterNotFound': "Character '{0}' not found.",
   'serverMessage.commandDoesNotExist': "The command '{0}' does not exist.",

@@ -3,7 +3,15 @@
 import type en from './en';
 
 export default {
+  'muHelper.movement': 'Di chuyển',
+  'muHelper.skills': 'Kỹ năng',
+  'muHelper.recovery': 'Hồi phục',
+  'muHelper.collectOff': 'Tắt',
+  'muHelper.collectSelected': 'Đã chọn',
+  'muHelper.collectAll': 'Tất cả',
   'muHelper.title': 'MU Helper',
+  'muHelper.huntOffline': 'Săn khi đóng thẻ',
+  'muHelper.minSockets': 'Số ô socket tối thiểu',
   'muHelper.tabHunt': 'Săn',
   'muHelper.tabObtain': 'Nhặt đồ',
   'muHelper.huntRange': 'Phạm vi săn',
@@ -23,7 +31,11 @@ export default {
   'muHelper.buffDuration': 'Chỉ dùng lại khi buff hết',
   'muHelper.buffDurationParty': 'Tương tự với buff tổ đội',
   'muHelper.buffInterval': 'Dùng lại mỗi (s)',
-  'muHelper.supportParty': 'Hỗ trợ thành viên tổ đội',
+  'muHelper.resources': 'Tài nguyên',
+  'muHelper.level380': 'Trang bị 380',
+  'muHelper.socketItems': 'Trang bị có socket',
+  'muHelper.equipmentHint': 'Trang bị được chọn, kể cả theo tên, phải có các thuộc tính đã đánh dấu. Chấp nhận mọi cấp Option. Chọn cả hai thì phải có đủ cả hai.',
+  'muHelper.supportParty': 'Buff cho thành viên nhóm ở gần',
   'muHelper.autoHeal': 'Tự hồi máu',
   'muHelper.partyHeal': 'Hồi máu thành viên tổ đội',
   'muHelper.potion': 'Dùng bình máu',

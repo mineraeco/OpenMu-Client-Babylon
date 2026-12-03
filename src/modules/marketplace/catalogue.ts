@@ -22,8 +22,9 @@ function fromApi(row: ApiListing, mine: boolean): Listing {
     id: row.id,
     item: row.item as Listing['item'],
     category: categoryOf(row.item as Listing['item']),
-    seller: row.seller,
+    seller: row.sellerCharacter || '-',
     price: row.price,
+    currency: row.currency,
     listedAt: row.listedAt,
     // No history to compare against yet, so nothing claims to be a deal.
     median: row.price,

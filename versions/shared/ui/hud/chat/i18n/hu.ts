@@ -3,10 +3,15 @@
 import type en from './en';
 
 export default {
+  'chat.channel': 'Csatorna',
+  'chat.global': 'Globális',
+  'chat.optimized': 'Optimalizált mód (üzenetek elrejtése)',
   'chat.normal': 'Normál',
   'chat.gens': 'Gens',
   'chat.blockWhisper': 'Suttogás tiltása',
   'chat.system': 'Rendszerüzenetek',
+  'chat.minimize': 'Csevegés összecsukása',
+  'chat.expand': 'Csevegés kibontása',
   'chat.log': 'Csevegésnapló',
   'chat.frame': 'Keret',
   'chat.size': 'Méret',

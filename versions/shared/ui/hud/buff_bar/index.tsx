@@ -3,10 +3,13 @@ import { observer } from 'mobx-react-lite';
 import { useEffect, useState } from 'react';
 import { MuSpriteFrame } from '@/controllers/interface/components/mu_sprite';
 import { useUiStageScale } from '@/controllers/interface/components/ui_stage';
+import { serverSetting } from '@/modules/servers/serverManifest';
 import { skills, type ActiveBuff } from '@/modules/skills';
 import { BUFF_ICON_HEIGHT, BUFF_ICON_WIDTH, buffIconCell } from '@/modules/skills/recipes';
 import { t } from '@/i18n';
 import { MsgBox, MsgWinCode } from '@/controllers/interface';
+import { useBuffValues } from '../../components/skill_tooltip';
+import { serverEffectId } from '@/modules/skills/objectEffects';
 import { skillDisplayName } from '@/controllers/assets';
 
 /** `CNewUIBuffWindow::SetPos(640)`: the row starts at (220, 15). */
@@ -38,10 +41,12 @@ const BuffTip = ({ buff, x, y }: { buff: ActiveBuff; x: number; y: number }) => 
     return () => window.clearInterval(id);
   }, []);
 
+  const strengths = useBuffValues('effect', serverEffectId(buff.id));
   const remaining = skills.buffRemaining(buff.id);
   return (
     <div className="buff-tip" style={{ left: x, top: y }}>
       <div className="buff-tip-name">{buff.name}</div>
+      {strengths.map((line, i) => <div key={i}>{line}</div>)}
       {remaining !== null && <div>{formatRemaining(remaining)}</div>}
       {buff.kind === 'debuff' && <div className="buff-tip-debuff">{t('buff.debuff')}</div>}
     </div>
@@ -60,17 +65,17 @@ function askCancel(buff: ActiveBuff): void {
  * as 20×28 cells of `newui_statusicon*.OZJ`, 8 to a line, 5 px apart, in the
  * 640×480 stage. Hovering an icon shows its tip under the icon's centre.
  */
-export const BuffBar = observer(() => {
+export const BuffBar = observer(({inline = false}: {inline?: boolean}) => {
   const buffs = skills.activeBuffs;
   const scale = useUiStageScale();
   const [hovered, setHovered] = useState(-1);
 
-  if (buffs.length === 0) return null;
+  if (serverSetting('communityHud') !== inline || buffs.length === 0) return null;
 
   return (
     <div
-      className="buff-bar"
-      style={{ left: BAR_X * scale, top: BAR_Y * scale, transform: `scale(${scale})` }}
+      className={inline ? "buff-bar community-buffs" : "buff-bar"}
+      style={inline ? undefined : { left: BAR_X * scale, top: BAR_Y * scale, transform: `scale(${scale})` }}
     >
       {buffs.map((buff, i) => {
         const x = (i % ICONS_PER_LINE) * (BUFF_ICON_WIDTH + ICON_SPACE);

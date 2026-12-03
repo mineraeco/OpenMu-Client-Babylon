@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'party.online': "온라인",
+  'party.go': "이동",
+  'party.goTo': "{name}에게 이동",
+  'party.recruit': "AutoParty 열기",
+  'party.guildOnly': "길드원만",
+  'party.openGroups': "모집 중인 파티",
+  'party.noOpenGroups': "이 채널에는 모집 중인 파티가 없습니다.",
+  'party.transfer': "{name}에게 파티장을 넘길까요?",
+  'party.unavailable': "파티가 변경되었거나 이 작업을 할 수 없습니다.",
   'party.title': '파티',
   'party.leader': '파티장',
   'party.leave': '파티 나가기',

@@ -3,8 +3,13 @@
 import type en from './en';
 
 export default {
+  'item.darkHorseSpirit': 'Dark Horse lelke',
+  'item.darkRavenSpirit': 'Dark Raven lelke',
+  'item.crestOfMonarch': 'Crest of Monarch',
+  'item.signOfLord': 'Sign of Lord',
   'options.compare.shift': 'Shift nyomva tartva',
   'options.compare.always': 'Mindig',
+  'item.ringOfWarrior': 'Harcos gyűrűje',
   'item.ringOfGlory': 'Dicsőség gyűrűje',
   'item.darkStone': 'Sötét kő',
   'item.starOfSacredBirth': 'Szent születés csillaga',

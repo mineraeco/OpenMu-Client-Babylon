@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'guild.editNotice': "Редактирай",
+  'guild.applications': "Кандидатури",
+  'guild.directory': "Търсене на гилдия",
+  'guild.refresh': "Обнови",
+  'guild.acceptApplications': "Приемай кандидатури",
+  'guild.apply': "Кандидатствай",
+  'guild.noApplications': "Няма чакащи кандидатури.",
+  'guild.noOpenGuilds': "Няма отворени гилдии.",
+  'guild.transfer': "Предай водачеството",
   'guild.title': 'Гилдия',
   'guild.tab.info': 'Гилдия',
   'guild.tab.members': 'Членове',

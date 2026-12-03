@@ -35,6 +35,11 @@ describe('gameOptions migration', () => {
   vi.restoreAllMocks();
 });
 
+  it('shows the community chat history by default and restores the optimized preference', () => {
+    expect(optionsFrom({}).communityChatOptimized).toBe(false);
+    expect(optionsFrom({ communityChatOptimized: true }).communityChatOptimized).toBe(true);
+  });
+
   it('leaves a current blob alone', () => {
     const blob = { toneMapper: 3, brightness: 4, vignette: 9 };
     const info = vi.spyOn(console, 'info').mockImplementation(() => {});

@@ -3,10 +3,14 @@
 import type en from './en';
 
 export default {
+  'marketplace.loadMore': "আরও দেখুন",
   'marketplace.title': 'বাজার',
   'marketplace.tab.browse': 'দেখুন',
   'marketplace.tab.mine': 'আমার বিক্রি',
   'marketplace.tab.sell': 'বিক্রি',
+  'marketplace.filters': 'ফিল্টার',
+  'marketplace.equipClass': 'ব্যবহারযোগ্য শ্রেণি',
+  'marketplace.autoCredit': 'স্বয়ংক্রিয় জমার অপেক্ষায়: {amount} Zen',
   'marketplace.search': 'আইটেম বা বিক্রেতা খুঁজুন',
   'marketplace.listView': 'তালিকা আকারে',
   'marketplace.gridView': 'গ্রিড আকারে',
@@ -26,6 +30,7 @@ export default {
   'marketplace.colItem': 'আইটেম',
   'marketplace.colSeller': 'বিক্রেতা',
   'marketplace.colListed': 'তালিকাভুক্ত',
+  'marketplace.currency': 'মুদ্রা',
   'marketplace.price': 'দাম',
   'marketplace.onTheMarket': 'বাজারে',
   'marketplace.listedCount': 'বিক্রিতে: {count}',

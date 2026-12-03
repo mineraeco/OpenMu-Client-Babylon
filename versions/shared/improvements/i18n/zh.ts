@@ -29,7 +29,7 @@ export default {
     '路灯、蜡烛、壁炉和火盆会发出光晕，蜡烛会燃烧，部分灯和火焰会照亮周围的地面。经典：只有原版绘制的内容。',
   'fidelity.roofFade': '透明屋顶',
   'fidelity.roofFade.hint':
-    '站在屋顶下时屋顶会淡出，让你看到室内。经典：屋顶始终显示。',
+    '站在室外雨棚下时，雨棚也会淡出。',
   'fidelity.openRooms': '开放房间',
   'fidelity.openRooms.hint':
     '在房间内时，周围的城镇仍然可见，而不是变黑。经典：房间外的一切都是黑色。',

@@ -60,7 +60,8 @@ world, and the room helpers. The maps themselves are content in `versions/shared
   slabs at one height into buildings, frames each with the wall origins under it (a roof with no
   walls is skipped), takes the base from the lowest wall and insets by `floorFromWallLine`.
   `registerRooms` adds one `interactiveArea` per room that sets the area mood on enter and leave,
-  and records roof and wall types so prop batching leaves them alone (`roomStructureTypes`).
+  and maps the original roof placement indices to that trigger. Roof and wall types stay
+  unbatched (`roomStructureTypes`), so each roof follows its own building.
 
 ## Depends on / used by
 - uses: `core/types`, `assets` (download, world folder), `terrain/parseTerrainObjects`,

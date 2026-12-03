@@ -3,10 +3,15 @@
 import type en from './en';
 
 export default {
+  'chat.channel': 'Κανάλι',
+  'chat.global': 'Παγκόσμιο',
+  'chat.optimized': 'Βελτιστοποιημένη λειτουργία (απόκρυψη μηνυμάτων)',
   'chat.normal': 'Κανονικό',
   'chat.gens': 'Gens',
   'chat.blockWhisper': 'Φραγή ψιθύρων',
   'chat.system': 'Μηνύματα συστήματος',
+  'chat.minimize': 'Σύμπτυξη συνομιλίας',
+  'chat.expand': 'Ανάπτυξη συνομιλίας',
   'chat.log': 'Ιστορικό συνομιλίας',
   'chat.frame': 'Πλαίσιο',
   'chat.size': 'Μέγεθος',

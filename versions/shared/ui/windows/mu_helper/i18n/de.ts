@@ -3,7 +3,15 @@
 import type en from './en';
 
 export default {
+  'muHelper.movement': 'Bewegung',
+  'muHelper.skills': 'Fertigkeiten',
+  'muHelper.recovery': 'Regeneration',
+  'muHelper.collectOff': 'Aus',
+  'muHelper.collectSelected': 'Ausgewählte',
+  'muHelper.collectAll': 'Alle',
   'muHelper.title': 'MU Helper',
+  'muHelper.huntOffline': 'Bei geschlossenem Tab jagen',
+  'muHelper.minSockets': 'Mindestens so viele Sockel',
   'muHelper.tabHunt': 'Jagd',
   'muHelper.tabObtain': 'Aufsammeln',
   'muHelper.huntRange': 'Jagdradius',
@@ -23,7 +31,11 @@ export default {
   'muHelper.buffDuration': 'Nur neu wirken, wenn der Buff ausläuft',
   'muHelper.buffDurationParty': 'Ebenso für Gruppen-Buffs',
   'muHelper.buffInterval': 'Neu wirken alle (s)',
-  'muHelper.supportParty': 'Gruppenmitglieder unterstützen',
+  'muHelper.resources': 'Ressourcen',
+  'muHelper.level380': '380er-Gegenstände',
+  'muHelper.socketItems': 'Sockelgegenstände',
+  'muHelper.equipmentHint': 'Gewählte Boni gelten für Ausrüstung, auch nach Namen. Jede Option-Stufe zählt. Sind beide markiert, sind beide nötig.',
+  'muHelper.supportParty': 'Gruppenmitglieder in der Nähe buffen',
   'muHelper.autoHeal': 'Automatisch heilen',
   'muHelper.partyHeal': 'Gruppenmitglieder heilen',
   'muHelper.potion': 'HP-Trank benutzen',

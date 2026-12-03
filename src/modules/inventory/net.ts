@@ -1,9 +1,11 @@
 import { CHAOS_CARD_WIRE_STORAGE, PET_TRAINER_WIRE_STORAGE, SEED_WIRE_STORAGES, StorageKind, localIndexOf } from './itemStorage';
-import { CharacterInventoryPacket, InventoryItemUpgradedPacket, InventoryMoneyUpdatePacket, ItemAddedToInventoryPacket, ItemDurabilityChangedPacket, ItemMovedPacket, ItemRemovedPacket } from '@versions/shared/packets/ServerToClientPackets';
+import { PeriodItemInfoPacket, CharacterInventoryPacket, InventoryItemUpgradedPacket, InventoryMoneyUpdatePacket, ItemAddedToInventoryPacket, ItemDurabilityChangedPacket, ItemMovedPacket, ItemPickUpRequestFailedItemPickUpFailReasonEnum, ItemPickUpRequestFailedPacket, ItemRemovedPacket } from '@versions/shared/packets/ServerToClientPackets';
 import { Economy } from '../economy/economy';
 import { EventBus } from '@/core/eventBus';
 import { InventoryConstants } from '@/core/inventoryConstants';
 import { ItemSerializer } from '@/controllers/item_rules';
+import { itemLinkLabel } from '../chat/chatItemLinks';
+import { Social } from '../social/social';
 import { NetStats } from '@/controllers/net/roundTrip';
 import { Bag } from './state';
 import { Hero } from '@/modules/hero';
@@ -40,7 +42,12 @@ function storeStorageOf(storage: StorageKind, wireSlot: number): StorageKind {
 
 /** Registers this module's packet listeners (see ../module.ts). */
 export function installNet(): void {
+  let stackingPickup = false;
+  EventBus.on('ItemPickUpRequestFailed', packet => {
+    stackingPickup = new ItemPickUpRequestFailedPacket(packet).FailReason === ItemPickUpRequestFailedItemPickUpFailReasonEnum.ItemStacked;
+  });
   EventBus.on('CharacterInventory', packet => {
+    stackingPickup = false;
     const p = new CharacterInventoryPacket(packet);
     const entries = p.getItems(p.ItemCount).map(item => ({
       slot: item.ItemSlot,
@@ -126,6 +133,7 @@ export function installNet(): void {
 
     // ReceiveItemPickUp (WSclient.cpp:5727-5734) / buy / trade: the pickup clink.
     playUiSound(pickupSound(item));
+    Social.rewardMessage(`+ ${itemLinkLabel(item)}`);
 
     runInAction(() => {
       Hero.items[p.InventorySlot] = item;
@@ -168,13 +176,25 @@ export function installNet(): void {
     addNotification(t('notify.cannotUseItem'), 'error');
   });
 
+  EventBus.on('PeriodItemInfo', packet => {
+    if (packet.byteLength !== PeriodItemInfoPacket.Length) return;
+    const period = new PeriodItemInfoPacket(packet);
+    const item = Hero.items[period.ItemSlot];
+    if (item) runInAction(() => { item.expiresAt = period.ExpirationDate * 1000; });
+  });
   EventBus.on('ItemDurabilityChanged', packet => {
     const p = new ItemDurabilityChangedPacket(packet);
+    // OpenMU acknowledges a successful merge and then sends the updated destination slot.
+    const merged = stackingPickup && !p.ByConsumption;
+    stackingPickup = false;
 
     runInAction(() => {
       const item = Hero.items[p.InventorySlot];
       if (!item) return;
 
+      if (merged && item.durability !== undefined && p.Durability > item.durability) {
+        Social.rewardMessage(`+ ${itemLinkLabel(item)} ×${p.Durability - item.durability}`);
+      }
       item.durability = p.Durability;
 
       if (item.raw && item.raw.length > 2) item.raw[2] = p.Durability;

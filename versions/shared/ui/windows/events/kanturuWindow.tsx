@@ -1,3 +1,6 @@
+import { t } from '@/i18n';
+import { serverSetting } from '@/modules/servers/serverManifest';
+import { monsterDisplayName } from '@versions/shared/monsters/monstersDatabase';
 import { useEffect, useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import {
@@ -131,17 +134,46 @@ export const KanturuWindow = observer(() => {
   );
 });
 
+function phaseLabel(phase: NonNullable<ReturnType<typeof kanturuHud>['phase']>): string {
+  switch (phase) {
+    case 'entry': return t('worldEvents.registration');
+    case 'wait': return t('event.ktPreparing');
+    case 'wave1': case 'wave2': case 'wave3':
+      return formatText(t('event.ktWave'), phase.slice(-1));
+    case 'left': return t('event.ktLeftHand');
+    case 'right': return t('event.ktRightHand');
+    case 'both': return t('event.ktBothHands');
+    case 'guardians': return t('event.ktGuardians');
+    case 'nightmare': return monsterDisplayName(361, 'Nightmare');
+    case 'refinery': return EVENT_TEXT.ktTitle;
+    case 'closed': return t('event.ktClosure');
+  }
+}
+
 /** `CNewUIKanturuInfoWindow::RenderInfo`: the counts and the phase clock. */
 export const KanturuFigure = observer(() => {
   const hud = kanturuHud();
   const at = useStage();
+  const community = serverSetting('communityHud');
   const [colon, setColon] = useState(true);
 
   useEffect(() => {
-    if (!hud.open) return;
+    if (community || !hud.open) return;
     const id = setInterval(() => setColon(on => !on), KT_CLOCK_BLINK_MS);
     return () => clearInterval(id);
-  }, [hud.open]);
+  }, [community, hud.open]);
+
+  if (community && hud.timed && hud.phase && hud.next) {
+    const parts = [Math.floor(hud.seconds / 60) % 60, hud.seconds % 60];
+    if (hud.seconds >= 3600) parts.unshift(Math.floor(hud.seconds / 3600));
+    const clock = parts.map(value => String(value).padStart(2, '0')).join(':');
+    return <aside className="kanturu-phase-clock">
+      <header><strong>{phaseLabel(hud.phase)}</strong><time>{clock}</time></header>
+      <div>{formatText(t('event.ktNext'), phaseLabel(hud.next))}</div>
+      {hud.open && <small>{formatText(EVENT_TEXT.ktCharacterCount, hud.userCount)} · {hud.boss
+        ? EVENT_TEXT.ktMonsterBoss : formatText(EVENT_TEXT.ktMonsterCount, hud.monsterCount)}</small>}
+    </aside>;
+  }
 
   if (!hud.open) return null;
 

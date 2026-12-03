@@ -47,3 +47,32 @@
     position: absolute;
   }
 }
+
+.hunt-target {
+  pointer-events: none; position: absolute; left: 50%; top: 6px; transform: translateX(-50%);
+  width: max-content; min-width: 104px; max-width: 60vw; color: #fff3d8; text-align: center;
+  font: 13px/1.35 Georgia, serif; text-shadow: 0 1px 2px black;
+  .hunt-name { display: flex; justify-content: center; align-items: baseline; gap: 8px; background: #181717dc; padding: 2px 8px; }
+  small { color: #e2caa8; font: 11px/1.4 'Trebuchet MS', sans-serif; }
+  .hunt-track { height: 5px; background: #2d141a; border: 1px solid #916c53; padding: 1px; }
+  .hunt-track i { display: block; height: 100%; background: #e45849; transform-origin: left; }
+}
+.hunt-boss {
+  top: 14px; width: min(450px, 66vw);
+  .hunt-name { background: linear-gradient(90deg, transparent, #1a1519e8 25% 75%, transparent); padding: 4px 12px; }
+  strong { font: bold 21px/1.2 Georgia, serif; letter-spacing: .025em; }
+  .hunt-track { position: relative; height: 11px; border: 2px solid #b49a69; background: #35141b; box-shadow: 0 2px 4px #100e10; }
+  .hunt-track::before, .hunt-track::after { content: ''; position: absolute; z-index: 1; top: 50%; width: 9px; height: 9px; background: #8a302b; border: 2px solid #eacd95; transform: translateY(-50%) rotate(45deg); }
+  .hunt-track::before { left: -7px; } .hunt-track::after { right: -7px; }
+  .hunt-track i { background: linear-gradient(#fc9370, #bd383e 50%, #8a2837); transition: transform .2s ease-out; }
+}
+@media (prefers-reduced-motion: reduce) { .hunt-boss .hunt-track i { transition: none; } }
+
+// Leave the portrait, helper and connection controls visible while targeting.
+@media (min-width: 1051px) and (max-width: 1450px) {
+  .hunt-target { top: 64px; }
+  .hunt-boss { width: min(450px, calc(100vw - 650px)); }
+}
+@media (max-width: 1050px) {
+  .hunt-target { top: 140px; }
+}

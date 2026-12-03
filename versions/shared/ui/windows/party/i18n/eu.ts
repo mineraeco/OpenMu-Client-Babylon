@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'party.online': "Konektatuta",
+  'party.go': "Joan",
+  'party.goTo': "Joan {name} jokalariarengana",
+  'party.recruit': "Ireki AutoParty",
+  'party.guildOnly': "Gremioko kideak soilik",
+  'party.openGroups': "Talde irekiak",
+  'party.noOpenGroups': "Ez dago talde irekirik kanal honetan.",
+  'party.transfer': "Lidergoa {name} jokalariari eman?",
+  'party.unavailable': "Taldea aldatu da edo ekintza ezin da egin.",
   'party.title': 'Taldea',
   'party.leader': 'Taldeburua',
   'party.leave': 'Utzi taldea',

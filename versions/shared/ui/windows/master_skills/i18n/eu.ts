@@ -3,6 +3,10 @@
 import type en from './en';
 
 export default {
+  'master.level': 'Maisu-maila',
+  'master.available': 'Puntu erabilgarriak',
+  'master.reset': 'Berrezarri trebetasunak',
+  'master.resetConfirm': 'Erabilitako {points} maisu-puntuak berreskuratu eta berriro banatu nahi dituzu?',
   'master.spendPoint': 'Erabili {points} maisu-puntu hemen: {skill}?',
   'master.spendPoints': 'Erabili {points} maisu-puntu hemen: {skill}?',
   'master.skillFallback': '{number}. trebetasuna',

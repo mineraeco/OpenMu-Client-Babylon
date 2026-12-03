@@ -61,6 +61,7 @@ const PartyBar = observer(
           setHovered(now);
         }
       };
+      handler(entity.screenPosition);
       return onScreenPosition(entity, handler);
     }, [entity]);
 
@@ -122,9 +123,9 @@ export const PartyBars = observer(() => {
   const heroName = Hero.name;
   const steps = new Map(
     Social.partyMembers
-      .filter(m => m.name !== heroName)
+      .filter(m => m.name.trimEnd() !== heroName.trimEnd())
       .map(m => [
-        m.name,
+        m.name.trimEnd(),
         m.healthStep >= 0
           ? m.healthStep
           : m.maximumHealth > 0
@@ -136,12 +137,12 @@ export const PartyBars = observer(() => {
   return (
     <div className="party-bars">
       {query.entities
-        .filter(e => steps.has(e.objectNameInWorld))
+        .filter(e => steps.has(e.objectNameInWorld.trimEnd()))
         .map(entity => (
           <PartyBar
             key={stableKeyOf(entity)}
             entity={entity as PartyEntity}
-            step={steps.get(entity.objectNameInWorld)!}
+            step={steps.get(entity.objectNameInWorld.trimEnd())!}
           />
         ))}
     </div>

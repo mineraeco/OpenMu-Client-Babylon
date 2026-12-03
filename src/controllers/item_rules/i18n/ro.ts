@@ -3,8 +3,13 @@
 import type en from './en';
 
 export default {
+  'item.darkHorseSpirit': 'Spiritul lui Dark Horse',
+  'item.darkRavenSpirit': 'Spiritul lui Dark Raven',
+  'item.crestOfMonarch': 'Crest of Monarch',
+  'item.signOfLord': 'Sign of Lord',
   'options.compare.shift': 'Ține Shift',
   'options.compare.always': 'Mereu',
+  'item.ringOfWarrior': 'Inelul războinicului',
   'item.ringOfGlory': 'Inelul Gloriei',
   'item.darkStone': 'Piatra Întunecată',
   'item.starOfSacredBirth': 'Steaua Nașterii Sfinte',

@@ -3,8 +3,13 @@
 import type en from './en';
 
 export default {
+  'item.darkHorseSpirit': 'Roh Dark Horse',
+  'item.darkRavenSpirit': 'Roh Dark Raven',
+  'item.crestOfMonarch': 'Crest of Monarch',
+  'item.signOfLord': 'Sign of Lord',
   'options.compare.shift': 'Tahan Shift',
   'options.compare.always': 'Selalu',
+  'item.ringOfWarrior': 'Cincin Pejuang',
   'item.ringOfGlory': 'Ring of Glory',
   'item.darkStone': 'Dark Stone',
   'item.starOfSacredBirth': 'Bintang Kelahiran Suci',

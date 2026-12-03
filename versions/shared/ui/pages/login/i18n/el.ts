@@ -6,6 +6,8 @@ export default {
   'login.enterCredentials': 'Εισαγάγετε όνομα λογαριασμού και κωδικό',
   'login.createAccount': 'Δημιουργία λογαριασμού',
   'login.rememberMe': 'Να με θυμάσαι;',
+  'register.email': 'Email',
+  'register.invalidEmail': 'Εισαγάγετε μια έγκυρη διεύθυνση email.',
   'register.id': 'ID',
   'register.password': 'Κωδικός',
   'register.confirm': 'Επιβεβαίωση',
@@ -18,6 +20,7 @@ export default {
   'register.mismatch': 'Οι κωδικοί δεν ταιριάζουν.',
   'register.unreachable': 'Δεν ήταν δυνατή η επικοινωνία με τον διακομιστή.',
   'register.failed': 'Η εγγραφή απέτυχε ({status}).',
+  'register.idTaken': 'Αυτό το όνομα λογαριασμού χρησιμοποιείται ήδη.',
   'register.created': 'Ο λογαριασμός δημιουργήθηκε. Μπορείτε να συνδεθείτε τώρα.',
   'login.savedLogin': 'Αποθηκευμένη σύνδεση',
 } satisfies Partial<Record<keyof typeof en, string>>;

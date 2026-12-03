@@ -1,3 +1,5 @@
+import { PlayerWindow } from '../_shared/playerWindow';
+import { serverSetting } from '@/modules/servers/serverManifest';
 import { MuWindows } from '@/controllers/interface/windowManager';
 import './style.less';
 import { t } from '@/i18n';
@@ -100,13 +102,49 @@ export const MyShop = observer(() => {
   const picked = Bag.pickedItem;
   const banned = !!picked && isPersonalShopBanned(picked.item);
 
-  const column = 1 + (MuWindows.isOpen('inventory') ? 1 : 0) + (MuWindows.isOpen('character_info') ? 1 : 0);
-
+  const column = Number(MuWindows.isOpen('inventory')) + Number(MuWindows.isOpen('character_info'));
+  const community = serverSetting('communityHud');
+  const grid = <ItemGrid
+        items={Economy.myShopItems}
+        frame={!community}
+        columns={COLUMNS}
+        rows={ROWS}
+        left={community ? 0 : GRID_X}
+        top={community ? 0 : GRID_Y}
+        disabled={!!Bag.pendingItemMove}
+        dropTint={picked ? (banned ? 'ban' : 'ok') : 'none'}
+        tooltipContext="playerShop"
+        priceOf={square => Economy.myShopPrices[square]}
+        onPick={square => {
+          // A priced item may be lifted back out only while the stall is down.
+          if (Economy.myShopSelling) Economy.stopSelling();
+          Bag.pickItem(StorageKind.PersonalShop, square);
+        }}
+        onPlace={square =>
+          Bag.placePickedItem(square, StorageKind.PersonalShop)
+        }
+        onUse={square => Economy.openPrompt({ kind: 'shop-price', slot: square })}
+      />;
+  if (community) return <PlayerWindow id={MY_WINDOW_ID} className="community-stall" community
+    column={column} label={t(TITLE)} height={345} onClose={() => Economy.closeMyShop()}>
+    <div className="stall-body" data-no-drag>
+      <input aria-label={t('personalShop.namePlaceholder')} placeholder={t('personalShop.namePlaceholder')} value={name}
+        maxLength={MAX_SHOP_TITLE} disabled={Economy.myShopSelling} onChange={e => setName(e.target.value)}
+        onKeyDown={e => { e.stopPropagation(); if (e.key === 'Enter') Economy.startSelling(name); if (e.key === 'Escape') e.currentTarget.blur(); }} />
+      <div className="stall-grid">{grid}</div>
+      {Economy.myShopSelling && <strong>{t(SELLING_TEXT)}</strong>}
+      <ul>{INFO_LINES.map(line => <li key={line.textKey}>{t(line.textKey)}</li>)}</ul>
+    </div>
+    <footer className="player-window-actions" data-no-drag>
+      {Economy.myShopSelling ? <button onClick={() => Economy.stopSelling()}>{t(CLOSE_TOOLTIP)}</button>
+        : <button onClick={() => Economy.startSelling(name)}>{t(OPEN_TOOLTIP)}</button>}
+    </footer>
+  </PlayerWindow>;
   return (
     <MuItemWindow
       id={MY_WINDOW_ID}
       className="personal-shop"
-      column={column}
+      column={column + 1}
       label={t(TITLE)}
       onClose={() => Economy.closeMyShop()}
     >
@@ -152,26 +190,7 @@ export const MyShop = observer(() => {
         }}
       />
 
-      <ItemGrid
-        items={Economy.myShopItems}
-        columns={COLUMNS}
-        rows={ROWS}
-        left={GRID_X}
-        top={GRID_Y}
-        disabled={!!Bag.pendingItemMove}
-        dropTint={picked ? (banned ? 'ban' : 'ok') : 'none'}
-        tooltipContext="playerShop"
-        priceOf={square => Economy.myShopPrices[square]}
-        onPick={square => {
-          // A priced item may be lifted back out only while the stall is down.
-          if (Economy.myShopSelling) Economy.stopSelling();
-          Bag.pickItem(StorageKind.PersonalShop, square);
-        }}
-        onPlace={square =>
-          Bag.placePickedItem(square, StorageKind.PersonalShop)
-        }
-        onUse={square => Economy.openPrompt({ kind: 'shop-price', slot: square })}
-      />
+      {grid}
 
       {Economy.myShopSelling && (
         <div className="shop-selling" style={{ top: SELLING_Y }}>
@@ -244,15 +263,34 @@ export const ShopBrowser = observer(() => {
 
   const items = browse.items.map(entry => entry?.item ?? null);
 
-  const column = 1 + (MuWindows.isOpen('inventory') ? 1 : 0) + (MuWindows.isOpen('character_info') ? 1 : 0);
-
+  const column = Number(MuWindows.isOpen('inventory')) + Number(MuWindows.isOpen('character_info'));
+  const community = serverSetting('communityHud');
+  const grid = <ItemGrid
+        items={items}
+        frame={!community}
+        columns={COLUMNS}
+        rows={ROWS}
+        left={community ? 0 : GRID_X}
+        top={community ? 0 : GRID_Y}
+        tooltipContext="playerShop"
+        priceOf={square => browse.items[square]?.price}
+        onPick={square => Economy.openPrompt({ kind: 'shop-buy', slot: square })}
+      />;
+  if (community) return <PlayerWindow id={BROWSE_WINDOW_ID} className="community-stall" community
+    column={column} label={t(TITLE)} height={230} onClose={() => Economy.closeBrowsedShop()}>
+    <div className="stall-body" data-no-drag>
+      <strong>{browse.shopName || browse.playerName}</strong>
+      <div className="stall-grid">{grid}</div>
+      <small>{browse.playerName}</small>
+    </div>
+  </PlayerWindow>;
   return (
     <MuItemWindow
       id={BROWSE_WINDOW_ID}
       className="personal-shop shop-browse"
       label={t('personalShop.button')}
       onClose={() => Economy.closeBrowsedShop()}
-      column={column}
+      column={column + 1}
     >
       <div className="window-title" style={{ top: TITLE_Y }}>
         {t(TITLE)}
@@ -280,16 +318,7 @@ export const ShopBrowser = observer(() => {
         {browse.shopName || browse.playerName}
       </div>
 
-      <ItemGrid
-        items={items}
-        columns={COLUMNS}
-        rows={ROWS}
-        left={GRID_X}
-        top={GRID_Y}
-        tooltipContext="playerShop"
-        priceOf={square => browse.items[square]?.price}
-        onPick={square => Economy.openPrompt({ kind: 'shop-buy', slot: square })}
-      />
+      {grid}
 
       <InfoBlock />
 

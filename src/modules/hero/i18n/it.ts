@@ -29,6 +29,7 @@ export default {
   'emote.hustle': 'Sbrigati',
   'emote.provocation': 'Provoca',
   'emote.lookAround': 'Guardati intorno',
+  'emote.dance': 'Ballare',
   'emote.cheers': 'Cin cin',
   'notify.pointNotAdded': 'Non è stato possibile assegnare il punto',
   'notify.levelUp': 'Livello {level}',

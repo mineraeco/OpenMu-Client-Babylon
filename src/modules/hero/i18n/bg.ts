@@ -29,6 +29,7 @@ export default {
   'emote.hustle': 'По-бързо',
   'emote.provocation': 'Провокация',
   'emote.lookAround': 'Оглеждане',
+  'emote.dance': 'Танц',
   'emote.cheers': 'Наздраве',
   'notify.pointNotAdded': 'Точката не можа да бъде добавена',
   'notify.levelUp': 'Ниво {level}',

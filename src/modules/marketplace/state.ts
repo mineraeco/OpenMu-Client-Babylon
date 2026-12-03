@@ -1,4 +1,7 @@
-import { makeAutoObservable, runInAction } from 'mobx';
+import { MARKET_BATCH_SIZE, type MarketFeedEntry, type MarketFeedPage } from '../../core/marketFeed';
+import { itemIsCurrency, marketJewelUnits, maximumPrice, validCurrencyLot, type CurrencyLot, type MarketCurrency } from '../../core/marketCurrency';
+import { currencyName } from './categories';
+import { action, comparer, observable, makeAutoObservable, runInAction } from 'mobx';
 import * as realApi from './api';
 import { MarketError, type HistoryEntry } from './api';
 import { CATEGORIES, categoryOf, displayName, type CategoryId } from './categories';
@@ -7,6 +10,8 @@ import { buildMockListings, type Listing } from './mockListings';
 import type { EscrowResult, EscrowStatusName } from '@/controllers/net/protocols';
 import type { Item } from '../../ecs/world';
 import { i18n, t, type TextKey } from '../../i18n';
+
+import { emptyEquipmentFilters, matchesEquipmentFilters, type EquipmentFilters } from './filters';
 
 export type Tab = 'browse' | 'mine' | 'sell' | 'history';
 export type Sort = 'newest' | 'price-asc' | 'price-desc' | 'deal';
@@ -19,8 +24,12 @@ export const SORTS: { id: Sort; labelKey: TextKey }[] = [
   { id: 'deal', labelKey: 'marketplace.sort.deal' },
 ];
 
-const PAGE_SIZE_GRID = 12;
-const PAGE_SIZE_LIST = 10;
+function feedListing(row: MarketFeedEntry): Listing {
+  return { id: row.id, item: row.item, seller: row.seller, price: row.price, median: row.price,
+    listedAt: row.listedAt, category: categoryOf(row.item), mine: row.mine, state: row.state ?? undefined,
+    proceeds: row.proceeds ?? undefined, currency: row.currency ?? undefined, note: row.note ?? undefined,
+    negotiate: !!row.offerId, offerId: row.offerId ?? undefined };
+}
 
 /** An item in the bag with the slot it sits in, which is what a listing names. */
 export type BagEntry = { item: Item; slot: number };
@@ -39,9 +48,8 @@ export type MarketApi = Pick<
   | 'payout'
   | 'settlePayout'
   | 'offers'
-  | 'offer'
   | 'removeOffer'
->;
+> & Partial<Pick<typeof realApi, 'feed'>>;
 
 /** The game, as the store needs it: a token in, the server's answer out. */
 type EscrowBridge = {
@@ -61,11 +69,10 @@ const noBridge: EscrowBridge = {
 
 const noChat: ChatBridge = { whisperAbout: () => {} };
 
-/** What an advert's note may hold; the service cuts to the same (`marketplace/server/offers.ts`). */
-export const NOTE_MAX = 60;
-
 /** The game server's answer, in the player's words. Null for `ok`. */
-export function escrowStatusText(status: EscrowStatusName): string | null {
+export function escrowStatusText(status: EscrowStatusName, currency: MarketCurrency = 'zen'): string | null {
+  if (currency !== 'zen' && status === 'notEnoughMoney') return t('shop.lowBalance') + ' (' + currencyName(currency) + ')';
+  if (currency === 'wcoinc' && status === 'moneyCap') return t('marketplace.escrow.moneyCap').replace(/Zen/i, 'WCoin C');
   if (status === 'ok') return null;
   return t(`marketplace.escrow.${status}` as TextKey);
 }
@@ -96,12 +103,24 @@ export class MarketplaceStore {
    * grid is for browsing by eye.
    */
   view: View = 'list';
-  page = 0;
+  visibleLimit = MARKET_BATCH_SIZE;
+  private feedCounts: Record<string, number> | null = null;
+  private feedOffset = 0;
+  private feedCursor: string | undefined;
+  private unreadRows = false;
+  private requestVersion = 0;
+  private sales: Listing[] | null = null;
+  equipmentFilters = { ...emptyEquipmentFilters };
+  automaticPayout = false;
   excellentOnly = false;
   affordableOnly = false;
 
   /** Pushed in by the world page; the dev harness sets its own. */
   zen = 0;
+  wcoin: number | null = null;
+  currencies: MarketCurrency[] = ['zen'];
+  sellCurrency: MarketCurrency = 'zen';
+  filterCurrency: MarketCurrency | '' = '';
   /** What the player could put up for sale. Pushed in the same way. */
   inventory: BagEntry[] = [];
   /** The character the tokens are minted for. Pushed in from the world page. */
@@ -117,14 +136,15 @@ export class MarketplaceStore {
    */
   listings: Listing[] = [];
 
-  /** The card the pointer is over, for the tooltip. */
-  hovered: { id: string; x: number; y: number } | null = null;
+  /** Listing id or inventory slot under the pointer. */
+  hovered: { id: string | number; x: number; y: number } | null = null;
   /** A purchase the player has clicked but not confirmed. */
   confirming: Listing | null = null;
   /** Set for a moment after an action, so the window can say how it went. */
   flash: string | null = null;
   /** Zen from sales waiting to be collected, as the service sums it. */
   payoutOwed = 0;
+  pendingSales = 0;
   /** What happened to this player's listings, purchases and payouts, newest first. */
   history: HistoryEntry[] = [];
   /** A commit is in flight: the buttons that would start another wait. */
@@ -133,20 +153,27 @@ export class MarketplaceStore {
   /** Sell tab: which bag entry is picked, and the price typed for it. */
   sellPick: number | null = null;
   sellPrice = '';
-  /** Sell tab (ours): put it up to negotiate instead of for a price, with an optional note. */
-  sellNegotiate = false;
-  sellNote = '';
-
-  private deps: MarketDeps = { api: realApi, bridge: noBridge, chat: noChat };
+  private retired = false;
+  private bindings: MarketDeps = { api: realApi, bridge: noBridge, chat: noChat };
 
   constructor() {
-    makeAutoObservable<this, 'deps'>(this, { deps: false });
+    makeAutoObservable<this, 'deps' | 'bindings' | 'retired'>(this, { deps: false, bindings: false, retired: false, syncFromGame: action });
     if (APP_STAGE === 'dev') this.seedFixtures();
+  }
+
+  private get deps(): MarketDeps {
+    if (this.retired) throw new Error(t('marketplace.notConnected'));
+    return this.bindings;
+  }
+
+  retire(): void {
+    this.retired = true;
+    this.close();
   }
 
   /** Swaps the service or the game out: the world page, the harness, a test. */
   attach(deps: Partial<MarketDeps>): void {
-    this.deps = { ...this.deps, ...deps };
+    this.bindings = { ...this.bindings, ...deps };
   }
 
   /** Fills the catalogue with invented listings. Never call this in a live build. */
@@ -182,7 +209,7 @@ export class MarketplaceStore {
 
   /** No listings at all, as opposed to none matching the current filters. */
   get isEmpty(): boolean {
-    return this.listings.length === 0;
+    return (this.feedCounts?.all ?? this.listings.length) === 0;
   }
 
   /**
@@ -199,13 +226,14 @@ export class MarketplaceStore {
   loading = false;
 
   toggle(): void {
-    this.open = !this.open;
     if (this.open) {
-      this.page = 0;
-      void this.refresh();
-    } else {
-      this.closeTransients();
+      this.close();
+      return;
     }
+
+    this.open = true;
+    this.visibleLimit = MARKET_BATCH_SIZE;
+    void this.refresh();
   }
 
   /**
@@ -216,31 +244,101 @@ export class MarketplaceStore {
    * rather than patching state, because the service is the only thing that
    * knows what the game database says about a box.
    */
-  async refresh(): Promise<void> {
+  private async browseCatalogue() {
+    const page = await this.deps.api.browse({ limit: 200 });
+    const listings = [...page.listings];
+    while (listings.length < page.total) {
+      const next = await this.deps.api.browse({ limit: 200, offset: listings.length });
+      if (!next.listings.length) break;
+      listings.push(...next.listings);
+    }
+    return { listings: [...new Map(listings.map(row => [row.id, row])).values()] };
+  }
+
+  private get clientFilters(): boolean {
+    return !!(this.search.trim() || this.affordableOnly || this.excellentOnly || this.filterCurrency
+      || !comparer.structural(this.equipmentFilters, emptyEquipmentFilters));
+  }
+
+  private async readFeed(feed: typeof realApi.feed, append: boolean, version: number) {
+    const tab = this.tab === 'mine' ? 'mine' : 'browse';
+    const filterLocally = this.clientFilters;
+    const category = tab === 'mine' || filterLocally ? 'all' : this.category;
+    let offset = append ? this.feedOffset : 0;
+    let cursor = append ? this.feedCursor : undefined;
+    const limit = this.visibleLimit;
+    const rows: Listing[] = append ? this.listings.slice() : [];
+    const needle = this.search.trim().toLowerCase();
+    const inView = (row: Listing) => (!filterLocally || this.passesFilters(row, needle))
+      && (tab === 'mine' || this.category === 'all' || row.category === this.category);
+    let matches = rows.filter(inView).length;
+    let unreadRows: boolean;
+    let batch: MarketFeedPage;
+    do {
+      batch = await feed(tab, category, this.sort, offset, cursor);
+      if (version !== this.requestVersion) return;
+      const page = batch.rows.map(feedListing);
+      rows.push(...page);
+      matches += page.filter(inView).length;
+      offset += page.length;
+      cursor = batch.nextCursor ?? undefined;
+      unreadRows = batch.nextCursor !== undefined ? batch.nextCursor !== null
+        : page.length === MARKET_BATCH_SIZE && offset < (batch.counts[category] ?? 0);
+    } while (unreadRows && matches < limit);
+    runInAction(() => {
+      this.listings = [...new Map(rows.map(row => [row.id, row])).values()];
+      this.feedOffset = offset;
+      this.feedCursor = cursor;
+      this.unreadRows = unreadRows;
+      this.feedCounts = filterLocally ? null : batch.counts;
+    });
+  }
+
+  async refresh(append = false): Promise<void> {
     if (this.mode === 'offline') return;
 
+    const version = ++this.requestVersion;
     runInAction(() => {
       this.loading = true;
     });
 
     try {
-      const [catalogue, own, adverts] = await Promise.all([
-        this.deps.api.browse({ limit: 200 }),
-        this.deps.api.mine(),
-        // A service from before the adverts answers 404; the listings still load.
-        this.deps.api.offers().catch(() => ({ offers: [] })),
-      ]);
+      const feed = this.tab === 'browse' || this.tab === 'mine' ? this.deps.api.feed : undefined;
+      const catalogue = async () => {
+        if (feed) {
+          await this.readFeed(feed, append, version);
+          return null;
+        }
+        const [all, adverts] = await Promise.all([this.browseCatalogue(),
+          this.deps.api.offers().catch(() => ({ offers: [] }))]);
+        return { all, adverts };
+      };
+      const [full, own] = await Promise.all([catalogue(), append ? null : this.deps.api.mine(!!feed)]);
+      if (version !== this.requestVersion || this.retired) return;
       runInAction(() => {
         this.mode = 'live';
         this.problem = null;
-        this.listings = mergeCatalogue(catalogue.listings, own.listings, adverts.offers, own.offers ?? []);
-        this.payoutOwed = own.balance;
         this.loading = false;
+        if (!own) return;
+        if (full) {
+          this.listings = mergeCatalogue(full.all.listings, own.listings, full.adverts.offers, own.offers ?? []);
+          this.feedCounts = null;
+          this.unreadRows = false;
+        }
+        this.sales = mergeCatalogue([], own.listings.filter(row => row.state === 'sold'));
+        this.automaticPayout = own.automaticPayout ?? false;
+        this.payoutOwed = own.balance;
+        this.pendingSales = this.automaticPayout ? 0 : own.listings.filter(row => row.state === 'sold').length;
+        this.wcoin = own.wcoin ?? null;
+        this.currencies = own.currencies ?? ['zen'];
+        if (!this.currencies.includes(this.sellCurrency)) this.setSellCurrency('zen');
       });
       if (this.tab === 'history') await this.loadHistory();
     } catch (error) {
+      if (version !== this.requestVersion || this.retired) return;
       runInAction(() => {
         this.loading = false;
+        if (append) this.visibleLimit -= MARKET_BATCH_SIZE;
         // In a development build the fixtures are the point, so a service that
         // is not running is not an error - it is the harness.
         if (APP_STAGE === 'dev' && this.listings.length > 0) {
@@ -254,7 +352,10 @@ export class MarketplaceStore {
   }
 
   close(): void {
+    this.pickForSale(null);
     this.open = false;
+    this.requestVersion++;
+    this.loading = false;
     this.closeTransients();
   }
 
@@ -267,69 +368,95 @@ export class MarketplaceStore {
     // The sell tab shares the category rail, but it opens on everything you
     // carry: arriving at it with a bag filtered to whatever you last browsed
     // reads as an empty bag.
+    if (this.tab === 'sell' && tab !== 'sell') this.pickForSale(null);
     if (tab === 'sell') this.category = 'all';
     this.tab = tab;
-    this.page = 0;
-    this.confirming = null;
-    if (tab === 'history') void this.loadHistory();
+    this.resetFeed();
+    this.closeTransients();
+    if (tab === 'history' && !this.deps.api.feed) void this.loadHistory();
+  }
+
+  setEquipmentFilters(change: Partial<EquipmentFilters>): void {
+    this.equipmentFilters = { ...this.equipmentFilters, ...change };
+    this.resetFeed();
   }
 
   setCategory(category: CategoryId): void {
+    this.hovered = null;
     this.category = category;
-    this.page = 0;
+    this.resetFeed();
   }
 
   setSearch(search: string): void {
     this.search = search;
-    this.page = 0;
+    this.resetFeed();
   }
 
   setSort(sort: Sort): void {
     this.sort = sort;
-    this.page = 0;
+    this.resetFeed();
   }
 
   setView(view: View): void {
-    if (this.view === view) return;
-    // Keep the player roughly where they were rather than snapping to page 1:
-    // the two views hold different numbers of listings per page.
-    const firstIndex = this.page * this.pageSize;
     this.view = view;
-    this.page = Math.floor(firstIndex / this.pageSize);
-    this.setPage(this.page);
   }
 
-  get pageSize(): number {
-    return this.view === 'grid' ? PAGE_SIZE_GRID : PAGE_SIZE_LIST;
+  private resetFeed(): void {
+    this.visibleLimit = MARKET_BATCH_SIZE;
+    if (this.open && this.deps.api.feed && this.mode !== 'offline') {
+      this.feedCounts = null;
+      this.feedOffset = 0;
+      this.feedCursor = undefined;
+      this.unreadRows = false;
+      this.listings = [];
+      void this.refresh();
+    }
   }
 
   toggleExcellentOnly(): void {
     this.excellentOnly = !this.excellentOnly;
-    this.page = 0;
+    this.resetFeed();
   }
 
   toggleAffordableOnly(): void {
     this.affordableOnly = !this.affordableOnly;
-    this.page = 0;
+    this.resetFeed();
   }
 
-  setPage(page: number): void {
-    this.page = Math.max(0, Math.min(page, this.pageCount - 1));
+  get resultCount(): number {
+    const category = this.tab === 'mine' ? 'all' : this.category;
+    return this.feedCounts?.[category] ?? this.matching.length;
   }
 
-  hover(id: string, x: number, y: number): void {
+  get countsArePartial(): boolean {
+    return this.unreadRows && this.feedCounts === null;
+  }
+
+  get hasMore(): boolean {
+    return this.unreadRows || this.matching.length > this.visibleLimit;
+  }
+
+  async loadMore(): Promise<void> {
+    if (this.loading || !this.hasMore) return;
+    this.visibleLimit += MARKET_BATCH_SIZE;
+    if (this.unreadRows && this.matching.length < this.visibleLimit) await this.refresh(true);
+  }
+
+  hover(id: string | number, x: number, y: number): void {
+    if (this.hovered?.id === id) return;
     this.hovered = { id, x, y };
   }
 
-  unhover(id: string): void {
+  unhover(id: string | number): void {
     if (this.hovered?.id === id) this.hovered = null;
   }
 
   /** How many listings sit in each rail, for the counts beside the labels. */
   get categoryCounts(): Record<string, number> {
+    if (this.feedCounts) return this.feedCounts;
     const counts: Record<string, number> = { all: 0 };
     for (const c of CATEGORIES) counts[c.id] = 0;
-    for (const l of this.listings.filter(isOnSale)) {
+    for (const l of this.filteredListings) {
       counts.all++;
       counts[l.category] = (counts[l.category] ?? 0) + 1;
     }
@@ -356,7 +483,7 @@ export class MarketplaceStore {
     return counts;
   }
 
-  get matching(): Listing[] {
+  private get filteredListings(): Listing[] {
     const needle = this.search.trim().toLowerCase();
     // The catalogue is what is actually buyable. A seller's own rows in every
     // other state - being listed, reserved, sold, coming back - are for the
@@ -365,27 +492,34 @@ export class MarketplaceStore {
     const pool =
       this.tab === 'mine' ? this.listings.filter(l => l.mine) : this.listings.filter(isOnSale);
 
-    const filtered = pool.filter(l => {
-      if (this.tab === 'browse' && this.category !== 'all' && l.category !== this.category) {
-        return false;
-      }
-      if (this.excellentOnly && !l.item.isExcellent && !l.item.isAncient) return false;
-      if (this.affordableOnly && !this.canAfford(l)) return false;
-      if (needle && !displayName(l.item).toLowerCase().includes(needle)) {
-        if (!l.seller.toLowerCase().includes(needle)) return false;
-      }
-      return true;
-    });
+    return pool.filter(listing => this.passesFilters(listing, needle));
+  }
 
+  private passesFilters(l: Listing, needle: string): boolean {
+    if (this.filterCurrency && (l.negotiate || (l.currency ?? 'zen') !== this.filterCurrency)) return false;
+    if (!matchesEquipmentFilters(l, this.equipmentFilters)) return false;
+    if (this.excellentOnly && !l.item.isExcellent) return false;
+    if (this.affordableOnly && !this.canAfford(l)) return false;
+    if (needle && !displayName(l.item).toLowerCase().includes(needle)) {
+      if (!l.seller.toLowerCase().includes(needle)) return false;
+    }
+    return true;
+  }
+
+  get matching(): Listing[] {
+    const filtered = this.tab === 'browse' && this.category !== 'all'
+      ? this.filteredListings.filter(l => l.category === this.category)
+      : this.filteredListings;
     // Adverts to negotiate have no price: the price sorts put them last.
     const priceless = (l: Listing) => (l.negotiate ? 1 : 0);
     const sorted = filtered.slice();
+    const compareCurrency = (a: Listing, b: Listing) => (a.currency ?? 'zen').localeCompare(b.currency ?? 'zen');
     switch (this.sort) {
       case 'price-asc':
-        sorted.sort((a, b) => priceless(a) - priceless(b) || a.price - b.price);
+        sorted.sort((a, b) => priceless(a) - priceless(b) || compareCurrency(a, b) || a.price - b.price);
         break;
       case 'price-desc':
-        sorted.sort((a, b) => priceless(a) - priceless(b) || b.price - a.price);
+        sorted.sort((a, b) => priceless(a) - priceless(b) || compareCurrency(a, b) || b.price - a.price);
         break;
       case 'deal':
         sorted.sort((a, b) => priceless(a) - priceless(b) || (a.negotiate ? 0 : a.price / a.median - b.price / b.median));
@@ -396,22 +530,44 @@ export class MarketplaceStore {
     return sorted;
   }
 
-  get pageCount(): number {
-    return Math.max(1, Math.ceil(this.matching.length / this.pageSize));
+  get visibleItems(): Listing[] {
+    return this.matching.slice(0, this.visibleLimit);
   }
 
-  get pageItems(): Listing[] {
-    const start = Math.min(this.page, this.pageCount - 1) * this.pageSize;
-    return this.matching.slice(start, start + this.pageSize);
+  get soldListings(): Listing[] {
+    return this.sales ?? this.listings.filter(row => row.mine && row.state === 'sold');
   }
 
-  get hoveredListing(): Listing | null {
-    if (!this.hovered) return null;
-    return this.listings.find(l => l.id === this.hovered!.id) ?? null;
+  get hoveredItem(): Item | null {
+    const id = this.hovered?.id;
+    if (id === undefined) return null;
+    if (typeof id === 'number') return this.inventory.find(entry => entry.slot === id)?.item ?? null;
+    return this.listings.find(listing => listing.id === id)?.item ?? null;
   }
 
   canAfford(listing: Listing): boolean {
-    return !!listing.negotiate || this.zen >= listing.price;
+    if (listing.negotiate) return true;
+    const currency = listing.currency ?? 'zen';
+    const available = this.currencyBalance(currency);
+    return available === null || available >= listing.price;
+  }
+
+  get pendingProceeds(): [MarketCurrency, number][] {
+    const totals = new Map<MarketCurrency, number>();
+    for (const listing of this.soldListings) {
+      if (!listing.mine || listing.state !== 'sold' || !listing.proceeds || listing.proceeds < 0) continue;
+      const currency = listing.currency ?? 'zen';
+      totals.set(currency, (totals.get(currency) ?? 0) + listing.proceeds);
+    }
+    // Older services may return a Zen balance without the individual sales.
+    if (!totals.has('zen') && this.payoutOwed > 0) totals.set('zen', this.payoutOwed);
+    return [...totals];
+  }
+
+  currencyBalance(currency: MarketCurrency): number | null {
+    if (currency === 'zen') return this.zen;
+    if (currency === 'wcoinc') return this.wcoin;
+    return this.inventory.reduce((total, { item }) => total + marketJewelUnits(currency, item), 0);
   }
 
   askBuy(listing: Listing): void {
@@ -476,14 +632,13 @@ export class MarketplaceStore {
       this.zen -= listing.price;
       this.listings = this.listings.filter(l => l.id !== listing.id);
       this.flash = t('marketplace.bought', { name: displayName(listing.item) });
-      this.setPage(this.page);
       return;
     }
 
     const name = displayName(listing.item);
     this.setBusy(true);
     try {
-      const { token } = await this.deps.api.claim(listing.id, this.characterName);
+      const { token } = await this.deps.api.claim(listing.id, this.characterName, listing.currency ?? 'zen');
       const result = await this.deps.bridge.send(token, listing.id);
       await this.settle(listing.id, result);
       if (result.status === 'ok') {
@@ -492,7 +647,7 @@ export class MarketplaceStore {
         await this.deps.api.release(listing.id).catch(error => {
           console.warn(`marketplace: release of ${listing.id} failed`, error);
         });
-        this.setFlash(escrowStatusText(result.status));
+        this.setFlash(escrowStatusText(result.status, listing.currency));
       }
     } catch (error) {
       if (error instanceof MarketError && error.status === 409) {
@@ -524,7 +679,6 @@ export class MarketplaceStore {
     if (this.mode === 'offline') {
       this.listings = this.listings.filter(l => l.id !== id);
       this.flash = t('marketplace.cancelled', { name });
-      this.setPage(this.page);
       return;
     }
 
@@ -553,70 +707,8 @@ export class MarketplaceStore {
   pickForSale(index: number | null): void {
     this.sellPick = index;
     this.sellPrice = '';
-    this.sellNote = '';
-  }
-
-  // ---- to negotiate (ours) -----------------------------------------------
-
-  setSellNegotiate(on: boolean): void {
-    this.sellNegotiate = on;
-  }
-
-  setSellNote(value: string): void {
-    this.sellNote = value.replace(/[\r\n]+/g, ' ').slice(0, NOTE_MAX);
-  }
-
-  /**
-   * Puts the picked item up to negotiate: nothing leaves the bag and no Zen moves. The advert names
-   * the character to whisper; the deal is a trade in game, where both sides see the real item.
-   */
-  async postForNegotiation(): Promise<void> {
-    const index = this.sellPick;
-    const entry = index === null ? null : this.inventory[index];
-    if (!entry || this.busy) return;
-    const { item, slot } = entry;
-    const name = displayName(item);
-    const note = this.sellNote.trim();
-
-    if (this.mode === 'offline') {
-      this.listings = [
-        {
-          id: `offer-${Math.random().toString(36).slice(2, 7)}`,
-          offerId: 'local',
-          item,
-          category: categoryOf(item),
-          seller: this.characterName || t('marketplace.you'),
-          price: 0,
-          listedAt: Date.now(),
-          median: 0,
-          mine: true,
-          negotiate: true,
-          note: note || undefined,
-        },
-        ...this.listings,
-      ];
-      this.sellPick = null;
-      this.sellNote = '';
-      this.flash = t('marketplace.negotiateListed', { name });
-      this.setTab('mine');
-      return;
-    }
-
-    this.setBusy(true);
-    try {
-      await this.deps.api.offer({ character: this.characterName, slot, category: categoryOf(item), item, note });
-      runInAction(() => {
-        this.sellPick = null;
-        this.sellNote = '';
-        this.flash = t('marketplace.negotiateListed', { name });
-      });
-      this.setTab('mine');
-    } catch (error) {
-      this.setFlash(MarketplaceStore.errorText(error, 'marketplace.listRefused'));
-    } finally {
-      this.setBusy(false);
-    }
-    await this.refresh();
+    const item = index === null ? null : this.inventory[index]?.item;
+    if (item && itemIsCurrency(item, this.sellCurrency)) this.setSellCurrency('zen');
   }
 
   private async removeOffer(offerId: string, name: string): Promise<void> {
@@ -639,11 +731,22 @@ export class MarketplaceStore {
     this.close();
   }
 
+  setSellCurrency(currency: MarketCurrency): void {
+    this.sellCurrency = currency;
+    this.setSellPrice(this.sellPrice);
+  }
+
+  setFilterCurrency(currency: MarketCurrency | ''): void {
+    this.filterCurrency = currency;
+    this.resetFeed();
+  }
+
   setSellPrice(value: string): void {
     // Digits only, and never above the game's own Zen ceiling.
     const digits = value.replace(/\D/g, '').slice(0, 10);
     const n = Number(digits || 0);
-    this.sellPrice = n > 2_000_000_000 ? '2000000000' : digits;
+    const limit = maximumPrice(this.sellCurrency);
+    this.sellPrice = n > limit ? String(limit) : digits;
   }
 
   get sellPriceValue(): number {
@@ -655,17 +758,18 @@ export class MarketplaceStore {
    * base item rather than the exact roll: a seller wants to see every Dragon
    * Armor on the market, then judge their own +9 excellent against them.
    */
-  get comparable(): Listing[] {
-    const item = this.sellPick === null ? null : this.inventory[this.sellPick]?.item;
-    if (!item) return [];
-    return this.listings
-      .filter(l => isOnSale(l) && !l.negotiate && l.item.group === item.group && l.item.num === item.num)
-      .sort((a, b) => a.price - b.price);
-  }
-
-  /** The cheapest of those, which is the number a seller actually undercuts. */
-  get comparableFloor(): number | null {
-    return this.comparable[0]?.price ?? null;
+  comparableFor(item: Item): Listing[] {
+    const wallet = item.group === -1;
+    const rows = this.listings.filter(l => isOnSale(l) && !l.negotiate &&
+      l.item.group === item.group && l.item.num === item.num &&
+      (wallet || (l.currency ?? 'zen') === this.sellCurrency));
+    if (!wallet) return rows.sort((a, b) => a.price - b.price);
+    // Different payment currencies have no exchange rate. Compare unit prices within each currency.
+    return rows.sort((a, b) => {
+      const ac = a.currency ?? 'zen', bc = b.currency ?? 'zen';
+      if (ac !== bc) return ac === this.sellCurrency ? -1 : bc === this.sellCurrency ? 1 : ac.localeCompare(bc);
+      return a.price / (a.item.lotAmount || 1) - b.price / (b.item.lotAmount || 1);
+    });
   }
 
   /**
@@ -674,10 +778,13 @@ export class MarketplaceStore {
    * its own bytes for it, and the service settles with those. Only then is
    * the row on sale.
    */
-  async listForSale(): Promise<void> {
+  async listForSale(lot?: CurrencyLot): Promise<void> {
     const index = this.sellPick;
-    const entry = index === null ? null : this.inventory[index];
-    if (!entry || this.sellPriceValue <= 0 || this.busy) return;
+    if (lot && (this.mode === 'offline' || !validCurrencyLot(lot, this.sellCurrency) ||
+      !this.currencies.includes(lot.currency) || lot.amount > (this.currencyBalance(lot.currency) ?? 0))) return;
+    const entry = lot ? { slot: 0, item: { group: -1, num: lot.currency === 'zen' ? 0 : 1, lotAmount: lot.amount } } :
+      index === null ? null : this.inventory[index];
+    if (!entry || itemIsCurrency(entry.item, this.sellCurrency) || this.sellPriceValue <= 0 || this.busy) return;
     const { item, slot } = entry;
     const name = displayName(item);
 
@@ -689,6 +796,7 @@ export class MarketplaceStore {
           category: categoryOf(item),
           seller: t('marketplace.you'),
           price: this.sellPriceValue,
+          currency: this.sellCurrency,
           listedAt: Date.now(),
           median: this.sellPriceValue,
           mine: true,
@@ -707,9 +815,11 @@ export class MarketplaceStore {
     this.setBusy(true);
     try {
       const { listing, token } = await this.deps.api.list({
+        lot,
         character: this.characterName,
         slot,
         price,
+        currency: this.sellCurrency,
         category: categoryOf(item),
         item,
       });
@@ -740,7 +850,7 @@ export class MarketplaceStore {
    * for the next Collect.
    */
   async collectPayout(): Promise<void> {
-    if (this.payoutOwed <= 0 || this.busy) return;
+    if ((!this.listings.some(l => l.mine && l.state === 'sold') && this.payoutOwed <= 0) || this.busy) return;
 
     if (this.mode === 'offline') {
       this.zen += this.payoutOwed;
@@ -750,21 +860,24 @@ export class MarketplaceStore {
     }
 
     this.setBusy(true);
-    let collected = 0;
+    const collected = new Map<MarketCurrency, number>();
     let stopped: string | null = null;
     try {
       const { payouts } = await this.deps.api.payout(this.characterName);
       if (payouts.length === 0) {
-        this.setFlash(t('marketplace.nothingToCollect'));
-        return;
+        stopped = t('marketplace.nothingToCollect');
       }
-      for (const { listingId, token } of payouts) {
+      for (const { listingId, token, currency = 'zen' } of payouts) {
         const result = await this.deps.bridge.send(token, listingId);
         if (result.status === 'ok') {
-          collected += result.amount;
+          collected.set(currency, (collected.get(currency) ?? 0) + result.amount);
           continue;
         }
-        stopped = escrowStatusText(result.status);
+        if (result.status === 'expired' || result.status === 'boxGone') {
+          stopped ??= t('marketplace.nothingToCollect');
+          continue;
+        }
+        stopped = escrowStatusText(result.status, currency);
         if (result.status === 'moneyCap') break;
       }
     } catch (error) {
@@ -779,7 +892,9 @@ export class MarketplaceStore {
       console.warn('marketplace: payout settle failed', error);
     }
 
-    const summary = collected > 0 ? t('marketplace.collected', { amount: formatZen(collected) }) : null;
+    const summary = [...collected].map(([currency, n]) => currency === 'zen'
+      ? t('marketplace.collected', { amount: formatZen(n) })
+      : `${t('marketplace.pill.paid')} · ${formatZen(n)} ${currencyName(currency)}`).join(' · ');
     this.setFlash([summary, stopped].filter(Boolean).join(' ') || t('marketplace.collectFailed'));
     await this.refresh();
   }
@@ -792,13 +907,16 @@ export class MarketplaceStore {
   syncFromGame(zen: number, inventory: BagEntry[], characterName = ''): void {
     if (characterName) this.characterName = characterName;
     this.zen = zen;
+    const picked = this.sellPick === null ? undefined : this.inventory[this.sellPick];
+    if (picked) {
+      const index = inventory.findIndex(entry => entry.slot === picked.slot && comparer.structural(entry.item, picked.item));
+      this.sellPick = index >= 0 ? index : null;
+    }
     this.inventory = inventory;
-    // The picked bag entry may have left the bag (listed, or moved in game).
-    if (this.sellPick !== null && this.sellPick >= inventory.length) this.sellPick = null;
   }
 }
 
-export const Marketplace = new MarketplaceStore();
+export const marketSession = observable.object({ current: new MarketplaceStore() }, { current: observable.ref });
 
 export function formatZen(zen: number): string {
   // Grouping follows the player's language: 1,250,000 in English, 1.250.000

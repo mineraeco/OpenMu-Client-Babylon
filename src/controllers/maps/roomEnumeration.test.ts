@@ -27,7 +27,11 @@ describe('enumerateRooms', () => {
     const rooms = enumerateRooms(TAVERN, DEVIAS);
 
     expect(rooms).toEqual([
-      { min: { x: 225, y: 20 }, max: { x: 237, y: 28 }, centre: { x: 231, z: 24 }, base: 1.7 },
+      {
+        min: { x: 225, y: 20 }, max: { x: 237, y: 28 },
+        centre: { x: 231, z: 24 }, base: 1.7,
+        roofIndices: expect.arrayContaining([8, 9, 10, 11, 12, 13]),
+      },
     ]);
   });
 
@@ -42,6 +46,8 @@ describe('enumerateRooms', () => {
     const rooms = enumerateRooms([...TAVERN, ...shed], DEVIAS);
 
     expect(rooms.map(r => r.centre.x)).toEqual([231, 247.5]);
+    expect([...rooms[0].roofIndices].sort((a, b) => a - b)).toEqual([8, 9, 10, 11, 12, 13]);
+    expect(rooms[1].roofIndices).toEqual([16]);
   });
 
   it('ignores a roof with no wall under it', () => {

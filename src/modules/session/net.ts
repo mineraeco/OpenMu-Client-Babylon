@@ -24,14 +24,14 @@ import { quests } from '../quests';
 import { runInAction } from 'mobx';
 import { t } from '@/i18n';
 
-let serverListRequested = false;
+let lastListSocket: WebSocket | undefined;
 
 /** Registers this module's packet listeners (see ../module.ts). */
 export function installNet(): void {
   EventBus.on('Hello', () => {
     // A direct login picks from a fresh list on every connect.
-    if (serverListRequested && !DirectLogin.on) return;
-    serverListRequested = true;
+    if (Session.csSocket && Session.csSocket === lastListSocket && !DirectLogin.on) return;
+    lastListSocket = Session.csSocket;
     Servers.updateServerListRequest();
   });
 

@@ -65,7 +65,7 @@ export const SocialPrompts = observer(() => {
   const text = party
     ? t('social.partyInvite', { name: party.requesterName })
     : guild
-      ? t('social.guildJoin', { name: guild.requesterName })
+      ? t(Social.myGuild ? 'social.guildJoin' : 'social.guildInvite', { name: guild.requesterName })
       : war
         ? war.soccer
           ? t('social.battleSoccer', { name: war.guildName })

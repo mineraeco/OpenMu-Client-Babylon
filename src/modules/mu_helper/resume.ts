@@ -1,8 +1,10 @@
+import { EventBus } from '@/core/eventBus';
 import { reaction } from 'mobx';
 import { Ecs } from '@/ecs/current';
 import { SessionResume } from '../session/sessionResume';
 import { onBeforeLogOut } from '../session/sessionExit';
 import { serverSetting } from '../servers/serverManifest';
+import { onMapChanged, onMapChangeRequested } from '../warp/mapChanges';
 import { MuHelper } from './state';
 import { AppState, UIState } from '@/controllers/interface/uiState';
 
@@ -18,10 +20,36 @@ const RESTART_MS = 3000;
  */
 export function installResume(): void {
   let wasOn = false;
+  let restartTimer: ReturnType<typeof setTimeout> | undefined;
+  function cancelRestart() {
+    wasOn = false;
+    clearTimeout(restartTimer);
+    restartTimer = undefined;
+  }
+  let currentMap = Ecs.world?.mapIndex;
+  onMapChanged(map => { currentMap = map; });
+  onMapChangeRequested(destination => {
+    const previous = currentMap ?? Ecs.world?.mapIndex;
+    if (previous === undefined || destination === previous || !serverSetting('communityHud')) return;
+    stopHunt();
+  });
+
+  function stopHunt() {
+    cancelRestart();
+    if (MuHelper.active) {
+      MuHelper.triggerStop();
+      MuHelper.setMuHelperStatus(false, 0);
+    }
+  }
+  EventBus.on('RespawnAfterDeath', stopHunt);
+  EventBus.on('RespawnAfterDeathExtended', stopHunt);
+  EventBus.on('RespawnAfterDeath075', stopHunt);
+  EventBus.on('RespawnAfterDeath095', stopHunt);
 
   // Exit Game, Select Server and Switch Character stop a running helper before the LogOut
   // (NewUICustomMessageBox.cpp:2343, 2374, 2406).
   onBeforeLogOut(() => {
+    cancelRestart();
     if (MuHelper.active) MuHelper.triggerStop();
   });
 
@@ -29,7 +57,7 @@ export function installResume(): void {
   reaction(
     () => AppState.uiState === UIState.World || AppState.uiState === UIState.LoadingWorld,
     inWorld => {
-      if (!inWorld) MuHelper.stop();
+      if (!inWorld) MuHelper.resetCharacter();
     }
   );
 
@@ -49,7 +77,7 @@ export function installResume(): void {
       const restart = wasOn && serverSetting('muHelperAfterReconnect');
       wasOn = false;
       if (!restart) return;
-      setTimeout(() => {
+      restartTimer = setTimeout(() => {
         if (!MuHelper.active && Ecs.world?.playerEntity) MuHelper.toggleMuHelper();
       }, RESTART_MS);
     }

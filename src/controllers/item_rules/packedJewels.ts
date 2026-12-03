@@ -14,6 +14,7 @@ export function isPackedJewel(group: number, num: number): boolean {
 export function stackCount(item: { group: number; num: number; lvl?: number; durability?: number }): number {
   if (isPackedJewel(item.group, item.num)) return ((item.lvl ?? 0) + 1) * 10;
   if (item.group !== 14) return 0;
+  if (item.num === 29 || (item.num === 21 && item.lvl === 3)) return item.durability ?? 0;
   for (const [first, last] of STACKING_POTIONS) {
     if (item.num >= first && item.num <= last) return item.durability ?? 0;
   }

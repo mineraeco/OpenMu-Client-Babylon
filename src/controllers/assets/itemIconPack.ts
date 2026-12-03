@@ -1,6 +1,6 @@
 import type { Item } from '../../ecs/world';
 import { hasItemIconFile, type Variant } from './itemIconFiles';
-import { itemLevelLook } from '@/controllers/item_rules';
+import { isPackedJewel, itemLevelLook } from '@/controllers/item_rules';
 import { liteUrl } from './liteAssets';
 
 /**
@@ -31,6 +31,13 @@ function packUrl(group: number, num: number, tint: number, variant: Variant): st
  */
 export function itemIconPackChain(item: Item): string[] {
   const { group, num } = item;
+  if (isPackedJewel(group, num)) {
+    // Each packed-jewel thumbnail already bears the quantity for that exact level.
+    const url = packUrl(group, num, item.lvl ?? 0, '');
+    const lite = liteUrl(url);
+    return lite ? [lite, url] : [url];
+  }
+
   const look = itemLevelLook(group, num, item.lvl);
   const tint = itemIconTint(item.lvl ?? 0);
   const variant: Variant = item.isExcellent ? '_e' : item.isAncient ? '_a' : '';
@@ -64,6 +71,7 @@ export function itemIconUrl(item: Item): string | null {
  * item does not restart its load.
  */
 export function itemIconKey(item: Item): string {
+  if (isPackedJewel(item.group, item.num)) return `packed_${item.num}_${item.lvl ?? 0}`;
   const look = itemLevelLook(item.group, item.num, item.lvl);
   if (look) return look.icon;
   return `${item.group}_${item.num}_${itemIconTint(item.lvl ?? 0)}${

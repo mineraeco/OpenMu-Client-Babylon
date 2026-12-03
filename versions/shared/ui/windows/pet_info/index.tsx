@@ -13,6 +13,10 @@ import {
 } from '@versions/shared/packets/ClientToServerPackets';
 import { uiClick } from '@/controllers/sound/sfx';
 import { MuButton } from '@/controllers/interface/components/mu_button';
+import { serverSetting } from '@/modules/servers/serverManifest';
+import { MuWindows } from '@/controllers/interface/windowManager';
+import { PlayerWindow } from '../_shared/playerWindow';
+import { Economy } from '@/modules/economy/economy';
 import { MuSpriteFrame } from '@/controllers/interface/components/mu_sprite';
 import { MuItemWindow, MuTableFrame } from '@/controllers/interface/components/mu_window';
 import { sendRavenCommand } from '../../hud/bottom_bar/petCommands';
@@ -330,6 +334,33 @@ export const PetInfoWindow = observer(() => {
 
   const close = () => togglePetInfoWindow(false);
   const equipped = equippedSlotOf(tab) !== null;
+  const petName = t(tab === PetTypeEnum.DarkHorse ? 'petInfo.darkHorse' : 'petInfo.darkRaven');
+  if (serverSetting('communityHud')) {
+    const column = Number(MuWindows.isOpen('character_info')) + Number(MuWindows.isOpen('inventory')) + Number(Economy.myShopOpen || !!Economy.browsing);
+    const info = Pets.petInfoByPet[tab];
+    const stats = info && derived(tab, info);
+    return <PlayerWindow id={WINDOW_ID} className="community-pet" label={t('petInfo.title')} column={column}
+      height={325} community onClose={close}>
+      <div className="pet-body" data-no-drag>
+        <nav>{TABS.map(({pet,nameKey}) => <button type="button" key={pet} aria-pressed={tab === pet}
+          onClick={() => runInAction(() => { PetInfoWindowState.tab = pet; })}>{t(nameKey)}</button>)}</nav>
+        {!equipped ? <p>{t('petInfo.notEquipped', { pet: petName })}</p>
+          : info && stats ? <section>
+            <strong>{t('petInfo.level', { level: info.level })}</strong>
+            <p>{t('petInfo.life', { current: Math.min(info.health, PET_MAX_LIFE), max: PET_MAX_LIFE })}</p>
+            <progress value={info.health} max={PET_MAX_LIFE} />
+            <p>{t('petInfo.exp', { current: info.experience.toLocaleString(), next: stats.expNext.toLocaleString() })}</p>
+            <p>{t('petInfo.damage', { min: stats.damageMin, max: stats.damageMax, rate: stats.rate })}</p>
+            <p>{t('petInfo.attackSpeed', { speed: stats.speed })}</p>
+            {stats.defense !== null && <p>{t('petInfo.defense', { defense: stats.defense })}</p>}
+          </section> : <p>{t('petInfo.waiting')}</p>}
+        {equipped && tab === PetTypeEnum.DarkRaven && <div className="pet-commands">{COMMANDS.map(command =>
+          <button key={command.mode} type="button" aria-pressed={Pets.petMode === command.mode} title={t(command.tipKey)}
+            onClick={uiClick(() => sendRavenCommand(command.mode))}>{t(command.labelKey)}</button>)}</div>}
+      </div>
+    </PlayerWindow>;
+  }
+
 
   return (
     <MuItemWindow
@@ -343,7 +374,7 @@ export const PetInfoWindow = observer(() => {
         {t('petInfo.title')}
       </div>
       <div className="pet-name" style={{ top: NAME_Y }}>
-        {t(TABS.find(entry => entry.pet === tab)!.nameKey)}
+        {petName}
       </div>
       <div
         className="head-close"
@@ -385,7 +416,7 @@ export const PetInfoWindow = observer(() => {
           style={{ left: NOT_EQUIPPED.x, top: NOT_EQUIPPED.y, width: NOT_EQUIPPED.width }}
         >
           {t('petInfo.notEquipped', {
-            pet: t(TABS.find(entry => entry.pet === tab)!.nameKey),
+            pet: petName,
           })}
         </div>
       ) : (

@@ -3,7 +3,7 @@
 import type en from './en';
 
 export default {
-  'vault.depositJewels': 'Самоцвіти',
+  'vault.depositJewels': "Перемістити самоцвіти",
   'vault.depositJewelsHint': 'Перемістити всі самоцвіти з інвентарю до сховища',
   'vault.title': 'Сховище',
   'vault.unlocked': 'Відімкнено',

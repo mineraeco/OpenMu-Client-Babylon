@@ -1,3 +1,6 @@
+import { when } from 'mobx';
+import { serverArenaEntrances } from '@/modules/servers/serverManifest';
+import { TWFlags } from '@/controllers/terrain/consts';
 import { assetWorldNum } from '@/controllers/assets/worldAssets';
 import { prefetchSignPlates } from '../../objects/signs/signPlates';
 import { SignObject } from '../../objects/signs/signObject';
@@ -37,6 +40,14 @@ import { StadiumBrazierObject } from './brazierObject';
 export async function createStadium(world: World) {
   const terrain = world.terrain;
   if (!terrain) return;
+
+  // The server manifest may arrive after the terrain, including on direct login.
+  const stop = when(() => Boolean(serverArenaEntrances()?.length), () => {
+    for (const [x, y, width, height] of serverArenaEntrances() ?? []) {
+      world.setTerrainFlags(x, y, width, height, TWFlags.NoMove, false);
+    }
+  });
+  terrain.mesh.onDisposeObservable.addOnce(() => stop());
 
   const tiles = terrain.MapTileObjects;
 

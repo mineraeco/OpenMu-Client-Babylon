@@ -1,11 +1,13 @@
+import { itemOptionTables, localisedItemName } from '@/controllers/assets/mu';
 import { Merchant } from '../npc_shop';
+import { findHotkeyItem, UNBOUND_HOTKEY } from '../inventory/itemHotkeys';
 import { Bag } from '../inventory';
 import { Pets } from '../pets';
 import { HeroSkills } from '../skills';
 import { Hero } from '../hero';
 import { Social } from '../social/social';
 import { moduleOn } from '../module';
-import { calcMaxDurability, isJewel, itemDef } from '@/controllers/item_rules';
+import { calcMaxDurability, isJewel, itemDef, itemLevelLook, itemLevelName } from '@/controllers/item_rules';
 import { InventoryConstants } from '@/core/inventoryConstants';
 import { PetCommandModeEnum } from '@versions/shared/packets/ClientToServerPackets';
 import { isAttackableEntity } from '../../ecs/systems/attackSystem';
@@ -13,6 +15,7 @@ import type { Entity, World } from '../../ecs/world';
 import { ensureMuHelperWatching, MuHelperState, MuHelper } from './state';
 import type { MuHelperConfig } from './config';
 import { matchesFilteredItem } from './itemFilters';
+import { lineOf } from '@/i18n/registry';
 import { GameOptions } from '@/controllers/settings';
 
 /**
@@ -55,13 +58,14 @@ const BUFF_RULES: Readonly<Record<number, readonly [effect: number, timed: boole
   233: [82, false, false], 380: [82, false, false], 383: [82, false, false], // Expansion of Wizardry
   64: [5, false, false], 511: [5, false, false], 515: [5, false, false], 517: [5, false, false], // Critical Damage
   218: [81, false, false], 469: [81, false, false], // Berserker
-  217: [71, false, false], // Damage Reflection
+  217: [71, false, true], // Damage Reflection
   266: [129, true, false], // the Rage Fighter's party buffs
   267: [130, true, false], 573: [130, true, false],
   268: [131, true, false], 569: [131, true, false], 572: [131, true, false],
 };
 
 /** Swell Life and its master rows wait out the combo's third blow (`m_iComboState == 2`). */
+const PARTY_AREA_BUFFS = new Set([48, 356, 360, 64, 511, 515, 517, 267, 573, 268, 569, 572]);
 const SWELL_LIFE = new Set([48, 356, 360]);
 
 interface Point {
@@ -166,8 +170,8 @@ function walkTo(hero: Entity, point: Point): void {
 
 function findPartyEntity(world: World, name: string): Entity | null {
   if (name === Hero.name) return world.playerEntity ?? null;
-  for (const e of world.playersQuery.entities) {
-    if (e.objectNameInWorld === name && !e.dying) return e;
+  for (const e of world.netObjsQuery.entities) {
+    if (e.playerAnimation && e.objectNameInWorld?.trimEnd() === name.trimEnd() && !e.dying) return e;
   }
   return null;
 }
@@ -195,8 +199,13 @@ function buffTarget(world: World, target: Entity, num: number): boolean {
   if (SWELL_LIFE.has(num) && comboState === 2) return false;
 
   const [effect, timed, targeted] = rule;
-  if (target.buffs?.has(effect) && !(timed && timerBuffOngoing)) return false;
-  return castSkill(world, num, targeted ? target : (world.playerEntity ?? target));
+  const recipient = targeted ? target : (world.playerEntity ?? target);
+  const effectTarget = PARTY_AREA_BUFFS.has(num) ? target : recipient;
+  const active = effectTarget === world.playerEntity
+    ? HeroSkills.buffs.includes(effect) || effectTarget.buffs?.has(effect)
+    : effectTarget.buffs?.has(effect);
+  if (active && !(timed && timerBuffOngoing)) return false;
+  return castSkill(world, num, recipient);
 }
 
 /** `CMuHelper::Buff` - rotate the three slots over self or the party. */
@@ -325,7 +334,18 @@ function recoverHealth(world: World, hero: Entity, config: MuHelperConfig): bool
 
   if (config.useHealPotion && hpPercent <= config.potionThreshold) {
     const slot = findHealingPotionSlot();
-    if (slot >= 0) Bag.consumeItemRequest(slot);
+    if (slot >= 0) {
+      Bag.consumeItemRequest(slot);
+      return false;
+    }
+  }
+
+  if (config.useManaPotion && Hero.maxMP > 0 && Hero.currentMP <= Hero.maxMP * config.manaThreshold / 100) {
+    const slot = findHotkeyItem(Hero.items, 1, UNBOUND_HOTKEY);
+    if (slot >= 0) {
+      Bag.consumeItemRequest(slot);
+      return false;
+    }
   }
 
   return true;
@@ -333,28 +353,47 @@ function recoverHealth(world: World, hero: Entity, config: MuHelperConfig): bool
 
 /** `CMuHelper::ShouldObtainItem` - the pickup filters. */
 function shouldObtain(config: MuHelperConfig, e: Entity): boolean {
+  if (config.pickAllItems) return true;
+  if (!config.pickSelectedItems) return false;
   const drop = e.droppedItem!;
   if (config.pickZen && drop.isMoney) return true;
-  if (drop.isMoney) return config.pickAllItems;
+  if (drop.isMoney) return false;
 
-  const def = itemDef(drop.group, drop.num);
+  // Event drops can display another item's model; match the item that will enter the bag.
+  const { group, num } = drop.item ?? drop;
+  const def = itemDef(group, num);
   if (config.pickJewel && def && isJewel(def)) return true;
+  if (def && def.slot >= 0 && def.slot <= InventoryConstants.LastEquippableItemSlotIndex) {
+    if (config.requireLuck && !drop.item?.luck) return false;
+    if (config.requireOption && (drop.item?.optionLevel ?? 0) <= 0) return false;
+    if (config.pickLevel380 && def.group < 12) {
+      // The Guardian table lists the options the Chaos Goblin can add, even on an unmodified drop.
+      const options = itemOptionTables()?.addOptions[def.group * 512 + def.index];
+      if (options?.some(([type]) => type >= 1 && type <= 8)) return true;
+    }
+  }
   if (config.pickAncient && drop.item?.isAncient) return true;
   if (config.pickExcellent && drop.item?.isExcellent) return true;
 
-  if (config.pickExtraItems && def) {
-    // The player's item filters (ours, itemFilters.ts); off is the original's name match.
-    if (GameOptions.helperItemFilters) {
-      if (matchesFilteredItem(config.extraItems, def.name, drop.item)) return true;
-    } else {
-      const name = def.name.toLowerCase();
-      if (config.extraItems.some(entry => name.includes(entry.toLowerCase()))) {
-        return true;
-      }
-    }
-  }
+  if (config.minimumSockets > 0 && (drop.item?.socketCount ?? 0) >= config.minimumSockets) return true;
 
-  return config.pickAllItems;
+  if (!config.pickExtraItems || !def) return false;
+  const translated = localisedItemName(group, num);
+  const level = drop.item?.lvl;
+  const match = (name: string | undefined) => !!name && matchesFilteredItem(config.extraItems, name, drop.item,
+    config.advancedItemFilters ?? GameOptions.helperItemFilters);
+  if (match(itemLevelName(group, num, level, translated || def.name))) return true;
+
+  // A medal, a heart and a Kundun box share the same item table row. Use the variant's names.
+  const variant = itemLevelLook(group, num, level);
+  if (variant?.nameKey) {
+    const suffix = variant.shownLevel ? ` +${variant.shownLevel}` : '';
+    return ['en', 'pt'].some(lang => {
+      const name = lineOf(lang, variant.nameKey!);
+      return name && match(name + suffix);
+    });
+  }
+  return match(def.name) || match(translated || undefined);
 }
 
 /** `CMuHelper::ObtainItem` via the pickup seam (`world.pickupTarget`). */
@@ -378,6 +417,7 @@ function obtainItem(world: World, hero: Entity, config: MuHelperConfig): boolean
   }
 
   if (!best) return true;
+  world.pickupAllowed = target => MuHelper.active && !target.droppedItem?.pickupAsked && shouldObtain(MuHelperState.config, target);
   world.pickupTarget = best;
   return false;
 }
@@ -454,7 +494,10 @@ function attack(world: World, hero: Entity, config: MuHelperConfig): void {
   } else {
     skillNum = selectAttackSkill(world, hero, config);
   }
-  if (skillNum <= 0) return;
+  if (skillNum <= 0) {
+    if (config.fallbackBasicAttack) world.attackTarget = currentTarget;
+    return;
+  }
 
   castSkill(world, skillNum, currentTarget);
 }
@@ -467,7 +510,7 @@ function repairEquipment(config: MuHelperConfig): void {
   const items = Hero.items;
   for (let slot = 0; slot < InventoryConstants.EquippableSlotsCount; slot++) {
     const item = items[slot];
-    if (!item || item.durability === undefined) continue;
+    if (!item || item.expiresAt || item.durability === undefined) continue;
     const def = itemDef(item.group, item.num);
     if (!def) continue;
     const max = calcMaxDurability(
@@ -510,7 +553,12 @@ export function updateMuHelperLoop(world: World, dt: number): void {
   }
 
   const hero = world.playerEntity;
-  if (!hero || hero.dying) return;
+  if (!hero) return;
+  if (hero.dying) {
+    MuHelper.triggerStop();
+    MuHelper.setMuHelperStatus(false, 0);
+    return;
+  }
 
   if (!wasActive) {
     resetRuntime();

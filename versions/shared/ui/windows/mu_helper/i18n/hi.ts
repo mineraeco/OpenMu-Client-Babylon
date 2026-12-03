@@ -3,7 +3,15 @@
 import type en from './en';
 
 export default {
+  'muHelper.movement': 'गतिविधि',
+  'muHelper.skills': 'कौशल',
+  'muHelper.recovery': 'पुनर्प्राप्ति',
+  'muHelper.collectOff': 'बंद',
+  'muHelper.collectSelected': 'चुने हुए',
+  'muHelper.collectAll': 'सभी',
   'muHelper.title': 'MU Helper',
+  'muHelper.huntOffline': 'टैब बंद करके शिकार करें',
+  'muHelper.minSockets': 'न्यूनतम सॉकेट',
   'muHelper.tabHunt': 'शिकार',
   'muHelper.tabObtain': 'उठाना',
   'muHelper.huntRange': 'शिकार की दूरी',
@@ -23,7 +31,11 @@ export default {
   'muHelper.buffDuration': 'बफ़ हटने पर ही दोबारा डालें',
   'muHelper.buffDurationParty': 'पार्टी बफ़ के लिए भी यही',
   'muHelper.buffInterval': 'दोबारा डालें, हर (सेकंड)',
-  'muHelper.supportParty': 'पार्टी सदस्यों की मदद करें',
+  'muHelper.resources': 'संसाधन',
+  'muHelper.level380': '380 उपकरण',
+  'muHelper.socketItems': 'सॉकेट वाले उपकरण',
+  'muHelper.equipmentHint': 'नाम से चुने गए उपकरणों पर भी चुने हुए बोनस ज़रूरी हैं। Option का कोई भी स्तर मान्य है। दोनों चुनने पर दोनों चाहिए।',
+  'muHelper.supportParty': 'पास के पार्टी सदस्यों को बफ़ दें',
   'muHelper.autoHeal': 'अपने आप उपचार',
   'muHelper.partyHeal': 'पार्टी सदस्यों का उपचार करें',
   'muHelper.potion': 'HP औषधि इस्तेमाल करें',

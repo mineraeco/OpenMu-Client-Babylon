@@ -3,10 +3,15 @@
 import type en from './en';
 
 export default {
+  'chat.channel': 'کانال',
+  'chat.global': 'سراسری',
+  'chat.optimized': 'حالت بهینه (پنهان کردن پیام‌ها)',
   'chat.normal': 'عادی',
   'chat.gens': 'Gens',
   'chat.blockWhisper': 'مسدود کردن نجوا',
   'chat.system': 'پیام‌های سیستم',
+  'chat.minimize': 'کوچک کردن گفتگو',
+  'chat.expand': 'باز کردن گفتگو',
   'chat.log': 'تاریخچه گفتگو',
   'chat.frame': 'قاب',
   'chat.size': 'اندازه',

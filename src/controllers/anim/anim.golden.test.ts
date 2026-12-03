@@ -27,7 +27,7 @@ import { isSocialAction } from '../actors/weaponClass';
 const ENUM_HASH = 'efca3df993fae228e4d27e410d96f07ea30cfcf4c0bc0f57fc96b5a5a715bcd0';
 const SPEED_HASH = 'c79608416eecf60d6fc5c69cbc05c4fb3098a70a6b4f7a05a50d8506e71e5c90';
 const FRAME_HASH = 'd910837c3501746ffd2eaa923c96de756dc4c3214a658cb46b6370567693680e';
-const FLAGS_HASH = 'aa89d1d4e6d53b5a3d7bbb65791d70add96cc77cc653a3c1ec29d502aa328ce5';
+const FLAGS_HASH = 'ebb6f6be0b2fb9003818835f09673df603374fb8d591f169434139e1696f9e9a';
 
 const MAX = PlayerAction.MAX_PLAYER_ACTION;
 const ACTIONS: number[] = Array.from({ length: MAX + 6 }, (_, i) => i - 2);

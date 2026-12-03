@@ -1,0 +1,72 @@
+.widget {
+  --edge-x: max(10px, env(safe-area-inset-right));
+  --edge-y: max(8px, env(safe-area-inset-bottom));
+  position: fixed;
+  z-index: 10;
+  right: var(--edge-x);
+  bottom: var(--edge-y);
+  pointer-events: auto;
+  font: 13px/1.5 system-ui, sans-serif;
+  text-align: left;
+}
+
+.trigger, .heading button {
+  border: 1px solid #766043;
+  border-radius: 4px;
+  color: #f4d79c;
+  background: #201b18;
+  cursor: pointer;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 26px;
+  padding: 3px 9px;
+  font: 600 12px/1.25 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.trigger:hover, .heading button:hover { background: #3c3023; }
+.trigger:focus-visible, .heading button:focus-visible, .entries summary:focus-visible {
+  outline: 2px solid #ffda88;
+  outline-offset: 2px;
+}
+
+.panel {
+  position: fixed;
+  inset: auto var(--edge-x) calc(var(--edge-y) + 34px) auto;
+  box-sizing: border-box;
+  width: min(370px, calc(100vw - var(--edge-x) - 12px));
+  max-width: none;
+  max-height: min(480px, calc(100dvh - var(--edge-y) - 50px));
+  margin: 0;
+  padding: 0;
+  border: 1px solid #806745;
+  border-radius: 6px;
+  background: #201c1b;
+  color: #f4eada;
+  box-shadow: 0 6px 24px #0007;
+  font: 14px/1.5 system-ui, sans-serif;
+  text-align: left;
+}
+.panel[open] { display: flex; flex-direction: column; overflow: hidden; }
+.panel::backdrop { background: #100d0a42; }
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 10px 14px;
+  border-bottom: 1px solid #65523e;
+}
+.heading h2 { margin: 0; color: #f4d79c; font: 700 20px/1.2 Georgia, serif; }
+.heading button { width: 32px; height: 32px; font: 20px/1 system-ui, sans-serif; }
+.entries { overflow: auto; padding: 12px 16px 16px; overscroll-behavior: contain; user-select: text; }
+.entries h3, .entries summary { margin: 0; color: #f4d79c; font: 700 14px/1.4 system-ui, sans-serif; }
+.entries summary { cursor: pointer; }
+.entries ul { list-style: disc outside; padding: 0 0 0 18px; margin: 8px 0 0; }
+.entries li + li { margin-top: 8px; }
+.entries li::marker { color: #c5a570; }
+.entries details { border-top: 1px solid #65523e; margin-top: 12px; padding-top: 10px; }

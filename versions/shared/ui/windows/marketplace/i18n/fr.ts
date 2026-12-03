@@ -3,10 +3,14 @@
 import type en from './en';
 
 export default {
+  'marketplace.loadMore': "Charger plus",
   'marketplace.title': 'Marché',
   'marketplace.tab.browse': 'Parcourir',
   'marketplace.tab.mine': 'Mes annonces',
   'marketplace.tab.sell': 'Vendre',
+  'marketplace.filters': 'Filtres',
+  'marketplace.equipClass': 'Classe compatible',
+  'marketplace.autoCredit': 'Versement automatique en attente de {amount} Zen',
   'marketplace.search': 'Chercher des objets ou des vendeurs',
   'marketplace.listView': 'Vue en liste',
   'marketplace.gridView': 'Vue en grille',
@@ -26,6 +30,7 @@ export default {
   'marketplace.colItem': 'Objet',
   'marketplace.colSeller': 'Vendeur',
   'marketplace.colListed': 'Publié',
+  'marketplace.currency': 'Monnaie',
   'marketplace.price': 'Prix',
   'marketplace.onTheMarket': 'Sur le marché',
   'marketplace.listedCount': '{count} en vente',

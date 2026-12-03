@@ -3,10 +3,15 @@
 import type en from './en';
 
 export default {
+  'chat.channel': 'Saluran',
+  'chat.global': 'Global',
+  'chat.optimized': 'Mode optimal (sembunyikan pesan)',
   'chat.normal': 'Normal',
   'chat.gens': 'Gens',
   'chat.blockWhisper': 'Blokir bisikan',
   'chat.system': 'Pesan sistem',
+  'chat.minimize': 'Perkecil obrolan',
+  'chat.expand': 'Perluas obrolan',
   'chat.log': 'Log chat',
   'chat.frame': 'Bingkai',
   'chat.size': 'Ukuran',

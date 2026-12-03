@@ -3,7 +3,7 @@
 import type en from './en';
 
 export default {
-  'vault.depositJewels': 'Камъни',
+  'vault.depositJewels': "Премести камъните",
   'vault.depositJewelsHint': 'Премести всички камъни от инвентара в склада',
 
   'vault.title': 'Трезор',

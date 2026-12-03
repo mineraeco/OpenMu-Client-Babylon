@@ -4,7 +4,7 @@ import type { Item } from '@/ecs/world';
 import { itemIconKey, itemIconPackChain } from '@/controllers/assets/itemIconPack';
 import { ITEM_ICON_FIT } from '@/controllers/interface/item_icons/itemIconFit';
 import { liveItemIcon, liveItemIconKey, spinLiveItemIcon } from '@/controllers/interface/item_icons/liveItemIcon';
-import { itemLevelLook } from '@/controllers/item_rules';
+import { isPackedJewel, itemLevelLook, stackCount } from '@/controllers/item_rules';
 
 /**
  * `<img fetchpriority>` is not a React 18 prop (it arrives with React 19), so
@@ -85,6 +85,7 @@ export const ItemIcon = memo(
     }, [key]);
     const chain = itemIconPackChain(item);
     const still = stillIcon(item, chain, fallbackStep, setFallbackStep);
+    if (isPackedJewel(item.group, item.num)) return still;
     return spin ? <Spin item={item} still={still} /> : still;
   })
 );
@@ -97,6 +98,7 @@ function stillIcon(
   setFallbackStep: (next: (step: number) => number) => void
 ): ReactNode {
   if (fallbackStep >= chain.length) {
+    if (isPackedJewel(item.group, item.num)) return <span className="item-icon">{stackCount(item)}</span>;
     // No pack file: the original draws every icon from the model, so draw this one.
     const live = liveItemIcon(item);
     if (live) {
@@ -115,7 +117,7 @@ function stillIcon(
       src={chain[fallbackStep]}
       className="item-icon"
       style={{ transform: fitTransform(item) }}
-      alt=""
+      alt={isPackedJewel(item.group, item.num) ? String(stackCount(item)) : ''}
       draggable={false}
       decoding="async"
       {...IMG_PRIORITY}

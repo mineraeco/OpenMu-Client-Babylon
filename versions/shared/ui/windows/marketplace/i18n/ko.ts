@@ -3,10 +3,14 @@
 import type en from './en';
 
 export default {
+  'marketplace.loadMore': "더 보기",
   'marketplace.title': '거래소',
   'marketplace.tab.browse': '둘러보기',
   'marketplace.tab.mine': '내 등록',
   'marketplace.tab.sell': '판매',
+  'marketplace.filters': '필터',
+  'marketplace.equipClass': '착용 가능한 클래스',
+  'marketplace.autoCredit': '자동 지급 대기 중: {amount} Zen',
   'marketplace.search': '아이템이나 판매자 검색',
   'marketplace.listView': '목록 보기',
   'marketplace.gridView': '격자 보기',
@@ -26,6 +30,7 @@ export default {
   'marketplace.colItem': '아이템',
   'marketplace.colSeller': '판매자',
   'marketplace.colListed': '등록 시각',
+  'marketplace.currency': '화폐',
   'marketplace.price': '가격',
   'marketplace.onTheMarket': '시세',
   'marketplace.listedCount': '{count}건 등록됨',

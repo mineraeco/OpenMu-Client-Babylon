@@ -60,3 +60,53 @@
     text-shadow: 1px 1px 0 #000;
   }
 }
+
+.mu-item-window.community-move {
+  --move-level: 48px;
+  --move-cost: 70px;
+  .move-destinations {
+    position: absolute; inset: 35px 1px 5px;
+    display: flex; flex-direction: column; min-height: 0;
+  }
+  .move-shortcuts {
+    display: flex; flex: 0 0 auto; flex-wrap: wrap; align-content: flex-start; gap: 5px;
+    box-sizing: border-box; min-height: 44px; max-height: 110px;
+    overflow-y: auto; overscroll-behavior: contain; padding: 8px 9px; border-bottom: 1px solid #494033;
+    scrollbar-width: thin;
+    button { flex: 0 0 auto; min-height: 26px; padding: 4px 8px; }
+    span { color: #ebc475; }
+  }
+  .move-list-head, .move-travel {
+    display: grid; grid-template-columns: minmax(0, 1fr) var(--move-level) var(--move-cost);
+    align-items: center; text-align: end;
+    > :first-child { text-align: start; }
+  }
+  .move-list-head {
+    flex: none; padding: 7px 14px 6px 32px; font-size: 10px; color: var(--panel-muted);
+    background: #202123; border-bottom: 1px solid var(--panel-line);
+  }
+  .move-scroll {
+    flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable;
+    scrollbar-width: thin; scrollbar-color: #766342 transparent;
+  }
+  .move-region + .move-region { border-top: 1px solid #625541; }
+  .move-destination {
+    display: flex; align-items: stretch; padding-inline: 5px 0; border-bottom: 1px solid #39352f;
+    &:nth-child(even) { background: #ffffff04; }
+  }
+  .move-travel, .move-star-toggle {
+    border: 0; background: none; border-radius: 2px; min-height: 24px;
+    &:hover:not(:disabled) { background: #524329; }
+  }
+  .move-travel {
+    flex: 1; min-width: 0; padding: 4px 8px 4px 3px; color: #f3e9d6;
+    > :first-child { overflow-wrap: anywhere; }
+    > :last-child { color: var(--panel-gold); }
+    &:disabled { opacity: 1; color: #ada79d; }
+    > .move-unmet { color: #e6a090; }
+  }
+  .move-star-toggle {
+    flex: 0 0 24px; color: #aa9879; font-size: 13px;
+    &[aria-pressed=true] { color: #f4ce81; background: transparent; }
+  }
+}

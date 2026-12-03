@@ -1,5 +1,6 @@
 import { makeObservable, observable, runInAction } from 'mobx';
 import { CharacterClassNumber } from '@/core/types';
+import { NetStats } from '@/controllers/net/roundTrip';
 import { playUiSound } from '@/controllers/sound';
 import { classFromAppearance } from '@/controllers/actors';
 import {
@@ -15,6 +16,7 @@ import {
   type CharacterListPacket,
 } from '@versions/shared/packets/ServerToClientPackets';
 import { Hero } from '../hero';
+import { HeroSkills } from '../skills/state';
 import { Session } from '../session';
 
 /**
@@ -45,6 +47,7 @@ export const CharSelect = new (class {
     });
     const packet = RequestCharacterListPacket.createPacket();
     packet.Language = 0;
+    NetStats.markSent('characterList');
     Session.sendToGS(packet.buffer);
   }
 
@@ -61,6 +64,7 @@ export const CharSelect = new (class {
     const character = this.charactersList.find(c => c.Name === name);
 
     runInAction(() => {
+      HeroSkills.beginCharacterSelection();
       Hero.name = name;
       if (character) {
         Hero.charClass = classFromAppearance(character.Appearance);
@@ -71,6 +75,7 @@ export const CharSelect = new (class {
     });
 
     console.log(`select character [${name}]`);
+    NetStats.markSent('characterSelect');
     Session.sendToGS(selectCharacterPacket.buffer);
   }
 

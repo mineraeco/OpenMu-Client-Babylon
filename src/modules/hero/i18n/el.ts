@@ -28,6 +28,7 @@ export default {
   'emote.hustle': 'Γρήγορα',
   'emote.provocation': 'Πρόκληση',
   'emote.lookAround': 'Ματιά γύρω',
+  'emote.dance': 'Χορός',
   'emote.cheers': 'Εις υγείαν',
   'notify.pointNotAdded': 'Δεν ήταν δυνατή η προσθήκη του πόντου',
   'notify.levelUp': 'Επίπεδο {level}',

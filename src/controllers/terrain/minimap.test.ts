@@ -3,8 +3,8 @@ import { ENUM_WORLD } from '@/core/types';
 
 const asked: string[] = [];
 vi.mock('@/controllers/assets/mu', () => ({
-  // A period tree: World1 has a picture, World3 has none and no marker file.
-  hasDataFile: (path: string) => path === 'World1/mini_map.OZT',
+  // An unindexed tree reports the missing Arena picture as available.
+  hasDataFile: (path: string) => path === 'World1/mini_map.OZT' || path === 'World7/mini_map.OZT',
   resolveDataUrl: (path: string) => `./Data/${path}`,
   clearSpriteCache: () => {},
   loadMuSprite: (path: string) => {
@@ -34,6 +34,23 @@ describe('the minimap of a world', () => {
 
     expect(await loadWorldMinimap(ENUM_WORLD.WD_2DEVIAS)).toBeNull();
     expect(asked).toEqual([]);
+  });
+
+  it('uses the Arena terrain picture when the data pack omits its minimap', async () => {
+    const { maps } = await import('../maps');
+    const { stadiumLayer } = await import('../../../versions/shared/maps/stadium');
+    const unregister = maps.register(stadiumLayer);
+    try {
+      asked.length = 0;
+      prefetchWorldMinimap(ENUM_WORLD.WD_6STADIUM);
+      const minimap = await loadWorldMinimap(ENUM_WORLD.WD_6STADIUM);
+      expect(minimap?.image.url).toContain('minimap.webp');
+      expect(minimap?.image.width).toBe(1024);
+      expect(minimap?.markers).toEqual([]);
+      expect(asked).toEqual([]);
+    } finally {
+      unregister();
+    }
   });
 
   it('asks only for the files the version has', async () => {

@@ -3,8 +3,13 @@
 import type en from './en';
 
 export default {
+  'item.darkHorseSpirit': 'Dark Horse의 영혼',
+  'item.darkRavenSpirit': 'Dark Raven의 영혼',
+  'item.crestOfMonarch': 'Crest of Monarch',
+  'item.signOfLord': 'Sign of Lord',
   'options.compare.shift': 'Shift 누를 때',
   'options.compare.always': '항상',
+  'item.ringOfWarrior': '전사의 반지',
   'item.ringOfGlory': '영광의 반지',
   'item.darkStone': '다크 스톤',
   'item.starOfSacredBirth': '성탄의 별',

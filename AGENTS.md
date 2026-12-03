@@ -129,3 +129,7 @@ CI runs the same set on every pull request: [docs/ci.md](docs/ci.md).
 - **Commits and PRs are short:** say what was wrong and what changed, three lines at most,
   first person.
 - **Docs file names are lowercase `snake_case`** (except `README.md`, `AGENTS.md`, `CLAUDE.md`).
+
+## MekkaMU project notes
+
+Record MekkaMU client changes, verification, and release status in the shared Obsidian vault at `../OpenMU/mekkamu-memo/mekka-mu`.

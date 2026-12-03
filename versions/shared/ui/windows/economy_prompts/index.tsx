@@ -1,3 +1,4 @@
+import { serverSetting } from '@/modules/servers/serverManifest';
 import './style.less';
 import { t } from '@/i18n';
 import { observer } from 'mobx-react-lite';
@@ -401,6 +402,32 @@ export const EconomyPrompts = observer(() => {
     else if (event.key === 'Escape') cancel();
     event.stopPropagation();
   };
+
+  if (prompt.kind.startsWith('vault-') && serverSetting('communityHud')) {
+    const needsPin = spec.field === 'pin' || spec.field === 'pin+password';
+    return <div className="economy-prompt-layer vault-prompt-layer">
+      <form className="vault-prompt" role="dialog" aria-modal="true" aria-labelledby="vault-prompt-title"
+        onSubmit={event => { event.preventDefault(); if (!okDisabled) confirm(); }}
+        onKeyDown={event => { if (event.key === 'Escape') { event.preventDefault(); cancel(); } event.stopPropagation(); }}>
+        <h2 id="vault-prompt-title">{spec.title}</h2>
+        <p>{spec.hint}</p>
+        {spec.field === 'amount' && <label>{t('common.zen')}
+          <input autoFocus type="text" inputMode="numeric" maxLength={10} value={amount}
+            onChange={event => setAmount(digitsOnly(event.target.value))} />
+        </label>}
+        {needsPin && <label>{t('prompt.pin')}
+          <input autoFocus type="password" inputMode="numeric" autoComplete="off" maxLength={5} value={pin}
+            onChange={event => setPin(digitsOnly(event.target.value))} />
+        </label>}
+        {(spec.field === 'password' || spec.field === 'pin+password') && <label>{t('prompt.password')}
+          <input autoFocus={!needsPin} type="password" autoComplete="off" maxLength={20} value={password}
+            onChange={event => setPassword(event.target.value)} />
+        </label>}
+        <footer><button type="button" onClick={cancel}>{t('common.cancel')}</button>
+          <button type="submit" disabled={okDisabled}>{t('common.ok')}</button></footer>
+      </form>
+    </div>;
+  }
 
   if (spec.field === 'pin+password') {
     return (

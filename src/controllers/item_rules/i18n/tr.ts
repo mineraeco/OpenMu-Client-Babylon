@@ -3,8 +3,13 @@
 import type en from './en';
 
 export default {
+  'item.darkHorseSpirit': 'Dark Horse Ruhu',
+  'item.darkRavenSpirit': 'Dark Raven Ruhu',
+  'item.crestOfMonarch': 'Crest of Monarch',
+  'item.signOfLord': 'Sign of Lord',
   'options.compare.shift': 'Shift basılıyken',
   'options.compare.always': 'Her zaman',
+  'item.ringOfWarrior': 'Savaşçı Yüzüğü',
   'item.ringOfGlory': 'Şan Yüzüğü',
   'item.darkStone': 'Kara Taş',
   'item.starOfSacredBirth': 'Kutsal Doğum Yıldızı',

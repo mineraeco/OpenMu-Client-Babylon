@@ -190,6 +190,7 @@ const MOUNTED_TELEPORT = {
 export default defineSkill({
   id: 63,
   name: "Summon",
+  target: 'self',
   // 63 Party Teleport (Summon): the held hand's blue BITMAP_LIGHT after key 5.5, and at AttackTime 6
   // MODEL_CIRCLE sub2 + MODEL_CIRCLE_LIGHT sub3 for 250 ticks (ZzzCharacter.cpp:4121-4129, :4384-4389).
   visual: {

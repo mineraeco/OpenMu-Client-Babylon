@@ -1,5 +1,7 @@
+import { itemIsCurrency, marketCurrencies, marketJewels, type MarketCurrency } from '@/core/marketCurrency';
+import { currencyName } from '@/modules/marketplace/categories';
 import './style.less';
-import { useEffect, type PointerEvent as ReactPointerEvent } from 'react';
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { observer } from 'mobx-react-lite';
 import { useWindowChrome } from '@/controllers/interface/components/mu_window';
 import { ItemIcon } from '@/controllers/interface/components/item_icon';
@@ -9,8 +11,7 @@ import { CATEGORIES, displayName } from '@/modules/marketplace/categories';
 import { cancellable, stateLabelKey, statePillKey } from '@/modules/marketplace/catalogue';
 import { lookClasses } from '@/modules/marketplace/tiers';
 import {
-  Marketplace,
-  NOTE_MAX,
+  marketSession,
   SORTS,
   formatZen,
   sinceLabel,
@@ -18,12 +19,17 @@ import {
 } from '@/modules/marketplace/state';
 import type { Listing } from '@/modules/marketplace/mockListings';
 import type { HistoryEntry } from '@/modules/marketplace/api';
-import { CONTENT, FRAME_H, FRAME_SRC, FRAME_W, PLAQUE, RAIL, closeButtonSize } from './layout';
+import { closeButtonSize } from './layout';
 import { useIsMobile } from '@/controllers/interface/mobile';
 
+import { CharacterClassNumber, getBaseClass } from '@/core/types';
+import { EXCELLENT_FILTER_KEYS } from '@/controllers/interface';
+import { classFamilyShortcuts, getClassName } from '@/modules/hero/characterStats';
+import { emptyEquipmentFilters } from '@/modules/marketplace/filters';
+
 export const MARKETPLACE_ID = 'marketplace';
-export const MARKETPLACE_WIDTH = 1000;
-export const MARKETPLACE_HEIGHT = Math.round((MARKETPLACE_WIDTH * FRAME_H) / FRAME_W);
+export const MARKETPLACE_WIDTH = 910;
+export const MARKETPLACE_HEIGHT = 476;
 
 const TABS: { id: Tab; labelKey: TextKey }[] = [
   { id: 'browse', labelKey: 'marketplace.tab.browse' },
@@ -48,20 +54,14 @@ const nameClass = (item: Listing['item']) =>
 /** The window asks the service again this often while it is open. */
 const REFRESH_MS = 10_000;
 
-/**
- * What the market is doing with a seller's own listing, as a short pill; the
- * whole sentence is the hover text. A sold row carries the Zen waiting to be
- * collected. Nothing for a fixture without a state.
- */
+/** Current state of the seller's listing. */
 const StatePill = observer(({ listing }: { listing: Listing }) => {
   const pillKey = statePillKey(listing.state);
   const labelKey = stateLabelKey(listing.state);
   if (!pillKey) return null;
-  const waiting = listing.state === 'sold' && listing.proceeds ? listing.proceeds : 0;
   return (
-    <span className={`mp-state is-${listing.state}`} title={labelKey ? t(labelKey) : undefined}>
+    <span className={`mp-state is-${listing.state}`} title={listing.state === 'sold' ? t(pillKey) : labelKey ? t(labelKey) : undefined}>
       {t(pillKey)}
-      {waiting > 0 && <span className="mp-state-amount">+{formatZen(waiting)}</span>}
     </span>
   );
 });
@@ -78,8 +78,8 @@ const RowAction = observer(({ listing }: { listing: Listing }) => {
     return (
       <button
         className="mp-btn is-quiet"
-        disabled={Marketplace.busy}
-        onClick={() => Marketplace.cancelListing(listing.id)}
+        disabled={marketSession.current.busy}
+        onClick={() => marketSession.current.cancelListing(listing.id)}
       >
         {t('common.cancel')}
       </button>
@@ -88,32 +88,40 @@ const RowAction = observer(({ listing }: { listing: Listing }) => {
   // Up to negotiate (ours): a whisper to the seller instead of a buy.
   if (listing.negotiate) {
     return (
-      <button className="mp-btn" title={t('marketplace.negotiateHint')} onClick={() => Marketplace.negotiate(listing)}>
+      <button className="mp-btn" title={t('marketplace.negotiateHint')} onClick={() => marketSession.current.negotiate(listing)}>
         {t('marketplace.negotiate')}
       </button>
     );
   }
-  const affordable = Marketplace.canAfford(listing);
+  const affordable = marketSession.current.canAfford(listing);
   return (
     <button
       className="mp-btn"
-      disabled={!affordable || Marketplace.busy}
-      onClick={() => Marketplace.askBuy(listing)}
+      disabled={!affordable || marketSession.current.busy}
+      onClick={() => marketSession.current.askBuy(listing)}
     >
       {affordable ? t('marketplace.buy') : t('marketplace.short')}
     </button>
   );
 });
 
-/** The price, or "to negotiate" for an advert with none (ours). */
+const CurrencyAmount = observer(({ amount, currency = 'zen' }: { amount: number | null; currency?: MarketCurrency }) => {
+  const label = currencyName(currency);
+  const value = amount === null ? '…' : formatZen(amount);
+  const jewel = currency === 'zen' || currency === 'wcoinc' ? null : marketJewels[currency];
+  return <span className="mp-currency" data-currency={currency} title={label} aria-label={`${value} ${label}`}>
+    <span className="mp-currency-icon" aria-hidden="true">
+      {jewel ? <ItemIcon item={{ group: jewel[0], num: jewel[1] }} /> : <b>{currency === 'zen' ? 'Z' : 'W'}</b>}
+    </span>
+    {value}
+  </span>;
+});
+
 const Price = observer(({ listing }: { listing: Listing }) =>
   listing.negotiate ? (
     <span className="mp-negotiate">{t('marketplace.toNegotiate')}</span>
   ) : (
-    <>
-      {formatZen(listing.price)}
-      <span className="mp-zen">{t('common.zen')}</span>
-    </>
+    <CurrencyAmount amount={listing.price} currency={listing.currency} />
   )
 );
 
@@ -132,27 +140,27 @@ const Note = observer(({ listing }: { listing: Listing }) =>
  */
 const EmptyState = observer(() => (
   <div className="mp-empty">
-    {Marketplace.isEmpty ? t('marketplace.empty') : t('marketplace.noMatch')}
+    {marketSession.current.isEmpty ? t('marketplace.empty') : t('marketplace.noMatch')}
   </div>
 ));
 
+function itemHoverEvents(id: string | number) {
+  const show = (e: ReactPointerEvent<HTMLElement>) => marketSession.current.hover(id, e.clientX, e.clientY);
+  return { onPointerEnter: show, onPointerMove: show, onPointerLeave: () => marketSession.current.unhover(id) };
+}
+
 const ListingCard = observer(({ listing }: { listing: Listing }) => {
   // Your own price is never "short": the red is for what you cannot buy.
-  const affordable = !!listing.mine || Marketplace.canAfford(listing);
+  const affordable = !!listing.mine || marketSession.current.canAfford(listing);
   const deal = dealDelta(listing);
-
-  const onMove = (e: ReactPointerEvent<HTMLDivElement>) =>
-    Marketplace.hover(listing.id, e.clientX, e.clientY);
 
   return (
     <div
       className={`mp-card ${lookClasses(listing.item)}`}
-      onPointerMove={onMove}
-      onPointerEnter={onMove}
-      onPointerLeave={() => Marketplace.unhover(listing.id)}
+      {...itemHoverEvents(listing.id)}
     >
       <div className="mp-card-icon">
-        <ItemIcon item={listing.item} />
+        <ListingIcon item={listing.item} />
       </div>
 
       <div className="mp-card-body">
@@ -191,21 +199,16 @@ const ListingCard = observer(({ listing }: { listing: Listing }) => {
 
 /** The same listing as one of the frame's ruled bands. */
 const ListingRow = observer(({ listing }: { listing: Listing }) => {
-  const affordable = !!listing.mine || Marketplace.canAfford(listing);
+  const affordable = !!listing.mine || marketSession.current.canAfford(listing);
   const deal = dealDelta(listing);
-
-  const onMove = (e: ReactPointerEvent<HTMLDivElement>) =>
-    Marketplace.hover(listing.id, e.clientX, e.clientY);
 
   return (
     <div
       className={`mp-row ${lookClasses(listing.item)}`}
-      onPointerMove={onMove}
-      onPointerEnter={onMove}
-      onPointerLeave={() => Marketplace.unhover(listing.id)}
+      {...itemHoverEvents(listing.id)}
     >
       <div className="mp-row-icon">
-        <ItemIcon item={listing.item} />
+        <ListingIcon item={listing.item} />
       </div>
 
       <div className="mp-row-name">
@@ -238,24 +241,24 @@ const ListingRow = observer(({ listing }: { listing: Listing }) => {
 });
 
 const Rail = observer(() => {
-  const selling = Marketplace.tab === 'sell';
+  const selling = marketSession.current.tab === 'sell';
   // On the sell tab the same rail narrows the bag instead of the catalogue.
-  const counts = selling ? Marketplace.bagCounts : Marketplace.categoryCounts;
-  const { page, pageCount } = Marketplace;
+  const counts = selling ? marketSession.current.bagCounts : marketSession.current.categoryCounts;
+  const partial = !selling && marketSession.current.countsArePartial;
 
   return (
-    <div className="mp-rail" style={RAIL} data-no-drag>
-      {Marketplace.tab !== 'mine' && Marketplace.tab !== 'history' && (
+    <div className="mp-rail" data-no-drag>
+      {marketSession.current.tab !== 'mine' && marketSession.current.tab !== 'history' && (
         <>
           <div className="mp-rail-list">
             {CATEGORIES.map(c => (
               <button
                 key={c.id}
-                className={`mp-rail-item${Marketplace.category === c.id ? ' is-on' : ''}`}
-                onClick={() => Marketplace.setCategory(c.id)}
+                className={`mp-rail-item${marketSession.current.category === c.id ? ' is-on' : ''}`}
+                onClick={() => marketSession.current.setCategory(c.id)}
               >
                 <span>{t(c.labelKey)}</span>
-                <span className="mp-rail-count">{counts[c.id] ?? 0}</span>
+                <span className="mp-rail-count">{partial && !counts[c.id] ? '…' : (counts[c.id] ?? 0) + (partial ? '+' : '')}</span>
               </button>
             ))}
           </div>
@@ -263,14 +266,14 @@ const Rail = observer(() => {
           {!selling && (
             <div className="mp-rail-filters">
               <button
-                className={`mp-chip${Marketplace.excellentOnly ? ' is-on' : ''}`}
-                onClick={() => Marketplace.toggleExcellentOnly()}
+                className={`mp-chip${marketSession.current.excellentOnly ? ' is-on' : ''}`}
+                onClick={() => marketSession.current.toggleExcellentOnly()}
               >
                 {t('marketplace.excellentOnly')}
               </button>
               <button
-                className={`mp-chip${Marketplace.affordableOnly ? ' is-on' : ''}`}
-                onClick={() => Marketplace.toggleAffordableOnly()}
+                className={`mp-chip${marketSession.current.affordableOnly ? ' is-on' : ''}`}
+                onClick={() => marketSession.current.toggleAffordableOnly()}
               >
                 {t('marketplace.affordable')}
               </button>
@@ -279,29 +282,10 @@ const Rail = observer(() => {
         </>
       )}
 
-      {Marketplace.tab !== 'sell' && Marketplace.tab !== 'history' && (
+      {marketSession.current.tab !== 'sell' && marketSession.current.tab !== 'history' && (
         <div className="mp-rail-foot">
           <div className="mp-count">
-            {t('marketplace.listings', { count: Marketplace.matching.length })}
-            <span className="mp-page-label">
-              {t('marketplace.page', { page: page + 1, total: pageCount })}
-            </span>
-          </div>
-          <div className="mp-pager">
-            <button
-              className="mp-page-btn"
-              disabled={page <= 0}
-              onClick={() => Marketplace.setPage(page - 1)}
-            >
-              {t('marketplace.prev')}
-            </button>
-            <button
-              className="mp-page-btn"
-              disabled={page >= pageCount - 1}
-              onClick={() => Marketplace.setPage(page + 1)}
-            >
-              {t('marketplace.next')}
-            </button>
+            {t('marketplace.listings', { count: marketSession.current.resultCount + (partial ? '+' : '') })}
           </div>
         </div>
       )}
@@ -310,9 +294,10 @@ const Rail = observer(() => {
 });
 
 /** What the same item is already going for, so a price can be judged. */
-const MarketRate = observer(() => {
-  const rows = Marketplace.comparable;
-  const floor = Marketplace.comparableFloor;
+const MarketRate = observer(({ item }: { item: Listing['item'] }) => {
+  const rows = marketSession.current.comparableFor(item);
+  const floor = rows.find(l => (l.currency ?? 'zen') === marketSession.current.sellCurrency &&
+    (item.group !== -1 || item.lotAmount === l.item.lotAmount))?.price;
 
   return (
     <div className="mp-rate">
@@ -329,43 +314,157 @@ const MarketRate = observer(() => {
         <div className="mp-rate-none">{t('marketplace.nothingLikeIt')}</div>
       ) : (
         <>
-          <div className="mp-rate-floor">
-            {t('marketplace.cheapest')} <strong>{formatZen(floor!)}</strong>{' '}
-            <span className="mp-zen">{t('common.zen')}</span>
-          </div>
+          {floor !== undefined && <div className="mp-rate-floor">
+            {t('marketplace.cheapest')} <CurrencyAmount amount={floor} currency={marketSession.current.sellCurrency} />
+          </div>}
 
           <div className="mp-rate-rows">
             {rows.slice(0, 6).map(l => (
-              <div key={l.id} className={`mp-rate-row${l.mine ? ' is-mine' : ''}`}>
+              <div key={l.id} className={`mp-rate-row${l.mine ? ' is-mine' : ''}`} {...itemHoverEvents(l.id)}>
                 <span className={`mp-rate-name${nameClass(l.item)}`}>{displayName(l.item)}</span>
                 <span className="mp-rate-seller">{l.seller}</span>
-                <span className="mp-rate-price">{formatZen(l.price)}</span>
+                <span className="mp-rate-price"><CurrencyAmount amount={l.price} currency={l.currency} /></span>
               </div>
             ))}
           </div>
 
-          <button
+          {floor !== undefined && <button
             className="mp-btn is-quiet"
-            onClick={() => Marketplace.setSellPrice(String(Math.max(1, floor! - 1)))}
+            onClick={() => marketSession.current.setSellPrice(String(Math.max(1, floor - 1)))}
           >
             {t('marketplace.undercut')}
-          </button>
+          </button>}
         </>
       )}
     </div>
   );
 });
 
+const ClassShortcuts = observer(() => {
+  const store = marketSession.current;
+  const selected = store.equipmentFilters.classFamilies;
+  return (
+    <div className="mp-class-shortcuts" role="group" aria-label={t('marketplace.equipClass')}>
+      <span aria-hidden="true">{t('marketplace.equipClass')}</span>
+      {classFamilyShortcuts.map(([label, characterClass]) => {
+        const family = getBaseClass(characterClass);
+        const pressed = selected.includes(family);
+        return (
+          <button key={family} type="button" className={`mp-chip${pressed ? ' is-on' : ''}`}
+            aria-pressed={pressed} title={getClassName(characterClass)}
+            onClick={() => store.setEquipmentFilters({
+              characterClass: null,
+              classFamilies: pressed ? selected.filter(id => id !== family) : [...selected, family],
+            })}>
+            {label}
+          </button>
+        );
+      })}
+    </div>
+  );
+});
+
+const EquipmentFilters = observer(() => {
+  const filters = marketSession.current.equipmentFilters;
+  const count = Number(filters.characterClass !== null) + Number(filters.level !== null)
+    + Number(Boolean(filters.minPrice)) + Number(Boolean(filters.maxPrice)) + filters.excellent.length + Number(Boolean(marketSession.current.filterCurrency));
+  const priceLabel = (key: TextKey) => `${t('marketplace.price')} (${t(key)})`;
+  return (
+    <details className="mp-more-filters">
+      <summary className="mp-btn">{t('marketplace.filters')}{count > 0 && ` (${count})`}</summary>
+      <div className="mp-filter-panel">
+        <label>{t('marketplace.equipClass')}
+          <select className="mp-select" value={filters.characterClass ?? ''} onChange={e => marketSession.current.setEquipmentFilters({
+            characterClass: e.target.value === '' ? null : Number(e.target.value), classFamilies: [],
+          })}>
+            <option value="">{t('marketplace.cat.all')}</option>
+            {Object.values(CharacterClassNumber).filter((v): v is number => typeof v === 'number').map(v => (
+              <option key={v} value={v}>{getClassName(v)}</option>
+            ))}
+          </select>
+        </label>
+        <label>{t('common.level')}
+          <select className="mp-select" value={filters.level ?? ''} onChange={e => marketSession.current.setEquipmentFilters({
+            level: e.target.value === '' ? null : Number(e.target.value),
+          })}>
+            <option value="">{t('marketplace.cat.all')}</option>
+            {Array.from({ length: 16 }, (_, n) => <option key={n} value={n}>+{n}</option>)}
+          </select>
+        </label>
+        <label>{t('marketplace.currency')}
+          <select className="mp-select" value={marketSession.current.filterCurrency}
+            onChange={e => marketSession.current.setFilterCurrency(e.target.value as MarketCurrency | '')}>
+            <option value="">{t('marketplace.cat.all')}</option>
+            {marketSession.current.currencies.map(currency => <option key={currency} value={currency}>{currencyName(currency)}</option>)}
+          </select>
+        </label>
+        {(['minPrice', 'maxPrice'] as const).map((key, index) => (
+          <label key={key}>{priceLabel(index === 0 ? 'chaos.word.minimum' : 'chaos.word.maximum')}
+            <input className="mp-input" type="text" inputMode="numeric" maxLength={10} value={filters[key]}
+              onChange={e => { if (/^\d*$/.test(e.target.value)) marketSession.current.setEquipmentFilters({ [key]: e.target.value }); }} />
+          </label>
+        ))}
+        <fieldset>
+          <legend>Excellent</legend>
+          {EXCELLENT_FILTER_KEYS.map(key => <label key={key}>
+            <input type="checkbox" checked={filters.excellent.includes(key)} onChange={e => marketSession.current.setEquipmentFilters({
+              excellent: e.target.checked ? [...filters.excellent, key] : filters.excellent.filter(k => k !== key),
+            })} />
+            {t(key, { kind: `${t('item.kind.damage')} / ${t('item.kind.wizardry')}`, value: 'X' })}
+          </label>)}
+        </fieldset>
+        <button className="mp-btn" onClick={() => { marketSession.current.setEquipmentFilters(emptyEquipmentFilters); marketSession.current.setFilterCurrency(''); }}>{t('options.reset')}</button>
+      </div>
+    </details>
+  );
+});
+
+const SELL_BATCH_SIZE = 30;
+
+const ListingIcon = observer(({ item }: { item: Listing['item'] }) => item.group === -1
+  ? <b className="wallet-lot-icon">{item.num === 0 ? 'Z' : 'W'}</b> : <ItemIcon item={item} />);
+
 const SellTab = observer(() => {
-  const { inventory, sellPick } = Marketplace;
-  const bag = Marketplace.bagFiltered;
-  const picked = sellPick === null ? null : inventory[sellPick]?.item ?? null;
+  const store = marketSession.current;
+  const [lotCurrency, setLotCurrency] = useState<'zen' | 'wcoinc' | null>(null);
+  const [quantity, setQuantity] = useState('');
+  const amount = Number(quantity);
+  const balance = lotCurrency ? (store.currencyBalance(lotCurrency) ?? 0) : 0;
+  const [visibleCount, setVisibleCount] = useState(SELL_BATCH_SIZE);
+  const { inventory, sellPick } = marketSession.current;
+  const bag = marketSession.current.bagFiltered;
+  const expand = () => setVisibleCount(count => Math.min(bag.length, count + SELL_BATCH_SIZE));
+  const gridRef = useRef<HTMLDivElement>(null);
+  const moreRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const more = moreRef.current;
+    if (!more || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) setVisibleCount(count => Math.min(bag.length, count + SELL_BATCH_SIZE));
+    }, { root: gridRef.current });
+    observer.observe(more);
+    return () => observer.disconnect();
+  }, [visibleCount, bag.length]);
+  function cancelDraft() {
+    setLotCurrency(null);
+    setQuantity('');
+    store.pickForSale(null);
+  }
+  const picked = lotCurrency ? { group: -1, num: lotCurrency === 'zen' ? 0 : 1, lotAmount: amount || 0 }
+    : sellPick === null ? null : inventory[sellPick]?.item ?? null;
 
   return (
-    <div className="mp-sell">
+    <div className={`mp-sell${picked ? ' has-selection' : ''}`}>
       <div className="mp-sell-bag">
-        <div className="mp-panel-head">{t('marketplace.yourBag')}</div>
-        <div className="mp-sell-grid">
+        <div className="mp-panel-head mp-bag-head">
+          {t('marketplace.yourBag')}
+          {store.mode !== 'offline' && store.currencies.includes('wcoinc') && <span className="mp-wallet-choices">
+            {(['zen','wcoinc'] as const).map(c => <button key={c} type="button" aria-pressed={lotCurrency === c}
+              onClick={() => { setLotCurrency(lotCurrency === c ? null : c); setQuantity(''); store.pickForSale(null);
+                if (store.sellCurrency === c) store.setSellCurrency(c === 'zen' ? 'wcoinc' : 'zen'); }}>
+              {currencyName(c)}</button>)}</span>}
+        </div>
+        <div className="mp-sell-grid" ref={gridRef}>
           {bag.length === 0 && (
             <div className="mp-empty">
               {inventory.length === 0
@@ -373,94 +472,67 @@ const SellTab = observer(() => {
                 : t('marketplace.bagNoneOfKind')}
             </div>
           )}
-          {bag.map(({ item, index }) => (
+          {bag.slice(0, visibleCount).map(({ item, index }) => (
             <button
-              key={`${item.group}-${item.num}-${index}`}
+              key={inventory[index].slot}
+              aria-pressed={sellPick === index}
               className={`mp-sell-slot${sellPick === index ? ' is-on' : ''}`}
-              onClick={() => Marketplace.pickForSale(sellPick === index ? null : index)}
-              title={displayName(item)}
+              onClick={() => { setLotCurrency(null); marketSession.current.pickForSale(sellPick === index ? null : index); }}
+              {...itemHoverEvents(inventory[index].slot)}
             >
-              <ItemIcon item={item} />
+              <i className="mp-bag-icon" aria-hidden="true"><ItemIcon item={item} /></i><span>{displayName(item)}</span>
             </button>
           ))}
+          {visibleCount < bag.length && <button ref={moreRef} type="button" className="mp-btn is-quiet mp-bag-more"
+            onClick={expand}>{t('marketplace.loadMore')}</button>}
         </div>
       </div>
 
       {picked ? (
         <div className="mp-sell-split">
-          <MarketRate />
+          <MarketRate item={picked} />
 
           <div className="mp-sell-form">
-            <div className="mp-panel-head">{t('marketplace.yourItem')}</div>
+            <div className="mp-panel-head mp-draft-heading">{t('marketplace.yourItem')}
+              <button type="button" className="mp-btn is-quiet" onClick={cancelDraft}>{t('common.cancel')}</button>
+            </div>
 
             <div className="mp-sell-picked">
               <div className="mp-card-icon">
-                <ItemIcon item={picked} />
+                <ListingIcon item={picked} />
               </div>
               <div className={`mp-card-name${nameClass(picked)}`}>{displayName(picked)}</div>
             </div>
 
-            {/* For Zen through the escrow, or up to negotiate (ours). */}
-            <div className="mp-sell-mode">
-              <button
-                className={`mp-chip${Marketplace.sellNegotiate ? '' : ' is-on'}`}
-                onClick={() => Marketplace.setSellNegotiate(false)}
-              >
-                {t('marketplace.modeZen')}
-              </button>
-              <button
-                className={`mp-chip${Marketplace.sellNegotiate ? ' is-on' : ''}`}
-                onClick={() => Marketplace.setSellNegotiate(true)}
-              >
-                {t('marketplace.modeNegotiate')}
-              </button>
-            </div>
+            {lotCurrency && <label className="mp-sell-price">{t('prompt.quantity')} · {balance.toLocaleString()} {currencyName(lotCurrency)}
+              <input className="mp-input" type="number" min={1} max={balance} value={quantity} onChange={e => setQuantity(e.target.value)} /></label>}
+            <label className="mp-sell-price">
+              {t('marketplace.currency')}
+              <select className="mp-select" value={marketSession.current.sellCurrency}
+                onChange={e => marketSession.current.setSellCurrency(e.target.value as MarketCurrency)}>
+                {marketSession.current.currencies.filter(c => !itemIsCurrency(picked, c)).map(currency => <option key={currency} value={currency}>{currencyName(currency)}</option>)}
+              </select>
+            </label>
+            <label className="mp-sell-price">
+              <span>{t('marketplace.price')}</span>
+              <input
+                className="mp-input"
+                inputMode="numeric"
+                value={marketSession.current.sellPrice}
+                placeholder="0"
+                onChange={e => marketSession.current.setSellPrice(e.target.value)}
+              />
+            </label>
 
-            {Marketplace.sellNegotiate ? (
-              <>
-                <input
-                  className="mp-input mp-sell-note"
-                  value={Marketplace.sellNote}
-                  maxLength={NOTE_MAX}
-                  placeholder={t('marketplace.notePlaceholder')}
-                  onChange={e => Marketplace.setSellNote(e.target.value)}
-                />
+            <button
+              className="mp-btn is-wide"
+              disabled={store.sellPriceValue <= 0 || store.busy || (!!lotCurrency && (!Number.isSafeInteger(amount) || amount < 1 || amount > balance))}
+              onClick={() => store.listForSale(lotCurrency ? { currency: lotCurrency, amount } : undefined)}
+            >
+              {t('marketplace.listIt')}
+            </button>
 
-                <button
-                  className="mp-btn is-wide"
-                  disabled={Marketplace.busy}
-                  onClick={() => Marketplace.postForNegotiation()}
-                >
-                  {t('marketplace.publishNegotiate')}
-                </button>
-
-                <p className="mp-note">{t('marketplace.negotiateNote')}</p>
-              </>
-            ) : (
-              <>
-                <label className="mp-sell-price">
-                  <span>{t('marketplace.price')}</span>
-                  <input
-                    className="mp-input"
-                    inputMode="numeric"
-                    value={Marketplace.sellPrice}
-                    placeholder="0"
-                    onChange={e => Marketplace.setSellPrice(e.target.value)}
-                  />
-                  <span className="mp-zen">{t('common.zen')}</span>
-                </label>
-
-                <button
-                  className="mp-btn is-wide"
-                  disabled={Marketplace.sellPriceValue <= 0 || Marketplace.busy}
-                  onClick={() => Marketplace.listForSale()}
-                >
-                  {t('marketplace.listIt')}
-                </button>
-
-                <p className="mp-note">{t('marketplace.sellNote')}</p>
-              </>
-            )}
+            <p className="mp-note">{t('marketplace.sellNote')}</p>
           </div>
         </div>
       ) : (
@@ -488,7 +560,7 @@ const KIND_KEY: Record<HistoryEntry['kind'], TextKey> = {
  * the ending sit under the item name.
  */
 const HistoryTab = observer(() => {
-  const rows = Marketplace.history;
+  const rows = marketSession.current.history;
   return (
     <div className="mp-hist">
       <div className="mp-hist-row mp-hist-head">
@@ -501,7 +573,7 @@ const HistoryTab = observer(() => {
       {rows.length === 0 && <div className="mp-empty">{t('marketplace.historyEmpty')}</div>}
       {rows.map(row => (
         <div key={row.id} className="mp-hist-row">
-          <div className="mp-row-icon">{row.item && <ItemIcon item={row.item} />}</div>
+          <div className="mp-row-icon">{row.item && <ListingIcon item={row.item} />}</div>
           <div className="mp-hist-what">
             <div className={`mp-card-name${row.item ? nameClass(row.item) : ''}`}>
               {row.item ? displayName(row.item) : t(KIND_KEY[row.kind])}
@@ -515,8 +587,7 @@ const HistoryTab = observer(() => {
           </div>
           <div className="mp-row-age">{sinceLabel(row.at)}</div>
           <div className="mp-row-price">
-            {formatZen(row.zen)}
-            <span className="mp-zen">{t('common.zen')}</span>
+            <CurrencyAmount amount={row.zen} currency={row.currency} />
           </div>
         </div>
       ))}
@@ -525,7 +596,7 @@ const HistoryTab = observer(() => {
 });
 
 const ConfirmDialog = observer(() => {
-  const listing = Marketplace.confirming;
+  const listing = marketSession.current.confirming;
   if (!listing) return null;
   return (
     // Outside the rail and content regions, so it needs its own no-drag mark:
@@ -536,7 +607,7 @@ const ConfirmDialog = observer(() => {
         <div className="mp-modal-title">{t('marketplace.buyThis')}</div>
         <div className="mp-modal-item">
           <div className="mp-card-icon">
-            <ItemIcon item={listing.item} />
+            <ListingIcon item={listing.item} />
           </div>
           <div>
             <div className={`mp-card-name${nameClass(listing.item)}`}>
@@ -548,17 +619,17 @@ const ConfirmDialog = observer(() => {
           </div>
         </div>
         <div className="mp-modal-price">
-          {formatZen(listing.price)} <span className="mp-zen">{t('common.zen')}</span>
+          <CurrencyAmount amount={listing.price} currency={listing.currency} />
         </div>
         <div className="mp-modal-buttons">
           <button
             className="mp-btn"
-            disabled={Marketplace.busy}
-            onClick={() => Marketplace.confirmBuy()}
+            disabled={marketSession.current.busy}
+            onClick={() => marketSession.current.confirmBuy()}
           >
             {t('marketplace.confirm')}
           </button>
-          <button className="mp-btn is-quiet" onClick={() => Marketplace.cancelBuy()}>
+          <button className="mp-btn is-quiet" onClick={() => marketSession.current.cancelBuy()}>
             {t('common.cancel')}
           </button>
         </div>
@@ -571,41 +642,49 @@ export const MarketplaceWindow = observer(() => {
   const chrome = useWindowChrome(MARKETPLACE_ID, {
     width: MARKETPLACE_WIDTH,
     height: MARKETPLACE_HEIGHT,
-    onClose: () => Marketplace.close(),
+    onClose: () => marketSession.current.close(),
   });
   const mobile = useIsMobile();
 
-  const { flash } = Marketplace;
+  const sold = marketSession.current.soldListings;
+  const { flash } = marketSession.current;
   useEffect(() => {
     if (!flash) return;
-    const timer = window.setTimeout(() => Marketplace.clearFlash(), 2200);
+    const timer = window.setTimeout(() => marketSession.current.clearFlash(), 2200);
     return () => window.clearTimeout(timer);
   }, [flash]);
 
   // Somebody buys one of the player's listings while the window is open,
   // and the sale credits a balance; polling is what shows it.
-  const { open } = Marketplace;
+  const { open } = marketSession.current;
   useEffect(() => {
     if (!open) return;
-    const timer = window.setInterval(() => void Marketplace.refresh(), REFRESH_MS);
+    const timer = window.setInterval(() => { if (!marketSession.current.loading && !marketSession.current.busy) void marketSession.current.refresh(); }, REFRESH_MS);
     return () => window.clearInterval(timer);
   }, [open]);
 
-  if (!Marketplace.open) return null;
+  if (!marketSession.current.open) return null;
 
-  const hovered = Marketplace.hoveredListing;
-  const cards = Marketplace.pageItems;
-  const browsing = Marketplace.tab === 'browse' || Marketplace.tab === 'mine';
+  const hovered = marketSession.current.hoveredItem;
+  const store = marketSession.current;
+  const cards = store.visibleItems;
+  const more = store.hasMore && <button type="button" className="mp-btn is-quiet mp-load-more"
+    disabled={store.loading} onClick={() => void store.loadMore()}>{t('marketplace.loadMore')}</button>;
+  const appendOnScroll = (event: React.UIEvent<HTMLDivElement>) => {
+    const list = event.currentTarget;
+    if (list.scrollTop > 0 && list.scrollHeight - list.scrollTop - list.clientHeight <= 12) void store.loadMore();
+  };
+  const browsing = marketSession.current.tab === 'browse' || marketSession.current.tab === 'mine';
 
   // On a phone it sits in the window's corner, big enough for a finger (layout.ts).
   const size = closeButtonSize(chrome.scale, mobile);
   const closeButton = (
     <button
       data-no-drag
-      className={`mp-close${mobile ? ' is-corner' : ''}`}
+      className="mp-close"
       aria-label={t('common.close')}
       style={mobile ? { width: size, height: size, fontSize: Math.round(size / 2) } : undefined}
-      onClick={() => Marketplace.close()}
+      onClick={() => marketSession.current.close()}
     >
       x
     </button>
@@ -619,17 +698,20 @@ export const MarketplaceWindow = observer(() => {
       tabIndex={-1}
       className="mp-window"
       onPointerDown={chrome.onPointerDown}
-      style={{ ...chrome.style, backgroundImage: `url(${FRAME_SRC})` }}
+      style={chrome.anchored ? {
+        ...chrome.style, left: '50%', top: '50%', right: 'auto', bottom: 'auto',
+        transform: `translate(-50%, -50%) scale(${chrome.scale})`, transformOrigin: 'center',
+      } : chrome.style}
     >
-      <header className="mp-plaque" style={PLAQUE}>
+      <header className="mp-plaque">
         <h2 className="mp-title">{t('marketplace.title')}</h2>
 
         <nav className="mp-tabs" data-no-drag>
           {TABS.map(tab => (
             <button
               key={tab.id}
-              className={`mp-tab${Marketplace.tab === tab.id ? ' is-on' : ''}`}
-              onClick={() => Marketplace.setTab(tab.id)}
+              className={`mp-tab${marketSession.current.tab === tab.id ? ' is-on' : ''}`}
+              onClick={() => marketSession.current.setTab(tab.id)}
             >
               {t(tab.labelKey)}
             </button>
@@ -637,23 +719,22 @@ export const MarketplaceWindow = observer(() => {
         </nav>
 
         <div className="mp-wallet">
-          {formatZen(Marketplace.zen)} <span className="mp-zen">{t('common.zen')}</span>
+          {marketCurrencies.filter(currency => marketSession.current.currencies.includes(currency)).map(currency =>
+            <CurrencyAmount key={currency} amount={marketSession.current.currencyBalance(currency)} currency={currency} />)}
         </div>
 
-        {!mobile && closeButton}
+        {closeButton}
       </header>
-
-      {mobile && closeButton}
 
       <Rail />
 
-      <section className="mp-content" style={CONTENT} data-no-drag>
+      <section className="mp-content" data-no-drag>
         {browsing && (
           <div className="mp-toolbar">
             <select
               className="mp-select"
-              value={Marketplace.sort}
-              onChange={e => Marketplace.setSort(e.target.value as (typeof SORTS)[number]['id'])}
+              value={marketSession.current.sort}
+              onChange={e => marketSession.current.setSort(e.target.value as (typeof SORTS)[number]['id'])}
             >
               {SORTS.map(s => (
                 <option key={s.id} value={s.id}>
@@ -665,16 +746,17 @@ export const MarketplaceWindow = observer(() => {
             <input
               className="mp-input mp-search"
               placeholder={t('marketplace.search')}
-              value={Marketplace.search}
-              onChange={e => Marketplace.setSearch(e.target.value)}
+              value={marketSession.current.search}
+              onChange={e => marketSession.current.setSearch(e.target.value)}
             />
 
+            <EquipmentFilters />
             <div className="mp-viewswitch">
               <button
-                className={`mp-viewbtn${Marketplace.view === 'list' ? ' is-on' : ''}`}
-                aria-pressed={Marketplace.view === 'list'}
+                className={`mp-viewbtn${marketSession.current.view === 'list' ? ' is-on' : ''}`}
+                aria-pressed={marketSession.current.view === 'list'}
                 title={t('marketplace.listView')}
-                onClick={() => Marketplace.setView('list')}
+                onClick={() => marketSession.current.setView('list')}
               >
                 <svg viewBox="0 0 12 12" width="13" height="13" aria-hidden="true">
                   <rect x="0" y="1" width="12" height="2" rx="0.5" fill="currentColor" />
@@ -683,10 +765,10 @@ export const MarketplaceWindow = observer(() => {
                 </svg>
               </button>
               <button
-                className={`mp-viewbtn${Marketplace.view === 'grid' ? ' is-on' : ''}`}
-                aria-pressed={Marketplace.view === 'grid'}
+                className={`mp-viewbtn${marketSession.current.view === 'grid' ? ' is-on' : ''}`}
+                aria-pressed={marketSession.current.view === 'grid'}
                 title={t('marketplace.gridView')}
-                onClick={() => Marketplace.setView('grid')}
+                onClick={() => marketSession.current.setView('grid')}
               >
                 <svg viewBox="0 0 12 12" width="13" height="13" aria-hidden="true">
                   <rect x="0" y="0" width="5" height="5" rx="0.5" fill="currentColor" />
@@ -699,13 +781,27 @@ export const MarketplaceWindow = observer(() => {
           </div>
         )}
 
-        {Marketplace.tab === 'mine' && Marketplace.payoutOwed > 0 && (
+        {browsing && <ClassShortcuts />}
+
+        {marketSession.current.tab === 'mine' && (sold.length > 0 || marketSession.current.payoutOwed > 0) && (
           <div className="mp-owed">
-            <span>{t('marketplace.owed', { amount: formatZen(Marketplace.payoutOwed) })}</span>
+            <div className="mp-payout-summary">
+              <strong>{t('marketplace.kind.payout')}</strong>
+              {marketSession.current.pendingProceeds.map(([currency, amount]) => (
+                <span key={currency}><CurrencyAmount amount={amount} currency={currency} /> {currencyName(currency)}</span>
+              ))}
+              {sold.length > 0 && <details className="mp-payout-sales">
+                <summary>{t('marketplace.kind.sale')} ({sold.length})</summary>
+                <ul>{sold.map(listing => <li key={listing.id}>
+                  <span className={nameClass(listing.item)}>{displayName(listing.item)}</span>
+                  <span><CurrencyAmount amount={listing.proceeds ?? null} currency={listing.currency} /> {currencyName(listing.currency ?? 'zen')}</span>
+                </li>)}</ul>
+              </details>}
+            </div>
             <button
               className="mp-btn"
-              disabled={Marketplace.busy}
-              onClick={() => Marketplace.collectPayout()}
+              disabled={marketSession.current.busy}
+              onClick={() => marketSession.current.collectPayout()}
             >
               {t('marketplace.collect')}
             </button>
@@ -713,15 +809,16 @@ export const MarketplaceWindow = observer(() => {
         )}
 
         {browsing ? (
-          Marketplace.view === 'grid' ? (
-            <div className="mp-grid">
+          marketSession.current.view === 'grid' ? (
+            <div key={store.tab} className="mp-grid" onScroll={appendOnScroll}>
               {cards.map(listing => (
                 <ListingCard key={listing.id} listing={listing} />
               ))}
-              {cards.length === 0 && <EmptyState />}
+              {more}
+              {cards.length === 0 && !store.loading && <EmptyState />}
             </div>
           ) : (
-            <div className="mp-list">
+            <div key={store.tab} className="mp-list" onScroll={appendOnScroll}>
               <div className="mp-row mp-row-head">
                 <span />
                 <span>{t('marketplace.colItem')}</span>
@@ -734,13 +831,14 @@ export const MarketplaceWindow = observer(() => {
               {cards.map(listing => (
                 <ListingRow key={listing.id} listing={listing} />
               ))}
-              {cards.length === 0 && <EmptyState />}
+              {more}
+              {cards.length === 0 && !store.loading && <EmptyState />}
             </div>
           )
-        ) : Marketplace.tab === 'history' ? (
+        ) : marketSession.current.tab === 'history' ? (
           <HistoryTab />
         ) : (
-          <SellTab />
+          <SellTab key={marketSession.current.category} />
         )}
       </section>
 
@@ -748,11 +846,11 @@ export const MarketplaceWindow = observer(() => {
 
       <ConfirmDialog />
 
-      {hovered && Marketplace.hovered && !Marketplace.confirming && (
+      {hovered && hovered.group >= 0 && marketSession.current.hovered && !marketSession.current.confirming && (
         <ItemTooltip
-          item={hovered.item}
-          x={Marketplace.hovered.x}
-          y={Marketplace.hovered.y}
+          item={hovered}
+          x={marketSession.current.hovered.x}
+          y={marketSession.current.hovered.y}
           context="plain"
         />
       )}

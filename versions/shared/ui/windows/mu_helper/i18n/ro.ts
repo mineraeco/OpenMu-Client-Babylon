@@ -3,7 +3,15 @@
 import type en from './en';
 
 export default {
+  'muHelper.movement': 'Mișcare',
+  'muHelper.skills': 'Abilități',
+  'muHelper.recovery': 'Recuperare',
+  'muHelper.collectOff': 'Dezactivată',
+  'muHelper.collectSelected': 'Selectate',
+  'muHelper.collectAll': 'Toate',
   'muHelper.title': 'MU Helper',
+  'muHelper.huntOffline': 'Vânează cu fila închisă',
+  'muHelper.minSockets': 'Număr minim de socluri',
   'muHelper.tabHunt': 'Vânătoare',
   'muHelper.tabObtain': 'Colectare',
   'muHelper.huntRange': 'Raza de vânătoare',
@@ -23,7 +31,11 @@ export default {
   'muHelper.buffDuration': 'Relansează doar când cade buff-ul',
   'muHelper.buffDurationParty': 'La fel pentru buff-urile de grup',
   'muHelper.buffInterval': 'Relansează la fiecare (s)',
-  'muHelper.supportParty': 'Sprijină membrii grupului',
+  'muHelper.resources': 'Resurse',
+  'muHelper.level380': 'Obiecte 380',
+  'muHelper.socketItems': 'Obiecte cu socket',
+  'muHelper.equipmentHint': 'Echipamentul selectat, inclusiv după nume, trebuie să aibă bonusurile bifate. Se acceptă orice nivel de Option. Dacă le bifezi pe ambele, sunt necesare ambele.',
+  'muHelper.supportParty': 'Aplică buffuri membrilor din apropiere',
   'muHelper.autoHeal': 'Vindecare automată',
   'muHelper.partyHeal': 'Vindecă membrii grupului',
   'muHelper.potion': 'Folosește poțiune de HP',

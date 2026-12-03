@@ -3,10 +3,14 @@
 import type en from './en';
 
 export default {
+  'marketplace.loadMore': "Továbbiak",
   'marketplace.title': 'Piactér',
   'marketplace.tab.browse': 'Böngészés',
   'marketplace.tab.mine': 'Hirdetéseim',
   'marketplace.tab.sell': 'Eladás',
+  'marketplace.filters': 'Szűrők',
+  'marketplace.equipClass': 'Használható kaszt',
+  'marketplace.autoCredit': 'Függő automatikus jóváírás: {amount} Zen',
   'marketplace.search': 'Tárgyak vagy eladók keresése',
   'marketplace.listView': 'Listanézet',
   'marketplace.gridView': 'Rácsnézet',
@@ -26,6 +30,7 @@ export default {
   'marketplace.colItem': 'Tárgy',
   'marketplace.colSeller': 'Eladó',
   'marketplace.colListed': 'Feltéve',
+  'marketplace.currency': 'Pénznem',
   'marketplace.price': 'Ár',
   'marketplace.onTheMarket': 'A piacon',
   'marketplace.listedCount': '{count} meghirdetve',

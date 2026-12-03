@@ -3,7 +3,15 @@
 import type en from './en';
 
 export default {
+  'muHelper.movement': 'نقل و حرکت',
+  'muHelper.skills': 'مہارتیں',
+  'muHelper.recovery': 'بحالی',
+  'muHelper.collectOff': 'بند',
+  'muHelper.collectSelected': 'منتخب',
+  'muHelper.collectAll': 'سب',
   'muHelper.title': 'MU Helper',
+  'muHelper.huntOffline': 'ٹیب بند کرکے شکار کریں',
+  'muHelper.minSockets': 'کم از کم ساکٹ',
   'muHelper.tabHunt': 'شکار',
   'muHelper.tabObtain': 'اٹھانا',
   'muHelper.huntRange': 'شکار کا دائرہ',
@@ -23,7 +31,11 @@ export default {
   'muHelper.buffDuration': 'بف ختم ہونے پر ہی دوبارہ ڈالیں',
   'muHelper.buffDurationParty': 'پارٹی بف کے لیے بھی یہی',
   'muHelper.buffInterval': 'ہر اتنے سیکنڈ بعد دوبارہ ڈالیں',
-  'muHelper.supportParty': 'پارٹی اراکین کی مدد کریں',
+  'muHelper.resources': 'وسائل',
+  'muHelper.level380': '۳۸۰ کا سامان',
+  'muHelper.socketItems': 'ساکٹ والا سامان',
+  'muHelper.equipmentHint': 'منتخب بونس نام سے منتخب کیے گئے سامان پر بھی لازم ہیں۔ Option کی کوئی بھی سطح قابل قبول ہے۔ دونوں منتخب ہوں تو دونوں لازم ہیں۔',
+  'muHelper.supportParty': 'قریبی پارٹی ممبران کو بف دیں',
   'muHelper.autoHeal': 'خودکار علاج',
   'muHelper.partyHeal': 'پارٹی اراکین کا علاج کریں',
   'muHelper.potion': 'شفائی دوا استعمال کریں',

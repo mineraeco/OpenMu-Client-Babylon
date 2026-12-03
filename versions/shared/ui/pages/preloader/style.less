@@ -324,6 +324,15 @@
   height: 100%;
 }
 
+.ws-logo.ws-logo-mekka {
+  aspect-ratio: 3 / 2;
+  width: min(calc(var(--logo-h) * 1.5), 100%);
+}
+
+.ws-logo-mekka .ws-logo-art {
+  object-fit: contain;
+}
+
 .ws-logo-art {
   filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.55));
 }
@@ -2583,4 +2592,14 @@
   .ws-runner-dust i {
     animation: none;
   }
+}
+
+.ws-page.ws-community {
+  --bg-1: #1b1c1e; --bg-2: #252527; --bg-3: #33302a; --bg-4: #484033;
+  --text-0: #f2e9d8; --text-1: #cbbfa9; --text-2: #b1a797; --accent: #eaca8c; --accent-contrast: #282012;
+  .ws-card { border: 1px solid #8a704a; background: linear-gradient(125deg,#302b25,#1c1d20 60%); border-radius: 7px; }
+  .ws-headline { color: #f0cf94; font-family: Georgia,serif; margin-bottom: 20px; }
+  .ws-mock, .ws-world.is-on, .ws-row.is-on { border-color: #937a51; }
+  .ws-mock-bar { background: linear-gradient(100deg,#423729,#292827); }
+  .ws-enter { background: linear-gradient(#e7c78d,#c29e60); border-color: #d6b579; color: #2a2016; }
 }

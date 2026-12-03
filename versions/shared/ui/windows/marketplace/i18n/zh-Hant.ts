@@ -3,10 +3,14 @@
 import type en from './en';
 
 export default {
+  'marketplace.loadMore': "載入更多",
   'marketplace.title': '市場',
   'marketplace.tab.browse': '瀏覽',
   'marketplace.tab.mine': '我的上架',
   'marketplace.tab.sell': '出售',
+  'marketplace.filters': '篩選',
+  'marketplace.equipClass': '可裝備職業',
+  'marketplace.autoCredit': '待自動入帳：{amount} Zen',
   'marketplace.search': '搜尋物品或賣家',
   'marketplace.listView': '清單檢視',
   'marketplace.gridView': '格狀檢視',
@@ -26,6 +30,7 @@ export default {
   'marketplace.colItem': '物品',
   'marketplace.colSeller': '賣家',
   'marketplace.colListed': '上架時間',
+  'marketplace.currency': '貨幣',
   'marketplace.price': '價格',
   'marketplace.onTheMarket': '市場行情',
   'marketplace.listedCount': '{count}件販售中',

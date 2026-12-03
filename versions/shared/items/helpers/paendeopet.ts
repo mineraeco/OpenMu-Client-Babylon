@@ -10,7 +10,7 @@ export default defineItem({
   Serial: 0,
   Opt: 0,
   Drop: 0,
-  ItemName: 'Paendeopet',
+  ItemName: 'Pet Panda',
   Lvl: 1,
   Dur: 255,
   Ice: 0,

@@ -85,7 +85,7 @@ export async function createDevias(world: World) {
   const hallFloor = (hall: RoomFrame): RoomFrame => {
     const row = DEVIAS_CASTLE_HALLS.find(known => sameRoom(hall, known));
 
-    return row ? { ...row, base: hall.base } : hall;
+    return row ? { ...hall, ...row } : hall;
   };
 
   const halls = enumerateRooms(records, DEVIAS_CASTLE_SPEC).map(hallFloor);

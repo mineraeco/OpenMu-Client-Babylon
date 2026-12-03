@@ -3,6 +3,11 @@
 import type en from './en';
 
 export default {
+  'charInfo.short.criticalRate': "Critical hit",
+  'charInfo.short.excellentRate': "Excellent hit",
+  'charInfo.short.doubleDamage': "Dobleng pinsala",
+  'charInfo.short.ignoreDefense': "Balewalain ang depensa",
+  'charInfo.speedAtCap': '{value} (sagad)',
   'stat.short.strength': 'LKS',
   'stat.short.agility': 'LIK',
   'stat.short.vitality': 'SIG',
@@ -30,6 +35,8 @@ export default {
   'charInfo.aoeDamage': 'Pinsalang AOE (Dark Side): {value}%',
   'charInfo.addAmount': 'Puntos na idaragdag',
   'charInfo.stopAdding': 'Itigil',
+  'charInfo.magicSpeed': 'Bilis ng mahika {value}',
+  'charInfo.statistics': 'Estadistika',
   'characterInfo.title': 'Karakter',
   'characterInfo.close': 'Isara (C)',
   'characterInfo.quest': 'Quest(T)',

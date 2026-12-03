@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'guild.editNotice': "แก้ไข",
+  'guild.applications': "ใบสมัคร",
+  'guild.directory': "ค้นหากิลด์",
+  'guild.refresh': "รีเฟรช",
+  'guild.acceptApplications': "เปิดรับสมัคร",
+  'guild.apply': "สมัคร",
+  'guild.noApplications': "ไม่มีใบสมัครที่รอดำเนินการ",
+  'guild.noOpenGuilds': "ไม่มีกิลด์ที่เปิดรับสมัคร",
+  'guild.transfer': "โอนตำแหน่งหัวหน้า",
   'guild.title': 'กิลด์',
   'guild.tab.info': 'กิลด์',
   'guild.tab.members': 'สมาชิก',

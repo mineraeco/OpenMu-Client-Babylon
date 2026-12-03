@@ -1,10 +1,14 @@
-import { autorun } from 'mobx';
+import { Notices } from '@/modules/chat/notices';
+import { autorun, reaction, runInAction } from 'mobx';
 import { Hero } from '../hero';
 import { Session } from '../session';
 import { InventoryConstants } from '@/core/inventoryConstants';
 import { buildEscrowRequest, parseEscrowResult, type EscrowResult } from '@/controllers/net/protocols';
 import { t } from '../../i18n';
-import { Marketplace, type BagEntry } from './state';
+import { AppState, UIState } from '@/controllers/interface/uiState';
+import { moduleOn } from '../module';
+import { notifications, clearMarketTicket } from './api';
+import { MarketplaceStore, marketSession, type BagEntry } from './state';
 import { Social } from '../social/social';
 import { itemLinkLabel, itemLinkToken } from '../chat/chatItemLinks';
 
@@ -21,7 +25,8 @@ function bagEntries(): BagEntry[] {
   const items = Hero.items;
   const start = InventoryConstants.EquippableSlotsCount;
   const out: BagEntry[] = [];
-  for (let slot = start; slot < items.length; slot++) {
+  const end = Math.min(items.length, InventoryConstants.FirstStoreItemSlotIndex);
+  for (let slot = start; slot < end; slot++) {
     const item = items[slot];
     if (item) out.push({ item, slot });
   }
@@ -29,12 +34,12 @@ function bagEntries(): BagEntry[] {
 }
 
 function syncMarketplaceFromGame(): void {
-  Marketplace.syncFromGame(Hero.money, bagEntries(), Hero.name);
+  marketSession.current.syncFromGame(Hero.money, bagEntries(), Hero.name);
 }
 
 export function toggleMarketplace(): void {
-  if (!Marketplace.open) syncMarketplaceFromGame();
-  Marketplace.toggle();
+  if (!marketSession.current.open) syncMarketplaceFromGame();
+  marketSession.current.toggle();
 }
 
 // Kept current while the window is open: a list takes the item out of the
@@ -42,7 +47,7 @@ export function toggleMarketplace(): void {
 // packets. Read once at opening, both were stale until the window was
 // closed and reopened.
 autorun(() => {
-  if (!Marketplace.open) return;
+  if (!marketSession.current.open) return;
   syncMarketplaceFromGame();
 });
 
@@ -120,13 +125,51 @@ export function onEscrowResultPacket(bytes: Uint8Array): void {
   waiter.resolve(result);
 }
 
-Marketplace.attach({
+const gameBindings = {
   bridge: { send: sendEscrow },
   // An advert to negotiate: the chat box opens on a whisper to the seller with the item linked.
   chat: {
-    whisperAbout(seller, item) {
+    whisperAbout(seller: string, item: BagEntry['item']) {
       Social.setWhisperTarget(seller);
       Social.insertIntoChat({ label: itemLinkLabel(item), token: itemLinkToken(item) });
     },
   },
+};
+marketSession.current.attach(gameBindings);
+
+let noticeTimer: ReturnType<typeof setTimeout> | undefined;
+reaction(() => AppState.uiState === UIState.World ? Hero.name : '', name => {
+  clearTimeout(noticeTimer);
+  clearMarketTicket();
+  for (const id of waiting.keys()) settle(id)?.reject(new Error(t('marketplace.notConnected')));
+  runInAction(() => {
+    marketSession.current.retire();
+    const next = new MarketplaceStore();
+    next.attach(gameBindings);
+    marketSession.current = next;
+  });
+  if (!name || Session.isOffline || !moduleOn('marketplace')) return;
+  const current = marketSession.current;
+  let announced = false;
+  async function checkSales() {
+    try {
+      const { count } = await notifications();
+      if (marketSession.current !== current) return;
+      const visibleCount = current.listings.filter(row => row.mine && row.state === 'sold').length;
+      if (current.open && !current.busy && !current.loading && count !== visibleCount) {
+        await current.refresh();
+        if (marketSession.current !== current) return;
+      } else {
+        runInAction(() => { current.pendingSales = count; });
+      }
+      if (count > 0 && !announced) {
+        const message = t('marketplace.saleNotice');
+        Social.systemMessage(message);
+        Notices.create(message);
+      }
+      announced = count > 0;
+    } catch { /* The session exchange may still be starting on entry. */ }
+    if (marketSession.current === current) noticeTimer = setTimeout(checkSales, 15000);
+  }
+  void checkSales();
 });

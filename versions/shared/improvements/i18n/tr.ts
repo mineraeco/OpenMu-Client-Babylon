@@ -29,7 +29,7 @@ export default {
     'Sokak lambaları, mumlar, ocaklar ve mangallar parlamayla ışıldar, mumlar yanar, bazı lambalar ve ateşler çevrelerindeki zemini aydınlatır. Klasik: yalnızca orijinalin çizdikleri.',
   'fidelity.roofFade': 'Saydam çatılar',
   'fidelity.roofFade.hint':
-    'Altında durduğun çatılar silikleşir, böylece içeriyi görebilirsin. Klasik: çatılar hep çizili kalır.',
+    'Dışarıdaki sundurmalar da altlarında durduğunuzda kaybolur.',
   'fidelity.openRooms': 'Açık odalar',
   'fidelity.openRooms.hint':
     'Bir odanın içindeyken şehir kararmak yerine çevrede görünür kalır. Klasik: odanın dışındaki her şey siyahtır.',

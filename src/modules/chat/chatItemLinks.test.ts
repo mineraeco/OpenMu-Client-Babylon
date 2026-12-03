@@ -149,3 +149,8 @@ describe('freshDraft', () => {
     expect(draft.links.get('[Kris]')).toBe(token);
   });
 });
+
+it('matches the Dance emote without matching Dancer', () => {
+  expect(matchEmoteWord('Dance')).toBe('dance');
+  expect(matchEmoteWord('Dancer')).toBeNull();
+});

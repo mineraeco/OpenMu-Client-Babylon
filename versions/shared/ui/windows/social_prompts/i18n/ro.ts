@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'social.partyInvite': '{name} te invită în grup.',
+  'social.guildInvite': '{name} te invită în breasla sa.',
   'social.guildJoin': '{name} cere să intre în breasla ta.',
   'social.guildWar': '{name} declară război breslei tale.',
   'social.battleSoccer': '{name} provoacă breasla ta la Battle Soccer.',

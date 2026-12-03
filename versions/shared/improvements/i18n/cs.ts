@@ -29,7 +29,7 @@ export default {
     'Pouliční lampy, svíčky, krby a ohniště září zábleskem, svíčky hoří a některé lampy a ohně osvětlují podlahu kolem sebe. Klasické: jen to, co kreslí originál.',
   'fidelity.roofFade': 'Průhledné střechy',
   'fidelity.roofFade.hint':
-    'Střechy zmizí, když pod nimi stojíš, takže vidíš dovnitř. Klasické: střechy se vždy vykreslují.',
+    'Venkovní přístřešky se také skryjí, když se pod ně postavíš.',
   'fidelity.openRooms': 'Otevřené místnosti',
   'fidelity.openRooms.hint':
     'Uvnitř místnosti zůstává město kolem ní vidět, místo aby zčernalo. Klasické: vše mimo místnost je černé.',

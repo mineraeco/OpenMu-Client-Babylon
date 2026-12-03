@@ -1,7 +1,8 @@
-import { t } from '@/i18n';
+import { watchBuffValues, type BuffValue } from '@/modules/hero/experienceRate';
+import { i18n, t } from '@/i18n';
 import './style.less';
 import { observer } from 'mobx-react-lite';
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { skillDefinition } from '@versions/shared/skills/skillsDatabase';
 import { skillDisplayName } from '@/controllers/assets';
@@ -126,9 +127,19 @@ export const MuTipList = observer(({ lines, x, y }: { lines: TipLine[]; x: numbe
   );
 });
 
-/** `RenderSkillInfo` for one hotbar skill, in the box above. */
+export function useBuffValues(kind: 'skill' | 'effect', number: number) {
+  const [values, setValues] = useState<BuffValue[]>([]);
+  useEffect(() => watchBuffValues(kind, number, setValues), [kind, number]);
+  const format = new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 2, signDisplay: 'exceptZero' });
+  return values.map(v => `${v.name}: ${format.format(v.value)}${v.percent ? '%' : ''}`);
+}
+
+/** The server supplies the power of a buff for the current caster. */
 export const SkillTooltip = observer(
-  ({ number, level = 0, x, y }: { number: number; level?: number; x: number; y: number }) => (
-    <MuTipList lines={buildSkillTooltip(number, level)} x={x} y={y} />
-  )
+  ({ number, level = 0, x, y }: { number: number; level?: number; x: number; y: number }) => {
+    const strengths = useBuffValues('skill', number);
+    const lines = buildSkillTooltip(number, level);
+    lines.splice(3, 0, ...strengths.map(text => ({ text, color: 'blue' as const })));
+    return <MuTipList lines={lines} x={x} y={y} />;
+  }
 );

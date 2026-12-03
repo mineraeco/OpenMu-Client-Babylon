@@ -87,3 +87,6 @@ export const MENU_BUTTON_HEIGHT = 29;
 export const MENU_CLOSE_BOTTOM = 49;
 
 export const CHAOS_MACHINE_SPRITES = [MIX_SPRITE, MENU_BUTTON_SPRITE, MENU_CLOSE_SPRITE];
+
+/** Frame width for the community recipe and ingredient panels, in window units. */
+export const COMMUNITY_MIX_WIDTH = 292;

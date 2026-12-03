@@ -3,10 +3,14 @@
 import type en from './en';
 
 export default {
+  'marketplace.loadMore': "Učitaj još",
   'marketplace.title': 'Tržnica',
   'marketplace.tab.browse': 'Pregledaj',
   'marketplace.tab.mine': 'Moje ponude',
   'marketplace.tab.sell': 'Prodaj',
+  'marketplace.filters': 'Filteri',
+  'marketplace.equipClass': 'Klasa koja može da opremi',
+  'marketplace.autoCredit': 'Automatska uplata na čekanju: {amount} Zen',
   'marketplace.search': 'Traži predmete ili prodavce',
   'marketplace.listView': 'Prikaz liste',
   'marketplace.gridView': 'Prikaz mreže',
@@ -26,6 +30,7 @@ export default {
   'marketplace.colItem': 'Predmet',
   'marketplace.colSeller': 'Prodavac',
   'marketplace.colListed': 'Postavljeno',
+  'marketplace.currency': 'Valuta',
   'marketplace.price': 'Cena',
   'marketplace.onTheMarket': 'Na tržnici',
   'marketplace.listedCount': 'Postavljeno: {count}',

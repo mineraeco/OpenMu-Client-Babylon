@@ -90,12 +90,16 @@ export type ListingState =
 export type ListingRow = {
   id: string;
   seller: string;
+  currency: import('../../src/core/marketCurrency').MarketCurrency;
   seller_char: string;
+  seller_inventory_id: string | null;
   price: number;
   item_group: number;
   item_number: number;
   item_level: number;
   item_json: string;
+  lot_currency: 'zen' | 'wcoinc' | null;
+  lot_amount: number | null;
   category: string;
   state: ListingState;
   buyer: string | null;

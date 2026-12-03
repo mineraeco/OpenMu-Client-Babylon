@@ -3,7 +3,7 @@
 import type en from './en';
 
 export default {
-  'vault.depositJewels': 'Harribitxiak',
+  'vault.depositJewels': "Mugitu bitxiak",
   'vault.depositJewelsHint': 'Eraman inbentarioko harribitxi guztiak biltegira',
   'vault.title': 'Biltegia',
   'vault.unlocked': 'Desblokeatuta',

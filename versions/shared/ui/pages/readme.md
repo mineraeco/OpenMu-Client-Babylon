@@ -2,6 +2,10 @@
 
 The full-screen pages: the pre-game screens and the world page that holds every window.
 
+With the community HUD, the login and channel picker share the game's dark and gold panels.
+Select Server on the login screen opens the channel list even on a direct-login world. Each
+channel shows the occupancy reported by the connect server. A full channel cannot be selected.
+
 ## Public API
 - `PreloaderPage` (`preloader/`): the first screen, pick a world: world list, setup and download
   views, map tour; the login scene loads behind it. Reads `servers` and `Loading`; Play Offline calls

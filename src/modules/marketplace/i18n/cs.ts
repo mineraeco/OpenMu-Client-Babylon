@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'item.ancientPrefix': 'Ancient {name}',
+  'marketplace.saleNotice': "Na trhu máš tržby k vyzvednutí.",
   'marketplace.cat.all': 'Vše',
   'marketplace.cat.weapons': 'Zbraně',
   'marketplace.cat.shields': 'Štíty',
@@ -18,6 +19,8 @@ export default {
   'marketplace.sort.priceAsc': 'Cena: od nejnižší',
   'marketplace.sort.priceDesc': 'Cena: od nejvyšší',
   'marketplace.sort.deal': 'Nejlepší nabídka',
+  'serverMessage.marketListed': '[Trh] {0} nabízí {1} za {2}.',
+  'serverMessage.marketNegotiable': '[Trh] {0} nabízí {1}. Cena dohodou.',
   'marketplace.you': 'Ty',
   'marketplace.bought': 'Koupeno: {name}',
   'marketplace.cancelled': 'Zrušeno: {name}',

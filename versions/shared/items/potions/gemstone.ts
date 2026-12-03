@@ -10,7 +10,7 @@ export default defineItem({
   Serial: 1,
   Opt: 1,
   Drop: 1,
-  ItemName: 'Gemstone',
+  ItemName: 'Genstone',
   Valor: 150,
   ItemLvl: 25,
   szModelFolder: 'Item/',

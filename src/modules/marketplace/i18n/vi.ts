@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'item.ancientPrefix': '{name} Ancient',
+  'marketplace.saleNotice': "Bạn có tiền bán hàng cần nhận ở chợ.",
   'marketplace.cat.all': 'Tất cả',
   'marketplace.cat.weapons': 'Vũ khí',
   'marketplace.cat.shields': 'Khiên',
@@ -18,6 +19,8 @@ export default {
   'marketplace.sort.priceAsc': 'Giá: thấp đến cao',
   'marketplace.sort.priceDesc': 'Giá: cao đến thấp',
   'marketplace.sort.deal': 'Hời nhất',
+  'serverMessage.marketListed': '[Chợ] {0} rao bán {1} với giá {2}.',
+  'serverMessage.marketNegotiable': '[Chợ] {0} rao bán {1}. Giá thương lượng.',
   'marketplace.you': 'Bạn',
   'marketplace.bought': 'Đã mua {name}',
   'marketplace.cancelled': 'Đã hủy {name}',

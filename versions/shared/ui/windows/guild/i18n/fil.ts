@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'guild.editNotice': "I-edit",
+  'guild.applications': "Mga aplikasyon",
+  'guild.directory': "Maghanap ng guild",
+  'guild.refresh': "I-refresh",
+  'guild.acceptApplications': "Tumanggap ng aplikasyon",
+  'guild.apply': "Mag-apply",
+  'guild.noApplications': "Walang nakabinbing aplikasyon.",
+  'guild.noOpenGuilds': "Walang bukas na guild.",
+  'guild.transfer': "Ilipat ang pamumuno",
   'guild.title': 'Guild',
   'guild.tab.info': 'Guild',
   'guild.tab.members': 'Miyembro',

@@ -3,6 +3,11 @@
 import type en from './en';
 
 export default {
+  'charInfo.short.criticalRate': "Traf. krytyczne",
+  'charInfo.short.excellentRate': "Traf. doskonałe",
+  'charInfo.short.doubleDamage': "Podwójne obrażenia",
+  'charInfo.short.ignoreDefense': "Pominięcie obrony",
+  'charInfo.speedAtCap': '{value} (maks.)',
   'stat.short.strength': 'SIŁ',
   'stat.short.agility': 'ZRĘ',
   'stat.short.vitality': 'WIT',
@@ -30,6 +35,8 @@ export default {
   'charInfo.aoeDamage': 'Obrażenia obszarowe (Dark Side): {value}%',
   'charInfo.addAmount': 'Punkty do dodania',
   'charInfo.stopAdding': 'Stop',
+  'charInfo.magicSpeed': 'Szybkość rzucania zaklęć {value}',
+  'charInfo.statistics': 'Statystyki',
   'characterInfo.title': 'Postać',
   'characterInfo.close': 'Zamknij (C)',
   'characterInfo.quest': 'Zadanie (T)',

@@ -1,3 +1,4 @@
+import type { MarketCurrency } from '../../core/marketCurrency';
 import type { Item } from '../../ecs/world';
 import type { ListingState } from './api';
 import { ItemsDatabase } from '@versions/shared/items/itemsDatabase';
@@ -18,6 +19,7 @@ export type Listing = {
   category: CategoryId;
   seller: string;
   price: number;
+  currency?: MarketCurrency;
   /** Epoch ms. */
   listedAt: number;
   /** What the same item has been selling for, for the "deal" sort. */

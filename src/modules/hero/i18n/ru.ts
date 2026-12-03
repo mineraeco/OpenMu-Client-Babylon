@@ -29,6 +29,7 @@ export default {
   'emote.hustle': 'Живее',
   'emote.provocation': 'Провокация',
   'emote.lookAround': 'Осмотреться',
+  'emote.dance': 'Танец',
   'emote.cheers': 'Тост',
   'notify.pointNotAdded': 'Не удалось добавить очко',
   'notify.levelUp': 'Уровень {level}',

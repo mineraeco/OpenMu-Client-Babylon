@@ -29,7 +29,7 @@ export default {
     'Kaleko farolek, kandelek, sutondoek eta su-ontziek distira egiten dute, kandelak sutan daude, eta lanpara eta su batzuek inguruko zorua argiztatzen dute. Klasikoa: jatorrizkoak marrazten duena soilik.',
   'fidelity.roofFade': 'Teilatu gardenak',
   'fidelity.roofFade.hint':
-    'Teilatuak desagertu egiten dira haien azpian zaudenean, barrua ikus dezazun. Klasikoa: teilatuak beti marraztuta daude.',
+    'Kanpoko estalpeak ere desagertzen dira haien azpian zaudenean.',
   'fidelity.openRooms': 'Gela irekiak',
   'fidelity.openRooms.hint':
     'Gela baten barruan, herria ikusgai geratzen da inguruan, beltz bihurtu beharrean. Klasikoa: gelatik kanpoko guztia beltza da.',

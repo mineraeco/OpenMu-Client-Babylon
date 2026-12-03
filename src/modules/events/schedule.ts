@@ -1,5 +1,6 @@
 import { observable, runInAction } from 'mobx';
 import { GameOptions } from '@/controllers/settings';
+import { serverSetting } from '../servers/serverManifest';
 import { devQueryNumbers } from '../../core/devSeams';
 import { serverNow } from '../../controllers/net/serverTime';
 import { MiniGameOpeningStateRequestPacket } from '@versions/shared/packets/ClientToServerPackets';
@@ -229,7 +230,7 @@ function pollable(): boolean {
 let publishedSecond = 0;
 
 function tick(): void {
-  if (!GameOptions.eventTimers) return;
+  if (!GameOptions.eventTimers || (serverSetting('communityHud') && serverSetting('worldEventSchedule'))) return;
 
   const now = serverNow();
   const second = Math.floor(now / 1000);

@@ -16,7 +16,7 @@ type NearbyPlayer = {
  * than one tile (`abs(dx) <= 1 && abs(dy) <= 1`, ZzzInterface.cpp:4410).
  * Without a command window we offer the same set as a list.
  */
-function nearbyPlayers(range = INVITE_RANGE_TILES): NearbyPlayer[] {
+export function nearbyPlayers(range = INVITE_RANGE_TILES): NearbyPlayer[] {
   const world = Ecs.world;
   const hero = world?.playerEntity;
   if (!world || !hero) return [];
@@ -27,7 +27,8 @@ function nearbyPlayers(range = INVITE_RANGE_TILES): NearbyPlayer[] {
 
   const result: NearbyPlayer[] = [];
   for (const e of world.playersQuery.entities) {
-    if (e.localPlayer || e.netId === undefined || e.dying) continue;
+    if (e.localPlayer || e.npcType !== undefined || e.netId === undefined || e.dying || e.objOutOfScope) continue;
+    if (e.worldIndex !== undefined && e.worldIndex !== world.mapIndex) continue;
     const x = Math.floor(e.transform.pos.x);
     const y = Math.floor(e.transform.pos.z);
     if (Math.abs(x - hx) > range || Math.abs(y - hy) > range) continue;

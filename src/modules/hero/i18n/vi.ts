@@ -28,6 +28,7 @@ export default {
   'emote.hustle': 'Nhanh lên',
   'emote.provocation': 'Khiêu khích',
   'emote.lookAround': 'Nhìn quanh',
+  'emote.dance': 'Nhảy',
   'emote.cheers': 'Nâng ly',
   'notify.pointNotAdded': 'Không thể cộng điểm',
   'notify.levelUp': 'Cấp {level}',

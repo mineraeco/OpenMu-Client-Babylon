@@ -3,10 +3,14 @@
 import type en from './en';
 
 export default {
+  'marketplace.loadMore': "さらに表示",
   'marketplace.title': 'マーケット',
   'marketplace.tab.browse': '見る',
   'marketplace.tab.mine': '自分の出品',
   'marketplace.tab.sell': '売る',
+  'marketplace.filters': '絞り込み',
+  'marketplace.equipClass': '装備可能なクラス',
+  'marketplace.autoCredit': '自動入金待ち：{amount} Zen',
   'marketplace.search': 'アイテムや出品者を検索',
   'marketplace.listView': 'リスト表示',
   'marketplace.gridView': 'グリッド表示',
@@ -26,6 +30,7 @@ export default {
   'marketplace.colItem': 'アイテム',
   'marketplace.colSeller': '出品者',
   'marketplace.colListed': '出品日時',
+  'marketplace.currency': '通貨',
   'marketplace.price': '価格',
   'marketplace.onTheMarket': '相場',
   'marketplace.listedCount': '{count} 件出品中',

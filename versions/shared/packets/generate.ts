@@ -14,6 +14,7 @@ type PacketFieldType =
   | "IntegerLittleEndian"
   | "IntegerBigEndian"
   | "Byte"
+  | "Double"
   | "Float"
   | "String"
   | "ShortLittleEndian"
@@ -149,6 +150,7 @@ function getReaderStringForType(type: PacketFieldType, index: string, bufferVarN
     case "IntegerBigEndian": return `${bufferVarName}.getUint32(${index}, false)`;
     case "IntegerLittleEndian": return `${bufferVarName}.getUint32(${index}, true)`;
     case "LongBigEndian": return `${bufferVarName}.getBigUint64(${index}, false)`;
+    case "Double": return `${bufferVarName}.getFloat64(${index}, true)`;
     case "Float": return `0.0`; // TODO how to parse float
 
 
@@ -189,6 +191,7 @@ function getTypeSizeInBytes(type: PacketFieldType, count?: number): number {
     case "Float":
     case "IntegerBigEndian":
     case "IntegerLittleEndian": return 4;
+    case "Double":
     case "LongBigEndian": return 8;
     case "string":
     case "String": return count ?? 0; // 1 byte per symbol
@@ -500,6 +503,16 @@ ${packetEnum.values.map(v => {
   set ${name}(value: boolean){
     const oldByte = this.buffer.getUint8(${index});
     this.buffer.${setMethod}(${index}, SetBoolean(oldByte, value, ${leftShifted ?? 0}));
+  }
+`);
+              return;
+            }
+            case "Double": {
+              writer.write(`  get ${name}(){
+    return this.buffer.getFloat64(${index}, true);
+  }
+  set ${name}(value: number){
+    this.buffer.setFloat64(${index}, value, true);
   }
 `);
               return;

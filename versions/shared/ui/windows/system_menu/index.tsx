@@ -7,7 +7,9 @@ import { MuWindows } from '@/controllers/interface';
 import { MSGBOX_WIDTH, MsgBoxFrame } from '@/controllers/interface/components/msg_box_frame';
 import { MuButton } from '@/controllers/interface/components/mu_button';
 import { UI_STAGE_HEIGHT, UI_STAGE_WIDTH, useUiViewport } from '@/controllers/interface/components/ui_stage';
-import { playUiSound } from '@/controllers/sound/sfx';
+import { playUiSound, uiClick } from '@/controllers/sound/sfx';
+import { serverSetting } from '@/modules/servers/serverManifest';
+import { CommunityMenu } from './communityMenu';
 import { isTypingInField } from '@/ecs/systems/keyboardInputSystem';
 import { SessionExit, type ExitKind } from '@/modules/session/sessionExit';
 import { menuLabelStyle } from './labelFit';
@@ -62,6 +64,13 @@ export const SystemMenuWindow = observer(() => {
   }, [open]);
 
   if (!open) return null;
+
+  if (serverSetting('communityHud')) {
+    return <CommunityMenu closeLabel="common.cancel" onClose={() => SessionExit.closeMenu()}>
+      {BUTTONS.slice(0, -1).map(({ key }, i) =>
+        <button type="button" key={key} onClick={uiClick(() => choose(i))}>{t(key)}</button>)}
+    </CommunityMenu>;
+  }
 
   const left = (width - UI_STAGE_WIDTH * scale) / 2 + (UI_STAGE_WIDTH / 2 - MSGBOX_WIDTH / 2) * scale;
   const top = (height - UI_STAGE_HEIGHT * scale) / 2 + TOP * scale;

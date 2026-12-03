@@ -3,7 +3,15 @@
 import type en from './en';
 
 export default {
+  'muHelper.movement': 'Déplacement',
+  'muHelper.skills': 'Compétences',
+  'muHelper.recovery': 'Récupération',
+  'muHelper.collectOff': 'Désactivée',
+  'muHelper.collectSelected': 'Sélectionnés',
+  'muHelper.collectAll': 'Tout',
   'muHelper.title': 'MU Helper',
+  'muHelper.huntOffline': 'Chasser onglet fermé',
+  'muHelper.minSockets': 'Sockets minimum',
   'muHelper.tabHunt': 'Chasse',
   'muHelper.tabObtain': 'Ramassage',
   'muHelper.huntRange': 'Rayon de chasse',
@@ -23,7 +31,11 @@ export default {
   'muHelper.buffDuration': 'Relancer seulement quand le buff tombe',
   'muHelper.buffDurationParty': 'Idem pour les buffs de groupe',
   'muHelper.buffInterval': 'Relancer toutes les (s)',
-  'muHelper.supportParty': 'Soutenir le groupe',
+  'muHelper.resources': 'Ressources',
+  'muHelper.level380': 'Objets 380',
+  'muHelper.socketItems': 'Objets à sertir',
+  'muHelper.equipmentHint': 'Exige les bonus cochés sur les équipements, même par nom. Tout niveau d’Option compte. Cochez les deux pour exiger les deux.',
+  'muHelper.supportParty': 'Renforcer les membres du groupe à proximité',
   'muHelper.autoHeal': 'Soin automatique',
   'muHelper.partyHeal': 'Soigner le groupe',
   'muHelper.potion': 'Utiliser une potion de PV',

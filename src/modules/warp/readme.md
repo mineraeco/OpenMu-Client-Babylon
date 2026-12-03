@@ -9,6 +9,7 @@ in `requests.ts`, through `index.ts` (the door).
 ## Public API
 - `warpCommandRequest(index)`, `enterGateRequest(gate)` (`requests.ts`, through `index.ts`, the door):
   the two warp requests (both mark the round-trip timer).
+- `onMapChangeRequested(fn)` signals the start of destination loading. Party travel uses it to stop waiting for the server’s Move response.
 - `onMapChanged(fn)` (`mapChanges.ts`, through the door): `fn(map)` each time the hero stands on a
   new map (`warpCompleted`); returns the unsubscribe. The module API's `onMapChange` (`../_api/`).
 - `teleportGate`: the hero's `TeleportGate` (`begin`, `isPending`, `sinceMapChange`,

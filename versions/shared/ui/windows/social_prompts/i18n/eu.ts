@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'social.partyInvite': '{name} jokalariak taldera gonbidatzen zaitu.',
+  'social.guildInvite': '{name} jokalariak bere gremiora gonbidatu zaitu.',
   'social.guildJoin': '{name} jokalariak zure gremioan sartzeko eskatzen du.',
   'social.guildWar': '{name} jokalariak gerra deklaratu dio zure gremioari.',
   'social.battleSoccer': '{name} jokalariak Battle Soccer partidara desafiatzen du zure gremioa.',

@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'guild.editNotice': "Edit",
+  'guild.applications': "Permohonan",
+  'guild.directory': "Cari guild",
+  'guild.refresh': "Muat ulang",
+  'guild.acceptApplications': "Terima permohonan",
+  'guild.apply': "Daftar",
+  'guild.noApplications': "Tidak ada permohonan tertunda.",
+  'guild.noOpenGuilds': "Tidak ada guild terbuka.",
+  'guild.transfer': "Alihkan kepemimpinan",
   'guild.title': 'Guild',
   'guild.tab.info': 'Guild',
   'guild.tab.members': 'Anggota',

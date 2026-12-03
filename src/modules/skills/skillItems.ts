@@ -18,7 +18,8 @@ export function learnSkillError(
   item: Item,
   stats: ItemStats,
   hero: HeroStats,
-  known: readonly number[]
+  known: readonly number[],
+  attributesCheckedBy: 'client' | 'server' = 'client'
 ): string | null {
   const number = learnableSkill(item);
   if (number === undefined) return t('skills.teachesNothing');
@@ -34,6 +35,8 @@ export function learnSkillError(
     t('skills.needMore', { label, required, name, more: required - have });
 
   if (hero.level < stats.reqLvl) return short('Level', stats.reqLvl, hero.level);
+  // The online server checks total attributes, including equipment and temporary bonuses.
+  if (attributesCheckedBy === 'server') return null;
   if (hero.str < stats.reqStr) return short('Strength', stats.reqStr, hero.str);
   if (hero.agi < stats.reqAgi) return short('Agility', stats.reqAgi, hero.agi);
   if (hero.vit < stats.reqVit) return short('Vitality', stats.reqVit, hero.vit);

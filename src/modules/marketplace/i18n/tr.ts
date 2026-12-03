@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'item.ancientPrefix': 'Ancient {name}',
+  'marketplace.saleNotice': "Pazarda tahsil edilecek satış gelirin var.",
   'marketplace.cat.all': 'Tümü',
   'marketplace.cat.weapons': 'Silahlar',
   'marketplace.cat.shields': 'Kalkanlar',
@@ -18,6 +19,8 @@ export default {
   'marketplace.sort.priceAsc': 'Fiyat: artan',
   'marketplace.sort.priceDesc': 'Fiyat: azalan',
   'marketplace.sort.deal': 'En iyi fırsat',
+  'serverMessage.marketListed': '[Pazar] {0}, {1} için {2} istiyor.',
+  'serverMessage.marketNegotiable': '[Pazar] {0}, {1} satıyor. Fiyat pazarlığa açık.',
   'marketplace.you': 'Sen',
   'marketplace.bought': 'Satın alındı: {name}',
   'marketplace.cancelled': 'İptal edildi: {name}',

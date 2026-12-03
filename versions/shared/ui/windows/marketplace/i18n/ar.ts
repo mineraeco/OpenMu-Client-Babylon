@@ -3,10 +3,14 @@
 import type en from './en';
 
 export default {
+  'marketplace.loadMore': "تحميل المزيد",
   'marketplace.title': 'السوق',
   'marketplace.tab.browse': 'تصفح',
   'marketplace.tab.mine': 'معروضاتي',
   'marketplace.tab.sell': 'بيع',
+  'marketplace.filters': 'عوامل التصفية',
+  'marketplace.equipClass': 'الفئة القادرة على التجهيز',
+  'marketplace.autoCredit': 'رصيد تلقائي قيد الانتظار: {amount} Zen',
   'marketplace.search': 'ابحث عن أغراض أو باعة',
   'marketplace.listView': 'عرض القائمة',
   'marketplace.gridView': 'عرض الشبكة',
@@ -26,6 +30,7 @@ export default {
   'marketplace.colItem': 'الغرض',
   'marketplace.colSeller': 'البائع',
   'marketplace.colListed': 'تاريخ العرض',
+  'marketplace.currency': 'العملة',
   'marketplace.price': 'السعر',
   'marketplace.onTheMarket': 'في السوق',
   'marketplace.listedCount': 'المعروض: {count}',

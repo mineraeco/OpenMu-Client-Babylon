@@ -28,6 +28,7 @@ export default {
   'emote.hustle': 'Sayaw',
   'emote.provocation': 'Hamon',
   'emote.lookAround': 'Lumingon',
+  'emote.dance': 'Sayaw',
   'emote.cheers': 'Tagay',
   'notify.pointNotAdded': 'Hindi maidagdag ang puntos',
   'notify.levelUp': 'Level {level}',

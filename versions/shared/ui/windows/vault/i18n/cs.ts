@@ -3,7 +3,7 @@
 import type en from './en';
 
 export default {
-  'vault.depositJewels': 'Klenoty',
+  'vault.depositJewels': "Přesunout drahokamy",
   'vault.depositJewelsHint': 'Přesunout všechny klenoty z inventáře do skladu',
   'vault.title': 'Sklad',
   'vault.unlocked': 'Odemčeno',

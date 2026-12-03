@@ -3,7 +3,15 @@
 import type en from './en';
 
 export default {
+  'muHelper.movement': 'Paggalaw',
+  'muHelper.skills': 'Mga kasanayan',
+  'muHelper.recovery': 'Pagbawi',
+  'muHelper.collectOff': 'Naka-off',
+  'muHelper.collectSelected': 'Napili',
+  'muHelper.collectAll': 'Lahat',
   'muHelper.title': 'MU Helper',
+  'muHelper.huntOffline': 'Mangaso kahit sarado ang tab',
+  'muHelper.minSockets': 'Minimum na socket',
   'muHelper.tabHunt': 'Mangaso',
   'muHelper.tabObtain': 'Pulutin',
   'muHelper.huntRange': 'Saklaw ng pangangaso',
@@ -23,7 +31,11 @@ export default {
   'muHelper.buffDuration': 'Ulitin lang kapag nawala ang buff',
   'muHelper.buffDurationParty': 'Pareho para sa buff ng party',
   'muHelper.buffInterval': 'Ulitin tuwing (s)',
-  'muHelper.supportParty': 'Suportahan ang mga miyembro ng party',
+  'muHelper.resources': 'Mga yaman',
+  'muHelper.level380': 'Mga item na 380',
+  'muHelper.socketItems': 'Mga item na may socket',
+  'muHelper.equipmentHint': 'Kailangan ang napiling bonus sa kagamitan, pati sa pinili ayon sa pangalan. Tinatanggap ang anumang antas ng Option. Kapag parehong napili, kailangan ang dalawa.',
+  'muHelper.supportParty': 'I-buff ang malalapit na kasama',
   'muHelper.autoHeal': 'Awtomatikong lunas',
   'muHelper.partyHeal': 'Lunasan ang mga miyembro ng party',
   'muHelper.potion': 'Gumamit ng HP potion',

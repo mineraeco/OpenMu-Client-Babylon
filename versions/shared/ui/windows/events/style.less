@@ -213,9 +213,38 @@
   }
 }
 
+.kanturu-phase-clock {
+  position: absolute;
+  right: .75rem;
+  bottom: max(5rem, 12%);
+  width: min(17rem, 85vw);
+  box-sizing: border-box;
+  padding: .6rem .8rem;
+  border: 1px solid #756247;
+  border-radius: 4px;
+  background: #19191def;
+  color: #eee4d1;
+  pointer-events: none;
+  font-size: .875rem;
+
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: .7rem; }
+  strong { color: #f1cb85; }
+  time { font-variant-numeric: tabular-nums; font-weight: bold; }
+  div, small { display: block; margin-top: .2rem; }
+  small { color: #c7bca5; }
+}
+
 // `Kanturu3rdSuccess` / `Kanturu3rdFailed`: the banner over the middle.
 .kanturu-result {
   position: absolute;
   transform-origin: top left;
   pointer-events: none;
+}
+
+.golden-archer-counts {
+  margin: 4px 0 12px;
+  > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    padding: 9px 4px; border-bottom: 1px solid #4b4337; }
+  dt { color: #e1d6c4; }
+  dd { margin: 0; color: #efca83; font-weight: 700; font-variant-numeric: tabular-nums; }
 }

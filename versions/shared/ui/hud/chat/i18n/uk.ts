@@ -3,10 +3,15 @@
 import type en from './en';
 
 export default {
+  'chat.channel': 'Канал',
+  'chat.global': 'Глобальний',
+  'chat.optimized': 'Оптимізований режим (сховати повідомлення)',
   'chat.normal': 'Звичайний',
   'chat.gens': 'Gens',
   'chat.blockWhisper': 'Блокувати шепіт',
   'chat.system': 'Системні повідомлення',
+  'chat.minimize': 'Згорнути чат',
+  'chat.expand': 'Розгорнути чат',
   'chat.log': 'Журнал чату',
   'chat.frame': 'Рамка',
   'chat.size': 'Розмір',

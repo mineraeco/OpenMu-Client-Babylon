@@ -12,6 +12,18 @@ export const HeroSkills = new (class {
   /** Learned skills from SkillListUpdate / SkillAdded / SkillRemoved (F3 11). */
   skills: { index: number; number: number; level: number }[] = [];
 
+  /** True once the server sent the complete list for this selection, including an empty list. */
+  listReady = false;
+
+  beginCharacterSelection() {
+    this.listReady = false;
+    this.skills = [];
+    this.currentSkill = -1;
+    this.skillHotkeys = new Array(10).fill(-1);
+    this.savedSkillHotkeys = new Array(10).fill(-1);
+    this.buffs = [];
+  }
+
   /** Hero->CurrentSkill as a wire skill number; -1 = plain attack. */
   currentSkill = -1;
 
@@ -44,6 +56,7 @@ export const HeroSkills = new (class {
   }
 
   setSkillList(list: { index: number; number: number; level: number }[]) {
+    this.listReady = true;
     this.skills = list.slice().sort((a, b) => a.index - b.index);
     this.refreshSkillSelection();
   }
@@ -138,6 +151,8 @@ export const HeroSkills = new (class {
   constructor() {
     makeObservable(this, {
       skills: observable,
+      listReady: observable,
+      beginCharacterSelection: action,
       buffs: observable,
       currentSkill: observable,
       skillHotkeys: observable,

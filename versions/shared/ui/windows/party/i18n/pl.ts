@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'party.online': "Online",
+  'party.go': "Idź",
+  'party.goTo': "Idź do {name}",
+  'party.recruit': "Otwórz AutoParty",
+  'party.guildOnly': "Tylko członkowie gildii",
+  'party.openGroups': "Otwarte grupy",
+  'party.noOpenGroups': "Brak otwartych grup na tym kanale.",
+  'party.transfer': "Przekazać przywództwo graczowi {name}?",
+  'party.unavailable': "Grupa się zmieniła lub akcja jest niedostępna.",
   'party.title': 'Drużyna',
   'party.leader': 'Lider drużyny',
   'party.leave': 'Opuść drużynę',

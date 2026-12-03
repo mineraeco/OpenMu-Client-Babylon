@@ -34,22 +34,12 @@ export type RoomHooks = {
   readonly onLeave?: () => void;
 };
 
-/**
- * One trigger per room: the box the mask and the roof lift read is the
- * trigger's own, the floor between the inner wall faces, so a hero anywhere
- * on it - walked in, warped in, stepped in across a corner - is in the room
- * and a step into the doorway is out.
- */
 /** Roof and wall types of every room registered on a map. */
 const structureTypes = new Map<ENUM_WORLD, Set<number>>();
 
 const NO_TYPES: ReadonlySet<number> = new Set();
 
-/**
- * The object types a map's rooms are built from: the pieces the map lifts
- * out of the way (`transform.posOffset`) or the ceiling fade thins. They
- * keep a model of their own, so the prop batches leave them alone.
- */
+/** Structural models retain individual visibility when the surrounding scenery is batched. */
 export function roomStructureTypes(map: ENUM_WORLD): ReadonlySet<number> {
   return structureTypes.get(map) ?? NO_TYPES;
 }
@@ -61,6 +51,8 @@ export function registerRooms(
   hooksFor: (room: RoomFrame) => RoomHooks
 ): void {
   const map = world.mapIndex;
+  if (!world.terrain) return;
+  const roofAreas = world.terrain.roofAreas ??= new Map();
 
   const structure = structureTypes.get(map) ?? new Set<number>();
   for (const type of spec.roofTypes) structure.add(type);
@@ -75,20 +67,19 @@ export function registerRooms(
       roofHeight: spec.roofHeight,
     });
 
-    world.add({
-      worldIndex: map,
-      interactiveArea: {
-        min: { x: volume.minX, y: volume.minY },
-        max: { x: volume.maxX, y: volume.maxY },
-        onEnter: () => {
-          hooks.onEnter?.();
-          setAreaMood(hooks.look, volume);
-        },
-        onLeave: () => {
-          hooks.onLeave?.();
-          setAreaMood(null);
-        },
+    const interactiveArea = {
+      min: { x: volume.minX, y: volume.minY },
+      max: { x: volume.maxX, y: volume.maxY },
+      onEnter: () => {
+        hooks.onEnter?.();
+        setAreaMood(hooks.look, volume);
       },
-    });
+      onLeave: () => {
+        hooks.onLeave?.();
+        setAreaMood(null);
+      },
+    };
+    world.add({ worldIndex: map, interactiveArea });
+    for (const index of room.roofIndices) roofAreas.set(index, interactiveArea);
   }
 }

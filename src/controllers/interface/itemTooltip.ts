@@ -1,4 +1,4 @@
-import { t, type TextKey } from '../../i18n';
+import { i18n, t, type TextKey } from '../../i18n';
 import type { Item } from '../../ecs/world';
 import {
   ItemGroup,
@@ -198,34 +198,20 @@ export function itemDisplayName(item: Item): string {
   return nameLine(item, stats.def, stats.level);
 }
 
-/** `CalcExcellentOptions` order and `GetSpecialOptionText` wording. */
+const armorOptions = ['item.exc.maxLife', 'item.exc.maxMana', 'item.exc.damageDecrease', 'item.exc.reflect', 'item.exc.defenseRate', 'item.exc.zen'] as const;
+const weaponOptions = ['item.exc.excellentDamage', 'item.exc.perLevel', 'item.exc.percent', 'item.exc.speed', 'item.exc.life', 'item.exc.mana'] as const;
+
+/** Excellent bits have different meanings for weapons, armour and wings. */
+function excellentKeys(def: ItemDef, flags: number): TextKey[] {
+  const keys = isShield(def) || isArmorPart(def) || isRing(def) ? armorOptions
+    : isWeapon(def) || isPendant(def) ? weaponOptions : [];
+  return keys.filter((_, index) => flags & (0x20 >> index));
+}
+
 function excellentLines(out: Lines, def: ItemDef, flags: number) {
-  const armorLike = isShield(def) || isArmorPart(def) || isRing(def);
-  const weaponLike = isWeapon(def) || isPendant(def);
-
-  if (armorLike) {
-    if (flags & 0x20) out.add(t('item.exc.maxLife'), 'blue');
-    if (flags & 0x10) out.add(t('item.exc.maxMana'), 'blue');
-    if (flags & 0x08) out.add(t('item.exc.damageDecrease'), 'blue');
-    if (flags & 0x04) out.add(t('item.exc.reflect'), 'blue');
-    if (flags & 0x02) out.add(t('item.exc.defenseRate'), 'blue');
-    if (flags & 0x01) out.add(t('item.exc.zen'), 'blue');
-  }
-
-  if (weaponLike) {
-    const magic =
-      isStaff(def) ||
-      (def.group === ItemGroup.Helper &&
-        [12, 25, 26].includes(def.index)); // Lightning / Ice / Water pendants
-    const kind = t(magic ? 'item.kind.wizardry' : 'item.kind.damage');
-
-    if (flags & 0x20) out.add(t('item.exc.excellentDamage'), 'blue');
-    if (flags & 0x10) out.add(t('item.exc.perLevel', { kind }), 'blue');
-    if (flags & 0x08) out.add(t('item.exc.percent', { kind }), 'blue');
-    if (flags & 0x04) out.add(t('item.exc.speed'), 'blue');
-    if (flags & 0x02) out.add(t('item.exc.life'), 'blue');
-    if (flags & 0x01) out.add(t('item.exc.mana'), 'blue');
-  }
+  const magic = isStaff(def) || (def.group === ItemGroup.Helper && [12, 25, 26].includes(def.index));
+  const kind = t(magic ? 'item.kind.wizardry' : 'item.kind.damage');
+  for (const key of excellentKeys(def, flags)) out.add(t(key, { kind }), 'blue');
 }
 
 const signed = (value: number) => (value > 0 ? `+${value}` : `${value}`);
@@ -429,6 +415,8 @@ function consumableLines(out: Lines, def: ItemDef, item: Item) {
     else if (def.index === 9) out.add(t('item.liquor', { count }));
     else if (def.index === 10) out.add(t('item.townScroll', { count }));
     // The SD and complex potions (ZzzInventory.cpp:4556-4559).
+    else if (def.index === 29) out.add(t('item.count', { count: `${count}/5` }));
+    else if (def.index === 21 && item.lvl === 3) out.add(t('item.count', { count }));
     else if (def.index >= 35 && def.index <= 40) out.add(t('item.count', { count }));
     return;
   }
@@ -627,7 +615,13 @@ function equipmentLines(
     !pieces &&
     (def.durability || def.magicDur) &&
     (def.group <= ItemGroup.Boots || def.group === ItemGroup.Helper || isWing(def));
-  if (hasDurability) {
+  if (item.expiresAt) {
+    const locale = i18n.language;
+    const days = Math.max(0, Math.ceil((item.expiresAt - Date.now()) / 86_400_000));
+    const duration = new Intl.NumberFormat(locale, { style: 'unit', unit: 'day', unitDisplay: 'long' }).format(days);
+    const end = new Intl.DateTimeFormat(locale, { dateStyle: 'short', timeStyle: 'short' }).format(item.expiresAt);
+    out.add(`${duration} · ${end}`);
+  } else if (hasDurability) {
     out.add(
       t('item.durability', {
         current: item.durability ?? stats.maxDurability,
@@ -745,6 +739,12 @@ const WING_OPTION_TEXT: Readonly<Record<WingOption, TextKey>> = {
   fullLife: 'item.wing.fullLife',
   fullMana: 'item.wing.fullMana',
 };
+
+export const EXCELLENT_FILTER_KEYS = [...armorOptions, ...weaponOptions, ...Object.values(WING_OPTION_TEXT)];
+
+export function itemExcellentKeys(item: Item, def: ItemDef): TextKey[] {
+  return [...excellentKeys(def, item.excellentFlags ?? 0), ...wingOptions(item).map(o => WING_OPTION_TEXT[o.option])];
+}
 
 /** The option level's line by its `AT_*` kind (`GetSpecialOptionText`, ZzzInventory.cpp:1883-2010). */
 const OPTION_TEXT: Readonly<Record<OptionSpecial, TextKey>> = {

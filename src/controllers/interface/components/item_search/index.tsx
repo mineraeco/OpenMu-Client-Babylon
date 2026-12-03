@@ -1,7 +1,9 @@
 import './style.less';
 import { useState } from 'react';
 import { itemDisplayName } from '@/controllers/interface/itemTooltip';
-import { t } from '@/i18n';
+import { itemDef } from '@/controllers/item_rules/itemStats';
+import { itemLevelName } from '@/controllers/item_rules/itemLevelLook';
+import { EN_TEXT, t } from '@/i18n';
 import type { Item } from '@/ecs/world';
 
 /**
@@ -22,9 +24,12 @@ export type ItemSearch = {
 };
 
 export function itemMatchesQuery(item: Item, query: string): boolean {
-  const needle = query.trim().toLowerCase();
+  const normalize = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  const needle = normalize(query.trim());
   if (!needle) return true;
-  return itemDisplayName(item).toLowerCase().includes(needle);
+  const base = itemDef(item.group, item.num)?.name ?? '';
+  const english = itemLevelName(item.group, item.num, item.lvl, base, key => EN_TEXT[key]);
+  return [itemDisplayName(item), english, base].some(name => normalize(name).includes(needle));
 }
 
 export function useItemSearch(): ItemSearch {

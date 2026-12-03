@@ -3,6 +3,11 @@
 import type en from './en';
 
 export default {
+  'charInfo.short.criticalRate': "क्रिटिकल वार",
+  'charInfo.short.excellentRate': "उत्कृष्ट वार",
+  'charInfo.short.doubleDamage': "दोगुना नुकसान",
+  'charInfo.short.ignoreDefense': "रक्षा अनदेखी",
+  'charInfo.speedAtCap': '{value} (अधिकतम)',
   'stat.short.strength': 'शक्ति',
   'stat.short.agility': 'फुर्ती',
   'stat.short.vitality': 'सहन',
@@ -26,6 +31,8 @@ export default {
   'charInfo.aoeDamage': 'क्षेत्र नुकसान (Dark Side): {value}%',
   'charInfo.addAmount': 'कितने पॉइंट जोड़ें',
   'charInfo.stopAdding': 'रोकें',
+  'charInfo.magicSpeed': 'जादू की गति {value}',
+  'charInfo.statistics': 'आँकड़े',
   'characterInfo.title': 'किरदार',
   'characterInfo.close': 'बंद करें (C)',
   'characterInfo.quest': 'क्वेस्ट (T)',

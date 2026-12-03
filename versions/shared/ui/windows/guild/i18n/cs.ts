@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'guild.editNotice': "Upravit",
+  'guild.applications': "Přihlášky",
+  'guild.directory': "Najít cech",
+  'guild.refresh': "Obnovit",
+  'guild.acceptApplications': "Přijímat přihlášky",
+  'guild.apply': "Přihlásit se",
+  'guild.noApplications': "Žádné čekající přihlášky.",
+  'guild.noOpenGuilds': "Žádné otevřené cechy.",
+  'guild.transfer': "Předat vedení",
   'guild.title': 'Cech',
   'guild.tab.info': 'Cech',
   'guild.tab.members': 'Členové',

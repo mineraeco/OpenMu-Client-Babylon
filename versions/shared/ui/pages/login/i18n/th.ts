@@ -7,6 +7,8 @@ export default {
   'login.createAccount': 'สร้างบัญชี',
   'login.rememberMe': 'จำฉันไว้ไหม',
 
+  'register.email': 'อีเมล',
+  'register.invalidEmail': 'กรุณากรอกที่อยู่อีเมลที่ถูกต้อง',
   'register.id': 'ID',
   'register.password': 'รหัสผ่าน',
   'register.confirm': 'ยืนยัน',
@@ -19,6 +21,7 @@ export default {
   'register.mismatch': 'รหัสผ่านไม่ตรงกัน',
   'register.unreachable': 'ติดต่อเซิร์ฟเวอร์ไม่ได้',
   'register.failed': 'สมัครไม่สำเร็จ ({status})',
+  'register.idTaken': 'ชื่อบัญชีนี้ถูกใช้แล้ว',
   'register.created': 'สร้างบัญชีแล้ว เข้าสู่ระบบได้เลย',
   'login.savedLogin': 'บันทึกไว้',
 } satisfies Partial<Record<keyof typeof en, string>>;

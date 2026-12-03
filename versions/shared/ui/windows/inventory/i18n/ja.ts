@@ -7,5 +7,6 @@ export default {
   'inventory.close': '閉じる（I、V）',
   'inventory.repair': '修理（L）',
   'inventory.personalShop': '個人商店',
-  'inventory.expand': '拡張インベントリを開く（K）',
+  'inventory.extension': '拡張インベントリ',
+  'inventory.expand': "拡張を購入",
 } satisfies Partial<Record<keyof typeof en, string>>;

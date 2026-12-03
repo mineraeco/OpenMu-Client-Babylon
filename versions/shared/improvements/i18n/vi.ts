@@ -29,7 +29,7 @@ export default {
     'Đèn đường, nến, lò sưởi và chậu lửa tỏa ánh lóe, nến cháy và một số đèn và ngọn lửa chiếu sáng mặt đất xung quanh. Cổ điển: chỉ những gì bản gốc vẽ.',
   'fidelity.roofFade': 'Mái nhà trong suốt',
   'fidelity.roofFade.hint':
-    'Mái nhà mờ dần khi bạn đứng bên dưới để bạn nhìn thấy bên trong. Cổ điển: mái nhà luôn hiển thị.',
+    'Mái che ngoài trời cũng mờ dần khi bạn đứng bên dưới.',
   'fidelity.openRooms': 'Phòng mở',
   'fidelity.openRooms.hint':
     'Khi ở trong phòng, thị trấn xung quanh vẫn hiển thị thay vì chuyển đen. Cổ điển: mọi thứ bên ngoài phòng đều đen.',

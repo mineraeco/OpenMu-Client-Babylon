@@ -28,6 +28,7 @@ export default {
   'emote.hustle': 'Pospiesz się',
   'emote.provocation': 'Prowokacja',
   'emote.lookAround': 'Rozglądanie',
+  'emote.dance': 'Taniec',
   'emote.cheers': 'Na zdrowie',
   'notify.pointNotAdded': 'Nie udało się dodać punktu',
   'notify.levelUp': 'Poziom {level}',

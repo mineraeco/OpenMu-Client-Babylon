@@ -17,6 +17,13 @@ export enum StatType {
 // The base class lives in core so the actors controller can read it too.
 export { BaseClass, getBaseClass };
 
+export const classFamilyShortcuts = [
+  ['DW', CharacterClassNumber.DarkWizard], ['DK', CharacterClassNumber.DarkKnight],
+  ['Elf', CharacterClassNumber.FairyElf], ['MG', CharacterClassNumber.MagicGladiator],
+  ['DL', CharacterClassNumber.DarkLord], ['SUM', CharacterClassNumber.Summoner],
+  ['RF', CharacterClassNumber.RageFighter],
+] as const;
+
 /** Wire class number -> catalogue key; `getClassName` prints `t()` of it. */
 const CLASS_NAME_KEYS: Partial<Record<CharacterClassNumber, TextKey>> = {
   [CharacterClassNumber.DarkWizard]: 'class.darkWizard',

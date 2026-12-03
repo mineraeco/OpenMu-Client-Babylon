@@ -22,13 +22,17 @@ const BOTTOM_HEIGHT = 45;
 // The main bar's height in 640x480 units; the bar is scaled by the player, so
 // every window that rides on it (the original's `480 - 51 - h`) follows the
 // bar's on-screen height, not the constant.
-const BOTTOM_BAR_HEIGHT = 51;
+export const BOTTOM_BAR_HEIGHT = 51;
 export const BOTTOM_BAR_ID = 'bottom-bar';
 export const bottomBarScreenHeight = () => BOTTOM_BAR_HEIGHT * MuWindows.scaleOf(BOTTOM_BAR_ID);
 
 type MuItemWindowProps = {
   id: string;
   column?: number;
+  /** Replacement for the inventory-style frame, using the same window stack and positioning. */
+  frame?: React.ReactElement;
+  height?: number;
+  width?: number;
   className?: string;
   style?: CSSProperties;
   /** Read by screen readers; defaults to the id. */
@@ -42,11 +46,11 @@ type MuItemWindowProps = {
 };
 
 export const MuItemWindow = observer(
-  ({ id, column = 0, className, style, label, onClose, children }: MuItemWindowProps) => {
+  ({ id, column = 0, className, style, label, onClose, children, frame, width = WINDOW_WIDTH, height = WINDOW_HEIGHT }: MuItemWindowProps) => {
     const back = useMuSprite(BACK_SPRITE);
     const chrome = useWindowChrome(id, {
-      width: WINDOW_WIDTH,
-      height: WINDOW_HEIGHT,
+      width,
+      height,
       onClose,
     });
     const stackRef = chrome.ref as (el: HTMLElement | null) => void;
@@ -60,6 +64,8 @@ export const MuItemWindow = observer(
       [stackRef]
     );
 
+    const right = column * WINDOW_WIDTH * chrome.scale;
+    const bottom = bottomBarScreenHeight();
     return (
       <div
         ref={ref}
@@ -69,48 +75,50 @@ export const MuItemWindow = observer(
         className={`mu-item-window${className ? ` ${className}` : ''}`}
         onPointerDown={chrome.onPointerDown}
         style={{
-          right: column * WINDOW_WIDTH * chrome.scale,
-          bottom: bottomBarScreenHeight(),
-          backgroundImage: back ? `url(${back.url})` : undefined,
+          right: frame ? `clamp(0px, ${right}px, 100vw - ${width * chrome.scale}px)` : right,
+          bottom: frame ? `clamp(0px, ${bottom}px, 100dvh - ${height * chrome.scale}px)` : bottom,
+          backgroundImage: !frame && back ? `url(${back.url})` : undefined,
           backgroundSize: '100% 100%',
           ...chrome.style,
           ...style,
         }}
       >
-      <MuSpriteFrame
-        file={TOP_SPRITE}
-        width={WINDOW_WIDTH}
-        height={TOP_HEIGHT}
-        style={{ position: 'absolute', left: 0, top: 0 }}
-      />
-      <MuSpriteFrame
-        file={LEFT_SPRITE}
-        width={SIDE_WIDTH}
-        height={SIDE_HEIGHT}
-        style={{ position: 'absolute', left: 0, top: TOP_HEIGHT }}
-      />
-      <MuSpriteFrame
-        file={RIGHT_SPRITE}
-        width={SIDE_WIDTH}
-        height={SIDE_HEIGHT}
-        style={{
-          position: 'absolute',
-          left: WINDOW_WIDTH - SIDE_WIDTH,
-          top: TOP_HEIGHT,
-        }}
-      />
-      <MuSpriteFrame
-        file={BOTTOM_SPRITE}
-        width={WINDOW_WIDTH}
-        height={BOTTOM_HEIGHT}
-        style={{
-          position: 'absolute',
-          left: 0,
-          top: WINDOW_HEIGHT - BOTTOM_HEIGHT,
-        }}
-      />
+        {frame ?? <>
+          <MuSpriteFrame
+            file={TOP_SPRITE}
+            width={WINDOW_WIDTH}
+            height={TOP_HEIGHT}
+            style={{ position: 'absolute', left: 0, top: 0 }}
+          />
+          <MuSpriteFrame
+            file={LEFT_SPRITE}
+            width={SIDE_WIDTH}
+            height={SIDE_HEIGHT}
+            style={{ position: 'absolute', left: 0, top: TOP_HEIGHT }}
+          />
+          <MuSpriteFrame
+            file={RIGHT_SPRITE}
+            width={SIDE_WIDTH}
+            height={SIDE_HEIGHT}
+            style={{
+              position: 'absolute',
+              left: WINDOW_WIDTH - SIDE_WIDTH,
+              top: TOP_HEIGHT,
+            }}
+          />
+          <MuSpriteFrame
+            file={BOTTOM_SPRITE}
+            width={WINDOW_WIDTH}
+            height={BOTTOM_HEIGHT}
+            style={{
+              position: 'absolute',
+              left: 0,
+              top: WINDOW_HEIGHT - BOTTOM_HEIGHT,
+            }}
+          />
+        </>}
         {children}
-        <MuResizeGrip id={id} width={WINDOW_WIDTH} />
+        <MuResizeGrip id={id} width={width} />
       </div>
     );
   }
@@ -261,5 +269,6 @@ export const MU_WINDOW_SPRITES = [
 export {
   MuResizeGrip,
   useWindowChrome,
+  useContentWindowChrome,
   useWindowStackEntry,
 } from './useWindowChrome';

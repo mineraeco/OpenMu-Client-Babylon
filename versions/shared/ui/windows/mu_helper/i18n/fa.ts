@@ -3,7 +3,15 @@
 import type en from './en';
 
 export default {
+  'muHelper.movement': 'حرکت',
+  'muHelper.skills': 'مهارت‌ها',
+  'muHelper.recovery': 'بازیابی',
+  'muHelper.collectOff': 'خاموش',
+  'muHelper.collectSelected': 'انتخاب‌شده‌ها',
+  'muHelper.collectAll': 'همه',
   'muHelper.title': 'MU Helper',
+  'muHelper.huntOffline': 'شکار با زبانهٔ بسته',
+  'muHelper.minSockets': 'حداقل جای سوکت',
   'muHelper.tabHunt': 'شکار',
   'muHelper.tabObtain': 'برداشت',
   'muHelper.huntRange': 'شعاع شکار',
@@ -23,7 +31,11 @@ export default {
   'muHelper.buffDuration': 'فقط پس از پایان تقویت دوباره اجرا شود',
   'muHelper.buffDurationParty': 'همین برای تقویت‌های گروه',
   'muHelper.buffInterval': 'اجرای دوباره هر (ثانیه)',
-  'muHelper.supportParty': 'پشتیبانی از اعضای گروه',
+  'muHelper.resources': 'منابع',
+  'muHelper.level380': 'تجهیزات ۳۸۰',
+  'muHelper.socketItems': 'تجهیزات سوکت‌دار',
+  'muHelper.equipmentHint': 'پاداش‌های انتخاب‌شده برای تجهیزات، حتی موارد انتخابی با نام، الزامی هستند. هر سطح Option پذیرفته است. با انتخاب هر دو، وجود هر دو لازم است.',
+  'muHelper.supportParty': 'تقویت اعضای نزدیک گروه',
   'muHelper.autoHeal': 'درمان خودکار',
   'muHelper.partyHeal': 'درمان اعضای گروه',
   'muHelper.potion': 'استفاده از معجون HP',

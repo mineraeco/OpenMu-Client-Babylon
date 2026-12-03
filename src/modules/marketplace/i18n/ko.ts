@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'item.ancientPrefix': '고대의 {name}',
+  'marketplace.saleNotice': "거래소에서 판매 대금을 수령하세요.",
   'marketplace.cat.all': '전체',
   'marketplace.cat.weapons': '무기',
   'marketplace.cat.shields': '방패',
@@ -18,6 +19,8 @@ export default {
   'marketplace.sort.priceAsc': '가격: 낮은 순',
   'marketplace.sort.priceDesc': '가격: 높은 순',
   'marketplace.sort.deal': '가성비순',
+  'serverMessage.marketListed': '[거래소] {0} 님이 {1} 아이템을 {2}에 등록했습니다.',
+  'serverMessage.marketNegotiable': '[거래소] {0} 님이 {1} 아이템을 등록했습니다. 가격 협의 가능.',
   'marketplace.you': '나',
   'marketplace.bought': '{name} 구매 완료',
   'marketplace.cancelled': '{name} 등록 취소됨',

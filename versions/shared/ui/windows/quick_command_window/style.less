@@ -42,3 +42,18 @@
     pointer-events: none;
   }
 }
+
+.quick-command-window.community-quick {
+  display: grid; align-content: start; padding: .22em; box-sizing: border-box;
+  width: 12em; max-width: calc(100vw - 8px); max-height: calc(100dvh - 8px); overflow: auto;
+  background: #1b1b1ef7; color: #eee6d7; border: 1px solid #907449; border-radius: 6px;
+  box-shadow: 0 6px 20px #0009; font-family: 'Trebuchet MS', sans-serif;
+  header { padding: .5em .65em; background: linear-gradient(100deg, #3e3326, #242325);
+    border-bottom: 1px solid #635039; color: #f4d28e; font: bold 1.18em Georgia, serif; overflow-wrap: anywhere; }
+  button { display: flex; gap: .62em; align-items: center; padding: .38em .55em; border: 0;
+    background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: 3px; }
+  button span { width: 1.15em; text-align: center; color: #d7b276; }
+  button[data-command=battle] { margin-top: .2em; border-top: 1px solid #534535; }
+  button:hover, button:focus-visible { color: #ffe3a3; background: #493a29; }
+  button:focus-visible { outline: 1px solid #dfba76; outline-offset: -1px; }
+}

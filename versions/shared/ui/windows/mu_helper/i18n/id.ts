@@ -3,7 +3,15 @@
 import type en from './en';
 
 export default {
+  'muHelper.movement': 'Gerakan',
+  'muHelper.skills': 'Keahlian',
+  'muHelper.recovery': 'Pemulihan',
+  'muHelper.collectOff': 'Nonaktif',
+  'muHelper.collectSelected': 'Terpilih',
+  'muHelper.collectAll': 'Semua',
   'muHelper.title': 'MU Helper',
+  'muHelper.huntOffline': 'Berburu saat tab ditutup',
+  'muHelper.minSockets': 'Soket minimum',
   'muHelper.tabHunt': 'Berburu',
   'muHelper.tabObtain': 'Pungut',
   'muHelper.huntRange': 'Jarak berburu',
@@ -23,7 +31,11 @@ export default {
   'muHelper.buffDuration': 'Pakai ulang hanya saat buff habis',
   'muHelper.buffDurationParty': 'Sama untuk buff party',
   'muHelper.buffInterval': 'Pakai ulang tiap (dtk)',
-  'muHelper.supportParty': 'Dukung anggota party',
+  'muHelper.resources': 'Sumber daya',
+  'muHelper.level380': 'Item 380',
+  'muHelper.socketItems': 'Item bersoket',
+  'muHelper.equipmentHint': 'Perlengkapan terpilih, termasuk berdasarkan nama, harus memiliki bonus yang dicentang. Semua tingkat Option berlaku. Jika keduanya dicentang, keduanya wajib ada.',
+  'muHelper.supportParty': 'Beri buff ke anggota party terdekat',
   'muHelper.autoHeal': 'Sembuh otomatis',
   'muHelper.partyHeal': 'Sembuhkan anggota party',
   'muHelper.potion': 'Gunakan ramuan HP',

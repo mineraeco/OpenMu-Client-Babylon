@@ -11,6 +11,7 @@ import type { World } from '@/ecs/world';
 // The whole app, for the hero listeners it installs.
 import '@/app/logic';
 import { Hero } from './state';
+import { Social } from '@/modules/social/social';
 import { StatType } from './characterStats';
 import {
   CharacterInformationPacket,
@@ -81,6 +82,23 @@ describe('the 16-bit stat fields', () => {
     };
     runInAction(() => (Ecs.world = { mapIndex: 0, playerEntity, getTerrainHeight: () => 0 } as unknown as World));
     emit('CharacterInformation', CharacterInformationPacket.createPacket());
+  });
+
+  it('keeps party state on a fresh stat packet for the current character', () => {
+    const previousName = Hero.name;
+    runInAction(() => { Hero.name = 'ArenaElf'; });
+    const packet = CharacterInformationPacket.createPacket();
+    emit('CharacterInformation', packet);
+    const reset = vi.spyOn(Social, 'reset');
+    try {
+      packet.LevelUpPoints = 18;
+      emit('CharacterInformation', packet);
+      expect(reset).not.toHaveBeenCalled();
+      expect(Hero.points).toBe(18);
+    } finally {
+      reset.mockRestore();
+      runInAction(() => { Hero.name = previousName; });
+    }
   });
 
   it('are read until a 32-bit packet arrives', () => {

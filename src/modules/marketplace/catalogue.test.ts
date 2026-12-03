@@ -14,6 +14,7 @@ const STATES: ListingState[] = ['pending', 'active', 'claimed', 'sold', 'paid', 
 const row = (id: string, state: ListingState, seller = 'alice'): ApiListing => ({
   id,
   seller,
+  sellerCharacter: 'MoonElf',
   price: 1000,
   item: { group: 14, num: 13 } as ApiListing['item'],
   category: 'jewels',
@@ -26,6 +27,12 @@ describe('mergeCatalogue', () => {
   it('marks every own row as mine, whatever its state', () => {
     const merged = mergeCatalogue([], [row('a', 'pending'), row('b', 'active'), row('c', 'claimed')]);
     expect(merged.map(l => l.mine)).toEqual([true, true, true]);
+  });
+
+  it('shows the character and hides the login even on an old response', () => {
+    const modern = row('x', 'active', 'private-login');
+    const legacy = { ...modern, id: 'y', sellerCharacter: undefined };
+    expect(mergeCatalogue([modern, legacy], []).map(l => l.seller)).toEqual(['MoonElf', '-']);
   });
 
   it('never marks a stranger listing as mine', () => {

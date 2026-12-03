@@ -4,6 +4,8 @@ import { observer } from 'mobx-react-lite';
 import { runInAction } from 'mobx';
 import { t } from '@/i18n';
 import { HeroSkills } from '@/modules/skills';
+import { serverSetting } from '@/modules/servers/serverManifest';
+import { Session } from '@/modules/session';
 import { Hero } from '@/modules/hero';
 import { Ecs } from '@/ecs/current';
 import { isKey } from '@/controllers/interface/keyBindings';
@@ -12,12 +14,13 @@ import {
   skillDefinition,
   type SkillDefinition,
 } from '@versions/shared/skills/skillsDatabase';
+import { itemBaseName, ItemsDatabase } from '@versions/shared/items/itemsDatabase';
 import { skillDisplayName } from '@/controllers/assets';
 import { uiClick } from '@/controllers/sound/sfx';
 import { useEventBus } from '@/controllers/interface/hooks';
 import { MuButton } from '@/controllers/interface/components/mu_button';
 import { MuSpriteFrame } from '@/controllers/interface/components/mu_sprite';
-import { MuItemWindow } from '@/controllers/interface/components/mu_window';
+import { MuItemWindow, MuResizeGrip, useContentWindowChrome } from '@/controllers/interface/components/mu_window';
 import { SkillIcon } from '../../components/skill_icon';
 import { GameOptions, setGameOption } from '@/controllers/settings';
 import { MAX_FILTERED_ITEM_CHARS } from '@/modules/mu_helper/itemFilters';
@@ -31,7 +34,9 @@ import {
 } from '@/modules/mu_helper/config';
 import {
   ensureMuHelperWatching,
+  MuHelper,
   MuHelperState,
+  startOfflineHunt,
   resetMuHelperDraft,
   saveMuHelperConfig,
   toggleMuHelperWindow,
@@ -71,7 +76,12 @@ const Check = ({
   checked: boolean;
   onChange: (value: boolean) => void;
   indent?: number;
-}) => (
+}) => serverSetting('communityHud') ? (
+  <label className="helper-check">
+    <input type="checkbox" checked={checked} onChange={event => onChange(event.target.checked)} />
+    <span>{label}</span>
+  </label>
+) : (
   <div
     className="helper-check"
     style={indent ? { marginLeft: indent } : undefined}
@@ -127,6 +137,7 @@ const Stepper = ({
     <span className="helper-stepper-label">{label}</span>
     <button
       type="button"
+      aria-label={label + " −"} disabled={value <= min}
       onClick={uiClick(() => onChange(Math.max(min, value - 1)))}
     >
       -
@@ -134,6 +145,7 @@ const Stepper = ({
     <span className="helper-stepper-value">{value}</span>
     <button
       type="button"
+      aria-label={label + " +"} disabled={value >= max}
       onClick={uiClick(() => onChange(Math.min(max, value + 1)))}
     >
       +
@@ -167,13 +179,13 @@ const SkillSlot = ({
   num: number;
   onClick: () => void;
 }) => (
-  <div className="helper-skill-slot" onClick={uiClick(onClick)}>
+  <button type="button" className="helper-skill-slot" aria-label={num ? skillDisplayName(num) : t('muHelper.pickSkill')} onClick={uiClick(onClick)}>
     {num > 0 ? (
       <SkillIcon number={num} />
     ) : (
       <span className="helper-skill-empty">{t('muHelper.none')}</span>
     )}
-  </div>
+  </button>
 );
 
 const SkillPicker = observer(
@@ -322,233 +334,219 @@ const HuntTab = observer(
     const baseClass = getBaseClass(Hero.charClass);
     const knight = baseClass === BaseClass.Knight;
     const elf = baseClass === BaseClass.Elf;
-    const summoner = baseClass === BaseClass.Summoner;
     const darkLord = baseClass === BaseClass.DarkLord;
     const partyClass = baseClass === BaseClass.Wizard || elf;
 
     return (
       <>
-        <Stepper
-          label={t('muHelper.huntRange')}
-          value={draft.huntingRange}
-          min={0}
-          max={MAX_HUNTING_RANGE}
-          onChange={value => edit(d => (d.huntingRange = value))}
-        />
-        <div className="helper-row">
-          <Check
-            label={t('muHelper.returnToPosition')}
-            checked={draft.returnToOriginalPosition}
-            onChange={value => edit(d => (d.returnToOriginalPosition = value))}
+        <div className="helper-group"><h3>{t('muHelper.movement')}</h3>
+          <Stepper
+            label={t('muHelper.huntRange')}
+            value={draft.huntingRange}
+            min={0}
+            max={MAX_HUNTING_RANGE}
+            onChange={value => edit(d => (d.huntingRange = value))}
           />
-        </div>
-        <div className="helper-row">
-          <span className="helper-label" style={{ marginLeft: 10 }}>
-            {t('muHelper.awaySeconds')}
-          </span>
-          <NumberInput
-            value={draft.maxSecondsAway}
-            max={15}
-            onChange={value => edit(d => (d.maxSecondsAway = value))}
-          />
-        </div>
-        <div className="helper-row">
-          <Check
-            label={t('muHelper.longRange')}
-            checked={draft.longRangeCounterAttack}
-            onChange={value => edit(d => (d.longRangeCounterAttack = value))}
-          />
-        </div>
-
-        <div className="helper-row">
-          <span className="helper-label">{t('muHelper.basicSkill')}</span>
-          <SkillSlot
-            num={draft.skills[0]}
-            onClick={() => onPick({ kind: 'skill', index: 0 })}
-          />
-        </div>
-        <ActivationSkill
-          index={1}
-          onPick={() => onPick({ kind: 'skill', index: 1 })}
-        />
-        {!darkLord && (
-          <ActivationSkill
-            index={2}
-            onPick={() => onPick({ kind: 'skill', index: 2 })}
-          />
-        )}
-        {knight && (
           <div className="helper-row">
             <Check
-              label={t('muHelper.combo')}
-              checked={draft.useCombo}
-              onChange={value => edit(d => (d.useCombo = value))}
+              label={t('muHelper.returnToPosition')}
+              checked={draft.returnToOriginalPosition}
+              onChange={value => edit(d => (d.returnToOriginalPosition = value))}
             />
           </div>
-        )}
+          <div className="helper-row">
+            <span className="helper-label" style={{ marginLeft: 10 }}>
+              {t('muHelper.awaySeconds')}
+            </span>
+            <NumberInput
+              value={draft.maxSecondsAway}
+              max={15}
+              onChange={value => edit(d => (d.maxSecondsAway = value))}
+            />
+          </div>
+          <div className="helper-row">
+            <Check
+              label={t('muHelper.longRange')}
+              checked={draft.longRangeCounterAttack}
+              onChange={value => edit(d => (d.longRangeCounterAttack = value))}
+            />
+          </div>
 
-        <div className="helper-section">{t('muHelper.buffs')}</div>
-        <div className="helper-row helper-buff-slots">
-          {([0, 1, 2] as const).map(i => (
+        </div>
+        <div className="helper-group"><h3>{t('muHelper.skills')}</h3>
+          {serverSetting('offlineHunt') && (
+            <div className="helper-row">
+              <Check label={t('petInfo.cmdNormal')} checked={draft.fallbackBasicAttack}
+                onChange={value => edit(d => (d.fallbackBasicAttack = value))} />
+            </div>
+          )}
+          <div className="helper-row">
+            <span className="helper-label">{t('muHelper.basicSkill')}</span>
             <SkillSlot
-              key={i}
-              num={draft.buffs[i]}
-              onClick={() => onPick({ kind: 'buff', index: i })}
-            />
-          ))}
-        </div>
-        <div className="helper-row">
-          <Check
-            label={t('muHelper.buffDuration')}
-            checked={draft.buffDuration}
-            onChange={value => edit(d => (d.buffDuration = value))}
-          />
-        </div>
-        {partyClass && (
-          <div className="helper-row">
-            <Check
-              label={t('muHelper.buffDurationParty')}
-              checked={draft.buffDurationParty}
-              onChange={value => edit(d => (d.buffDurationParty = value))}
+              num={draft.skills[0]}
+              onClick={() => onPick({ kind: 'skill', index: 0 })}
             />
           </div>
-        )}
-        <div className="helper-row">
-          <span className="helper-label" style={{ marginLeft: 10 }}>
-            {t('muHelper.buffInterval')}
-          </span>
-          <NumberInput
-            value={draft.buffCastInterval}
-            max={999}
-            onChange={value => edit(d => (d.buffCastInterval = value))}
+          <ActivationSkill
+            index={1}
+            onPick={() => onPick({ kind: 'skill', index: 1 })}
           />
+          {!darkLord && (
+            <ActivationSkill
+              index={2}
+              onPick={() => onPick({ kind: 'skill', index: 2 })}
+            />
+          )}
+          {knight && (
+            <div className="helper-row">
+              <Check
+                label={t('muHelper.combo')}
+                checked={draft.useCombo}
+                onChange={value => edit(d => (d.useCombo = value))}
+              />
+            </div>
+          )}
+
         </div>
-        {partyClass && (
+        <div className="helper-group"><div className="helper-section">{t('muHelper.buffs')}</div>
+          <div className="helper-row helper-buff-slots">
+            {([0, 1, 2] as const).map(i => (
+              <SkillSlot
+                key={i}
+                num={draft.buffs[i]}
+                onClick={() => onPick({ kind: 'buff', index: i })}
+              />
+            ))}
+          </div>
           <div className="helper-row">
             <Check
-              label={t('muHelper.supportParty')}
-              checked={draft.supportParty}
-              onChange={value => edit(d => (d.supportParty = value))}
+              label={t('muHelper.buffDuration')}
+              checked={draft.buffDuration}
+              onChange={value => edit(d => (d.buffDuration = value))}
             />
           </div>
-        )}
-
-        {elf && (
-          <>
+          {partyClass && (
             <div className="helper-row">
               <Check
-                label={t('muHelper.autoHeal')}
-                checked={draft.autoHeal}
-                onChange={value => edit(d => (d.autoHeal = value))}
+                label={t('muHelper.buffDurationParty')}
+                checked={draft.buffDurationParty}
+                onChange={value => edit(d => (d.buffDurationParty = value))}
               />
-              <span className="helper-hint">
-                {t('muHelper.atPercentHp', { percent: draft.healThreshold })}
-              </span>
             </div>
-            <Stepper
-              label=""
-              value={draft.healThreshold / 10}
-              min={0}
-              max={10}
-              onChange={value => edit(d => (d.healThreshold = value * 10))}
-            />
-            <div className="helper-row">
-              <Check
-                label={t('muHelper.partyHeal')}
-                checked={draft.autoHealParty}
-                onChange={value => edit(d => (d.autoHealParty = value))}
-              />
-              <span className="helper-hint">
-                {t('muHelper.atPercentHp', {
-                  percent: draft.healPartyThreshold,
-                })}
-              </span>
-            </div>
-            <Stepper
-              label=""
-              value={draft.healPartyThreshold / 10}
-              min={0}
-              max={10}
-              onChange={value => edit(d => (d.healPartyThreshold = value * 10))}
-            />
-          </>
-        )}
-
-        <div className="helper-row">
-          <Check
-            label={t('muHelper.potion')}
-            checked={draft.useHealPotion}
-            onChange={value => edit(d => (d.useHealPotion = value))}
-          />
-          <span className="helper-hint">
-            {t('muHelper.atPercentHp', { percent: draft.potionThreshold })}
-          </span>
-        </div>
-        <Stepper
-          label=""
-          value={draft.potionThreshold / 10}
-          min={0}
-          max={10}
-          onChange={value => edit(d => (d.potionThreshold = value * 10))}
-        />
-
-        {summoner && (
+          )}
           <div className="helper-row">
-            <Check
-              label={t('muHelper.drainLife')}
-              checked={draft.useDrainLife}
-              onChange={value => edit(d => (d.useDrainLife = value))}
+            <span className="helper-label" style={{ marginLeft: 10 }}>
+              {t('muHelper.buffInterval')}
+            </span>
+            <NumberInput
+              value={draft.buffCastInterval}
+              max={999}
+              onChange={value => edit(d => (d.buffCastInterval = value))}
             />
           </div>
-        )}
-
-        {darkLord && (
-          <>
+          {partyClass && (
             <div className="helper-row">
               <Check
-                label={t('muHelper.useRaven')}
-                checked={draft.useDarkRaven}
-                onChange={value => edit(d => (d.useDarkRaven = value))}
+                label={t('muHelper.supportParty')}
+                checked={draft.supportParty}
+                onChange={value => edit(d => (d.supportParty = value))}
               />
             </div>
-            {(
-              [
-                [0, 'muHelper.ravenCease'],
-                [1, 'muHelper.ravenAuto'],
-                [2, 'muHelper.ravenTogether'],
-              ] as const
-            ).map(([mode, key]) => (
-              <div className="helper-row" key={mode}>
+          )}
+
+          {darkLord && (
+            <>
+              <div className="helper-row">
                 <Check
-                  label={t(key)}
-                  checked={draft.darkRavenMode === mode}
-                  indent={10}
-                  onChange={() =>
-                    edit(d => (d.darkRavenMode = mode as DarkRavenMode))
-                  }
+                  label={t('muHelper.useRaven')}
+                  checked={draft.useDarkRaven}
+                  onChange={value => edit(d => (d.useDarkRaven = value))}
                 />
               </div>
-            ))}
-          </>
-        )}
+              {(
+                [
+                  [0, 'muHelper.ravenCease'],
+                  [1, 'muHelper.ravenAuto'],
+                  [2, 'muHelper.ravenTogether'],
+                ] as const
+              ).map(([mode, key]) => (
+                <div className="helper-row" key={mode}>
+                  <Check
+                    label={t(key)}
+                    checked={draft.darkRavenMode === mode}
+                    indent={10}
+                    onChange={() =>
+                      edit(d => (d.darkRavenMode = mode as DarkRavenMode))
+                    }
+                  />
+                </div>
+              ))}
+            </>
+          )}
+        </div>
+        {!serverSetting('communityHud') && <RecoveryTab />}
       </>
     );
   }
 );
 
+const RecoveryTab = observer(() => {
+  const draft = MuHelperState.draft;
+  const baseClass = getBaseClass(Hero.charClass);
+  function rule(label: string, flag: 'autoHeal' | 'autoHealParty' | 'useHealPotion' | 'useManaPotion' | 'useDrainLife',
+    threshold: 'healThreshold' | 'healPartyThreshold' | 'potionThreshold' | 'manaThreshold') {
+    return <div className="helper-recovery-rule">
+      <Check label={label} checked={draft[flag]} onChange={enabled => edit(d => { d[flag] = enabled; })} />
+      <output>{draft[threshold]}% {threshold === 'manaThreshold' ? 'MP' : 'HP'}</output>
+      <input type="range" aria-label={label} min={0} max={100} step={10} value={draft[threshold]}
+        onChange={event => { const value = event.currentTarget.valueAsNumber; edit(d => { d[threshold] = value; }); }} />
+    </div>;
+  }
+  return <div className="helper-group"><h3>{t('muHelper.recovery')}</h3>
+    {baseClass === BaseClass.Elf && <>
+      {rule(t('muHelper.autoHeal'), 'autoHeal', 'healThreshold')}
+      {rule(t('muHelper.partyHeal'), 'autoHealParty', 'healPartyThreshold')}
+    </>}
+    {rule(t('muHelper.potion'), 'useHealPotion', 'potionThreshold')}
+    {serverSetting('offlineHunt') && rule(t('options.autoManaPotion'), 'useManaPotion', 'manaThreshold')}
+    {baseClass === BaseClass.Summoner && rule(t('muHelper.drainLife'), 'useDrainLife', 'healThreshold')}
+  </div>;
+});
+
+// Resolve a translated name when it unambiguously identifies the same item offline.
+function serverItemName(input: string): string {
+  const query = input.toLowerCase();
+  const names = new Set<string>();
+  for (const item of ItemsDatabase.all()) {
+    const local = itemBaseName(item.Group, item.Index).toLowerCase();
+    if (local.includes(query) || item.ItemName.toLowerCase().includes(query)) names.add(item.ItemName);
+    if (names.size > 1) return input;
+  }
+  const [neutral] = names;
+  return neutral && neutral.length <= MAX_FILTERED_ITEM_CHARS ? neutral : input;
+}
+
 const ObtainTab = observer(() => {
   const draft = MuHelperState.draft;
+  const community = serverSetting('communityHud');
+  const mode = draft.pickAllItems ? 'all' : draft.pickSelectedItems ? 'selected' : 'off';
   const [itemName, setItemName] = useState('');
   const [selected, setSelected] = useState(-1);
   // The player's item filters (ours) take longer entries; the blob keeps 14 characters of each.
-  const maxChars = GameOptions.helperItemFilters ? MAX_FILTERED_ITEM_CHARS : MAX_EXTRA_ITEM_CHARS;
+  const filters = draft.advancedItemFilters ?? GameOptions.helperItemFilters;
+  const enhanced = community && serverSetting('offlineHunt');
+  const maxChars = enhanced || filters ? MAX_FILTERED_ITEM_CHARS : MAX_EXTRA_ITEM_CHARS;
 
   const addItem = () => {
-    const name = itemName.trim().slice(0, maxChars);
-    if (!name) return;
+    const input = itemName.trim().slice(0, maxChars);
+    if (!input) return;
+    const name = enhanced ? serverItemName(input) : input;
     edit(d => {
       if (d.extraItems.length >= MAX_EXTRA_ITEMS) return;
-      if (!d.extraItems.includes(name)) d.extraItems.push(name);
+      if (!d.extraItems.includes(name)) {
+        if (enhanced) d.advancedItemFilters = true;
+        d.extraItems.push(name);
+      }
     });
     setItemName('');
   };
@@ -562,6 +560,30 @@ const ObtainTab = observer(() => {
           onChange={value => edit(d => (d.repairItem = value))}
         />
       </div>
+      {community ? <fieldset className="helper-modes">
+        <legend>{t('muHelper.tabObtain')}</legend>
+        {(['off', 'selected', 'all'] as const).map(value =>
+          <label key={value}><input type="radio" name="helper-collection" value={value} checked={mode === value}
+            onChange={() => edit(d => { d.pickAllItems = value === 'all'; d.pickSelectedItems = value === 'selected'; })} />
+            {t(value === 'off' ? 'muHelper.collectOff' : value === 'all' ? 'muHelper.collectAll' : 'muHelper.collectSelected')}
+          </label>)}
+      </fieldset> : <>
+      <div className="helper-row">
+        <Check
+          label={t('muHelper.pickAll')}
+          checked={draft.pickAllItems}
+          onChange={value => edit(d => { d.pickAllItems = value; if (value) d.pickSelectedItems = false; })}
+        />
+      </div>
+      <div className="helper-row">
+        <Check
+          label={t('muHelper.pickSelected')}
+          checked={draft.pickSelectedItems}
+          onChange={value => edit(d => { d.pickSelectedItems = value; if (value) d.pickAllItems = false; })}
+        />
+      </div>
+      </>}
+      {(!community || mode !== 'off') && (
       <Stepper
         label={t('muHelper.obtainRange')}
         value={draft.obtainRange}
@@ -569,20 +591,39 @@ const ObtainTab = observer(() => {
         max={MAX_OBTAINING_RANGE}
         onChange={value => edit(d => (d.obtainRange = value))}
       />
-      <div className="helper-row">
-        <Check
-          label={t('muHelper.pickAll')}
-          checked={draft.pickAllItems}
-          onChange={value => edit(d => (d.pickAllItems = value))}
-        />
-      </div>
-      <div className="helper-row">
-        <Check
-          label={t('muHelper.pickSelected')}
-          checked={draft.pickSelectedItems}
-          onChange={value => edit(d => (d.pickSelectedItems = value))}
-        />
-      </div>
+      )}
+      {(!community || mode === 'selected') && <>
+      {enhanced ? <div className="helper-collection-groups">
+        <fieldset className="helper-collection-group">
+          <legend>{t('muHelper.resources')}</legend>
+          <div className="helper-grid">
+            <Check label={t('muHelper.pickJewel')} checked={draft.pickJewel} onChange={v => edit(d => (d.pickJewel = v))} />
+            <Check label={t('muHelper.pickZen')} checked={draft.pickZen} onChange={v => edit(d => (d.pickZen = v))} />
+          </div>
+        </fieldset>
+        <fieldset className="helper-collection-group">
+          <legend>{t('shop.equipment')}</legend>
+          <div className="helper-grid">
+            <Check label={t('muHelper.pickAncient')} checked={draft.pickAncient} onChange={v => edit(d => (d.pickAncient = v))} />
+            <Check label={t('muHelper.pickExcellent')} checked={draft.pickExcellent} onChange={v => edit(d => (d.pickExcellent = v))} />
+            <Check label={t('muHelper.level380')} checked={draft.pickLevel380} onChange={v => edit(d => (d.pickLevel380 = v))} />
+            <Check label={t('muHelper.socketItems')} checked={draft.minimumSockets > 0} onChange={v => edit(d => (d.minimumSockets = v ? 1 : 0))} />
+          </div>
+          {draft.minimumSockets > 0 && <Stepper label={t('muHelper.minSockets')} value={draft.minimumSockets}
+            min={1} max={5} onChange={v => edit(d => (d.minimumSockets = v))} />}
+          <div className="helper-quality">
+            <div className="helper-grid">
+              <Check label="+Luck" checked={draft.requireLuck} onChange={v => edit(d => (d.requireLuck = v))} />
+              <Check label="+Option" checked={draft.requireOption} onChange={v => edit(d => (d.requireOption = v))} />
+            </div>
+            <p>{t('muHelper.equipmentHint')}</p>
+          </div>
+        </fieldset>
+      </div> : <>
+      {serverSetting('offlineHunt') && (
+        <Stepper label={t('muHelper.minSockets')} value={draft.minimumSockets} min={0} max={5}
+          onChange={value => edit(d => (d.minimumSockets = value))} />
+      )}
       <div className="helper-grid">
         <Check
           label={t('muHelper.pickJewel')}
@@ -605,6 +646,8 @@ const ObtainTab = observer(() => {
           onChange={value => edit(d => (d.pickExcellent = value))}
         />
       </div>
+      </>}
+      <div className={enhanced ? 'helper-extra-group' : 'helper-extra-classic'}>
       <div className="helper-row">
         <Check
           label={t('muHelper.pickExtra')}
@@ -612,14 +655,18 @@ const ObtainTab = observer(() => {
           onChange={value => edit(d => (d.pickExtraItems = value))}
         />
       </div>
-      <div className="helper-row" title={t('muHelper.itemFilters.hint')}>
+      {!enhanced && <div className="helper-row" title={t('muHelper.itemFilters.hint')}>
         <Check
           label={t('muHelper.itemFilters')}
-          checked={GameOptions.helperItemFilters}
+          checked={filters}
           indent={10}
-          onChange={value => setGameOption('helperItemFilters', value)}
+          onChange={value => {
+            if (serverSetting('offlineHunt')) edit(d => (d.advancedItemFilters = value));
+            else setGameOption('helperItemFilters', value);
+          }}
         />
-      </div>
+      </div>}
+      {(!enhanced || draft.pickExtraItems) && <>
       <div className="helper-row">
         <input
           className="helper-item-input"
@@ -662,6 +709,9 @@ const ObtainTab = observer(() => {
           {t('muHelper.removeItem')}
         </button>
       </div>
+      </>}
+      </div>
+      </>}
     </>
   );
 });
@@ -682,9 +732,55 @@ export const MuHelperWindow = observer(() => {
     if (!open) setPicker(null);
   }, [open]);
 
+  const community = serverSetting('communityHud');
+  const close = () => toggleMuHelperWindow(false);
+  const chrome = useContentWindowChrome('community-mu-helper', 640, 550, close);
   if (!open) return null;
 
-  const close = () => toggleMuHelperWindow(false);
+  const offlineAction = tab === 0 && serverSetting('offlineHunt') && !Session.isOffline && (
+    <button type="button" className="helper-offline" disabled={!MuHelper.active}
+      title={!MuHelper.active ? t('serverMessage.offlineLevelingMuHelperNotRunning') : undefined}
+      onClick={uiClick(() => void startOfflineHunt())}>
+      {t('muHelper.huntOffline')}
+    </button>
+  );
+  const content = <>
+      <div className="helper-body" data-no-drag="true" data-tab={tab === 0 ? 'hunt' : tab === 1 ? 'collect' : 'recovery'}>
+        {!community && offlineAction}
+        {tab === 0 ? <HuntTab onPick={setPicker} /> : tab === 2 && community ? <RecoveryTab /> : <ObtainTab />}
+      </div>
+
+      {picker && (
+        <SkillPicker target={picker} onDone={() => setPicker(null)} />
+      )}
+
+      <div className="helper-actions" data-no-drag="true">
+        {community && offlineAction}
+        <button type="button" onClick={uiClick(resetMuHelperDraft)}>
+          {t('muHelper.init')}
+        </button>
+        <button type="button" onClick={uiClick(saveMuHelperConfig)}>
+          {t('muHelper.save')}
+        </button>
+      </div>
+  </>;
+
+  if (community) return <section className="mu-helper-window community-helper-window"
+    role="dialog" aria-label={t('muHelper.title')} ref={chrome.ref}
+    style={{ ...chrome.style, width: undefined, height: undefined,
+      ...(chrome.anchored ? { transform: `translate(-50%, -50%) scale(${chrome.scale})`, transformOrigin: 'center' } : {}) }}
+    onPointerDown={event => { event.stopPropagation(); chrome.onPointerDown(event); }}
+    onKeyDown={event => { if (event.key !== 'Escape') event.stopPropagation(); }}
+    onKeyUp={event => { if (event.key !== 'Escape') event.stopPropagation(); }}>
+    <header><h2>{t('muHelper.title')}</h2>
+      <button data-no-drag type="button" onClick={close} aria-label={t('common.close')}>×</button>
+    </header>
+    <nav data-no-drag aria-label={t('muHelper.title')}>{[t('muHelper.tabHunt'), t('muHelper.tabObtain'), t('muHelper.recovery')].map((label, i) =>
+      <button key={label} type="button" aria-pressed={i === tab} onClick={() => { setTab(i); setPicker(null); }}>{label}</button>
+    )}</nav>
+    {content}
+    <MuResizeGrip id="community-mu-helper" width={chrome.width} />
+  </section>;
 
   return (
     <MuItemWindow
@@ -722,22 +818,7 @@ export const MuHelperWindow = observer(() => {
         </div>
       ))}
 
-      <div className="helper-body" data-no-drag="true">
-        {tab === 0 ? <HuntTab onPick={setPicker} /> : <ObtainTab />}
-      </div>
-
-      {picker && (
-        <SkillPicker target={picker} onDone={() => setPicker(null)} />
-      )}
-
-      <div className="helper-actions" data-no-drag="true">
-        <button type="button" onClick={uiClick(resetMuHelperDraft)}>
-          {t('muHelper.init')}
-        </button>
-        <button type="button" onClick={uiClick(saveMuHelperConfig)}>
-          {t('muHelper.save')}
-        </button>
-      </div>
+      {content}
 
       <div
         data-no-drag="true"

@@ -21,10 +21,12 @@ type ItemRule = {
   level: number;
 };
 
-function parseRule(entry: string): ItemRule {
+function parseRule(entry: string, advanced: boolean): ItemRule {
   const rule: ItemRule = { name: '', luck: false, skill: false, excellent: false, ancient: false, option: -1, level: 0 };
   const name: string[] = [];
-  const words = entry.trim().toLowerCase().split(/\s+/);
+  const text = entry.trim().toLowerCase().replace(/\bhear of love\b/g, 'heart of love');
+  if (!advanced) return { ...rule, name: text };
+  const words = text.split(/\s+/);
 
   for (let i = 0; i < words.length; i++) {
     const word = words[i];
@@ -55,11 +57,13 @@ function ruleMatches(rule: ItemRule, name: string, item: Partial<Item> | undefin
 /** Parsed once per list: the helper asks every 250 ms. */
 let rulesFor: readonly string[] | null = null;
 let rules: ItemRule[] = [];
+let parsedAdvanced = true;
 
 /** Whether a drop named `name` is one of the `entries`, filters read. */
-export function matchesFilteredItem(entries: readonly string[], name: string, item: Partial<Item> | undefined): boolean {
-  if (entries !== rulesFor) {
-    rules = entries.map(parseRule);
+export function matchesFilteredItem(entries: readonly string[], name: string, item: Partial<Item> | undefined, advanced = true): boolean {
+  if (entries !== rulesFor || advanced !== parsedAdvanced) {
+    rules = entries.filter(entry => entry.trim()).map(entry => parseRule(entry, advanced));
+    parsedAdvanced = advanced;
     rulesFor = entries;
   }
   const lower = name.toLowerCase();

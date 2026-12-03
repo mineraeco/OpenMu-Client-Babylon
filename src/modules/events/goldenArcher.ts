@@ -64,7 +64,7 @@ export function registerRena(): void {
   if (!state.open || Session.isOffline) return;
 
   const slot = Hero.items.findIndex(
-    item => item?.group === RENA.group && item?.num === RENA.num
+    item => item?.group === RENA.group && item?.num === RENA.num && (item.lvl ?? 0) === 0
   );
   if (slot < 0) {
     addNotification(t('goldenArcher.noRena'), 'error', MESSAGE_MS);

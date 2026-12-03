@@ -33,6 +33,11 @@ export type Config = {
   retryLoginWhenConnected: boolean;
   /** `server.json`: start the MU Helper again after an automatic reconnect if it was running (off = never). */
   muHelperAfterReconnect: boolean;
+  offlineHunt: boolean;
+  communityHud: boolean;
+  sharedMoveLevels: boolean;
+  wcoinOnlyShop: boolean;
+  vipMembership: boolean;
   /** `server.json`: players may have a mana potion drunk by itself when mana runs low (off = never). */
   autoManaPotion: boolean;
   /** `server.json`: players may have the next quiver put in as soon as one runs out (off = at the next shot, the original). */
@@ -82,6 +87,11 @@ const KEYS: Record<keyof Config, string> = {
   heldHitRequest: 'MU_HELD_HIT_REQUEST',
   retryLoginWhenConnected: 'MU_RETRY_LOGIN_WHEN_CONNECTED',
   muHelperAfterReconnect: 'MU_HELPER_AFTER_RECONNECT',
+  offlineHunt: 'OFFLINE_HUNT',
+  communityHud: 'COMMUNITY_HUD',
+  sharedMoveLevels: 'SHARED_MOVE_LEVELS',
+  wcoinOnlyShop: 'WCOIN_ONLY_SHOP',
+  vipMembership: 'VIP_MEMBERSHIP',
   autoManaPotion: 'MU_AUTO_MANA_POTION',
   autoQuiver: 'MU_AUTO_QUIVER',
   restAnyWall: 'MU_REST_ANY_WALL',
@@ -121,6 +131,11 @@ export const DEFAULTS: Config = {
   heldHitRequest: false,
   retryLoginWhenConnected: false,
   muHelperAfterReconnect: false,
+  offlineHunt: false,
+  communityHud: false,
+  sharedMoveLevels: false,
+  wcoinOnlyShop: false,
+  vipMembership: false,
   autoManaPotion: false,
   autoQuiver: false,
   restAnyWall: false,

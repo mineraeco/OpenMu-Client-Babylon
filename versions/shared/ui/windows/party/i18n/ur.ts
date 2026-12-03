@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'party.online': "آن لائن",
+  'party.go': "جائیں",
+  'party.goTo': "{name} کے پاس جائیں",
+  'party.recruit': "AutoParty کھولیں",
+  'party.guildOnly': "صرف گلڈ کے ارکان",
+  'party.openGroups': "کھلے گروپ",
+  'party.noOpenGroups': "اس چینل پر کوئی کھلا گروپ نہیں ہے۔",
+  'party.transfer': "قیادت {name} کو منتقل کریں؟",
+  'party.unavailable': "گروپ تبدیل ہو گیا ہے یا یہ عمل دستیاب نہیں۔",
   'party.title': 'پارٹی',
   'party.leader': 'پارٹی لیڈر',
   'party.leave': 'پارٹی چھوڑیں',

@@ -3,7 +3,15 @@
 import type en from './en';
 
 export default {
+  'muHelper.movement': 'চলাচল',
+  'muHelper.skills': 'দক্ষতা',
+  'muHelper.recovery': 'পুনরুদ্ধার',
+  'muHelper.collectOff': 'বন্ধ',
+  'muHelper.collectSelected': 'নির্বাচিত',
+  'muHelper.collectAll': 'সব',
   'muHelper.title': 'MU Helper',
+  'muHelper.huntOffline': 'ট্যাব বন্ধ রেখেও শিকার করুন',
+  'muHelper.minSockets': 'ন্যূনতম সকেট',
   'muHelper.tabHunt': 'শিকার',
   'muHelper.tabObtain': 'সংগ্রহ',
   'muHelper.huntRange': 'শিকারের পরিসর',
@@ -23,7 +31,11 @@ export default {
   'muHelper.buffDuration': 'বাফ শেষ হলে তবেই আবার প্রয়োগ',
   'muHelper.buffDurationParty': 'পার্টির বাফেও একই',
   'muHelper.buffInterval': 'আবার প্রয়োগের বিরতি (সেকেন্ড)',
-  'muHelper.supportParty': 'পার্টির সদস্যদের সহায়তা',
+  'muHelper.resources': 'সম্পদ',
+  'muHelper.level380': '৩৮০ সরঞ্জাম',
+  'muHelper.socketItems': 'সকেটযুক্ত সরঞ্জাম',
+  'muHelper.equipmentHint': 'নাম দিয়ে বাছাই করা সরঞ্জামসহ সব নির্বাচিত সরঞ্জামে চিহ্নিত বোনাস চাই। Option-এর যেকোনো স্তর চলবে। দুটো বাছলে দুটোই লাগবে।',
+  'muHelper.supportParty': 'কাছের দলের সদস্যদের বাফ দিন',
   'muHelper.autoHeal': 'স্বয়ংক্রিয় আরোগ্য',
   'muHelper.partyHeal': 'পার্টির সদস্যদের আরোগ্য',
   'muHelper.potion': 'HP পোশন ব্যবহার',

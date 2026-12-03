@@ -3,7 +3,15 @@
 import type en from './en';
 
 export default {
+  'muHelper.movement': 'Движение',
+  'muHelper.skills': 'Умения',
+  'muHelper.recovery': 'Восстановление',
+  'muHelper.collectOff': 'Выкл.',
+  'muHelper.collectSelected': 'Выбранные',
+  'muHelper.collectAll': 'Все',
   'muHelper.title': 'MU Helper',
+  'muHelper.huntOffline': 'Охотиться с закрытой вкладкой',
+  'muHelper.minSockets': 'Минимум гнёзд',
   'muHelper.tabHunt': 'Охота',
   'muHelper.tabObtain': 'Сбор',
   'muHelper.huntRange': 'Радиус охоты',
@@ -23,7 +31,11 @@ export default {
   'muHelper.buffDuration': 'Обновлять, только когда бафф спадает',
   'muHelper.buffDurationParty': 'То же для баффов группы',
   'muHelper.buffInterval': 'Обновлять каждые (с)',
-  'muHelper.supportParty': 'Поддерживать группу',
+  'muHelper.resources': 'Ресурсы',
+  'muHelper.level380': 'Предметы 380',
+  'muHelper.socketItems': 'Предметы с гнёздами',
+  'muHelper.equipmentHint': 'Отмеченные бонусы обязательны для экипировки, в том числе выбранной по названию. Подходит любой уровень Option. Если отмечены оба, нужны оба.',
+  'muHelper.supportParty': 'Накладывать баффы на ближайших участников группы',
   'muHelper.autoHeal': 'Автолечение',
   'muHelper.partyHeal': 'Лечить группу',
   'muHelper.potion': 'Использовать зелье HP',

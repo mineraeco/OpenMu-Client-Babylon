@@ -1,3 +1,5 @@
+import type { MarketFeedPage } from '../../core/marketFeed';
+import type { MarketCurrency } from '../../core/marketCurrency';
 import { sessionNonce } from '../../controllers/net/sessionNonce';
 import { marketApiUrl } from '../servers/serverServices';
 import type { Item } from '../../ecs/world';
@@ -29,7 +31,9 @@ export type ListingState =
 export type ApiListing = {
   id: string;
   seller: string;
+  sellerCharacter?: string;
   price: number;
+  currency?: MarketCurrency;
   item: Item;
   category: string;
   state: ListingState;
@@ -70,10 +74,20 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return body as T;
 }
 
-type Ticket = { ticket: string; account: string };
+type Ticket = { ticket: string };
 
 let held: Ticket | null = null;
 let heldAt = 0;
+let generation = 0;
+
+export function clearMarketTicket(): void {
+  generation++;
+  held = null;
+}
+
+function checkSession(expected: number): void {
+  if (expected !== generation) throw new MarketError('Market session changed', 401);
+}
 
 /** Re-exchanged before it can fail rather than after. */
 const TICKET_LIFE_MS = 9 * 60 * 1000;
@@ -82,25 +96,34 @@ const TICKET_LIFE_MS = 9 * 60 * 1000;
  * Held in a module variable rather than in the observable state: nothing
  * draws it, and an observable copy of a credential is one more place it lives.
  */
-async function ticket(fresh = false): Promise<Ticket> {
+async function ticket(expected: number, fresh = false): Promise<Ticket> {
   if (!fresh && held && Date.now() - heldAt < TICKET_LIFE_MS) return held;
 
-  held = await request<Ticket>('/session', {
+  const received = await request<Ticket>('/session', {
     method: 'POST',
     body: JSON.stringify({ session: sessionNonce() }),
   });
+  checkSession(expected);
+  held = received;
   heldAt = Date.now();
   return held;
 }
 
 /** Runs a call, exchanging the ticket once if the service says it is stale. */
 async function withTicket<T>(run: (t: Ticket) => Promise<T>): Promise<T> {
+  const expected = generation;
+  async function attempt(fresh: boolean) {
+    const credential = await ticket(expected, fresh);
+    checkSession(expected);
+    const response = await run(credential);
+    checkSession(expected);
+    return response;
+  }
   try {
-    return await run(await ticket());
+    return await attempt(false);
   } catch (error) {
-    if (error instanceof MarketError && error.status === 401) {
-      return run(await ticket(true));
-    }
+    checkSession(expected);
+    if (error instanceof MarketError && error.status === 401) return attempt(true);
     throw error;
   }
 }
@@ -135,10 +158,22 @@ export function browse(options: { category?: string; limit?: number; offset?: nu
   });
 }
 
-export function mine() {
+export function notifications() {
+  return withTicket(t => request<{ count: number }>(`/notifications?ticket=${encodeURIComponent(t.ticket)}`));
+}
+
+export function feed(tab: 'browse' | 'mine', category: string, sort: string, offset: number, after?: string) {
+  return withTicket(t => {
+    const query = new URLSearchParams({ ticket: t.ticket, tab, category, sort, offset: String(offset) });
+    if (after) query.set('after', after);
+    return request<MarketFeedPage>(`/feed?${query}`);
+  });
+}
+
+export function mine(summary = false) {
   return withTicket(t =>
-    request<{ listings: ApiListing[]; balance: number; offers?: ApiOffer[] }>(
-      `/mine?ticket=${encodeURIComponent(t.ticket)}`
+    request<{ listings: ApiListing[]; balance: number; automaticPayout?: boolean; currencies?: MarketCurrency[]; wcoin?: number | null; offers?: ApiOffer[] }>(
+      `/mine?ticket=${encodeURIComponent(t.ticket)}${summary ? "&summary=1" : ""}`
     )
   );
 }
@@ -164,20 +199,17 @@ export function offers() {
   return withTicket(t => request<{ offers: ApiOffer[] }>(`/offers?ticket=${encodeURIComponent(t.ticket)}`));
 }
 
-/** Puts the item in this bag slot up to negotiate; the same slot again replaces its advert. */
-export function offer(input: { character: string; slot: number; category: string; item: Item; note: string }) {
-  return post<{ offer: ApiOffer }>('/offers', input);
-}
-
 export function removeOffer(id: string) {
   return post<{ removed: boolean }>(`/offers/${encodeURIComponent(id)}/remove`, {});
 }
 
 type ListInput = {
+  lot?: import('@/core/marketCurrency').CurrencyLot;
   character: string;
   /** The bag slot the item sits in; the game server takes it from there. */
   slot: number;
   price: number;
+  currency?: MarketCurrency;
   category: string;
   item: Item;
 };
@@ -197,8 +229,8 @@ export function settle(id: string, item?: number[]) {
 }
 
 /** Reserves a listing for this buyer. 409 when somebody else got it first. */
-export function claim(id: string, character: string) {
-  return post<{ listing: ApiListing; token: Token }>(listingPath(id, 'claim'), { character });
+export function claim(id: string, character: string, currency?: MarketCurrency) {
+  return post<{ listing: ApiListing; token: Token }>(listingPath(id, 'claim'), { character, currency });
 }
 
 /** Gives a claim back after the game server refused the buy. */
@@ -213,7 +245,7 @@ export function cancel(id: string, character: string) {
   });
 }
 
-export type Payout = { listingId: string; token: Token; amount: number };
+export type Payout = { listingId: string; token: Token; amount: number; currency?: MarketCurrency };
 
 /** One token per sold box; the game server pays each into the wallet. */
 export function payout(character: string) {
@@ -230,6 +262,7 @@ export type HistoryEntry = {
   kind: 'sale' | 'purchase' | 'payout';
   item: Item | null;
   zen: number;
+  currency?: MarketCurrency;
   status: 'success' | 'failed' | 'pending';
   note: string;
   at: number;
@@ -240,3 +273,9 @@ export function history() {
     request<{ history: HistoryEntry[] }>(`/history?ticket=${encodeURIComponent(t.ticket)}`)
   );
 }
+
+export type VipPlan = { coinsPerReset: number; dailyCoinLimit: number; tier: number; level: number; xp: number; stats: boolean; master: boolean; cents: number };
+export type VipStatus = { tier: number; plans: VipPlan[]; checkout: boolean };
+
+export const vipStatus = () => post<VipStatus>('/vip', {});
+export const vipCheckout = (tier: number, attempt: string) => post<{ url: string }>('/vip/checkout', { tier, attempt });

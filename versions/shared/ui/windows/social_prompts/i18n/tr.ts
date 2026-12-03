@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'social.partyInvite': '{name} adlı oyuncu seni gruba davet ediyor.',
+  'social.guildInvite': '{name} seni loncasına davet ediyor.',
   'social.guildJoin': '{name} adlı oyuncu loncana katılmak istiyor.',
   'social.guildWar': '{name} adlı oyuncu loncana savaş ilan ediyor.',
   'social.battleSoccer': '{name} adlı oyuncu loncanı Battle Soccer maçına davet ediyor.',

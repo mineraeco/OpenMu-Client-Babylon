@@ -3,10 +3,14 @@
 import type en from './en';
 
 export default {
+  'marketplace.loadMore': "Magpakita pa",
   'marketplace.title': 'Pamilihan',
   'marketplace.tab.browse': 'Tumingin',
   'marketplace.tab.mine': 'Aking listahan',
   'marketplace.tab.sell': 'Ibenta',
+  'marketplace.filters': 'Mga filter',
+  'marketplace.equipClass': 'Klaseng maaaring magsuot',
+  'marketplace.autoCredit': 'Naghihintay na awtomatikong bayad: {amount} Zen',
   'marketplace.search': 'Maghanap ng item o nagbebenta',
   'marketplace.listView': 'Listahan',
   'marketplace.gridView': 'Grid',
@@ -26,6 +30,7 @@ export default {
   'marketplace.colItem': 'Item',
   'marketplace.colSeller': 'Nagbebenta',
   'marketplace.colListed': 'Nakalista',
+  'marketplace.currency': 'Pera',
   'marketplace.price': 'Presyo',
   'marketplace.onTheMarket': 'Nasa pamilihan',
   'marketplace.listedCount': '{count} nakalista',

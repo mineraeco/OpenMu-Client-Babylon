@@ -1,10 +1,16 @@
+import { action } from 'mobx';
 import { t } from '@/i18n';
 import './style.less';
+import '../access.less';
+import { serverSetting } from '@/modules/servers/serverManifest';
+import { registerApiUrl, registerUrl } from '@/modules/servers/serverServices';
+import { RegisterWindow } from '../login/registerWindow';
+import { MuLogo } from '@/controllers/interface/components/mu_logo';
+import { uiClick } from '@/controllers/sound/sfx';
 import { useMemo, useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import { Servers } from '@/modules/servers';
 import { Session } from '@/modules/session';
-import { ConnectionInfoRequestPacket } from '@versions/shared/packets/ConnectServerPackets';
 import {
   ServerConfig,
   type PublishedGameServer,
@@ -70,6 +76,8 @@ function groupServers(
 
 export const ServersPage = observer(() => {
   const [selectedGroup, setSelectedGroup] = useState<number | null>(null);
+  const [registering, setRegistering] = useState(false);
+  const [accountCreated, setAccountCreated] = useState(false);
 
   // The names the selected world published, which is nothing at all for an
   // address the player typed in themselves.
@@ -83,7 +91,7 @@ export const ServersPage = observer(() => {
   const activeGroup =
     groups.find(g => g.id === selectedGroup) ?? (groups.length ? groups[0] : null);
 
-  const onConnectClick = async (serverId: number) => {
+  const onConnectClick = action((serverId: number) => {
     // `SetSelectServer`: what the login window prints under its title.
     const group = groups.find(g => g.servers.some(s => s.ServerId === serverId));
     const channel = group?.servers.find(s => s.ServerId === serverId);
@@ -95,13 +103,10 @@ export const ServersPage = observer(() => {
       // A named channel replaces the "Ch. 2" the login line falls back to.
       channelName: channel?.name,
     };
-    const packet = ConnectionInfoRequestPacket.createPacket();
-    packet.ServerId = serverId;
+    Servers.getConnectionInfoRequest(serverId);
+  });
 
-    Session.sendToCS(packet.buffer);
-  };
-
-const leftGroups = groups.slice(0, LEFT_GROUP_MAX);
+  const leftGroups = groups.slice(0, LEFT_GROUP_MAX);
   const rightGroups = groups.slice(
     LEFT_GROUP_MAX,
     LEFT_GROUP_MAX + RIGHT_GROUP_MAX
@@ -154,9 +159,52 @@ const leftGroups = groups.slice(0, LEFT_GROUP_MAX);
               GROUP_BTN_HEIGHT * (selectedIndex - LEFT_GROUP_MAX),
           };
 
+  const community = serverSetting('communityHud');
+  const signupApi = community && registerApiUrl();
+  const signupPage = community && !signupApi && registerUrl();
+  if (community && registering) {
+    return <main className="access-page">
+      <MuLogo />
+      <RegisterWindow onCancel={() => setRegistering(false)} onCreated={() => {
+        setAccountCreated(true);
+        setRegistering(false);
+      }} />
+    </main>;
+  }
   return (
-    <div className="servers-page">
-      <div className="server-sel-win" style={{ width: WIN_WIDTH, height: WIN_HEIGHT }}>
+    <div className={community ? 'access-page access-servers' : 'servers-page'}>
+      {community ? <>
+        <MuLogo />
+        <section className="access-panel access-picker" aria-labelledby="access-picker-title">
+          <header className="access-head"><h1 id="access-picker-title">{t('options.selectServer')}</h1></header>
+          {Session.connectionLost && <p className="access-error" role="alert">{t('servers.connectionLost')}</p>}
+          {activeGroup ? <div className="access-picker-body">
+            <div className="access-groups" role="group" aria-label={t('info.gameServers')}>
+              {groups.map(group => <button key={group.id} type="button" aria-pressed={activeGroup.id === group.id}
+                onClick={uiClick(() => setSelectedGroup(group.id))}>{group.name}</button>)}
+            </div>
+            <div className="access-channel-labels"><span>{t('instrument.channels')}</span><span>{t('servers.occupancy')}</span></div>
+            <div className="access-channels">
+              {activeGroup.servers.map(server => {
+                const load = Math.min(100, Math.max(0, server.LoadPercentage));
+                return <button type="button" key={server.ServerId} disabled={load >= 100}
+                  onClick={uiClick(() => onConnectClick(server.ServerId))}>
+                  <strong>{server.name || t('servers.serverName', { number: (server.ServerId & 0xff) + 1 })}</strong>
+                  <span className="access-load"><meter min="0" max="100" value={load} aria-label={t('servers.occupancy')} />{load}%</span>
+                </button>;
+              })}
+            </div>
+          </div> : <p className="access-wait" role="status">{t('servers.loading')}</p>}
+          {accountCreated && <p role="status">{t('register.created')}</p>}
+          {(signupApi || signupPage) && <footer className="access-links">
+            {signupApi ? <button type="button" onClick={uiClick(() => {
+              setAccountCreated(false);
+              setRegistering(true);
+            })}>{t('login.createAccount')}</button> :
+              <a href={signupPage || undefined} target="_blank" rel="noopener noreferrer">{t('login.createAccount')}</a>}
+          </footer>}
+        </section>
+      </> : <div className="server-sel-win" style={{ width: WIN_WIDTH, height: WIN_HEIGHT }}>
         {Session.connectionLost && (
           <div className="servers-notice">{t('servers.connectionLost')}</div>
         )}
@@ -244,9 +292,13 @@ const leftGroups = groups.slice(0, LEFT_GROUP_MAX);
             />
           </>
         )}
-      </div>
+      </div>}
 
       {/* CLoginMainWin (LoginMainWin.cpp:23-97): Menu shows CSysMenuWin, Credit CCreditWin, the deco under Credit. */}
+      {community ? <footer className="access-utilities">
+        <button type="button" onClick={uiClick(() => MuWindows.setOpen(PREGAME_MENU, true))}>{t('keys.windowMenu')}</button>
+        <button type="button" onClick={uiClick(openCredits)}>{t('projectCredits.title')}</button>
+      </footer> : <>
       <div className="login-main-bar">
         <MuButton
           file="server_menu_b_all.OZT"
@@ -260,6 +312,7 @@ const leftGroups = groups.slice(0, LEFT_GROUP_MAX);
         <MuSpriteFrame file="deco.OZT" width={189} height={103} className="login-main-deco" />
         <MuButton file="server_credit_b_all.OZT" width={54} height={30} frames={{ up: 0, active: 1, down: 2 }} onClick={openCredits} />
       </div>
+      </>}
     </div>
   );
 });

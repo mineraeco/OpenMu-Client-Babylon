@@ -2,6 +2,7 @@
 
 const en = {
   'social.partyInvite': '{name} invites you to a party.',
+  'social.guildInvite': '{name} invited you to join their guild.',
   'social.guildJoin': '{name} asks to join your guild.',
   'social.guildWar': '{name} declares war on your guild.',
   'social.battleSoccer': '{name} challenges your guild to Battle Soccer.',

@@ -11,14 +11,26 @@ const stats = (item: Parameters<typeof itemStats>[0]) => {
 };
 
 describe('item requirements as OpenMU checks them', () => {
-  it('asks four more strength per level of the item option', () => {
+  it('uses the server armor profile for each level of the additional option', () => {
     const plain = stats({ ...DRAGON_ARMOR, lvl: 7 });
     for (const optionLevel of [1, 2, 3, 4, 7]) {
       expect(stats({ ...DRAGON_ARMOR, lvl: 7, optionLevel }).reqStr).toBe(
-        plain.reqStr + optionLevel * 4
+        plain.reqStr + optionLevel * 5
       );
     }
   });
+
+  it('shows the exact equip threshold for Bone Armor +7+Luck+4', () => {
+    expect(stats({ group: 8, num: 4, lvl: 7, luck: true, optionLevel: 1 }).reqStr).toBe(76);
+  });
+
+  it.each([[7, 4, 5], [9, 4, 5], [10, 4, 5], [11, 4, 5], [0, 5, 4], [6, 1, 4]])(
+    'uses the configured strength increment for item %i/%i', (group, num, increment) => {
+      const base = stats({ group, num, lvl: 7 }).reqStr;
+      expect(base).toBeGreaterThan(0);
+      expect(stats({ group, num, lvl: 7, optionLevel: 3 }).reqStr).toBe(base + 3 * increment);
+    }
+  );
 
   it('adds no strength to an item that needs none', () => {
     expect(stats({ ...WINGS_OF_ELF, optionLevel: 3 }).reqStr).toBe(0);

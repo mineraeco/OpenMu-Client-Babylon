@@ -10261,11 +10261,11 @@ export class GensJoinRequestPacket {
     return p;
   }
   get GensType():GensTypeEnum{
-    return GetByteValue(this.buffer.getUint8(3), 8, 0);
+    return GetByteValue(this.buffer.getUint8(4), 8, 0);
   }
   set GensType(value: GensTypeEnum){
     const oldValue = this.GensType;
-    this.buffer.setUint8(3, SetByteValue(oldValue, value, 8, 0));
+    this.buffer.setUint8(4, SetByteValue(oldValue, value, 8, 0));
   }
 }
 export class GensLeaveRequestPacket {
@@ -10358,11 +10358,11 @@ export class GensRewardRequestPacket {
     return p;
   }
   get GensType():GensTypeEnum{
-    return GetByteValue(this.buffer.getUint8(3), 8, 0);
+    return GetByteValue(this.buffer.getUint8(4), 8, 0);
   }
   set GensType(value: GensTypeEnum){
     const oldValue = this.GensType;
-    this.buffer.setUint8(3, SetByteValue(oldValue, value, 8, 0));
+    this.buffer.setUint8(4, SetByteValue(oldValue, value, 8, 0));
   }
 }
 export class GensRankingRequestPacket {

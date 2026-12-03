@@ -1,6 +1,7 @@
 /** English text of the `party` module. See src/i18n/readme.md. */
 
 const en = {
+  'party.cannotReach': 'Cannot reach {name}. Check that the member is online and you can use Move to reach their map.',
   'party.joined': 'You have joined the party.',
 };
 

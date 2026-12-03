@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'social.partyInvite': 'Ο παίκτης {name} σας προσκαλεί σε ομάδα.',
+  'social.guildInvite': 'Ο παίκτης {name} σε προσκαλεί στη συντεχνία του.',
   'social.guildJoin': 'Ο παίκτης {name} ζητά να μπει στη συντεχνία σας.',
   'social.guildWar': 'Ο παίκτης {name} κηρύσσει πόλεμο στη συντεχνία σας.',
   'social.battleSoccer': 'Ο παίκτης {name} προκαλεί τη συντεχνία σας σε Battle Soccer.',

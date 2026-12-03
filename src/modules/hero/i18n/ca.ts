@@ -28,6 +28,7 @@ export default {
   'emote.hustle': 'Pressa',
   'emote.provocation': 'Provocar',
   'emote.lookAround': 'Mirar al voltant',
+  'emote.dance': 'Ballar',
   'emote.cheers': 'Brindis',
   'notify.pointNotAdded': 'No s\'ha pogut afegir el punt',
   'notify.levelUp': 'Nivell {level}',

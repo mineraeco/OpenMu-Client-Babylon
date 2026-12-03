@@ -3,7 +3,15 @@
 import type en from './en';
 
 export default {
+  'muHelper.movement': 'Mozgás',
+  'muHelper.skills': 'Képességek',
+  'muHelper.recovery': 'Regeneráció',
+  'muHelper.collectOff': 'Kikapcsolva',
+  'muHelper.collectSelected': 'Kijelöltek',
+  'muHelper.collectAll': 'Mind',
   'muHelper.title': 'MU Helper',
+  'muHelper.huntOffline': 'Vadászat bezárt lappal',
+  'muHelper.minSockets': 'Foglalatok minimuma',
   'muHelper.tabHunt': 'Vadászat',
   'muHelper.tabObtain': 'Gyűjtés',
   'muHelper.huntRange': 'Vadászati körzet',
@@ -23,7 +31,11 @@ export default {
   'muHelper.buffDuration': 'Újrarakás csak az erősítés lejártakor',
   'muHelper.buffDurationParty': 'Ugyanez a csapaterősítéseknél',
   'muHelper.buffInterval': 'Újrarakás időköze (mp)',
-  'muHelper.supportParty': 'Csapattagok támogatása',
+  'muHelper.resources': 'Erőforrások',
+  'muHelper.level380': '380-as tárgyak',
+  'muHelper.socketItems': 'Foglalatos tárgyak',
+  'muHelper.equipmentHint': 'A kijelölt bónuszok a név szerint választott felszerelésre is kötelezők. Bármely Option szint számít. Két jelölésnél mindkettő szükséges.',
+  'muHelper.supportParty': 'Közeli csapattagok erősítése',
   'muHelper.autoHeal': 'Automatikus gyógyítás',
   'muHelper.partyHeal': 'Csapattagok gyógyítása',
   'muHelper.potion': 'HP-ital használata',

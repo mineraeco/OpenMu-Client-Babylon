@@ -3,6 +3,11 @@
 import type en from './en';
 
 export default {
+  'charInfo.short.criticalRate': "Крит. удар",
+  'charInfo.short.excellentRate': "Отличный удар",
+  'charInfo.short.doubleDamage': "Двойной урон",
+  'charInfo.short.ignoreDefense': "Игнор защиты",
+  'charInfo.speedAtCap': '{value} (макс.)',
   'stat.short.strength': 'СИЛ',
   'stat.short.agility': 'ЛОВ',
   'stat.short.vitality': 'ВЫН',
@@ -32,6 +37,8 @@ export default {
   'charInfo.addAmount': 'Сколько очков добавить',
   'charInfo.stopAdding': 'Остановить',
 
+  'charInfo.magicSpeed': 'Скорость заклинаний {value}',
+  'charInfo.statistics': 'Характеристики',
   'characterInfo.title': 'Персонаж',
   'characterInfo.close': 'Закрыть (C)',
   'characterInfo.quest': 'Задание (T)',

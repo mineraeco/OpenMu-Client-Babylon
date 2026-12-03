@@ -1,0 +1,11 @@
+# Boss rewards
+
+The browser-local Season 6 build replaces the normal roll with a single equipment drop for Selupan, the Kundun bosses on floors 1–7 of Kalima, and the bosses in the Kanturu Refinery Tower.
+
+Kalimas 1–5 each use the corresponding tier of armor available to every starting class. Rank the chest pieces by drop level, then by item number, and include shared families once per floor. Each piece rolls one Excellent option, independently rolling 1% for a second distinct option and 10% for Luck. The strategies check the map because event monsters can reuse the Kalima monster numbers.
+
+Kalima 6 drops lower-tier Ancient armor. Kalima 7 uses the configured mix of level-380 Excellent equipment and upper-tier Ancient armor. Equipment, set membership, bonus levels and options come from the running game configuration.
+
+In the Refinery Tower, each Maya hand drops one random Ancient piece that supports Luck. Nightmare drops one piece from the upper-tier Ancient armor pool used for Kalima 7, with Luck and the third additional defense option (+12).
+
+Selupan drops one Excellent socket item. Weapons have three to five empty sockets. Armor and shields have one to three. Luck and a second distinct Excellent option each have an independent 50% chance.

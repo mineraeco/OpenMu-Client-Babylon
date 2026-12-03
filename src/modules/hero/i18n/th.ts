@@ -29,6 +29,7 @@ export default {
   'emote.hustle': 'เร็วเข้า',
   'emote.provocation': 'ยั่วยุ',
   'emote.lookAround': 'มองไปรอบ ๆ',
+  'emote.dance': 'เต้น',
   'emote.cheers': 'ชนแก้ว',
   'notify.pointNotAdded': 'เพิ่มแต้มไม่สำเร็จ',
   'notify.levelUp': 'เลเวล {level}',

@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'guild.editNotice': "ترمیم",
+  'guild.applications': "درخواستیں",
+  'guild.directory': "گلڈ تلاش کریں",
+  'guild.refresh': "تازہ کریں",
+  'guild.acceptApplications': "درخواستیں وصول کریں",
+  'guild.apply': "درخواست دیں",
+  'guild.noApplications': "کوئی درخواست زیر التوا نہیں۔",
+  'guild.noOpenGuilds': "کوئی گلڈ کھلا نہیں۔",
+  'guild.transfer': "قیادت منتقل کریں",
   'guild.title': 'گلڈ',
   'guild.tab.info': 'گلڈ',
   'guild.tab.members': 'اراکین',

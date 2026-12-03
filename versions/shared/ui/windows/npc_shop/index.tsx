@@ -21,7 +21,9 @@ import { isSellingBanned } from '@/controllers/item_rules';
 import { QuickItemActions } from '@/modules/inventory/quickItemActions';
 import { MuSpriteFrame } from '@/controllers/interface/components/mu_sprite';
 import { MuButton } from '@/controllers/interface/components/mu_button';
-import { MuItemWindow, MuTableFrame } from '@/controllers/interface/components/mu_window';
+import { PlayerWindow } from '../_shared/playerWindow';
+import { serverSetting } from '@/modules/servers/serverManifest';
+import { MuTableFrame } from '@/controllers/interface/components/mu_window';
 import { goldColor } from '@/controllers/item_rules';
 import {
   BUTTON_FRAMES,
@@ -190,25 +192,27 @@ export const NpcShop = observer(() => {
 
   // The original parks the shop left of the inventory (and of the character
   // window when that is open too): `SetPos(640 - 190 * 3, 0)`.
+  const community = serverSetting('communityHud');
   const column = MuWindows.isOpen('character_info') ? 2 : 1;
 
   return (
-    <MuItemWindow
+    <PlayerWindow
+      community={community} label={t(TITLE)} pair={{ other: 'inventory', side: 'left' }}
       id={WINDOW_ID}
       className="npc-shop"
       column={column}
       onClose={() => Merchant.closeNpcShop()}
     >
-      <div className="window-title" style={{ top: TITLE_Y }}>
+      {!community && <div className="window-title" style={{ top: TITLE_Y }}>
         {t(TITLE)}
-      </div>
+      </div>}
       {shop.taxRate > 0 && (
-        <div className="shop-tax" style={{ top: TAX_Y }}>
+        <div className="shop-tax" style={{ top: community ? 35 : TAX_Y }}>
           {t(TAX, { rate: shop.taxRate })}
         </div>
       )}
 
-      <div
+      {!community && <div
         className="head-close"
         data-no-drag="true"
         style={{
@@ -218,16 +222,16 @@ export const NpcShop = observer(() => {
           height: HEAD_CLOSE_HEIGHT,
         }}
         onClick={() => Merchant.closeNpcShop()}
-      />
+      />}
 
-      <ItemSearchBox search={search} left={SEARCH_X} top={SEARCH_Y} width={SEARCH_WIDTH} />
+      <ItemSearchBox search={search} left={SEARCH_X} top={community ? (shop.taxRate ? 49 : 36) : SEARCH_Y} width={SEARCH_WIDTH} />
 
-      <MuTableFrame
+      {!community && <MuTableFrame
         left={GRID_FRAME_X}
         top={GRID_FRAME_Y}
         width={GRID_FRAME_WIDTH}
         height={GRID_FRAME_HEIGHT}
-      />
+      />}
 
       <div
         ref={gridRef}
@@ -235,7 +239,7 @@ export const NpcShop = observer(() => {
         data-no-drag="true"
         style={{
           left: GRID_X,
-          top: GRID_Y,
+          top: community ? (shop.taxRate ? 68 : 55) : GRID_Y,
           width: COLUMNS * SQUARE,
           height: ROWS * SQUARE,
         }}
@@ -286,7 +290,12 @@ export const NpcShop = observer(() => {
         <ItemTooltip item={hoveredEntry.item} x={hover.x} y={hover.y} context="shop" />
       )}
 
-      {shop.repairShop && (
+      {community && shop.repairShop && <footer className="npc-repair" data-no-drag>
+        <div>{t(REPAIR_LABEL)} <b>{Merchant.repairAllPrice.toLocaleString()}</b></div>
+        <button type="button" aria-pressed={Merchant.repairMode} onClick={() => Merchant.toggleRepairMode()}>{t(REPAIR_TOOLTIP)}</button>
+        <button type="button" disabled={Merchant.repairAllPrice <= 0} onClick={() => Merchant.repairAllRequest()}>{t(REPAIR_ALL_TOOLTIP)}</button>
+      </footer>}
+      {!community && shop.repairShop && (
         <>
           <MuSpriteFrame
             file={REPAIR_MONEY_SPRITE}
@@ -349,6 +358,6 @@ export const NpcShop = observer(() => {
           </div>
         </>
       )}
-    </MuItemWindow>
+    </PlayerWindow>
   );
 });

@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'party.online': "Online",
+  'party.go': "Pergi",
+  'party.goTo': "Pergi ke {name}",
+  'party.recruit': "Buka AutoParty",
+  'party.guildOnly': "Khusus anggota guild",
+  'party.openGroups': "Grup terbuka",
+  'party.noOpenGroups': "Tidak ada grup terbuka di kanal ini.",
+  'party.transfer': "Alihkan kepemimpinan kepada {name}?",
+  'party.unavailable': "Grup berubah atau tindakan tidak tersedia.",
   'party.title': 'Party',
   'party.leader': 'Ketua Party',
   'party.leave': 'Keluar dari party',

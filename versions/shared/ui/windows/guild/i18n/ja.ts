@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'guild.editNotice': "編集",
+  'guild.applications': "加入申請",
+  'guild.directory': "ギルド検索",
+  'guild.refresh': "更新",
+  'guild.acceptApplications': "加入申請を受け付ける",
+  'guild.apply': "申請する",
+  'guild.noApplications': "保留中の申請はありません。",
+  'guild.noOpenGuilds': "募集中のギルドはありません。",
+  'guild.transfer': "ギルドマスターを交代",
   'guild.title': 'ギルド',
   'guild.tab.info': 'ギルド',
   'guild.tab.members': 'メンバー',

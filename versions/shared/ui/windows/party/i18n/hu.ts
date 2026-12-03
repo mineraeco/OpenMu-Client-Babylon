@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'party.online': "Online",
+  'party.go': "Indulás",
+  'party.goTo': "Ugrás {name} közelébe",
+  'party.recruit': "AutoParty megnyitása",
+  'party.guildOnly': "Csak céhtagok",
+  'party.openGroups': "Nyitott csapatok",
+  'party.noOpenGroups': "Nincs nyitott csapat ezen a csatornán.",
+  'party.transfer': "Átadod a vezetést neki: {name}?",
+  'party.unavailable': "A csapat megváltozott vagy a művelet nem elérhető.",
   'party.title': 'Csapat',
   'party.leader': 'Csapatvezető',
   'party.leave': 'Kilépés a csapatból',

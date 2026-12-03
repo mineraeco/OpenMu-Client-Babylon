@@ -7,3 +7,10 @@ export function onMapChanged(fn: (map: number) => void): () => void {
   EventBus.on('warpCompleted', listener);
   return () => EventBus.off('warpCompleted', listener);
 }
+
+/** Signals that the game has started loading a destination, before the terrain is ready. */
+export function onMapChangeRequested(fn: (map: number) => void): () => void {
+  const listener = ({ map }: Events['requestWarp']) => fn(map);
+  EventBus.on('requestWarp', listener);
+  return () => EventBus.off('requestWarp', listener);
+}

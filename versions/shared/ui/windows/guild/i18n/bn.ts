@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'guild.editNotice': "সম্পাদনা",
+  'guild.applications': "আবেদন",
+  'guild.directory': "গিল্ড খুঁজুন",
+  'guild.refresh': "হালনাগাদ",
+  'guild.acceptApplications': "আবেদন গ্রহণ করুন",
+  'guild.apply': "আবেদন করুন",
+  'guild.noApplications': "কোনো আবেদন অপেক্ষায় নেই।",
+  'guild.noOpenGuilds': "কোনো গিল্ড খোলা নেই।",
+  'guild.transfer': "নেতৃত্ব হস্তান্তর",
   'guild.title': 'গিল্ড',
   'guild.tab.info': 'গিল্ড',
   'guild.tab.members': 'সদস্য',

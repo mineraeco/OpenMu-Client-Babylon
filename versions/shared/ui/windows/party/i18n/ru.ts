@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'party.online': "В сети",
+  'party.go': "Идти",
+  'party.goTo': "Идти к игроку {name}",
+  'party.recruit': "Открыть AutoParty",
+  'party.guildOnly': "Только члены гильдии",
+  'party.openGroups': "Открытые группы",
+  'party.noOpenGroups': "На этом канале нет открытых групп.",
+  'party.transfer': "Передать лидерство игроку {name}?",
+  'party.unavailable': "Группа изменилась или действие недоступно.",
   'party.title': 'Группа',
   'party.leader': 'Лидер группы',
   'party.leave': 'Покинуть группу',

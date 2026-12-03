@@ -3,7 +3,7 @@
 import type en from './en';
 
 export default {
-  'vault.depositJewels': '보석',
+  'vault.depositJewels': "보석 이동",
   'vault.depositJewelsHint': '인벤토리의 보석을 모두 창고로 옮깁니다',
 
   'vault.title': '창고',

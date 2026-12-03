@@ -1,8 +1,11 @@
+import { action, runInAction } from 'mobx';
 import { MuWindows } from '@/controllers/interface/windowManager';
 import { useEffect, useRef, useState } from 'react';
 import { t } from '@/i18n';
 import { playUiSound, uiClick } from '@/controllers/sound/sfx';
 import './style.less';
+import '../access.less';
+import { serverSetting } from '@/modules/servers/serverManifest';
 import { observer } from 'mobx-react-lite';
 import { Servers } from '@/modules/servers';
 import { Session } from '@/modules/session';
@@ -14,6 +17,7 @@ import { MuText, TEXT_COLOR } from '@/controllers/interface/components/mu_text';
 import { MuLogo } from '@/controllers/interface/components/mu_logo';
 import { MuButton } from '@/controllers/interface/components/mu_button';
 import { RegisterWindow } from './registerWindow';
+import { MekkaLogo } from '../mekkaLogo';
 
 const WIN_WIDTH = 329;
 const WIN_HEIGHT = 245;
@@ -74,7 +78,7 @@ export const LoginPage = observer(() => {
     setRegistering(true);
   };
 
-  const onLoginClicked = () => {
+  const onLoginClicked = action(() => {
     if (Session.loginProcessing) return;
 
     setNotice('');
@@ -88,7 +92,7 @@ export const LoginPage = observer(() => {
     Session.loginProcessing = true;
 
     Session.submitLogin();
-  };
+  });
 
   const form = useRef<HTMLFormElement>(null);
 
@@ -103,7 +107,7 @@ export const LoginPage = observer(() => {
       if (e.isComposing || e.keyCode === 229) return;
       if (MsgBox.msgWin || MuWindows.isOpen('options')) return;
       // A focused link keeps its own Enter.
-      if (e.target instanceof HTMLAnchorElement) return;
+      if (e.target instanceof HTMLAnchorElement || (e.key === 'Enter' && e.target instanceof HTMLButtonElement)) return;
 
       // Also stops the form's implicit submit, which would log in twice.
       e.preventDefault();
@@ -128,14 +132,11 @@ export const LoginPage = observer(() => {
   // music are outside this and never notice.
   if (registering) {
     return (
-      <div className="login-page">
+      <div className={serverSetting('communityHud') ? 'access-page' : 'login-page'}>
         <MuLogo />
 
         <RegisterWindow
-          onCreated={username => {
-            Session.username = username;
-            Session.password = '';
-            Session.loginError = undefined;
+          onCreated={() => {
             setNotice(t('register.created'));
             setRegistering(false);
           }}
@@ -143,6 +144,47 @@ export const LoginPage = observer(() => {
         />
       </div>
     );
+  }
+
+  if (serverSetting('communityHud')) {
+    const server = Servers.selectedServer;
+    return <main className="access-page">
+      <MuLogo />
+      <section className="access-panel access-login" aria-labelledby="access-login-title">
+        <header className="access-head">
+          <MekkaLogo className="access-mekka-logo" />
+          <h1 id="access-login-title">{t('worlds.enter')}</h1>
+          {server && <div className="access-server-name"><strong>{server.name}</strong><span>{server.channelName || server.channel}</span></div>}
+        </header>
+        <form ref={form} onSubmit={event => { event.preventDefault(); onLoginClicked(); }}>
+          <label className="access-field">{t('info.account')}
+            <input name="username" type="text" autoComplete="username" autoCapitalize="none" spellCheck={false}
+              autoFocus={!Session.username} maxLength={MAX_USERNAME_LENGTH} value={Session.username}
+              onChange={event => runInAction(() => { Session.username = event.target.value; })} />
+          </label>
+          <label className="access-field">{t('login.password')}
+            <input name="password" type="password" autoComplete="current-password" autoFocus={!!Session.username}
+              maxLength={MAX_PASSWORD_LENGTH} value={Session.password} onChange={event => runInAction(() => { Session.password = event.target.value; })}
+              placeholder={Session.savedToken ? t('login.savedLogin') : undefined} />
+          </label>
+          <label className="access-remember"><input type="checkbox" checked={Session.rememberLogin}
+            onChange={event => runInAction(() => { Session.rememberLogin = event.target.checked; })} />{t('login.rememberMe')}</label>
+          {Session.loginError && <p className="access-error" role="alert">{Session.loginError}</p>}
+          {!Session.loginError && notice && <p role="status">{notice}</p>}
+          <button className="access-primary" type="submit" disabled={Session.loginProcessing}>
+            {t(Session.loginProcessing ? 'common.loading' : 'worlds.enter')}
+          </button>
+        </form>
+        <footer className="access-links">
+          <button type="button" disabled={Session.loginProcessing} onClick={uiClick(action(() => {
+            Servers.serverList = [];
+            Session.cancelLogin(true);
+          }))}>{t('options.selectServer')}</button>
+          {signupApi && <button type="button" disabled={Session.loginProcessing} onClick={uiClick(openRegister)}>{t('login.createAccount')}</button>}
+          {signupPage && <a href={signupPage} target="_blank" rel="noopener noreferrer">{t('login.createAccount')}</a>}
+        </footer>
+      </section>
+    </main>;
   }
 
   return (

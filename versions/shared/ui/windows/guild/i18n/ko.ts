@@ -3,6 +3,15 @@
 import type en from './en';
 
 export default {
+  'guild.editNotice': "편집",
+  'guild.applications': "가입 신청",
+  'guild.directory': "길드 검색",
+  'guild.refresh': "새로 고침",
+  'guild.acceptApplications': "가입 신청 받기",
+  'guild.apply': "신청",
+  'guild.noApplications': "대기 중인 신청이 없습니다.",
+  'guild.noOpenGuilds': "모집 중인 길드가 없습니다.",
+  'guild.transfer': "길드장 위임",
   'guild.title': '길드',
   'guild.tab.info': '길드',
   'guild.tab.members': '길드원',

@@ -1,0 +1,23 @@
+import { observer } from 'mobx-react-lite';
+import type { ReactNode } from 'react';
+import { MuResizeGrip, useWindowChrome } from '@/controllers/interface/components/mu_window';
+import { t } from '@/i18n';
+
+export const RailWindow = observer(function RailWindow({ id, title, caption, onClose, children }: {
+  id: 'community-ranking' | 'community-events'; title: string; caption?: ReactNode; onClose: () => void; children: ReactNode;
+}) {
+  const width = id === 'community-ranking' ? 495 : 350;
+  const height = id === 'community-ranking' ? 432 : 390;
+  const chrome = useWindowChrome(id, { width, height, onClose });
+  const centered = chrome.anchored ? {
+    left: `calc(50% - ${width * chrome.scale / 2}px)`,
+    top: `calc(50% - ${height * chrome.scale / 2}px)`,
+  } : {};
+  return <section id={id} className={`community-panel ${id}`} role="dialog" aria-label={title}
+    ref={chrome.ref} style={{ ...chrome.style, ...centered, transformOrigin: '0 0' }}
+    onPointerDown={e => { e.stopPropagation(); chrome.onPointerDown(e); }}>
+    <header><h2>{title}</h2>{caption}<button type="button" data-no-drag aria-label={t('common.close')} onClick={onClose}>×</button></header>
+    <div className="community-panel-body" data-no-drag>{children}</div>
+    <MuResizeGrip id={id} width={width} />
+  </section>;
+});

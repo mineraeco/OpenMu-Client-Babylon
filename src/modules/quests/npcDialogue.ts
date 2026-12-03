@@ -11,7 +11,7 @@ import {
   GensTypeEnum,
   NpcBuffRequestPacket,
 } from '@versions/shared/packets/ClientToServerPackets';
-import { AvailableQuestsPacket, QuestStepInfoPacket } from '@versions/shared/packets/ServerToClientPackets';
+import { AvailableQuestsPacket, GensJoinResponsePacket, GensLeaveResponsePacket, GensRewardResponsePacket, QuestStepInfoPacket } from '@versions/shared/packets/ServerToClientPackets';
 import type { ENUM_WORLD } from '../../core/types';
 import { monsterDisplayName } from '@versions/shared/monsters/monstersDatabase';
 import { EventBus } from '../../core/eventBus';
@@ -176,6 +176,7 @@ export function openNpcDialogue(npcNumber: number, contribution = 0): void {
 
 /** `ProcessClosing`: hide, tell the server (`SendCloseNpcRequest`). */
 function endNpcDialogue(): void {
+  awaitingGens = null;
   runInAction(() => {
     state.open = false;
     state.questListMode = false;
@@ -195,6 +196,7 @@ export function closeNpcDialogue(): void {
 /** Hide without the close request: another NPC window took the talk over. */
 function hideNpcDialogue(): void {
   if (!state.open) return;
+  awaitingGens = null;
   runInAction(() => {
     state.open = false;
     state.questListMode = false;
@@ -202,8 +204,22 @@ function hideNpcDialogue(): void {
   });
 }
 
-function sendBusy(packet: DataView): void {
+// Match the reply to the action while this steward still owns the dialog.
+type GensAction = 'join' | 'leave' | 'reward';
+let awaitingGens: GensAction | null = null;
+
+function finishGensAction(action: GensAction, result: number): void {
+  if (awaitingGens !== action || !state.open || !GENS_NPCS.has(state.npcNumber)) return;
+  awaitingGens = null;
+  setContents(0);
+  runInAction(() => {
+    state.npcLines = [result === 0 ? '✓ ' + t('common.ok') : '⚠ ' + t('common.warning') + ' (' + result + ')', ...state.npcLines];
+  });
+}
+
+function sendBusy(packet: DataView, gensAction?: GensAction): void {
   if (send(packet)) {
+    awaitingGens = gensAction ?? null;
     runInAction(() => {
       state.busy = true;
     });
@@ -246,17 +262,17 @@ export function answerNpcDialogue(index: number): void {
     case RESULT.joinVanert: {
       const packet = GensJoinRequestPacket.createPacket();
       packet.GensType = result === RESULT.joinDuprian ? GensTypeEnum.Duprian : GensTypeEnum.Vanert;
-      sendBusy(packet.buffer);
+      sendBusy(packet.buffer, 'join');
       break;
     }
     case RESULT.leaveGens:
-      sendBusy(GensLeaveRequestPacket.createPacket().buffer);
+      sendBusy(GensLeaveRequestPacket.createPacket().buffer, 'leave');
       break;
     case RESULT.rewardDuprian:
     case RESULT.rewardVanert: {
       const packet = GensRewardRequestPacket.createPacket();
       packet.GensType = result === RESULT.rewardDuprian ? GensTypeEnum.Duprian : GensTypeEnum.Vanert;
-      sendBusy(packet.buffer);
+      sendBusy(packet.buffer, 'reward');
       break;
     }
     default:
@@ -268,6 +284,10 @@ export function answerNpcDialogue(index: number): void {
 
 /** Registers the NPC dialogue's listeners; the quests module installs it (module.ts). */
 export function installNpcDialogue(): void {
+  EventBus.on('GensJoinResponse', packet => finishGensAction('join', new GensJoinResponsePacket(packet).Result));
+  EventBus.on('GensLeaveResponse', packet => finishGensAction('leave', new GensLeaveResponsePacket(packet).Result));
+  EventBus.on('GensRewardResponse', packet => finishGensAction('reward', new GensRewardResponsePacket(packet).Result));
+
   setDialogueOpenReader(npcDialogueOpen);
 
   /**

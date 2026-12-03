@@ -59,6 +59,7 @@ export function verdict(listing: Reconcilable, box: BoxState, now: number): Verd
       return null;
 
     case 'claimed':
+      if (box.exists && !holdsItem && box.money === 0) return { state: 'sold', proceeds: 0, why: 'the sale has no net proceeds' };
       if (holdsMoney) return { state: 'sold', proceeds: box.money, why: 'the box holds the money' };
       if (holdsItem && age > CLAIM_TTL_MS) return { state: 'active', why: 'the buyer never came' };
       if (!box.exists) return { state: 'cancelled', why: 'the box is gone', anomaly: true };

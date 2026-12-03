@@ -246,3 +246,69 @@
     color: #fff;
   }
 }
+
+.bottom-bar.community-bottom-bar {
+  box-sizing: border-box; color: #f3ead8; font: 11px/1 'Trebuchet MS',sans-serif;
+  font-variant-numeric: tabular-nums; border-radius: 5px 5px 0 0;
+  background: linear-gradient(175deg, #37342e, #252629 36%, #181a1c);
+  box-shadow: inset 0 0 0 1px #8b7148, inset 0 2px #544b3b, 0 -3px 12px #0006;
+
+  .consumable-item, .skill-slot, .pet-command, .dock-button {
+    box-sizing: border-box; border-radius: 3px; border: 1px solid #675b46;
+    background: linear-gradient(#232427, #15171a); color: #d5bd8c;
+  }
+  .consumable-item, .skill-slot:not(.fan) { box-shadow: inset 0 0 0 1px #0004; }
+  .consumable-item::before, .skill-slot[data-key]::before {
+    content: attr(data-key); position: absolute; top: 2px; left: 3px; z-index: 1;
+    font: bold 9px/1 'Trebuchet MS',sans-serif; color: #ddc08b; text-shadow: 0 1px 2px #000; pointer-events: none;
+  }
+  .consumable-item { overflow: hidden; }
+  .consumable-item .item-icon { position: absolute; top: 4px; left: 3px; width: 26px; height: 25px; }
+  .dock-count { position: absolute; bottom: 1px; right: 2px; color: #fff3db;
+    font-size: 10px; font-weight: bold; text-shadow: 0 1px 2px #000, 1px 0 2px #000; pointer-events: none; }
+  .skill-slot { border-radius: 3px; }
+  .skill-slot.current { border-color: #b28b4b; background: linear-gradient(#4b4030, #272422); }
+  .skill-slot.current:not(.selected)::before { content: '◇'; display: grid; place-items: center; height: 100%; font-size: 19px; }
+  .skill-slot.selected, .pet-command.selected { border-color: #e2b660; box-shadow: inset 0 -2px #b78d49; }
+  .consumable-item:hover, .skill-slot:hover, .dock-button:hover, .pet-command:hover {
+    background: #39332a; border-color: #be995e;
+  }
+  .consumable-item.can-bind, .skill-slot.picking, .skill-slot.drop-target { border-color: #a2cb83; }
+
+  .dock-vitals { position: absolute; top: 4px; width: 61px; display: grid; gap: 3px; }
+  .dock-vitals.life { left: 157px; }
+  .dock-vitals.mana { left: 422px; }
+  .dock-vital { position: relative; isolation: isolate; display: flex; justify-content: space-between;
+    align-items: center; box-sizing: border-box; height: 16px; padding: 0 3px; border: 1px solid #6c5c45;
+    border-radius: 2px; overflow: hidden; color: #fff1dc; text-shadow: 0 1px 2px #000; font-size: 10px; }
+  .dock-vital b { font-size: 8px; letter-spacing: .15px; }
+  .dock-hp { --fill: #ab483d; }
+  .dock-mp { --fill: #48669c; }
+  .dock-sd { --fill: #967436; }
+  .dock-ag { --fill: #79558f; }
+  meter { appearance: none; position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; border: 0; background: #17181a; }
+  meter::-webkit-meter-bar { background: #17181a; border: 0; border-radius: 0; height: 100%; }
+  meter::-webkit-meter-optimum-value { background: var(--fill); }
+  meter::-moz-meter-bar { background: var(--fill); }
+  .dock-button { position: absolute; top: 4px; display: grid; place-items: center; width: 28px; height: 35px;
+    padding: 0; cursor: pointer; background: linear-gradient(#38352f, #242527); }
+  .dock-button[aria-pressed=true] { border-color: #d2a65f; background: #4b3d29; color: #ffe0a0; }
+  .dock-button:focus-visible { outline: 2px solid #efc979; outline-offset: -2px; }
+  .dock-icon { position: relative; box-sizing: border-box; display: block; width: 17px; height: 17px; pointer-events: none; }
+  .dock-icon::before, .dock-icon::after { position: absolute; box-sizing: border-box; }
+  .icon-shop { width: 15px; height: 12px; margin-top: 4px; border: 1.5px solid; border-radius: 1px 1px 3px 3px; }
+  .icon-shop::before { content: ''; top: -6px; left: 3px; width: 7px; height: 7px; border: 1.5px solid; border-bottom: 0; border-radius: 5px 5px 0 0; }
+  .icon-character::before, .icon-friends::before { content: ''; top: 0; left: 5px; width: 7px; height: 7px; border: 1.5px solid; border-radius: 50%; }
+  .icon-character::after, .icon-friends::after { content: ''; bottom: 1px; left: 1px; width: 15px; height: 8px; border: 1.5px solid; border-radius: 7px 7px 2px 2px; }
+  .icon-friends::before { left: 2px; box-shadow: 7px 1px 0 -1px currentColor; }
+  .icon-friends::after { left: 0; width: 11px; box-shadow: 6px 1px 0 -1px currentColor; }
+  .icon-bag { width: 15px; height: 14px; border: 1.5px solid; border-radius: 5px 5px 3px 3px; margin-top: 2px; }
+  .icon-bag::before { content: ''; top: -4px; left: 3px; width: 6px; height: 4px; border: 1px solid; border-radius: 3px 3px 0 0; }
+  .icon-bag::after { content: ''; inset: 5px 2px 1px; border: 1px solid; border-radius: 2px; }
+  .icon-menu { width: 14px; height: 10px; border-block: 1.5px solid; }
+  .icon-menu::before { content: ''; top: 3px; left: 0; right: 0; border-top: 1.5px solid; }
+  .dock-xp { position: absolute; inset: 43px 55px auto 6px; height: 4px; background: #100f0d; box-shadow: 0 0 0 1px #59503d; }
+  .dock-xp i { display: block; height: 100%; background: linear-gradient(90deg, #9c7137, #edc478); }
+  .dock-xp span { position: absolute; left: 100%; width: 44px; top: -2px; text-align: center; font-size: 9px; color: #eac986; }
+  .dock-xp.master i { background: linear-gradient(90deg,#64548b,#c4a2ed); }
+}

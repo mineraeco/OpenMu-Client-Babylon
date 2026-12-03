@@ -30,6 +30,9 @@ function maximalConfig(): MuHelperConfig {
     supportParty: true,
     autoHealParty: true,
     healPartyThreshold: 50,
+    fallbackBasicAttack: true,
+    useManaPotion: true,
+    manaThreshold: 80,
     useHealPotion: true,
     potionThreshold: 30,
     useDrainLife: true,
@@ -43,6 +46,10 @@ function maximalConfig(): MuHelperConfig {
     pickZen: true,
     pickAncient: true,
     pickExcellent: true,
+    pickLevel380: true,
+    requireLuck: true,
+    requireOption: true,
+    minimumSockets: 3,
     pickExtraItems: true,
     extraItems: [
       'Sword',
@@ -91,6 +98,17 @@ describe('MU Helper blob codec', () => {
     // skill2 con(1) + precon attacking(2) + subcon 3 (>=5) + repair(5) + pickSelected(7)
     expect(blob[27]).toBe(0x02 | 0x04 | (3 << 3) | 0x20 | 0x80);
     expect(blob[28]).toBe(2);
+    expect(blob[29] & 0x18).toBe(0x18);
+  });
+
+  it('reads each equipment filter independently and ignores unmarked legacy padding', () => {
+    for (const property of ['pickLevel380', 'requireLuck', 'requireOption'] as const) {
+      const config = { ...defaultMuHelperConfig(), [property]: true };
+      const bytes = encodeMuHelperConfig(config);
+      expect(decodeMuHelperConfig(bytes)).toEqual(config);
+      bytes[31] = 0;
+      expect(decodeMuHelperConfig(bytes)).toEqual(defaultMuHelperConfig());
+    }
   });
 
   it('round-trips a maximal config', () => {
@@ -113,6 +131,15 @@ describe('MU Helper blob codec', () => {
     expect(config.skillConditions[1].minMobs).toBe(2);
   });
 
+  it('restores all twelve full Unicode expressions from the server extension', () => {
+    const config = defaultMuHelperConfig();
+    config.advancedItemFilters = true;
+    config.extraItems = Array.from({ length: 12 }, (_, i) => '魔法の盾 ' + i + ' +Luck +Opt 12');
+    const blob = encodeMuHelperConfig(config);
+    expect(blob.length).toBeGreaterThan(257);
+    expect(decodeMuHelperConfig(blob)).toEqual(config);
+  });
+
   it('truncates extra item names to 14 ANSI chars and drops non-ANSI ones', () => {
     const config = defaultMuHelperConfig();
     config.extraItems = ['A far too long item name', 'ポーション', 'Zen'];
@@ -126,4 +153,10 @@ describe('MU Helper blob codec', () => {
     const back = decodeMuHelperConfig(encodeMuHelperConfig(config));
     expect(back.maxSecondsAway).toBe(15);
   });
+});
+
+it('restores the mana threshold for old settings and preserves an explicit zero', () => {
+  expect(decodeMuHelperConfig(new Uint8Array(MU_HELPER_BLOB_SIZE)).manaThreshold).toBe(30);
+  const config = { ...defaultMuHelperConfig(), manaThreshold: 0 };
+  expect(decodeMuHelperConfig(encodeMuHelperConfig(config)).manaThreshold).toBe(0);
 });

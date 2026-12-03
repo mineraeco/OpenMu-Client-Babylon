@@ -3,7 +3,7 @@
 import type en from './en';
 
 export default {
-  'vault.depositJewels': 'Permata',
+  'vault.depositJewels': "Pindahkan permata",
   'vault.depositJewelsHint': 'Pindahkan semua permata dari inventaris ke gudang',
   'vault.title': 'Gudang',
   'vault.unlocked': 'Tidak terkunci',

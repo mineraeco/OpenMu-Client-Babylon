@@ -1,6 +1,9 @@
 import { MuWindows } from '@/controllers/interface/windowManager';
 import { useEffect, useRef, useState } from 'react';
 import { observer } from 'mobx-react-lite';
+import { runInAction } from 'mobx';
+import { Session } from '@/modules/session';
+import { serverSetting } from '@/modules/servers/serverManifest';
 import { t } from '@/i18n';
 import { MsgBox } from '@/controllers/interface';
 import { playUiSound } from '@/controllers/sound/sfx';
@@ -8,6 +11,7 @@ import { registerApiUrl } from '@/modules/servers/serverServices';
 import {
   MAX_ACCOUNT_LENGTH,
   MAX_ACCOUNT_PASSWORD_LENGTH,
+  MAX_EMAIL_LENGTH,
   MIN_ACCOUNT_LENGTH,
   MIN_ACCOUNT_PASSWORD_LENGTH,
   validateSignup,
@@ -21,7 +25,7 @@ import { TEXT_COLOR } from '@/controllers/interface/components/mu_text';
  * Account creation, in the login window's place.
  *
  * The same `login_back.OZT` frame, because a signup form is the login form
- * with one more row - and because swapping one window for another leaves the
+ * with an email and password confirmation - and because swapping windows leaves the
  * logo, the scene and the music exactly where they were. That is the whole
  * point of it being here rather than on a page of its own: the player never
  * leaves the screen they waited for.
@@ -47,8 +51,8 @@ const LABEL_X = 30;
  * message goes between them, on a box of its own (see `login-signup-message`).
  */
 const TITLE_Y = 60;
-const FIRST_ROW_Y = 88;
-const ROW_STEP = 24;
+const FIRST_ROW_Y = 78;
+const ROW_STEP = 23;
 
 /** The label sits a few px below the input's top edge to look centred. */
 const LABEL_OFFSET_Y = 7;
@@ -64,6 +68,7 @@ const CANCEL_X = 211;
 
 const ROWS = [
   { key: 'username', label: 'register.id', type: 'text' },
+  { key: 'email', label: 'register.email', type: 'email' },
   { key: 'password', label: 'register.password', type: 'password' },
   { key: 'confirm', label: 'register.confirm', type: 'password' },
 ] as const;
@@ -72,12 +77,14 @@ type Field = (typeof ROWS)[number]['key'];
 
 const EMPTY: Record<Field, string> = {
   username: '',
+  email: '',
   password: '',
   confirm: '',
 };
 
 const MAX_LENGTH: Record<Field, number> = {
   username: MAX_ACCOUNT_LENGTH,
+  email: MAX_EMAIL_LENGTH,
   password: MAX_ACCOUNT_PASSWORD_LENGTH,
   confirm: MAX_ACCOUNT_PASSWORD_LENGTH,
 };
@@ -91,6 +98,8 @@ function problemText(problem: SignupProblem): string {
       return t('register.idTooShort', { min: MIN_ACCOUNT_LENGTH });
     case 'idChars':
       return t('register.idChars');
+    case 'email':
+      return t('register.invalidEmail');
     case 'passwordShort':
       return t('register.passwordTooShort', {
         min: MIN_ACCOUNT_PASSWORD_LENGTH,
@@ -104,7 +113,7 @@ function problemText(problem: SignupProblem): string {
 
 type RegisterWindowProps = {
   /** The account exists; the login window takes it from here. */
-  onCreated: (username: string) => void;
+  onCreated: () => void;
   onCancel: () => void;
 };
 
@@ -137,24 +146,31 @@ export const RegisterWindow = observer(({ onCreated, onCancel }: RegisterWindowP
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           username: values.username,
+          email: values.email.trim(),
           password: values.password,
         }),
       });
 
       const body = (await response.json().catch(() => ({}))) as {
         error?: string;
+        ok?: boolean;
       };
 
-      if (!response.ok) {
+      if (!response.ok || body?.ok !== true) {
         // The service's own words: it is the one that knows the ID is taken or
         // that this network has had its account for today, and it says so in
         // English because it has no idea who is asking.
-        setError(body.error || t('register.failed', { status: response.status }));
+        setError(response.status === 409 ? t('register.idTaken') : body?.error || t('register.failed', { status: response.status }));
         setSending(false);
         return;
       }
 
-      onCreated(values.username);
+      runInAction(() => {
+        Session.username = values.username;
+        Session.password = '';
+        Session.loginError = undefined;
+      });
+      onCreated();
     } catch {
       // Offline, DNS, CORS - none of which the player can act on beyond
       // trying again.
@@ -177,15 +193,17 @@ export const RegisterWindow = observer(({ onCreated, onCancel }: RegisterWindowP
       if (e.key !== 'Enter' && e.key !== 'Escape') return;
       if (e.isComposing || e.keyCode === 229) return;
       if (MsgBox.msgWin || MuWindows.isOpen('options')) return;
+      if (e.key === 'Enter' && e.target instanceof HTMLButtonElement) return;
 
       e.preventDefault();
-      if (e.repeat) return;
+      e.stopPropagation();
+      if (e.repeat || keyState.current.sending) return;
 
-      const { sending, onCancel } = keyState.current;
+      const { onCancel } = keyState.current;
       if (e.key === 'Escape') {
         playUiSound('click');
         onCancel();
-      } else if (!sending) {
+      } else {
         playUiSound('click');
         form.current?.requestSubmit();
       }
@@ -194,6 +212,30 @@ export const RegisterWindow = observer(({ onCreated, onCancel }: RegisterWindowP
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
   }, []);
+
+  if (serverSetting('communityHud')) {
+    return <section className="access-panel access-register" aria-labelledby="access-register-title">
+      <header className="access-head"><h1 id="access-register-title">{t('login.createAccount')}</h1></header>
+      <form ref={form} noValidate aria-busy={sending} onSubmit={event => { event.preventDefault(); void submit(); }}>
+        {ROWS.map(({ key, label, type }) => (
+          <label className="access-field" key={key}>
+            {key === 'username' ? t('info.account') : t(label)}
+            <input name={key} type={type} required autoFocus={key === 'username'} autoCapitalize="none"
+              autoComplete={type === 'password' ? 'new-password' : key} spellCheck={false}
+              value={values[key]} onChange={event => set(key, event.target.value)}
+              maxLength={MAX_LENGTH[key]} readOnly={sending} />
+          </label>
+        ))}
+        {error && <p className="access-error" role="alert">{error}</p>}
+        <button className="access-primary" type="submit" disabled={sending}>
+          {t(sending ? 'common.creating' : 'login.createAccount')}
+        </button>
+      </form>
+      <footer className="access-links">
+        <button type="button" disabled={sending} onClick={onCancel}>{t('common.cancel')}</button>
+      </footer>
+    </section>;
+  }
 
   return (
     <MuSpriteFrame
@@ -208,6 +250,7 @@ export const RegisterWindow = observer(({ onCreated, onCancel }: RegisterWindowP
 
       <form
         ref={form}
+        noValidate
         onSubmit={e => {
           e.preventDefault();
           submit();
@@ -233,9 +276,11 @@ export const RegisterWindow = observer(({ onCreated, onCancel }: RegisterWindowP
               >
                 <input
                   className="login-input"
+                  required
                   type={row.type}
                   autoFocus={i === 0}
-                  autoComplete="off"
+                  aria-label={t(row.label)}
+                  autoComplete={row.type === 'password' ? 'new-password' : row.key}
                   value={values[row.key]}
                   onChange={e => set(row.key, e.target.value)}
                   maxLength={MAX_LENGTH[row.key]}
@@ -267,6 +312,7 @@ export const RegisterWindow = observer(({ onCreated, onCancel }: RegisterWindowP
           frames={{ up: 0, active: 1, down: 2 }}
           color={TEXT_COLOR.brightGray}
           activeColor={TEXT_COLOR.white}
+          disabled={sending}
           onClick={onCancel}
           style={{ position: 'absolute', left: CANCEL_X, top: BUTTON_Y }}
         />

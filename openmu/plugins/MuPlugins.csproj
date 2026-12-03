@@ -6,9 +6,16 @@
     <RootNamespace>MUnique.OpenMU</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <DefineConstants Condition="'$(VipTiers)' == 'true'">$(DefineConstants);VIP_TIERS</DefineConstants>
     <OpenMuDir Condition="'$(OpenMuDir)' == ''">/openmu</OpenMuDir>
   </PropertyGroup>
   <ItemGroup>
+    <!-- The browser-local OpenMU fork exposes the per-channel world event snapshot. -->
+    <Compile Remove="GameLogic/Modules/WorldEventsPacketPlugIn.cs" Condition="'$(WorldEventSchedule)' != 'true'" />
+    <Compile Remove="GameLogic/Modules/GuildRecruitmentPacketPlugIn.cs" Condition="'$(GuildRecruitment)' != 'true'" />
+    <Compile Remove="GameLogic/Modules/AutoPartyPacketPlugIn.cs" Condition="'$(AutoParty)' != 'true'" />
+    <Compile Remove="GameLogic/BossRewards/**/*.cs" Condition="'$(BossRewards)' != 'true'" />
+    <Compile Remove="GameLogic/Hunting/**/*.cs" Condition="'$(VipTiers)' != 'true'" />
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <Reference Include="$(OpenMuDir)/MUnique.OpenMU.*.dll" Private="false" />
     <Reference Include="$(OpenMuDir)/Nito.*.dll" Private="false" />

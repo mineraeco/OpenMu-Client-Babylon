@@ -4,17 +4,17 @@
  *
  * OpenMU never answers the keep-alive `Ping` (see the comment by the ping
  * interval in `app/logic.ts`), so there is nothing to time directly. Instead the
- * three requests that always draw exactly one answer mark themselves sent
+ * requests with a matching answer mark themselves sent
  * here, and the handler of that answer closes the pair: a chat line and its
  * echo, an item move and `ItemMoved`, a warp and `MapChanged`. Nothing new
- * goes on the wire.
+ * goes on the wire. The character list and selection seed the reading on world entry.
  *
  * One writer for the figure the performance readout prints. Deliberately not
  * observable: the readout polls it twice a second, so a sample can never cost
  * a React render.
  */
 
-type NetSampleKind = 'chat' | 'itemMove' | 'warp';
+type NetSampleKind = 'chat' | 'itemMove' | 'warp' | 'characterSelect' | 'characterList';
 
 /** Slower than this is a stalled request, not a round trip. */
 const MAX_SAMPLE_MS = 5000;
