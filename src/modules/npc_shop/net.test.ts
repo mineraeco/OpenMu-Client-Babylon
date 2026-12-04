@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { runInAction } from 'mobx';
 
 vi.hoisted(() => {
@@ -16,8 +16,11 @@ const { bloodCastleWindow } = await import('../events/bloodCastle');
 const { Session } = await import('@/modules/session');
 const { MuWindows } = await import('@/controllers/interface');
 const { EventBus } = await import('@/core/eventBus');
-const { CloseNpcRequestPacket, TradeCancelPacket } = await import('@versions/shared/packets/ClientToServerPackets');
-const { CastleSiegeTaxRateNotificationPacket, CastleSiegeTaxTypeEnum, NpcWindowResponsePacket, NpcWindowResponseNpcWindowEnum } = await import('@versions/shared/packets/ServerToClientPackets');
+const { CloseNpcRequestPacket, SellItemToNpcRequestPacket, TradeCancelPacket } = await import('@versions/shared/packets/ClientToServerPackets');
+const { CastleSiegeTaxRateNotificationPacket, CastleSiegeTaxTypeEnum, NpcItemSellResultPacket, NpcWindowResponsePacket, NpcWindowResponseNpcWindowEnum } = await import('@versions/shared/packets/ServerToClientPackets');
+const { Hero } = await import('../hero');
+const { Bag } = await import('../inventory');
+const { itemValue } = await import('@/controllers/item_rules');
 const { JewelMix } = await import('../chaos_mix/jewelMix');
 
 installNet();
@@ -31,6 +34,77 @@ beforeEach(() => {
     Session.isOffline = false;
   });
   sent.length = 0;
+});
+
+describe('NPC sales near the Zen limit', () => {
+  const slot = 12;
+  const item = { group: 0, num: 0, durability: 20 };
+  const limit = 2_147_483_647;
+  const price = itemValue(item, 1);
+
+  function prepareSale(balance: number, offline = false) {
+    expect(price).toBeGreaterThan(1);
+    Merchant.openNpcShop();
+    runInAction(() => {
+      Session.isOffline = offline;
+      Hero.money = balance;
+      Hero.items[slot] = item;
+    });
+    Bag.pickInventoryItem(slot);
+    Merchant.sellPickedItemToNpc();
+  }
+
+  function reply(success: boolean, money: number) {
+    const packet = NpcItemSellResultPacket.createPacket();
+    packet.Success = success;
+    packet.Money = money;
+    EventBus.emit('NpcItemSellResult', packet.buffer);
+  }
+
+  afterEach(() => {
+    if (Bag.pendingItemMove) Bag.rollbackItemMove();
+    Bag.cancelPickedItem();
+    Merchant.closeNpcShop();
+    runInAction(() => {
+      Hero.items[slot] = null;
+      Hero.money = 0;
+    });
+  });
+
+  it.each([1_999_999_999, limit - price])('credits the server-confirmed sale from %i Zen', balance => {
+    prepareSale(balance);
+    expect(sent).toContain(SellItemToNpcRequestPacket.Code);
+    expect(Hero.money).toBe(balance);
+    reply(true, balance + price);
+    expect(Hero.money).toBe(balance + price);
+    expect(Hero.items[slot]).toBeNull();
+    expect(Bag.pendingItemMove).toBeNull();
+  });
+
+  it('restores the item and preserves the balance when the server refuses the sale', () => {
+    const balance = limit - price + 1;
+    prepareSale(balance);
+    expect(sent).toContain(SellItemToNpcRequestPacket.Code);
+    reply(false, 0);
+    expect(Hero.money).toBe(balance);
+    expect(Hero.items[slot]).toEqual(item);
+  });
+
+  it('accepts a lower server price even when the client estimate would overflow', () => {
+    prepareSale(limit - 1);
+    expect(sent).toContain(SellItemToNpcRequestPacket.Code);
+    reply(true, limit);
+    expect(Hero.money).toBe(limit);
+    expect(Hero.items[slot]).toBeNull();
+  });
+
+  it.each([0, 1])('checks the offline sale when the result exceeds the limit by %i Zen', excess => {
+    const balance = limit - price + excess;
+    prepareSale(balance, true);
+    expect(Hero.money).toBe(excess ? balance : limit);
+    expect(Bag.pickedItem?.item ?? null).toEqual(excess ? item : null);
+    expect(sent).not.toContain(SellItemToNpcRequestPacket.Code);
+  });
 });
 
 // ReceiveTaxInfo (WSclient.cpp:11299-11316): OpenMU sends it on entering the world and on a change.

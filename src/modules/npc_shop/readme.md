@@ -24,6 +24,9 @@ talk in flight with the merchant window's state and actions (`Merchant`).
   sets `Bag.beforeConsume` (a use closes the shop: OpenMU refuses a consume while a dialog is open)
   and closes itself when the inventory closes. The app hands the game cursor the repair mode
   (`setRepairCursor`, `boot.tsx`).
+- For online sales, OpenMU checks the sale price against the remaining inventory capacity. The client
+  credits the returned balance on success and restores the item on refusal. The offline merchant
+  allows the resulting balance to reach 2,147,483,647 Zen.
 - Bulk buy and the sell confirmation are `QuickItemActions` ([../inventory/readme.md](../inventory/readme.md)).
 - A walk (`heroWalked`) is the original's `UpdateSendMoveInterface` (NewUISystem.cpp:2025): it cancels
   the trade, closes the vault, both personal shop windows and the four NPC entry windows
@@ -50,4 +53,4 @@ talk in flight with the merchant window's state and actions (`Merchant`).
 - merchant buy / sell / repair rules: the matching `Merchant` methods (`state.ts`); prices in `controllers/item_rules/itemValue.ts`.
 
 ## Tests
-- `net.test.ts`: what a walk closes, and that the chaos machine stays.
+- `net.test.ts`: merchant sale limits and replies, NPC dialogs, taxes, and what a walk closes.

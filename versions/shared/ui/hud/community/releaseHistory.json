@@ -1,5 +1,28 @@
 [
   {
+    "version": "alpha-1.2.0",
+    "notes": {
+      "pt": [
+        "A janela C reúne Pontos e Estatísticas lado a lado. Expanda a seta para consultar os bônus de dano, defesa, HP, mana e Zen do personagem.",
+        "Cada peça Excellent com a opção de Zen aumenta em 30% a sua parte da coleta. O bônus de duas peças é de 69%.",
+        "O NPC aceita vendas acima de 2 bilhões de Zen quando o saldo final cabe no inventário.",
+        "Chaos Castle, Devil Square e Illusion Temple agora abrem em minutos diferentes. O calendário também separa seus inícios de Blood Castle, Kanturu e Castle Siege."
+      ],
+      "en": [
+        "The C window shows Points and Statistics side by side. Expand the arrow to see your damage, defense, HP, mana and Zen bonuses.",
+        "Each equipped Excellent Zen option increases your share of a pickup by 30%. Two pieces give a 69% bonus.",
+        "NPC shops accept sales above 2 billion Zen when the resulting balance fits in your inventory.",
+        "Chaos Castle, Devil Square and Illusion Temple now open at different minutes. Their start times also avoid Blood Castle, Kanturu and Castle Siege."
+      ],
+      "es": [
+        "La ventana C muestra Puntos y Estadísticas lado a lado. Abre la flecha para consultar tus bonos de daño, defensa, HP, maná y Zen.",
+        "Cada pieza Excellent equipada con la opción de Zen aumenta en un 30% tu parte de la recogida. Dos piezas dan un bono del 69%.",
+        "Los NPC aceptan ventas por encima de 2.000 millones de Zen si el saldo final cabe en el inventario.",
+        "Chaos Castle, Devil Square e Illusion Temple ahora abren en minutos distintos. Sus horarios de inicio también están separados de Blood Castle, Kanturu y Castle Siege."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.1.0",
     "notes": {
       "pt": [

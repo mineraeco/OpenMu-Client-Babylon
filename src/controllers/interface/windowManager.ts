@@ -82,6 +82,10 @@ export const MuWindows = new (class _MuWindows {
     });
   }
 
+  widthOf(id: string): number | undefined {
+    return this.sizes.get(id)?.width;
+  }
+
   placement(id: string): WindowPlacement {
     return (
       this.placements[id] ?? { x: null, y: null, scale: defaultScaleOf(id) }
@@ -299,11 +303,12 @@ export const MuWindows = new (class _MuWindows {
             minimumScaleOf(id),
             Math.min(MAX_SCALE, Number(placement?.scale) || defaultScaleOf(id))
           );
-          const free =
-            typeof placement?.x === 'number' && typeof placement?.y === 'number';
+          const x = placement?.x;
+          const y = placement?.y;
+          const free = typeof x === 'number' && typeof y === 'number';
           this.placements[id] = {
             ...(free
-              ? this.clamped(id, placement.x!, placement.y!)
+              ? this.clamped(id, x, y)
               : { x: null, y: null }),
             scale,
           };

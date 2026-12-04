@@ -10,7 +10,7 @@ export default {
   'notify.helperStopped': 'MU Helper зупинено',
   'notify.helperSafeZone': 'MU Helper не можна запустити в безпечній зоні',
   'notify.helperCost': 'MU Helper витратив {total} Zen',
-  'notify.zenCap': 'Не можна мати при собі понад 2 000 000 000 Zen',
+  'notify.zenCap': 'Не можна мати при собі понад {max} Zen',
   'notify.cannotSell': 'Цей предмет не можна продати',
   'notify.merchantRefuses': 'Торговцеві не потрібен цей предмет',
   'notify.learnedSkill': 'Ви вивчили навичку {name}',

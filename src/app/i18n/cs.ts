@@ -10,7 +10,7 @@ export default {
   'notify.helperStopped': 'MU Helper zastaven',
   'notify.helperSafeZone': 'MU Helper nelze spustit v bezpečné zóně',
   'notify.helperCost': 'Spotřeba MU Helper: {total} Zen',
-  'notify.zenCap': 'Nemůžeš u sebe mít víc než 2 000 000 000 Zen',
+  'notify.zenCap': 'Nemůžeš u sebe mít víc než {max} Zen',
   'notify.cannotSell': 'Tento předmět nelze prodat',
   'notify.merchantRefuses': 'Obchodník tento předmět nechce',
   'notify.learnedSkill': 'Naučená dovednost: {name}',

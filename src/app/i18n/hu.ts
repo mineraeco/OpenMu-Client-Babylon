@@ -10,7 +10,7 @@ export default {
   'notify.helperStopped': 'MU Helper leállítva',
   'notify.helperSafeZone': 'A MU Helper biztonsági zónában nem indítható',
   'notify.helperCost': 'A MU Helper eddig {total} Zent használt el',
-  'notify.zenCap': 'Legfeljebb 2 000 000 000 Zen lehet nálad',
+  'notify.zenCap': 'Legfeljebb {max} Zen lehet nálad',
   'notify.cannotSell': 'Ez a tárgy nem adható el',
   'notify.merchantRefuses': 'A kereskedő nem kér ebből a tárgyból',
   'notify.learnedSkill': 'Megtanultad: {name}',

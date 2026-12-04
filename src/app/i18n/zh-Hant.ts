@@ -10,7 +10,7 @@ export default {
   'notify.helperStopped': 'MU Helper 已停止',
   'notify.helperSafeZone': 'MU Helper 無法在安全區內啟動',
   'notify.helperCost': 'MU Helper 已花費{total}金幣',
-  'notify.zenCap': '攜帶的金幣不能超過2,000,000,000',
+  'notify.zenCap': '攜帶的金幣不能超過{max}',
   'notify.cannotSell': '此物品無法出售',
   'notify.merchantRefuses': '商人不收這件物品',
   'notify.learnedSkill': '你學會了{name}',

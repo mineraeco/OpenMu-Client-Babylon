@@ -634,7 +634,8 @@ export const Inventory = observer(() => {
   return (<>
     <PlayerWindow
       community={community}
-      pair={Economy.vaultOpen || Economy.mixOpen ? { other: Economy.vaultOpen ? 'vault' : 'chaos-machine', side: 'right', width: Economy.vaultOpen ? COMMUNITY_VAULT_WIDTH : COMMUNITY_MIX_WIDTH } : undefined}
+      pair={Economy.vaultOpen || Economy.mixOpen ? { other: Economy.vaultOpen ? 'vault' : 'chaos-machine', side: 'right', width: Economy.vaultOpen ? COMMUNITY_VAULT_WIDTH : COMMUNITY_MIX_WIDTH }
+        : MuWindows.isOpen('character_info') ? { other: 'character-info', side: 'right' } : undefined}
       id={WINDOW_ID}
       height={community ? 429 : undefined}
       label={t(TITLE)}
@@ -643,7 +644,7 @@ export const Inventory = observer(() => {
         <button type="button" data-no-drag aria-label={t('common.close')} onClick={closeInventory}>×</button>
       </> : undefined}
       className={`inventory${Merchant.repairMode ? ' repair-mode' : ''}`}
-      column={MuWindows.isOpen('character_info') ? 1 : 0}
+      column={!community && MuWindows.isOpen('character_info') ? 1 : 0}
       onClose={closeInventory}
     >
       {!community && <>

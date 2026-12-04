@@ -10,7 +10,7 @@ export default {
   'notify.helperStopped': 'MU 헬퍼를 멈췄습니다',
   'notify.helperSafeZone': '안전 지대에서는 MU 헬퍼를 시작할 수 없습니다',
   'notify.helperCost': 'MU 헬퍼가 {total} 젠을 소모했습니다',
-  'notify.zenCap': '젠은 2,000,000,000을 넘겨 지닐 수 없습니다',
+  'notify.zenCap': '젠은 {max}을 넘겨 지닐 수 없습니다',
   'notify.cannotSell': '이 아이템은 팔 수 없습니다',
   'notify.merchantRefuses': '상인이 그 아이템을 받지 않습니다',
   'notify.learnedSkill': '{name}을(를) 배웠습니다',

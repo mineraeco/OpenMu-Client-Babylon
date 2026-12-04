@@ -10,7 +10,7 @@ export default {
   'notify.helperStopped': 'MU Helper خاموش شد',
   'notify.helperSafeZone': 'MU Helper در منطقه امن روشن نمی‌شود',
   'notify.helperCost': 'هزینه MU Helper تاکنون: {total} Zen',
-  'notify.zenCap': 'نمی‌توانید بیش از 2,000,000,000 Zen همراه داشته باشید',
+  'notify.zenCap': 'نمی‌توانید بیش از {max} Zen همراه داشته باشید',
   'notify.cannotSell': 'این آیتم فروختنی نیست',
   'notify.merchantRefuses': 'بازرگان این آیتم را نمی‌خواهد',
   'notify.learnedSkill': 'مهارت {name} را آموختید',

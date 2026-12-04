@@ -10,7 +10,7 @@ export default {
   'notify.helperStopped': 'MU Helper dihentikan',
   'notify.helperSafeZone': 'MU Helper tidak dapat dimulai di zona aman',
   'notify.helperCost': 'MU Helper telah memakai {total} Zen',
-  'notify.zenCap': 'Kamu tidak dapat membawa lebih dari 2.000.000.000 Zen',
+  'notify.zenCap': 'Kamu tidak dapat membawa lebih dari {max} Zen',
   'notify.cannotSell': 'Item ini tidak dapat dijual',
   'notify.merchantRefuses': 'Pedagang tidak menginginkan item itu',
   'notify.learnedSkill': 'Kamu telah mempelajari {name}',

@@ -109,6 +109,15 @@ public sealed class HeroExperiencePacketPlugIn : IModulePacketPlugIn
                 block = attributes[Stats.DefenseRatePvm], blockPvp = attributes[Stats.DefenseRatePvp],
                 critical = attributes[Stats.CriticalDamageChance], excellent = attributes[Stats.ExcellentDamageChance],
                 twice = attributes[Stats.DoubleDamageChance], ignore = attributes[Stats.DefenseIgnoreChance],
+                gear = ReadEquipmentBonuses(attributes),
+                bonuses = new
+                {
+                    armorReduction = attributes[Stats.ArmorDamageDecrease],
+                    reflect = attributes[Stats.DamageReflection],
+                    zenBonus = attributes[Stats.MoneyAmountRate] - 1f,
+                    criticalBonus = attributes[Stats.CriticalDamageBonus],
+                    excellentBonus = attributes[Stats.ExcellentDamageBonus],
+                },
             };
             var snapshot = JsonSerializer.SerializeToUtf8Bytes(new { id = BinaryPrimitives.ReadUInt32LittleEndian(payload.Span), data });
             await player.InvokeViewPlugInAsync<IModulePacketViewPlugIn>(view => view.SendModulePacketAsync(this.Key, snapshot)).ConfigureAwait(false);
@@ -133,4 +142,77 @@ public sealed class HeroExperiencePacketPlugIn : IModulePacketPlugIn
         BinaryPrimitives.WriteDoubleLittleEndian(reply.AsSpan(12), effectiveRate);
         await player.InvokeViewPlugInAsync<IModulePacketViewPlugIn>(view => view.SendModulePacketAsync(this.Key, reply)).ConfigureAwait(false);
     }
+
+    // Only live equipment and active set wrappers contribute. Attribute relationships also
+    // contain level, allocated points and buffs, which aren't equipment bonuses.
+    private static Dictionary<string, object> ReadEquipmentBonuses(ItemAwareAttributeSystem attributes)
+    {
+        var result = new Dictionary<string, object>();
+        var applied = attributes.ItemPowerUps.Values.SelectMany(powers => powers).ToHashSet();
+        if (attributes.ItemSetPowerUps is { } sets)
+        {
+            applied.UnionWith(sets);
+        }
+
+        foreach (var (key, target, additiveRatio) in GearAttributes)
+        {
+            var flat = 0f;
+            var ratio = 0f;
+            var factor = 1f;
+            if (attributes.GetComposableAttribute(target) is not { } attribute)
+            {
+                continue;
+            }
+
+            foreach (var element in attribute.Elements.OfType<PowerUpWrapper>().Where(applied.Contains))
+            {
+                if (element.AggregateType == AggregateType.Multiplicate)
+                {
+                    factor *= element.Value;
+                }
+                else if (additiveRatio)
+                {
+                    ratio += element.Value;
+                }
+                else
+                {
+                    flat += element.Value;
+                }
+            }
+
+            var rate = factor - 1f + ratio;
+            if ((flat != 0 || rate != 0) && float.IsFinite(flat) && float.IsFinite(rate))
+            {
+                result[key] = new { flat, rate };
+            }
+        }
+
+        return result;
+    }
+
+    private static readonly (string Key, AttributeDefinition Target, bool AdditiveRatio)[] GearAttributes =
+    [
+        ("hp", Stats.MaximumHealth, false), ("mp", Stats.MaximumMana, false),
+        ("sd", Stats.MaximumShield, false), ("ag", Stats.MaximumAbility, false),
+        ("hpRegen", Stats.HealthRecoveryAbsolute, false), ("mpRegen", Stats.ManaRecoveryAbsolute, false),
+        ("agRegen", Stats.AbilityRecoveryAbsolute, false), ("sdRegen", Stats.ShieldRecoveryMultiplier, false),
+        ("sdAuto", Stats.ShieldRecoveryEverywhere, false),
+        ("hpKill", Stats.HealthAfterMonsterKillMultiplier, true), ("mpKill", Stats.ManaAfterMonsterKillMultiplier, true),
+        ("str", Stats.TotalStrength, false), ("agi", Stats.TotalAgility, false),
+        ("vit", Stats.TotalVitality, false), ("ene", Stats.TotalEnergy, false), ("cmd", Stats.TotalLeadership, false),
+        ("damage", Stats.BaseDamageBonus, false), ("minDamage", Stats.BaseMinDamageBonus, false),
+        ("maxDamage", Stats.BaseMaxDamageBonus, false), ("skill", Stats.SkillDamageBonus, false),
+        ("pvpDamage", Stats.FinalDamageIncreasePvp, false), ("sdBypass", Stats.ShieldBypassChance, true),
+        ("pvpDefense", Stats.DefensePvp, false), ("shield", Stats.ShieldItemDefenseIncrease, true),
+        ("sdAbsorb", Stats.ShieldRateIncrease, true), ("sdPierce", Stats.ShieldDecreaseRateIncrease, false),
+        ("pvpHit", Stats.AttackRatePvp, false), ("pvpBlock", Stats.DefenseRatePvp, false),
+        ("pvmHit", Stats.AttackRatePvm, false), ("pvmBlock", Stats.DefenseRatePvm, false),
+        ("physicalMin", Stats.MinimumPhysBaseDmg, false), ("physicalMax", Stats.MaximumPhysBaseDmg, false),
+        ("magic", Stats.WizardryBaseDmg, false), ("magicRate", Stats.WizardryBaseDmgIncrease, true),
+        ("physical", Stats.PhysicalBaseDmg, false), ("twoHand", Stats.TwoHandedWeaponDamageIncrease, true),
+        ("finalDamage", Stats.FinalDamageBonus, false), ("defense", Stats.DefenseFinal, false),
+        ("armor", Stats.DefenseBase, false), ("withShield", Stats.DefenseIncreaseWithEquippedShield, true),
+        ("agCost", Stats.AbilityUsageReduction, true), ("durability", Stats.WeaponDurationIncrease, true),
+    ];
+
 }

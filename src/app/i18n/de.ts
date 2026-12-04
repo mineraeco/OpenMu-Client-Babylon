@@ -10,7 +10,7 @@ export default {
   'notify.helperStopped': 'MU Helper gestoppt',
   'notify.helperSafeZone': 'MU Helper kann in einer sicheren Zone nicht starten',
   'notify.helperCost': 'MU Helper hat {total} Zen verbraucht',
-  'notify.zenCap': 'Du kannst nicht mehr als 2.000.000.000 Zen tragen',
+  'notify.zenCap': 'Du kannst nicht mehr als {max} Zen tragen',
   'notify.cannotSell': 'Dieser Gegenstand lässt sich nicht verkaufen',
   'notify.merchantRefuses': 'Der Händler will diesen Gegenstand nicht',
   'notify.learnedSkill': 'Du hast {name} gelernt',

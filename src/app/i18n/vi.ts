@@ -10,7 +10,7 @@ export default {
   'notify.helperStopped': 'MU Helper đã tắt',
   'notify.helperSafeZone': 'Không thể bật MU Helper trong vùng an toàn',
   'notify.helperCost': 'MU Helper đã tiêu tốn {total} Zen',
-  'notify.zenCap': 'Bạn không thể mang quá 2.000.000.000 Zen',
+  'notify.zenCap': 'Bạn không thể mang quá {max} Zen',
   'notify.cannotSell': 'Vật phẩm này không thể bán',
   'notify.merchantRefuses': 'Thương nhân không muốn mua vật phẩm này',
   'notify.learnedSkill': 'Bạn đã học {name}',

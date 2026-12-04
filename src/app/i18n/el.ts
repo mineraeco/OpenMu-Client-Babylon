@@ -10,7 +10,7 @@ export default {
   'notify.helperStopped': 'Το MU Helper σταμάτησε',
   'notify.helperSafeZone': 'Το MU Helper δεν ξεκινά σε ασφαλή ζώνη',
   'notify.helperCost': 'Το MU Helper κατανάλωσε {total} Zen',
-  'notify.zenCap': 'Δεν μπορείτε να κουβαλάτε περισσότερα από 2.000.000.000 Zen',
+  'notify.zenCap': 'Δεν μπορείτε να κουβαλάτε περισσότερα από {max} Zen',
   'notify.cannotSell': 'Αυτό το αντικείμενο δεν πωλείται',
   'notify.merchantRefuses': 'Ο έμπορος δεν θέλει αυτό το αντικείμενο',
   'notify.learnedSkill': 'Μάθατε τη δεξιότητα {name}',

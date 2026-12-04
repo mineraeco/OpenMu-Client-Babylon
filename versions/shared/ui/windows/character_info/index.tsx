@@ -1,3 +1,6 @@
+import { LocalStorage } from '@/core/localStorage';
+import { masterLevel } from '@/modules/skills/masterLevel';
+import { BonusStats } from './bonusStats';
 import { SEASON_SIX_SPEED_LIMIT } from '@/controllers/anim/playSpeed';
 import { watchCharacterTotals, type CharacterTotals, type CharacterTotalKey } from '@/modules/hero/experienceRate';
 import { serverSetting } from '@/modules/servers/serverManifest';
@@ -422,34 +425,15 @@ function displayedSpeed(value: number, maximum?: number | null): string {
   return maximum != null && value >= maximum ? t('charInfo.speedAtCap', { value: amount }) : amount;
 }
 
-const TotalStats = observer(function TotalStats({ values, base }: { values: CharacterTotals; base: BaseClass }) {
+const TotalStats = observer(function TotalStats({ values }: { values: CharacterTotals }) {
   const n = (key: CharacterTotalKey) => Math.trunc(values[key]).toLocaleString(i18n.language);
-  const pct = (key: CharacterTotalKey) => Number((values[key] * 100).toFixed(2));
-  const basic = [[t('stat.short.strength'), n('str')], [t('stat.short.agility'), n('agi')],
-    [t('stat.short.vitality'), n('vit')], [t('stat.short.energy'), n('ene')]];
-  if (base === BaseClass.DarkLord) basic.push([t('stat.command'), n('cmd')]);
-  const rates = (pvp: boolean) => <>
-    <div>{t('charInfo.attackRate', { value: n(pvp ? 'attackPvp' : 'attack') })}</div>
-    <div>{t('charInfo.defenseRate', { defense: n(pvp ? 'defensePvp' : 'defense'), rate: n(pvp ? 'blockPvp' : 'block') })}</div>
-  </>;
   return <div className="player-total-stats">
-    <dl>{[...basic, ...(['hp','mp','sd','ag'] as const).map(k => [k.toUpperCase(), n(k)])].map(([label,value]) =>
-      <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-    <section><strong>PvM</strong>{rates(false)}</section>
-    <section><strong>PvP</strong>{rates(true)}</section>
-    <section>
-      <div>{t('charInfo.dmg', { min: n('min'), max: n('max') })}</div>
-      <div>{t('charInfo.wizardry', { min: n('wizMin'), max: n('wizMax') })}</div>
-      {base === BaseClass.Summoner && <div>{t('charInfo.curseSpell', { min: n('curseMin'), max: n('curseMax') })}</div>}
-      <div>{t('charInfo.attackSpeed', { value: displayedSpeed(values.speed, values.maxAttackSpeed) })}</div>
-      <div>{t('charInfo.magicSpeed', { value: displayedSpeed(values.magicSpeed, values.maxMagicSpeed) })}</div>
-    </section>
-    <section>
-      {([['critical','criticalRate'], ['excellent','excellentRate'], ['twice','doubleDamage'], ['ignore','ignoreDefense']] as const)
-        .map(([key, label]) => <div className="player-rate" key={key} title={t(`item.setOpt.${label}`, { value: pct(key) })}>
-          <span>{t(`charInfo.short.${label}`)}</span><b>{pct(key)}%</b>
-        </div>)}
-    </section>
+    {(['PvM', 'PvP'] as const).map(mode => <section key={mode}>
+      <h4>{mode}</h4>
+      <div>{t('charInfo.attackRate', { value: n(mode === 'PvP' ? 'attackPvp' : 'attack') })}</div>
+      <div>{t('charInfo.defenseRatePvp', { value: n(mode === 'PvP' ? 'blockPvp' : 'block') })}</div>
+    </section>)}
+    <BonusStats bonuses={values.bonuses} gear={values.gear} chances={values} />
   </div>;
 });
 
@@ -468,10 +452,13 @@ export const CharacterInfo = observer(() => {
   const open = MuWindows.isOpen('character_info');
   const walletOpen = MuWindows.isOpen('inventory') && serverSetting('wcoinOnlyShop');
   const community = serverSetting('communityHud');
-  const [showTotals, setShowTotals] = useState(false);
+  const [showTotals, setShowTotals] = useState(() => LocalStorage.load('mu.character.statistics') !== 'closed');
+  const toggleTotals = () => {
+    LocalStorage.save('mu.character.statistics', showTotals ? 'closed' : 'open');
+    setShowTotals(!showTotals);
+  };
   const [totals, setTotals] = useState<CharacterTotals | null>(null);
   useEffect(() => {
-    if (!open) setShowTotals(false);
     if (community && playerData.name) return watchCharacterTotals(setTotals, open || walletOpen);
     setTotals(null);
   }, [open, walletOpen, community, playerData.name]);
@@ -739,7 +726,10 @@ export const CharacterInfo = observer(() => {
       community={community}
       id={WINDOW_ID}
       className="character-info"
-      column={0}
+      width={community ? (showTotals ? 500 : 260) : undefined}
+      height={community ? 510 : undefined}
+      pair={MuWindows.isOpen('inventory') ? { other: 'inventory', side: 'left' } : undefined}
+      column={community && MuWindows.isOpen('inventory') ? 1 : 0}
       label={t('characterInfo.title')}
       onClose={() => {
         // Already shut by `MuWindows.closeAll` (HideAll plays no click).
@@ -755,18 +745,20 @@ export const CharacterInfo = observer(() => {
           <div><strong style={playerData.heroState !== PVP_NEUTRAL ? { color: pkTextColour(playerData.heroState) } : undefined}>{playerData.name}</strong>
             <span>{getClassName(playerData.charClass)}</span>
             <div className="player-identity-stats">
+              <span>{t('common.level')} {playerData.level}</span>
+              <span title={t('master.level')}>ML {masterLevel()}</span>
               <span title={t('gm.param.resets')}>R {totals ? Math.trunc(totals.resets) : '–'}</span>
               {serverSetting('combatPowerRanking') && <span>CP {formatCombatPower(playerData.combatPower, i18n.language)}</span>}
             </div></div>
         </div>
-        <nav className="character-tabs">
-          <button type="button" aria-pressed={!showTotals} onClick={() => setShowTotals(false)}>{t('gm.param.points')}</button>
-          <button type="button" aria-pressed={showTotals} onClick={() => setShowTotals(true)}>{t('charInfo.statistics')}</button>
-        </nav>
-        {showTotals ? totals ? <TotalStats values={totals} base={base} /> : <p role="status">{t('common.loading')}</p> : <>
+        <div className="character-columns">
+        <section className="character-points" aria-label={t('gm.param.points')}>
+        <div className="character-column-heading">
+          <h3>{t('gm.param.points')}</h3>
+          {!showTotals && <button type="button" aria-expanded={false} aria-controls="character-statistics" onClick={toggleTotals}>{t('charInfo.statistics')} ▸</button>}
+        </div>
         <div className="player-progression">
-          <div className="player-level"><strong>{t('common.level')} {playerData.level}</strong>
-            {playerData.points > 0 && <span>{t('gm.param.points')} <b>{playerData.points.toLocaleString(i18n.language)}</b>{run && ` (${run.added}/${run.wanted})`}</span>}</div>
+          <div className="player-level"><span>{t('gm.param.points')} <b>{playerData.points.toLocaleString(i18n.language)}</b>{run && ` (${run.added}/${run.wanted})`}</span></div>
           <details><summary>{t('exp.title')} <b>{Math.round(playerData.expPercent * 100)}%</b></summary>
             <div>{playerData.exp.toLocaleString(i18n.language)} / {playerData.expToNextLvl.toLocaleString(i18n.language)}</div>
           </details>
@@ -778,7 +770,15 @@ export const CharacterInfo = observer(() => {
           <div><span>+ {fruits.used}/{fruits.max}</span><b>{addProbability}%</b></div>
           <div><span>− {fruits.minusUsed}/{fruits.minusMax}</span><b>{minusProbability}%</b></div>
         </details>
-        </>}
+        </section>
+        {showTotals && <section className="character-statistics" id="character-statistics" aria-label={t('charInfo.statistics')}>
+          <div className="character-column-heading">
+            <h3>{t('charInfo.statistics')}</h3>
+            <button type="button" aria-label={t('charInfo.statistics')} aria-expanded={true} aria-controls="character-statistics" onClick={toggleTotals}>◂</button>
+          </div>
+          {totals ? <TotalStats values={totals} /> : <p role="status">{t('common.loading')}</p>}
+        </section>}
+        </div>
       </div> : <>
         {}
         {/* `SetPlayerColor(Hero->PK)` (NewUICharacterInfoWindow.cpp:272); the

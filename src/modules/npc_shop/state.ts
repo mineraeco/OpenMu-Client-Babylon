@@ -1,5 +1,5 @@
 import { computed, makeObservable, observable, reaction, runInAction } from 'mobx';
-import { t } from '@/i18n';
+import { i18n, t } from '@/i18n';
 import type { Item } from '@/ecs/world';
 import { EventBus } from '@/core/eventBus';
 import { InventoryConstants } from '@/core/inventoryConstants';
@@ -35,6 +35,12 @@ import { Economy } from '../economy/economy';
 export const SHOP_COLUMNS = 8;
 export const SHOP_ROWS = 15;
 const SHOP_SLOTS = SHOP_COLUMNS * SHOP_ROWS;
+// OpenMU stores the inventory balance in a signed 32-bit integer.
+const MAX_INVENTORY_ZEN = 2_147_483_647;
+
+function zenCapMessage(): string {
+  return t('notify.zenCap', { max: MAX_INVENTORY_ZEN.toLocaleString(i18n.language) });
+}
 
 /** `SendRepairItemRequest(0xFF, …)`: everything at once. */
 const REPAIR_ALL_SLOT = 0xff;
@@ -339,22 +345,12 @@ export const Merchant = new (class {
     addNotification(t('notify.cannotBuy'), 'error');
   }
 
-  /**
-   * The carried item dropped onto the shop (`InventoryProcess`): sold, with
-   * the original's two refusals - the money cap and the unsellable list.
-   */
+  /** Online, the merchant calculates the final price and validates the inventory balance. */
   sellPickedItemToNpc(): void {
     const picked = Bag.pickedItem;
     if (!picked || !this.npcShop || Bag.pendingItemMove) return;
     // `SendSellItemToNpcRequest` only knows inventory slots.
     if (picked.fromStorage !== StorageKind.Inventory) return;
-
-    const price = itemValue(picked.item, 1);
-
-    if (Hero.money + price > 2000000000) {
-      addNotification(t('notify.zenCap'), 'error');
-      return;
-    }
 
     if (isSellingBanned(picked.item)) {
       addNotification(t('notify.cannotSell'), 'error');
@@ -363,6 +359,11 @@ export const Merchant = new (class {
     }
 
     if (Session.isOffline) {
+      const price = itemValue(picked.item, 1);
+      if (Hero.money + price > MAX_INVENTORY_ZEN) {
+        addNotification(zenCapMessage(), 'error');
+        return;
+      }
       runInAction(() => {
         Hero.money += price;
         Bag.pickedItem = null;
@@ -398,8 +399,10 @@ export const Merchant = new (class {
       return;
     }
 
+    const item = Bag.pickedItem?.item;
+    const exceedsLimit = item && Hero.money + itemValue(item, 1) > MAX_INVENTORY_ZEN;
     Bag.rollbackItemMove();
-    addNotification(t('notify.merchantRefuses'), 'error');
+    addNotification(exceedsLimit ? zenCapMessage() : t('notify.merchantRefuses'), 'error');
   }
 
   /** Whether a repair can be asked for here: a smith, or self-repair from 50. */

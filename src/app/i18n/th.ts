@@ -10,7 +10,7 @@ export default {
   'notify.helperStopped': 'หยุด MU Helper แล้ว',
   'notify.helperSafeZone': 'เริ่ม MU Helper ในเขตปลอดภัยไม่ได้',
   'notify.helperCost': 'MU Helper ใช้ไป {total} เซน',
-  'notify.zenCap': 'คุณพกเซนได้ไม่เกิน 2,000,000,000',
+  'notify.zenCap': 'คุณพกเซนได้ไม่เกิน {max}',
   'notify.cannotSell': 'ไอเทมนี้ขายไม่ได้',
   'notify.merchantRefuses': 'พ่อค้าไม่รับไอเทมนั้น',
   'notify.learnedSkill': 'คุณเรียนรู้ {name} แล้ว',

@@ -16,6 +16,14 @@ const totalKeys = ['resets', 'str', 'agi', 'vit', 'ene', 'cmd', 'hp', 'mp', 'sd'
   'defense', 'defensePvp', 'block', 'blockPvp', 'critical', 'excellent', 'twice', 'ignore'] as const;
 export type CharacterTotalKey = typeof totalKeys[number];
 export type CharacterTotals = Record<CharacterTotalKey, number> & {
+  gear?: Record<string, { flat: number; rate: number }>;
+  bonuses?: {
+    armorReduction: number;
+    reflect: number;
+    zenBonus: number;
+    criticalBonus: number;
+    excellentBonus: number;
+  };
   wcoin?: number | null;
   maxAttackSpeed?: number | null;
   maxMagicSpeed?: number | null;
@@ -52,9 +60,19 @@ export function watchCharacterTotals(update: (totals: CharacterTotals | null) =>
     api.sendPacket(bytes);
   };
   if (sheetOpen || Hero.maximumAttackSpeed == null || Hero.maximumMagicSpeed == null) refresh();
+  if (sheetOpen) {
+    EventBus.on('ItemMoved', refresh);
+    EventBus.on('ItemRemoved', refresh);
+  }
   const timer = sheetOpen ? window.setInterval(refresh, 5000) : undefined;
   const stopMap = api.onMapChange(refresh);
-  return () => { window.clearInterval(timer); stopMap(); stop(); };
+  return () => {
+    EventBus.off('ItemMoved', refresh);
+    EventBus.off('ItemRemoved', refresh);
+    window.clearInterval(timer);
+    stopMap();
+    stop();
+  };
 }
 
 /** Poll while the HUD is mounted. An echoed request id excludes late replies after a character or gear change. */

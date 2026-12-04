@@ -10,7 +10,7 @@ export default {
   'notify.helperStopped': 'MU ヘルパーを停止しました',
   'notify.helperSafeZone': '安全地帯では MU ヘルパーを開始できません',
   'notify.helperCost': 'MU ヘルパーが {total} Zen を消費しました',
-  'notify.zenCap': 'Zen は 2,000,000,000 を超えて持てません',
+  'notify.zenCap': 'Zen は {max} を超えて持てません',
   'notify.cannotSell': 'このアイテムは売却できません',
   'notify.merchantRefuses': '商人はそのアイテムを受け取りません',
   'notify.learnedSkill': '{name} を習得しました',

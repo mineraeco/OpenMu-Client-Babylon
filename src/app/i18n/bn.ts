@@ -10,7 +10,7 @@ export default {
   'notify.helperStopped': 'MU Helper বন্ধ হয়েছে',
   'notify.helperSafeZone': 'নিরাপদ এলাকায় MU Helper চালু করা যায় না',
   'notify.helperCost': 'MU Helper খরচ করেছে {total} Zen',
-  'notify.zenCap': 'আপনি 2,000,000,000 Zen-এর বেশি বহন করতে পারবেন না',
+  'notify.zenCap': 'আপনি {max} Zen-এর বেশি বহন করতে পারবেন না',
   'notify.cannotSell': 'এই আইটেম বিক্রি করা যায় না',
   'notify.merchantRefuses': 'বণিক ওই আইটেম নিতে চান না',
   'notify.learnedSkill': 'আপনি শিখেছেন: {name}',

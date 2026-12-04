@@ -27,7 +27,7 @@ export const PlayerWindow = observer(function PlayerWindow({ community, classNam
   if (community && pair && MuWindows.placement(props.id).x === null && MuWindows.placement(pair.other).x === null) {
     const ownScale = MuWindows.scaleOf(props.id);
     const otherScale = MuWindows.scaleOf(pair.other);
-    const otherWidth = pair.width ?? WINDOW_WIDTH;
+    const otherWidth = pair.width ?? MuWindows.widthOf(pair.other) ?? WINDOW_WIDTH;
     const fit = Math.min(1, viewport.width / (width * ownScale + otherWidth * otherScale));
     if (fit < 1 || pair.width !== undefined || width !== WINDOW_WIDTH) {
       const scale = ownScale * fit;

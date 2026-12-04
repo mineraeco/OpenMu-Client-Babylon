@@ -10,7 +10,7 @@ export default {
   'notify.helperStopped': 'MU Helper durduruldu',
   'notify.helperSafeZone': 'MU Helper güvenli bölgede başlatılamaz',
   'notify.helperCost': 'MU Helper {total} Zen harcadı',
-  'notify.zenCap': 'En fazla 2.000.000.000 Zen taşıyabilirsin',
+  'notify.zenCap': 'En fazla {max} Zen taşıyabilirsin',
   'notify.cannotSell': 'Bu eşya satılamaz',
   'notify.merchantRefuses': 'Tüccar bu eşyayı istemiyor',
   'notify.learnedSkill': 'Yeni yetenek öğrendin: {name}',

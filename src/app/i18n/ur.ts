@@ -10,7 +10,7 @@ export default {
   'notify.helperStopped': 'MU Helper رک گیا',
   'notify.helperSafeZone': 'محفوظ علاقے میں MU Helper شروع نہیں ہو سکتا',
   'notify.helperCost': 'MU Helper نے {total} Zen خرچ کیے',
-  'notify.zenCap': 'آپ 2,000,000,000 Zen سے زیادہ نہیں اٹھا سکتے',
+  'notify.zenCap': 'آپ {max} Zen سے زیادہ نہیں اٹھا سکتے',
   'notify.cannotSell': 'یہ آئٹم بیچا نہیں جا سکتا',
   'notify.merchantRefuses': 'سوداگر یہ آئٹم نہیں لینا چاہتا',
   'notify.learnedSkill': 'آپ نے سکل سیکھ لی: {name}',

@@ -10,7 +10,7 @@ export default {
   'notify.helperStopped': 'MU Helper je zaustavljen',
   'notify.helperSafeZone': 'MU Helper ne može da se pokrene u sigurnoj zoni',
   'notify.helperCost': 'MU Helper je potrošio {total} Zen',
-  'notify.zenCap': 'Ne možeš da nosiš više od 2.000.000.000 Zen',
+  'notify.zenCap': 'Ne možeš da nosiš više od {max} Zen',
   'notify.cannotSell': 'Ovaj predmet ne može da se proda',
   'notify.merchantRefuses': 'Trgovac ne želi taj predmet',
   'notify.learnedSkill': 'Naučena veština: {name}',

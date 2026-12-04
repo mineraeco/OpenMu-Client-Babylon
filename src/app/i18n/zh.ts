@@ -10,7 +10,7 @@ export default {
   'notify.helperStopped': '自动挂机已停止',
   'notify.helperSafeZone': '安全区内无法启动自动挂机',
   'notify.helperCost': '自动挂机已消耗 {total} 金币',
-  'notify.zenCap': '携带的金币不能超过 2,000,000,000',
+  'notify.zenCap': '携带的金币不能超过 {max}',
   'notify.cannotSell': '这件物品无法出售',
   'notify.merchantRefuses': '商人不收这件物品',
   'notify.learnedSkill': '你学会了 {name}',

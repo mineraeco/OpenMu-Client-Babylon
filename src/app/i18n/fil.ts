@@ -10,7 +10,7 @@ export default {
   'notify.helperStopped': 'Itinigil ang MU Helper',
   'notify.helperSafeZone': 'Hindi masisimulan ang MU Helper sa ligtas na lugar',
   'notify.helperCost': 'Nakagamit na ang MU Helper ng {total} Zen',
-  'notify.zenCap': 'Hindi ka makapagdadala ng higit sa 2,000,000,000 Zen',
+  'notify.zenCap': 'Hindi ka makapagdadala ng higit sa {max} Zen',
   'notify.cannotSell': 'Hindi maibebenta ang item na ito',
   'notify.merchantRefuses': 'Ayaw ng mangangalakal sa item na iyan',
   'notify.learnedSkill': 'Natutunan mo ang {name}',
