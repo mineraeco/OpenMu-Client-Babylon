@@ -1,5 +1,19 @@
 [
   {
+    "version": "alpha-1.2.1",
+    "notes": {
+      "pt": [
+        "O MU Helper de todas as classes troca para o monstro mais próximo dentro do raio de caça, mesmo quando a habilidade ainda alcança o alvo anterior. A regra também vale para a caça offline."
+      ],
+      "en": [
+        "The MU Helper now switches to the nearest monster within the hunting radius for every class, even if the previous target is still within skill range. This also applies to offline hunting."
+      ],
+      "es": [
+        "El MU Helper de todas las clases cambia al monstruo más cercano dentro del radio de caza, aunque la habilidad todavía alcance al objetivo anterior. La regla también se aplica a la caza offline."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.2.0",
     "notes": {
       "pt": [

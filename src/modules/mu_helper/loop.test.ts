@@ -31,6 +31,9 @@ const { updateMuHelperLoop } = await import('./loop');
 const { defaultMuHelperConfig } = await import('./config');
 const { HeroSkills } = await import('../skills');
 const { GameOptions } = await import('@/controllers/settings');
+const { SKILL_DEFINITIONS, skillDefinition } = await import('@versions/shared/skills/skillsDatabase');
+const { RageAttackRangeRequestPacket, RageAttackRequestPacket, AreaSkillPacket, TargetedSkillPacket } =
+  await import('@versions/shared/packets/ClientToServerPackets');
 
 describe('updateMuHelperLoop', () => {
   it('does nothing while the mu_helper module is off', () => {
@@ -80,6 +83,191 @@ describe('updateMuHelperLoop', () => {
     updateMuHelperLoop(world, 0.3);
     return cast;
   }
+
+  function hunt(skill: number, options: Partial<MuHelperConfig> = {}) {
+    const mob = (netId: number, x: number) => ({
+      netId, npcType: 3, transform: { pos: { x, z: 10 } }, worldIndex: 0, dying: false,
+    });
+    const first = mob(11, 11);
+    const other = mob(12, 10);
+    const entities = [first];
+    const hero = { transform: { pos: { x: 10, z: 10 } }, attributeSystem: { isAboveZero: () => false } };
+    const world = { playerEntity: hero, mapIndex: 0, getTerrainFlag: () => 0,
+      castRequest: null, attackTarget: null, netObjsQuery: { entities } } as unknown as World;
+    on.state.config = { ...defaultMuHelperConfig(), huntingRange: 6, skills: [skill, 0, 0], fallbackBasicAttack: true, ...options };
+    HeroSkills.setSkillList(skill ? [{ number: skill, index: 0, level: 0 }] : []);
+    on.module = true;
+    on.helper.active = true;
+    const tick = () => updateMuHelperLoop(world, 0.25);
+    return { world, hero, first, other, entities, tick,
+      target: () => skill ? world.castRequest?.target : world.attackTarget,
+      stop: () => { on.helper.active = false; tick(); } };
+  }
+
+  it.each([
+    [263, 5], [559, 5], [264, 4], // RF: Dark Side, its master version and Dragon Roar
+    [9, 8], [41, 3], [24, 7], [55, 3], [78, 7], [215, 7], // DW, DK, Elf, MG, DL and Summoner
+    [0, 3], // Physical attack without a skill
+  ])(
+    'replaces a fleeing target with one in reach for attack %i', (skill, distance) => {
+      const h = hunt(skill);
+      try {
+        h.tick();
+        expect(h.target()).toBe(h.first);
+        h.other.transform.pos.x = 9; // Same distance: keep the current target.
+        h.entities.push(h.other);
+        h.tick();
+        expect(h.target()).toBe(h.first);
+        h.first.transform.pos.x = 10 + distance;
+        h.tick();
+        expect(h.target()).toBe(h.other);
+      } finally { h.stop(); }
+    });
+
+  const attackSkills = SKILL_DEFINITIONS.map(({ num }) => skillDefinition(num))
+    .filter(def => def !== undefined)
+    .filter(def => ['DirectHit', 'AreaSkillAutomaticHits', 'AreaSkillExplicitTarget'].includes(def.type)
+      && (def.damage > 0 || def.damageType !== 'None'));
+  it.each(attackSkills)('re-aims $name ($num) at the nearest monster before casting', def => {
+    const h = hunt(def.num);
+    try {
+      h.tick();
+      expect(h.target()).toBe(h.first);
+      h.first.transform.pos.x = 12;
+      const third = { ...h.other, netId: 13, transform: { pos: { x: 13, z: 10 } } };
+      h.entities.push(third, h.other);
+      h.tick();
+      expect(h.target()).toBe(h.other);
+    } finally { h.stop(); }
+  });
+
+  it.each([214, 458, 462])('re-aims a queued recovery Drain Life (%i) at a nearer monster', skill => {
+    const h = hunt(skill, { skills: [0, 0, 0], useDrainLife: true, healThreshold: 100 });
+    try {
+      h.first.transform.pos.x = 18;
+      h.tick();
+      expect(h.target()).toBe(h.first);
+      h.entities.push(h.other);
+      h.tick();
+      expect(h.target()).toBe(h.other);
+      expect(HeroSkills.currentSkill).toBe(skill);
+    } finally { h.stop(); }
+  });
+
+  it.each([1, 2] as const)('re-aims an attack from conditional slot %i', index => {
+    const config = defaultMuHelperConfig();
+    config.skills[index] = 61;
+    config.skillConditions[index].onCondition = true;
+    config.skillConditions[index].minMobs = 2;
+    const h = hunt(61, { skills: config.skills, skillConditions: config.skillConditions });
+    try {
+      h.other.transform.pos.x = 14;
+      h.entities.push(h.other);
+      h.tick();
+      expect(h.target()).toBe(h.first);
+      h.first.transform.pos.x = 15;
+      h.tick();
+      expect(h.target()).toBe(h.other);
+      expect(HeroSkills.currentSkill).toBe(61);
+    } finally { h.stop(); }
+  });
+
+  it('keeps the same queued combo skill when replacing its target', () => {
+    const h = hunt(19, { skills: [19, 41, 43], useCombo: true });
+    HeroSkills.setSkillList([19, 41, 43].map((number, index) => ({ number, index, level: 0 })));
+    try {
+      h.tick();
+      h.first.transform.pos.x = 16;
+      h.entities.push(h.other);
+      h.tick();
+      expect(h.target()).toBe(h.other);
+      expect(HeroSkills.currentSkill).toBe(19);
+      h.world.castRequest = null;
+      h.tick();
+      expect(HeroSkills.currentSkill).toBe(41);
+    } finally { h.stop(); }
+  });
+
+  it('cancels an abandoned hunt cast, allows re-entry and preserves a manual cast', () => {
+    const h = hunt(263);
+    try {
+      h.tick();
+      h.first.transform.pos.x = 20;
+      h.tick();
+      expect(h.world.castRequest).toBeNull();
+      h.first.transform.pos.x = 11;
+      h.tick();
+      expect(h.target()).toBe(h.first);
+      const manual = { target: h.world.castRequest?.target ?? null, point: { x: 11, y: 10 } };
+      h.world.castRequest = manual;
+      h.first.dying = true;
+      h.entities.push(h.other);
+      h.tick();
+      expect(h.world.castRequest).toBe(manual);
+      h.world.castRequest = null;
+      h.tick();
+      expect(h.target()).toBe(h.other);
+    } finally { h.stop(); }
+  });
+
+  it.each([
+    { skill: 263, name: 'Dark Side', codes: [RageAttackRangeRequestPacket.Code, RageAttackRequestPacket.Code] },
+    { skill: 61, name: 'Fire Burst', codes: [TargetedSkillPacket.Code] },
+    { skill: 78, name: 'Fire Scream', codes: [AreaSkillPacket.Code] },
+  ])('sends $name to the replacement without a player click', async ({ skill, codes }) => {
+    const { SkillCastSystem } = await import('../../ecs/systems/skillCastSystem');
+    const { skills } = await import('../skills');
+    const { Session } = await import('../session');
+    const { combat } = await import('@/controllers/combat');
+    const h = hunt(skill);
+    Object.assign(h.hero, {
+      pathfinding: { path: null }, playerMoveTo: { point: { x: 0, y: 0 } },
+      transform: { pos: { x: 10, z: 10 }, rot: { y: 0 } }, playerAnimation: {},
+      attributeSystem: { isAboveZero: () => false, getValue: () => 0 },
+    });
+    const sent: number[][] = [];
+    const canUse = vi.spyOn(skills, 'canUse').mockReturnValue(true);
+    const send = vi.spyOn(Session, 'sendToGS').mockImplementation(buffer => {
+      const code = buffer.getUint8(2);
+      if (code === RageAttackRangeRequestPacket.Code) sent.push([code, new RageAttackRangeRequestPacket(buffer).TargetId]);
+      if (code === RageAttackRequestPacket.Code) sent.push([code, new RageAttackRequestPacket(buffer).TargetId]);
+      if (code === TargetedSkillPacket.Code) sent.push([code, new TargetedSkillPacket(buffer).TargetId]);
+      if (code === AreaSkillPacket.Code) sent.push([code, new AreaSkillPacket(buffer).ExtraTargetId]);
+    });
+    try {
+      const cast = SkillCastSystem(h.world);
+      h.first.transform.pos.x = 18;
+      h.tick();
+      cast.update?.(0.04);
+      expect(h.world.castApproach?.x).toBe(18);
+      expect(sent).toHaveLength(0);
+      h.entities.push(h.other);
+      h.tick();
+      cast.update?.(0.04);
+      expect(sent).toEqual(codes.map(code => [code, h.other.netId]));
+    } finally {
+      send.mockRestore();
+      canUse.mockRestore();
+      combat.reset();
+      h.stop();
+    }
+  });
+
+  it('tries another approach when the nearest monster stays unreachable', () => {
+    const h = hunt(263);
+    try {
+      h.first.transform.pos.x = 16;
+      h.other.transform.pos.x = 18;
+      h.entities.push(h.other);
+      h.tick();
+      expect(h.target()).toBe(h.first);
+      for (let i = 0; i < 14 && h.target()?.netId === h.first.netId; i++) h.tick();
+      expect(h.target()).toBe(h.other);
+      h.first.transform.pos.x = 12;
+      h.tick();
+      expect(h.target()).toBe(h.first);
+    } finally { h.stop(); }
+  });
 
   it('checks a buff by skill number, as BuffTarget does (MuHelper.cpp:490)', () => {
     // Attack Increase Strengthener shows as Greater Damage (eBuff_Attack, 1).

@@ -36,6 +36,13 @@ export const TELEPORT = 6;
 export const TELEPORT_ALLY = 15;
 
 
+export const DEFAULT_CAST_RANGE = 1.8;
+
+/** Reach used by both the approach walk and automatic target selection. */
+export function skillCastRange(distance: number): number {
+  return distance > 0 ? distance + 0.5 : DEFAULT_CAST_RANGE;
+}
+
 export function isTeleportSkill(num: number): boolean {
   return num === TELEPORT || num === TELEPORT_ALLY;
 }

@@ -37,6 +37,7 @@ the two server packets, with its running state and the raw config blob (`MuHelpe
 - Collector pets search for Zen within the pet's own radius, independently of the Helper's filters and obtaining range. They share the hero's pickup marker so neither can repeat a failed automatic request. Manual pickup stays available.
 - A drop is asked for once: the pickup system marks it `pickupAsked` when the request goes out and the
   helper never goes for it again, as the original takes it off its list (`DeleteItem`, MuHelper.cpp:1252).
+- Every hunt tick chooses the nearest eligible monster inside the hunting radius. At equal distance the current target wins. Basic attacks, conditional skills, combos and recovery Drain Life share this rule. When the target changes, the pending skill is aimed at the new monster. An approach that makes no progress for three seconds yields to another target. A blocked monster becomes eligible again after two seconds or as soon as it comes into reach. Manual casts retain priority.
 - Switching it off clears `world.castRequest`, `attackTarget` and `pickupTarget`, so the hero does not
   keep walking to the monster or drop it was on.
 - Item filters (`itemFilters.ts`, ours): with the player's `GameOptions.helperItemFilters` (a check

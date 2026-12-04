@@ -17,6 +17,8 @@ import {
   advancesSwordCount,
   chooseSkillAction,
   isAreaSkill,
+  DEFAULT_CAST_RANGE,
+  skillCastRange,
   isSelfCastable,
   isTeleportSkill,
   rotationByte256,
@@ -82,7 +84,6 @@ const glintTmp = new Vector3();
 
 const FALLBACK_CAST_COOLDOWN = 0.8;
 const APPROACH_INTERVAL = 0.4;
-const DEFAULT_RANGE = 1.8;
 const NO_EXTRA_TARGET = 0xffff;
 
 function isPlayer(e: Entity): boolean {
@@ -578,7 +579,7 @@ export const SkillCastSystem: ISystemFactory = world => {
       // dropped by the pointer system, so aim at whoever stands nearest the
       // cursor's ground point inside the skill's reach instead.
       if (req.forced && !area && !target && req.point && !isSelfCastable(def)) {
-        target = nearestAttackable(req.point.x, req.point.y, def.distance > 0 ? def.distance : DEFAULT_RANGE);
+        target = nearestAttackable(req.point.x, req.point.y, def.distance > 0 ? def.distance : DEFAULT_CAST_RANGE);
       }
       // `SendRequestMagic(Skill, HeroKey)` with the selection ignored: Swell
       // Life, the elf summons, Infinity Arrow, Berserker and the Rage
@@ -626,7 +627,7 @@ export const SkillCastSystem: ISystemFactory = world => {
       const dx = ~~tx - heroPos.x;
       const dz = ~~ty - heroPos.z;
       const dist = Math.sqrt(dx * dx + dz * dz);
-      const range = def.distance > 0 ? def.distance + 0.5 : DEFAULT_RANGE;
+      const range = skillCastRange(def.distance);
 
       // Force cast (Ctrl) fires in place like the original's force attack -
       // it never walks the hero into range first.

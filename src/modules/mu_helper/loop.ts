@@ -4,6 +4,9 @@ import { findHotkeyItem, UNBOUND_HOTKEY } from '../inventory/itemHotkeys';
 import { Bag } from '../inventory';
 import { Pets } from '../pets';
 import { HeroSkills } from '../skills';
+import { skillCastRange } from '../skills/skillCasting';
+import { skillDefinition } from '@versions/shared/skills/skillsDatabase';
+import { attackRange } from '@/controllers/combat/weaponRange';
 import { Hero } from '../hero';
 import { Social } from '../social/social';
 import { moduleOn } from '../module';
@@ -42,7 +45,7 @@ const STOP_REQUEST_INTERVAL = 3;
 const MOVE_REISSUE_SECONDS = 1;
 
 const HEAL_SKILL = 26; // Heal (Elf)
-const DRAIN_LIFE_SKILL = 214; // Drain Life (Summoner)
+const DRAIN_LIFE_SKILLS = [462, 458, 214]; // Mastery, Strengthener, base
 
 /**
  * `CMuHelper::BuffTarget`'s switch (MuHelper.cpp:490-569), by skill number: the `eBuffState` that
@@ -68,6 +71,8 @@ const BUFF_RULES: Readonly<Record<number, readonly [effect: number, timed: boole
 const PARTY_AREA_BUFFS = new Set([48, 356, 360, 64, 511, 515, 517, 267, 573, 268, 569, 572]);
 const SWELL_LIFE = new Set([48, 356, 360]);
 
+type Hunter = NonNullable<World['playerEntity']>;
+
 interface Point {
   x: number;
   y: number;
@@ -86,6 +91,13 @@ let buffPartyIndex = 0;
 let healPartyIndex = 0;
 let comboState = 0;
 let currentTarget: Entity | null = null;
+let huntCast: World['castRequest'] = null;
+let approachDistance = Infinity;
+let stalledTicks = 0;
+// Allow a detour, then briefly skip a blocked approach (CMuHelper::ForgetTarget).
+const STALLED_TICKS = 3 / TICK_SECONDS;
+const TARGET_RETRY_MS = 2000;
+let retryAfter = new WeakMap<Entity, number>();
 let petActivated = false;
 let timerBuffOngoing = false;
 let lastTimerBuffSecond = -1;
@@ -104,6 +116,10 @@ function resetRuntime(): void {
   healPartyIndex = 0;
   comboState = 0;
   currentTarget = null;
+  huntCast = null;
+  approachDistance = Infinity;
+  stalledTicks = 0;
+  retryAfter = new WeakMap();
   petActivated = false;
   timerBuffOngoing = false;
   lastTimerBuffSecond = -1;
@@ -152,7 +168,11 @@ function heroHpPercent(): number {
 
 /** Issue a cast through the same seam a right-click uses. Returns busy. */
 function castSkill(world: World, num: number, target: Entity): boolean {
-  if (world.castRequest) return true; // the player's own cast wins
+  if (world.castRequest) {
+    if (world.castRequest !== huntCast || !world.playerEntity) return true;
+    // A queued approach may yield to healing or buffing before it gets into reach.
+    releaseHuntTarget(world, world.playerEntity);
+  }
   if (HeroSkills.currentSkill !== num) HeroSkills.selectSkill(num);
   if (HeroSkills.currentSkill !== num) return false;
   const pos = target.transform!.pos;
@@ -264,21 +284,6 @@ function findHealingPotionSlot(): number {
   return -1;
 }
 
-function nearestTarget(world: World, hero: Entity, maxDistance: number): Entity | null {
-  const from = heroTile(hero);
-  let best: Entity | null = null;
-  let bestDist = maxDistance + 1;
-  for (const e of world.netObjsQuery.entities) {
-    if (!isAttackableEntity(world, e)) continue;
-    const dist = tileDistance(from, entityTile(e));
-    if (dist < bestDist) {
-      bestDist = dist;
-      best = e;
-    }
-  }
-  return best;
-}
-
 function countTargetsNearby(world: World, hero: Entity, maxDistance: number): number {
   const from = heroTile(hero);
   let count = 0;
@@ -290,7 +295,7 @@ function countTargetsNearby(world: World, hero: Entity, maxDistance: number): nu
 }
 
 /** `CMuHelper::RecoverHealth`: heal, drain life, then the potion. */
-function recoverHealth(world: World, hero: Entity, config: MuHelperConfig): boolean {
+function recoverHealth(world: World, hero: Hunter, config: MuHelperConfig): boolean {
   const hpPercent = heroHpPercent();
 
   if (config.autoHeal && isLearned(HEAL_SKILL)) {
@@ -323,13 +328,9 @@ function recoverHealth(world: World, hero: Entity, config: MuHelperConfig): bool
     }
   }
 
-  if (
-    config.useDrainLife &&
-    isLearned(DRAIN_LIFE_SKILL) &&
-    hpPercent <= config.healThreshold
-  ) {
-    const target = nearestTarget(world, hero, distanceByRange(config.huntingRange));
-    if (target && castSkill(world, DRAIN_LIFE_SKILL, target)) return false;
+  if (config.useDrainLife && hpPercent <= config.healThreshold) {
+    const drain = DRAIN_LIFE_SKILLS.find(isLearned);
+    if (drain && attack(world, hero, config, drain)) return false;
   }
 
   if (config.useHealPotion && hpPercent <= config.potionThreshold) {
@@ -423,7 +424,7 @@ function obtainItem(world: World, hero: Entity, config: MuHelperConfig): boolean
 }
 
 /** `CMuHelper::Regroup` - walk back after too long away from the anchor. */
-function regroup(world: World, hero: Entity, config: MuHelperConfig): boolean {
+function regroup(world: World, hero: Hunter, config: MuHelperConfig): boolean {
   if (!config.returnToOriginalPosition || secondsAway <= config.maxSecondsAway) {
     return true;
   }
@@ -431,6 +432,7 @@ function regroup(world: World, hero: Entity, config: MuHelperConfig): boolean {
   if (tileDistance(heroTile(hero), originalPos) > 1) {
     if (moveReissueCooldown <= 0) {
       moveReissueCooldown = MOVE_REISSUE_SECONDS;
+      releaseHuntTarget(world, hero);
       walkTo(hero, originalPos);
     }
     return false;
@@ -438,7 +440,7 @@ function regroup(world: World, hero: Entity, config: MuHelperConfig): boolean {
 
   secondsAway = 0;
   comboState = 0;
-  currentTarget = null;
+  releaseHuntTarget(world, hero);
   return true;
 }
 
@@ -449,11 +451,7 @@ function regroup(world: World, hero: Entity, config: MuHelperConfig): boolean {
  * not the attacker, so the client cannot know who is attacking it.
  */
 function selectAttackSkill(world: World, hero: Entity, config: MuHelperConfig): number {
-  const nearby = countTargetsNearby(
-    world,
-    hero,
-    distanceByRange(config.huntingRange)
-  );
+  let nearby: number | undefined;
 
   for (const index of [1, 2] as const) {
     const num = config.skills[index];
@@ -463,43 +461,112 @@ function selectAttackSkill(world: World, hero: Entity, config: MuHelperConfig): 
     if (cond.onTimer && interval > 0 && secondsElapsed % interval === 0) {
       return num;
     }
-    if (cond.onCondition && nearby >= cond.minMobs) return num;
+    if (cond.onCondition) {
+      nearby ??= countTargetsNearby(world, hero, distanceByRange(config.huntingRange));
+      if (nearby >= cond.minMobs) return num;
+    }
   }
 
   return isLearned(config.skills[0]) ? config.skills[0] : 0;
 }
 
+/** Choose the nearest eligible monster every hunt tick, retaining the current one on ties. */
+function selectHuntTarget(world: World, hero: Hunter, huntDistance: number, skillNum: number): Entity | null {
+  const pos = hero.transform.pos;
+  const fromX = Math.trunc(pos.x);
+  const fromY = Math.trunc(pos.z);
+  const def = skillDefinition(skillNum);
+  const reach = def ? skillCastRange(def.distance) : attackRange(hero.charAppearance);
+  const now = performance.now();
+  let nearest: Entity | null = null;
+  let nearestDistance = Infinity;
+
+  for (const mob of world.netObjsQuery.entities) {
+    if (mob.worldIndex !== world.mapIndex || !isAttackableEntity(world, mob)) continue;
+    const x = Math.trunc(mob.transform.pos.x);
+    const y = Math.trunc(mob.transform.pos.z);
+    if ((x - fromX) ** 2 + (y - fromY) ** 2 > huntDistance ** 2) continue;
+    const distance = (x - (def ? pos.x : fromX)) ** 2 + (y - (def ? pos.z : fromY)) ** 2;
+    if (distance <= reach ** 2) {
+      if (mob === currentTarget) {
+        approachDistance = Infinity;
+        stalledTicks = 0;
+      }
+    } else {
+      if ((retryAfter.get(mob) ?? 0) > now) continue;
+      if (mob === currentTarget) {
+        if (distance < approachDistance) {
+          approachDistance = distance;
+          stalledTicks = 0;
+        } else if (++stalledTicks >= STALLED_TICKS) {
+          retryAfter.set(mob, now + TARGET_RETRY_MS);
+          continue;
+        }
+      }
+    }
+    if (distance < nearestDistance || (distance === nearestDistance && mob === currentTarget)) {
+      nearest = mob;
+      nearestDistance = distance;
+    }
+  }
+  return nearest;
+}
+
+function releaseHuntTarget(world: World, hero: Hunter): void {
+  const castOwned = huntCast !== null && world.castRequest === huntCast;
+  const swingOwned = currentTarget !== null && world.attackTarget === currentTarget;
+  // Let a walk already sent to the server stop at the next step when its target disappears.
+  const moveTo = hero.playerMoveTo;
+  const approach = castOwned && world.castApproach;
+  const walkingToCast = approach && moveTo
+    && Math.trunc(moveTo.point.x) === approach.x && Math.trunc(moveTo.point.y) === approach.y;
+  if (moveTo && (walkingToCast || swingOwned)) {
+    moveTo.handled = true;
+    const path = hero.pathfinding?.path;
+    if (path && path.length > 1) {
+      path.length = 1;
+      Hero.sendWalkStop(path[0].x, path[0].y, hero.transform.rot.y);
+    }
+  }
+  if (castOwned) {
+    world.castRequest = null;
+    world.castApproach = null;
+  }
+  if (swingOwned) world.attackTarget = null;
+  currentTarget = null;
+  huntCast = null;
+  stalledTicks = 0;
+  approachDistance = Infinity;
+}
+
 /** `CMuHelper::Attack` (+ `SimulateComboAttack`) through the cast seam. */
-function attack(world: World, hero: Entity, config: MuHelperConfig): void {
-  const huntDistance = distanceByRange(config.huntingRange);
-
-  if (
-    currentTarget &&
-    (!isAttackableEntity(world, currentTarget) ||
-      currentTarget.dying ||
-      tileDistance(heroTile(hero), entityTile(currentTarget)) > huntDistance + 4)
-  ) {
-    currentTarget = null;
+function attack(world: World, hero: Hunter, config: MuHelperConfig, recoverySkill?: number): boolean {
+  if (world.castRequest && world.castRequest !== huntCast) return true;
+  const queued = !!world.castRequest;
+  const combo = recoverySkill === undefined && config.useCombo && config.skills.every(isLearned);
+  // Retarget the pending skill before advancing a timer or combo to its next slot.
+  let skillNum = recoverySkill ?? HeroSkills.currentSkill;
+  if (!queued && recoverySkill === undefined) {
+    skillNum = combo ? config.skills[comboState] : selectAttackSkill(world, hero, config);
   }
-  if (!currentTarget) currentTarget = nearestTarget(world, hero, huntDistance);
-  if (!currentTarget) {
+  const target = selectHuntTarget(world, hero, distanceByRange(config.huntingRange), skillNum);
+  if (target !== currentTarget || (queued && skillNum !== HeroSkills.currentSkill)) {
+    releaseHuntTarget(world, hero);
+    currentTarget = target;
+  }
+  if (!target) {
     comboState = 0;
-    return;
+    return false;
   }
-
-  let skillNum: number;
-  if (config.useCombo && config.skills.every(n => isLearned(n))) {
-    skillNum = config.skills[comboState];
-    comboState = (comboState + 1) % 3;
-  } else {
-    skillNum = selectAttackSkill(world, hero, config);
-  }
+  if (world.castRequest) return true;
   if (skillNum <= 0) {
-    if (config.fallbackBasicAttack) world.attackTarget = currentTarget;
-    return;
+    if (config.fallbackBasicAttack) world.attackTarget = target;
+    return config.fallbackBasicAttack;
   }
-
-  castSkill(world, skillNum, currentTarget);
+  if (!castSkill(world, skillNum, target)) return false;
+  huntCast = world.castRequest;
+  if (combo && !queued) comboState = (comboState + 1) % 3;
+  return true;
 }
 
 /** `CMuHelper::RepairEquipments` at the 50% durability line, throttled. */
@@ -526,7 +593,7 @@ function repairEquipment(config: MuHelperConfig): void {
 }
 
 /** `CMuHelper::Work` - one 250 ms tick, one action at most. */
-function work(world: World, hero: Entity, config: MuHelperConfig): void {
+function work(world: World, hero: Hunter, config: MuHelperConfig): void {
   activatePet(config);
   if (!buff(world, hero, config)) return;
   if (!recoverHealth(world, hero, config)) return;
@@ -581,7 +648,8 @@ export function updateMuHelperLoop(world: World, dt: number): void {
     originalPos = tile;
     originMap = world.mapIndex;
     secondsAway = 0;
-    currentTarget = null;
+    releaseHuntTarget(world, hero);
+    retryAfter = new WeakMap();
   }
 
   repairCooldown -= dt;
