@@ -7,6 +7,8 @@ import { itemDef } from '@/controllers/item_rules/itemStats';
 import { playRewards, type Rewards } from '@/modules/hero/hunting';
 
 export const dailyMilestones = [30, 60, 120, 240] as const;
+// Stable identifier shared with older clients and existing weekly claims.
+const weeklyClaimKey = 600;
 const timedItems = [[12, 15, 1], [14, 14, 1], [14, 16, 1], [14, 13, 2]];
 const loginItems = [[], [[12,15,2]], [[14,13,2]], [[13,14,1]], [[14,14,3]], [[14,16,3]], [[14,13,5],[14,11,2]]] as const;
 
@@ -81,13 +83,14 @@ export function usePlaytimeRewards() {
   const today = Math.floor((state?.daily ?? 0) / 60);
   const week = Math.floor((state?.weekly ?? 0) / 60);
   const next = dailyMilestones.find(n => !state?.claimed.includes(n));
-  const weeklyDone = state?.claimed.includes(600);
-  const ready = !!state?.loginReady || (!!next && today >= next) || (!!state && !weeklyDone && week >= 600);
-  return {state, busy, error, delivered, load, refresh, today, week, next, weeklyDone, ready};
+  const weeklyTarget = state?.weeklyTargetMinutes ?? 24 * 60;
+  const weeklyDone = state?.claimed.includes(weeklyClaimKey);
+  const ready = !!state?.loginReady || (!!next && today >= next) || (!!state && !weeklyDone && week >= weeklyTarget);
+  return {state, busy, error, delivered, load, refresh, today, week, weeklyTarget, next, weeklyDone, ready};
 }
 
 export const PlaytimeRewards = observer(function PlaytimeRewards({ rewards }: { rewards: ReturnType<typeof usePlaytimeRewards> }) {
-  const {state, busy, error, delivered, load, today, week, next, weeklyDone} = rewards;
+  const {state, busy, error, delivered, load, today, week, weeklyTarget, next, weeklyDone} = rewards;
   return <section className="play-rewards" aria-labelledby="play-rewards-title">
     <header className="rewards-heading"><h3 id="play-rewards-title">{t('hunt.daily')}{state && <span className="reward-multiplier">{state.dailyMultiplier ?? 1}×</span>}</h3>
       {state && <strong>{duration(today)}</strong>}</header>
@@ -110,9 +113,9 @@ export const PlaytimeRewards = observer(function PlaytimeRewards({ rewards }: { 
       <div className="reward-claim"><span>{next && today < next ? t('hunt.next', { time: duration(next - today) }) : ''}</span>
         <button disabled={busy || !next || today < next} onClick={() => next && void load(next)}>
           {!next ? '✓ ' + t('hunt.claimed') : t('hunt.claim')}</button></div>
-      <section className="reward-week"><div><h3>{t('hunt.week')}</h3><b>{duration(week)} / {duration(600)}</b></div>
-        <progress value={Math.min(week, 600)} max={600} aria-label={t('hunt.week')} />
-        <div><span>200 WCoin</span><button disabled={busy || weeklyDone || week < 600} onClick={() => void load(600)}>
+      <section className="reward-week"><div><h3>{t('hunt.week')}</h3><b>{duration(week)} / {duration(weeklyTarget)}</b></div>
+        <progress value={Math.min(week, weeklyTarget)} max={weeklyTarget} aria-label={t('hunt.week')} />
+        <div><span>200 WCoin</span><button disabled={busy || weeklyDone || week < weeklyTarget} onClick={() => void load(weeklyClaimKey)}>
           {weeklyDone ? '✓ ' + t('hunt.claimed') : t('hunt.claim')}</button></div></section>
       <section className="login-rewards"><h3>{t('hunt.loginWeek')}</h3>
         <ol>{loginItems.map((items, index) => <li key={index}>

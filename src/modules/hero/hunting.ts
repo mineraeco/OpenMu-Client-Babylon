@@ -10,6 +10,7 @@ export type Rewards = {
   loginReady: boolean;
   daily: number;
   weekly: number;
+  weeklyTargetMinutes?: number;
   claimed: number[];
   result: 'status' | 'locked' | 'delivered' | 'claimed';
   day: string;
