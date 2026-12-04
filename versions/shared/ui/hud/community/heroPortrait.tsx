@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { observer } from 'mobx-react-lite';
 import { MapPlayerNetClassToModelClass } from '@/controllers/actors/mapPlayerNetClassToModelClass';
 import { InventoryConstants } from '@/core/inventoryConstants';
@@ -11,7 +11,7 @@ import { serverSetting } from '@/modules/servers/serverManifest';
 import { classPortraitUrl } from './classPortraitUrl';
 import { getClassName } from '@/modules/hero/characterStats';
 
-export const HeroPortrait = observer(() => {
+export const HeroPortrait = observer(({ children }: { children?: ReactNode }) => {
   const model = MapPlayerNetClassToModelClass(Hero.charClass);
   const [rates, setRates] = useState<ExperienceRates | null>(null);
   const equipment = Hero.items.slice(0, InventoryConstants.EquippableSlotsCount)
@@ -33,5 +33,5 @@ export const HeroPortrait = observer(() => {
     </details>;
   return <div className="hero-identity">{serverSetting('vipMembership')
     ? <VipMembership key={name} portrait={portrait} experience={experience} />
-    : <>{portrait}{experience}</>}</div>;
+    : <>{portrait}{experience}</>}{children}</div>;
 });

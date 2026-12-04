@@ -1,6 +1,7 @@
 import { SEASON_SIX_SPEED_LIMIT } from '@/controllers/anim/playSpeed';
 import { watchCharacterTotals, type CharacterTotals, type CharacterTotalKey } from '@/modules/hero/experienceRate';
 import { serverSetting } from '@/modules/servers/serverManifest';
+import { formatCombatPower } from '@/modules/hero/hunting';
 import { PlayerWindow } from '../_shared/playerWindow';
 import { MuWindows } from '@/controllers/interface/windowManager';
 import { isKey } from '@/controllers/interface/keyBindings';
@@ -753,7 +754,10 @@ export const CharacterInfo = observer(() => {
           <img width={34} height={34} alt="" draggable={false} src={classPortraitUrl(MapPlayerNetClassToModelClass(playerData.charClass))} />
           <div><strong style={playerData.heroState !== PVP_NEUTRAL ? { color: pkTextColour(playerData.heroState) } : undefined}>{playerData.name}</strong>
             <span>{getClassName(playerData.charClass)}</span>
-            <span title={t('gm.param.resets')}>R {totals ? Math.trunc(totals.resets) : '–'}</span></div>
+            <div className="player-identity-stats">
+              <span title={t('gm.param.resets')}>R {totals ? Math.trunc(totals.resets) : '–'}</span>
+              {serverSetting('combatPowerRanking') && <span>CP {formatCombatPower(playerData.combatPower, i18n.language)}</span>}
+            </div></div>
         </div>
         <nav className="character-tabs">
           <button type="button" aria-pressed={!showTotals} onClick={() => setShowTotals(false)}>{t('gm.param.points')}</button>

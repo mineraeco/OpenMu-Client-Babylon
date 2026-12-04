@@ -66,6 +66,7 @@ export function serverManifest(c: Config, modules: readonly ModuleEntry[] = []):
       vipMembership: c.vipMembership,
       // The stock game image does not expose the browser-local world schedule.
       guildRecruitment: false, masterSkillReset: false,
+      combatPowerRanking: false,
       worldEventSchedule: false,
       autoManaPotion: c.autoManaPotion,
       autoQuiver: c.autoQuiver,

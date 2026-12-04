@@ -8,6 +8,8 @@ guild panel (G) share the shop’s window styling. Expand the XP row on the char
 the exact totals. The vault opens next to the inventory with a searchable item grid, Zen transfers
 and PIN controls.
 
+The inventory shows durability meters under equipped items. Items in the bag and its extensions keep their durability in the tooltip.
+
 ## Public API
 - Each `window.ts` default-exports one `defineWindow({ id, slot, order, component, module? })` or an
   array of them. All windows here use `slot: 'hud'`; higher `order` draws on top.

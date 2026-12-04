@@ -89,7 +89,7 @@ export function usePlaytimeRewards() {
 export const PlaytimeRewards = observer(function PlaytimeRewards({ rewards }: { rewards: ReturnType<typeof usePlaytimeRewards> }) {
   const {state, busy, error, delivered, load, today, week, next, weeklyDone} = rewards;
   return <section className="play-rewards" aria-labelledby="play-rewards-title">
-    <header className="rewards-heading"><h3 id="play-rewards-title">{t('hunt.daily')}</h3>
+    <header className="rewards-heading"><h3 id="play-rewards-title">{t('hunt.daily')}{state && <span className="reward-multiplier">{state.dailyMultiplier ?? 1}×</span>}</h3>
       {state && <strong>{duration(today)}</strong>}</header>
     {!state && !error && <p aria-busy="true">{t('common.loading')}</p>}
     {error && <button onClick={() => void load()}>{t('vip.retry')}</button>}
@@ -101,7 +101,7 @@ export const PlaytimeRewards = observer(function PlaytimeRewards({ rewards }: { 
         return <li key={minutes} className={claimed ? 'claimed' : available ? 'ready' : ''}>
           <time dateTime={`PT${minutes}M`}>{duration(minutes)}</time>
           <span className="reward-art"><ItemIcon item={{ group, num }} /></span>
-          <small className="reward-name">{count} × {itemName(group, num)}</small>
+          <small className="reward-name">{state.claimedQuantities?.[minutes] ?? count * (state.dailyMultiplier ?? 1)} × {itemName(group, num)}</small>
           {(claimed || available) && <span className="reward-state">
             {claimed && <span aria-hidden="true">✓ </span>}{t(claimed ? 'hunt.claimed' : 'worldEvents.available')}
           </span>}

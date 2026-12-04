@@ -26,6 +26,7 @@ type ServerSettings = {
   readonly sharedMoveLevels: boolean;
   readonly wcoinOnlyShop: boolean;
   readonly vipMembership: boolean;
+  readonly combatPowerRanking: boolean;
   readonly worldEventSchedule: boolean;
   /** Drink a mana potion from the bag when mana runs low (ours: the original never drinks by itself). */
   readonly autoManaPotion: boolean;
@@ -89,6 +90,7 @@ export const ORIGINAL_SETTINGS: ServerSettings = {
   sharedMoveLevels: false,
   wcoinOnlyShop: false,
   vipMembership: false,
+  combatPowerRanking: false,
   worldEventSchedule: false,
   autoManaPotion: false,
   autoQuiver: false,
@@ -120,6 +122,7 @@ const SETTING_TYPES: { readonly [K in keyof ServerSettings]: 'boolean' } = {
   sharedMoveLevels: 'boolean',
   wcoinOnlyShop: 'boolean',
   vipMembership: 'boolean',
+  combatPowerRanking: 'boolean',
   worldEventSchedule: 'boolean',
   autoManaPotion: 'boolean',
   autoQuiver: 'boolean',

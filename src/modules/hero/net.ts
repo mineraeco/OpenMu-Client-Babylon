@@ -78,6 +78,7 @@ function applyCharacterInformation(p: CharacterInformationView) {
   const sameCharacter = !!playerData.name && lastChatOwner === owner;
   const entering = !sameCharacter || AppState.uiState !== UIState.World;
   if (entering) {
+    clearXpLine();
     Social.reset(sameCharacter);
     Messenger.reset();
     Economy.reset();
@@ -89,7 +90,10 @@ function applyCharacterInformation(p: CharacterInformationView) {
 
   runInAction(() => {
     playerData.money = p.Money;
-    if (entering) playerData.wcoin = null;
+    if (entering) {
+      playerData.wcoin = null;
+      playerData.combatPower = null;
+    }
 
     playerData.exp = Number(p.CurrentExperience);
     playerData.expToNextLvl = Number(p.ExperienceForNextLevel);
@@ -274,9 +278,25 @@ function applyLevelUpdate(p: LevelUpdateView) {
   addNotification(t('notify.levelUp', { level: p.Level }));
 }
 
+// The classic server splits one award into 16-bit packets. Only the chat line waits for the rest.
+let xpLine: { target: number; master: boolean; amount: number } | undefined;
+let xpLineTimer: ReturnType<typeof setTimeout> | undefined;
+
+function clearXpLine() {
+  clearTimeout(xpLineTimer);
+  xpLine = undefined;
+}
+
+function printXpLine() {
+  if (xpLine) {
+    Social.rewardMessage(t(xpLine.master ? 'notify.masterExpGained' : 'notify.expGained', { amount: xpLine.amount }));
+  }
+  clearXpLine();
+}
+
 // C3 16 - sent for every kill share. Without this handler the exp bar only
 // moved on relog (CharacterInformation).
-function applyExperienceGained(p: { AddedExperience: number; KilledObjectId: number }) {
+function applyExperienceGained(p: ExperienceGainedPacket | ExperienceGainedExtendedPacket) {
   const added = p.AddedExperience;
   if (added <= 0) return;
 
@@ -285,11 +305,22 @@ function applyExperienceGained(p: { AddedExperience: number; KilledObjectId: num
   const master = masterExperienceActive(pd.charClass, pd.level);
   if (!master) runInAction(() => (pd.exp += added));
   // GlobalText 486 / 1750 in the system log (WSclient.cpp:5745-5754).
-  Social.rewardMessage(t(master ? 'notify.masterExpGained' : 'notify.expGained', { amount: added }));
+  const classic = p instanceof ExperienceGainedPacket;
+  const target = p.KilledObjectId & 0x7fff;
+  if (xpLine && (!classic || xpLine.target !== target || xpLine.master !== master)) printXpLine();
+  xpLine ??= { target, master, amount: 0 };
+  xpLine.amount += added;
+  if (classic && added === 0xffff) {
+    // An exact multiple has no trailing packet; still publish it if the connection goes quiet.
+    clearTimeout(xpLineTimer);
+    xpLineTimer = setTimeout(printXpLine, 150);
+  } else {
+    printXpLine();
+  }
 
   EventBus.emit('experienceGained', {
     added,
-    killedNetId: p.KilledObjectId & 0x7fff,
+    killedNetId: target,
   });
 }
 
@@ -304,6 +335,7 @@ const FRUIT_STAT_NAMES: Record<number, string> = {
 
 /** Registers this module's packet listeners (see ../module.ts). */
 export function installNet(): void {
+  EventBus.on('CharacterList', clearXpLine);
   EventBus.on('CharacterInformation', packet =>
     applyCharacterInformation(new CharacterInformationPacket(packet))
   );

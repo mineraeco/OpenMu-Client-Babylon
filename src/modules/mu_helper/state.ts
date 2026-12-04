@@ -32,6 +32,7 @@ export const MuHelper = new (class {
   active = false;
   startedAt = 0;
   xp = 0;
+  private readonly xpBySecond = new Map<number, { second: number; amount: number }>();
   damage = 0;
   kills = 0;
   /** The last zen the server charged for it (`ConsumeMoney`). */
@@ -56,7 +57,25 @@ export const MuHelper = new (class {
     });
   }
 
-  addExperience(value: number) { if (this.active) this.xp += value; }
+  addExperience(value: number) {
+    if (!this.active || value <= 0) return;
+    this.xp += value;
+    const second = Math.floor(Date.now() / 1000);
+    const slot = second % 60;
+    const bucket = this.xpBySecond.get(slot);
+    if (bucket?.second === second) bucket.amount += value;
+    else this.xpBySecond.set(slot, { second, amount: value });
+  }
+
+  experienceLastMinute(now: number) {
+    const second = Math.floor(now / 1000);
+    let total = 0;
+    for (const bucket of this.xpBySecond.values()) {
+      if (bucket.second > second - 60 && bucket.second <= second) total += bucket.amount;
+    }
+    return total;
+  }
+
   addDamage(value: number) { if (this.active) this.damage += value; }
   addKill() { if (this.active) this.kills++; }
 
@@ -65,6 +84,7 @@ export const MuHelper = new (class {
     this.active = active;
     if (changed && active) {
       this.startedAt = Date.now();
+      this.xpBySecond.clear();
       this.xp = this.damage = this.kills = this.totalMoneyConsumed = 0;
     }
     if (moneyConsumed > 0) {
@@ -135,6 +155,7 @@ export const MuHelper = new (class {
   resetCharacter() {
     this.stop();
     this.config = null;
+    this.xpBySecond.clear();
     this.startedAt = this.xp = this.kills = this.damage = 0;
     this.lastMoneyConsumed = this.totalMoneyConsumed = 0;
     MuHelperState.windowOpen = false;

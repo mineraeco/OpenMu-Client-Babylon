@@ -91,6 +91,7 @@ export const VipMembership = observer(({ portrait, experience }: { portrait: Rea
             </dl>
             <ul className="vip-benefits">
               <li>+{Math.round(100 * (plan.xp - 1))}% XP</li>
+              <li>{t('hunt.daily')} {plan.tier + 1}×</li>
               <li>{t('vip.reset')} {plan.level}</li>
               {plan.master && <li>{t('hunt.master')}</li>}
               {plan.stats && <li>{t('hunt.stats')}</li>}

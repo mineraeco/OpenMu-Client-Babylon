@@ -26,7 +26,7 @@ const RING_OF_MAGIC = 24;
 const PENDANT_OF_ABILITY = 28;
 const CAPE_OF_LORD = 30;
 
-const isAmmo = (def: ItemDef) => def.group === ItemGroup.Bow && (def.index === BOLT || def.index === ARROWS);
+export const isAmmo = (def: ItemDef) => def.group === ItemGroup.Bow && (def.index === BOLT || def.index === ARROWS);
 
 /** The option level's specials (`Option3`), in the original's order. */
 export function optionSpecials(item: Item, def: ItemDef): { kind: OptionSpecial; value: number }[] {

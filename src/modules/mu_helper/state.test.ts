@@ -106,6 +106,30 @@ describe('offline hunt handoff', () => {
 });
 
 describe('MU Helper session totals', () => {
+  it('shows credited XP in the last minute, including partial first minutes and idle time', () => {
+    vi.useFakeTimers();
+    try {
+      const start = Date.UTC(2026, 11, 3);
+      vi.setSystemTime(start);
+      MuHelper.setMuHelperStatus(true, 0);
+      MuHelper.addExperience(65_535);
+      MuHelper.addExperience(14_465);
+      expect(MuHelper.experienceLastMinute(start + 1000)).toBe(80_000);
+      vi.setSystemTime(start + 10_000);
+      MuHelper.addExperience(120_000);
+      expect(MuHelper.experienceLastMinute(start + 59_000)).toBe(200_000);
+      expect(MuHelper.experienceLastMinute(start + 60_000)).toBe(120_000);
+      expect(MuHelper.experienceLastMinute(start + 70_000)).toBe(0);
+      MuHelper.setMuHelperStatus(false, 0);
+      MuHelper.addExperience(500);
+      MuHelper.setMuHelperStatus(true, 0);
+      expect(MuHelper.experienceLastMinute(Date.now())).toBe(0);
+    } finally {
+      MuHelper.resetCharacter();
+      vi.useRealTimers();
+    }
+  });
+
   it('counts only the current hunt and keeps its totals across status updates', () => {
     MuHelper.setMuHelperStatus(true, 0);
     MuHelper.addExperience(120);

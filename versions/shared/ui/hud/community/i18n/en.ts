@@ -29,7 +29,7 @@ const en = {
   'vip.trial': "New accounts receive 7 days of Bronze.",
   'vip.coinsPerReset': 'WCoin per reset',
   'vip.dailyCap': 'Daily maximum',
-  'vip.resetCap': 'The WCoin limit applies to all resets on your account each day. After you reach it, you can keep resetting and earn WCoin again the next day.',
+  'vip.resetCap': 'You can keep resetting after reaching the cap. Your account earns WCoin from resets again the next day. WCoin from all your characters counts toward the same daily cap.',
   'vip.reset': "Reset level",
   'vip.master': "Redistribute Master points",
   'vip.stats': "Redistribute character stats at any time",

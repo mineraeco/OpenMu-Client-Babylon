@@ -3,19 +3,39 @@ import { moduleRequest } from '../moduleRequest';
 import type { InProcessApi } from '../_api/host';
 
 export type Gem = 'chaos' | 'bless' | 'soul' | 'life';
-export type Rewards = { loginDays: number; loginReady: boolean; daily: number; weekly: number; claimed: number[]; result: 'status' | 'locked' | 'delivered' | 'claimed'; day: string; pending?: number };
+export type Rewards = {
+  dailyMultiplier?: number;
+  claimedQuantities?: Record<number, number>;
+  loginDays: number;
+  loginReady: boolean;
+  daily: number;
+  weekly: number;
+  claimed: number[];
+  result: 'status' | 'locked' | 'delivered' | 'claimed';
+  day: string;
+  pending?: number;
+};
 export type MonsterHealth = { type: number; level: number; hp: number; max: number; boss: boolean };
 
 const rewards = moduleRequest<{ id: number; rewards: Rewards }>('Playtime', r => Array.isArray(r.rewards?.claimed));
-export type RankedCharacter = { name: string; classNumber: CharacterClassNumber; level: number; masterLevel: number; resets: number };
-export type CharacterLeaderboard = { ranking: RankedCharacter[]; own?: { overall: number; family: number } | null };
+export type RankingMode = 'resets' | 'cp';
+export type RankedCharacter = { name: string; classNumber: CharacterClassNumber; level?: number; masterLevel?: number; resets?: number; cp?: number; position?: number };
+export type CharacterLeaderboard = { ranking: RankedCharacter[]; own?: { overall: number; family: number; cp?: number } | null };
 const ranking = moduleRequest<CharacterLeaderboard & { id: number }>('Ranking', r => Array.isArray(r.ranking));
-export function characterRanking(classes: readonly CharacterClassNumber[] = []): Promise<CharacterLeaderboard> {
-  return ranking.request({ op: 'ranking', classes: classes.length ? classes : undefined });
+export function characterRanking(classes: readonly CharacterClassNumber[] = [], mode: RankingMode = 'resets'): Promise<CharacterLeaderboard> {
+  return ranking.request({ op: mode === 'cp' ? 'combatRanking' : 'ranking', classes: classes.length ? classes : undefined });
 }
 const monsters = moduleRequest<{ id: number; target: MonsterHealth | null }>('Monster health', r => 'target' in r);
+const power = moduleRequest<{ id: number; cp: number | null }>('Combat power', r => r.cp === null || Number.isFinite(r.cp));
 
-export function installHunting(api?: InProcessApi) { rewards.install(api); monsters.install(api); ranking.install(api); }
+export function installHunting(api?: InProcessApi) { rewards.install(api); monsters.install(api); ranking.install(api); power.install(api); }
+export async function characterCombatPower() {
+  return (await power.request({ op: 'combatPower' })).cp;
+}
+
+export function formatCombatPower(value: number | null | undefined, language: string) {
+  return value == null ? '–' : Math.trunc(value).toLocaleString(language);
+}
 export async function playRewards(milestone = 0, gem?: Gem) {
   return (await rewards.request({ op: 'rewards', milestone, gem })).rewards;
 }

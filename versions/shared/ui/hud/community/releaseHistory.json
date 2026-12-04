@@ -1,5 +1,31 @@
 [
   {
+    "version": "alpha-1.1.0",
+    "notes": {
+      "pt": [
+        "O ranking de Poder de Combate (CP) compara os personagens em PvP e PvM. Veja seu CP no card do personagem e ao lado dos resets na janela C.",
+        "Magic Gladiator, Dark Lord, Summoner e Rage Fighter já estão disponíveis ao criar o primeiro personagem.",
+        "As joias das recompensas diárias por tempo online são multiplicadas pelo plano VIP. Bronze recebe 2×, Prata 3× e Gold 4×. O limite diário de WCoin por reset aparece nos benefícios de cada plano.",
+        "O MU Helper mostra a experiência ganha nos últimos 60 segundos. O texto do ajudante também cabe nas telas menores.",
+        "O inventário mostra a barra de durabilidade nos itens equipados. O ponteiro continua visível ao abrir as notas da versão."
+      ],
+      "en": [
+        "The Combat Power (CP) ranking compares characters in PvP and PvM. Find your CP on the character card and beside your resets in the C window.",
+        "Magic Gladiator, Dark Lord, Summoner and Rage Fighter are available when you create your first character.",
+        "VIP plans multiply the jewels from daily playtime rewards. Bronze gets 2×, Silver 3× and Gold 4×. Each plan also shows the daily WCoin cap for resets.",
+        "MU Helper shows experience gained in the last 60 seconds. Its label also fits smaller screens.",
+        "The inventory shows durability bars on equipped items. The cursor stays visible when you open the release notes."
+      ],
+      "es": [
+        "El ranking de Poder de Combate (CP) compara los personajes en PvP y PvM. Consulta tu CP en la tarjeta del personaje y junto a los resets en la ventana C.",
+        "Magic Gladiator, Dark Lord, Summoner y Rage Fighter están disponibles al crear tu primer personaje.",
+        "Los planes VIP multiplican las joyas de las recompensas diarias por tiempo de juego. Bronce recibe 2×, Plata 3× y Oro 4×. Cada plan indica su límite diario de WCoin por resets.",
+        "MU Helper muestra la experiencia ganada en los últimos 60 segundos. Su texto también cabe en pantallas pequeñas.",
+        "El inventario muestra la barra de durabilidad en los objetos equipados. El cursor sigue visible al abrir las notas de la versión."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.0.0",
     "notes": {
       "pt": [

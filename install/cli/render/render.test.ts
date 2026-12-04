@@ -131,7 +131,7 @@ describe('server.json', () => {
   it('is what the client accepts', () => {
     for (const on of [false, true]) {
       const settings = { heldHitRequest: on, retryLoginWhenConnected: on, muHelperAfterReconnect: on, offlineHunt: on, communityHud: on, sharedMoveLevels: on, wcoinOnlyShop: on, vipMembership: on, autoManaPotion: on, autoQuiver: on, restAnyWall: on, jewelryUpgrade: on, jewelBundling: on, liteAssets: on };
-      expect(parseServerManifest(JSON.parse(serverManifest({ ...domain, ...settings })))?.settings).toEqual({ ...settings, guildRecruitment: false, masterSkillReset: false, worldEventSchedule: false });
+      expect(parseServerManifest(JSON.parse(serverManifest({ ...domain, ...settings })))?.settings).toEqual({ ...settings, guildRecruitment: false, masterSkillReset: false, worldEventSchedule: false, combatPowerRanking: false });
     }
   });
 

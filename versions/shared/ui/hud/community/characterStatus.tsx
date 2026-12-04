@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
 import { observer } from 'mobx-react-lite';
+import { runInAction } from 'mobx';
 import { formatRoundTrip } from '@/controllers/interface/hudFormat';
 import { NetStats } from '@/controllers/net/roundTrip';
 import { framePacer } from '@/controllers/render/fpsLimit';
-import { t } from '@/i18n';
+import { i18n, t } from '@/i18n';
 import { Hero } from '@/modules/hero';
+import { characterCombatPower, formatCombatPower } from '@/modules/hero/hunting';
+import { serverSetting } from '@/modules/servers/serverManifest';
 import { marketApiUrl } from '@/modules/servers/serverServices';
 import { masterLevel } from '@/modules/skills/masterLevel';
 
@@ -74,15 +77,44 @@ const ConnectionMetrics = observer(({ service }: { service: string }) => {
 
 export const CharacterStatus = observer(() => {
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem('mu.character.collapsed') === '1');
+  const name = Hero.name;
+  const showPower = serverSetting('combatPowerRanking');
+  useEffect(() => {
+    if (!showPower || !name) return;
+    let active = true;
+    let pending = false;
+    const refresh = async () => {
+      if (document.hidden || pending) return;
+      pending = true;
+      try {
+        const cp = await characterCombatPower();
+        if (active && Hero.name === name) runInAction(() => { Hero.combatPower = cp; });
+      } catch {
+        // Keep the last published score during a temporary disconnect.
+      } finally {
+        pending = false;
+      }
+    };
+    void refresh();
+    const timer = window.setInterval(refresh, 30_000);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      active = false;
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+  }, [name, showPower]);
+  const power = showPower && <span className="hero-power">CP <b>{formatCombatPower(Hero.combatPower, i18n.language)}</b></span>;
   const toggle = () => {
     localStorage.setItem('mu.character.collapsed', collapsed ? '0' : '1');
     setCollapsed(!collapsed);
   };
   return (
   <section className="community-character" data-collapsed={collapsed} aria-label={Hero.name}>
-    {!collapsed && <HeroPortrait />}
+    {!collapsed && <HeroPortrait>{power}</HeroPortrait>}
     <header><strong>{Hero.name}</strong><span>{t('common.level')} <b>{Hero.level}</b></span>
       <span className="hero-master">ML <b>{masterLevel()}</b></span>
+      {collapsed && power}
       <button type="button" aria-label={t('bottomBar.characterInfo')} aria-expanded={!collapsed} onClick={toggle}>{collapsed ? '+' : '−'}</button></header>
     {!collapsed && <><div className="hero-vitals">
       <Vital label="HP" current={Hero.currentHP} max={Hero.maxHP} fraction={Hero.hpPercent} />

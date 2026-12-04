@@ -32,7 +32,7 @@ the two server packets, with its running state and the raw config blob (`MuHelpe
 - It never builds packets. It writes the same seams as the player's clicks: `world.castRequest`,
   `world.pickupTarget`, `hero.playerMoveTo` and the commands a click calls (`HeroSkills.selectSkill`,
   `consumeItemRequest`, `repairItemRequest`, `Pets.sendPetCommand`).
-- Character selection clears the previous skill list. The Helper reconciles both saved and edited slots with the server's complete list and subsequent equipment changes. Removing a Summoner book clears any slots that used its skill. Session experience is displayed as average XP per minute.
+- Character selection clears the previous skill list. The Helper reconciles both saved and edited slots with the server's complete list and subsequent equipment changes. Removing a Summoner book clears any slots that used its skill. The HUD shows XP credited in the last 60 seconds of the current hunt, sampled each second. During the first minute it shows the amount already earned.
 - Entering a safe zone calls `MuHelper.toggleMuHelper()` (stop). Walking within the map can re-anchor the regroup point. Death ends the helper session and its rate counters, including a respawn on the same map. OpenMU sends a helper stop when a Move succeeds, including between floors on the same map. Community worlds also stop the helper locally when a different map starts loading.
 - Collector pets search for Zen within the pet's own radius, independently of the Helper's filters and obtaining range. They share the hero's pickup marker so neither can repeat a failed automatic request. Manual pickup stays available.
 - A drop is asked for once: the pickup system marks it `pickupAsked` when the request goes out and the

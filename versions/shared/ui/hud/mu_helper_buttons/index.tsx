@@ -24,7 +24,7 @@ const HelperRates = observer(function HelperRates() {
   }, []);
   const seconds = Math.max(1, (now - MuHelper.startedAt) / 1000);
   const format = (n: number) => Math.round(n).toLocaleString();
-  return <div className="helper-rates"><span>XP/min {format(MuHelper.xp * 60 / seconds)}</span>
+  return <div className="helper-rates"><span>XP/min {format(MuHelper.experienceLastMinute(now))}</span>
     <span>DPS {format(MuHelper.damage / seconds)}</span><span>{t('session.kills')} {MuHelper.kills}</span></div>;
 });
 

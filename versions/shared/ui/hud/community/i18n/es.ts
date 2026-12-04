@@ -31,7 +31,7 @@ export default {
   'vip.trial': "Las cuentas nuevas reciben 7 días de Bronce.",
   'vip.coinsPerReset': 'WCoin por reset',
   'vip.dailyCap': 'Máximo diario',
-  'vip.resetCap': 'El límite diario suma los WCoin de los resets de todos los personajes de la cuenta. Al alcanzarlo puedes seguir haciendo resets y volver a ganar WCoin al día siguiente.',
+  'vip.resetCap': 'Puedes seguir haciendo resets después de alcanzar el límite. La cuenta vuelve a ganar WCoin por reset al día siguiente. Los WCoin de todos tus personajes cuentan para el mismo límite diario.',
   'vip.reset': "Nivel de reset",
   'vip.master': "Redistribuir puntos Master",
   'vip.stats': "Redistribuir atributos en cualquier momento",

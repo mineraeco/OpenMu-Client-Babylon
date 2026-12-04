@@ -18,9 +18,10 @@ import './net';
 // ReceiveDieExp (WSclient.cpp:5719-5743): a kill feeds master experience OR normal
 // experience, never both.
 
-function gain(amount: number) {
+function gain(amount: number, target = 0) {
   const p = ExperienceGainedPacket.createPacket();
   p.AddedExperience = amount;
+  p.KilledObjectId = target;
   EventBus.emit('ExperienceGained', p.buffer);
 }
 
@@ -90,6 +91,48 @@ describe('experience from a kill', () => {
 // ReceiveDieExp (WSclient.cpp:5745-5754): every kill share prints GlobalText 486 (or 1750 for a
 // master) in the system log.
 describe('the kill share line', () => {
+  it('reports split classic awards together while crediting each packet immediately', async () => {
+    const { Social } = await import('@/modules/social/social');
+    const said = vi.spyOn(Social, 'rewardMessage').mockImplementation(() => undefined);
+    vi.useFakeTimers();
+    try {
+      runInAction(() => { Hero.charClass = CharacterClassNumber.BladeKnight; Hero.level = 218; Hero.exp = 0; });
+      gain(65_535, 1);
+      gain(65_535, 1);
+      expect(Hero.exp).toBe(131_070);
+      gain(16_335, 1);
+      gain(65_535, 2);
+      gain(99, 3);
+      vi.runOnlyPendingTimers();
+      expect(said.mock.calls.map(([message]) => message)).toEqual([
+        'Obtained 147405 Exp', 'Obtained 65535 Exp', 'Obtained 99 Exp',
+      ]);
+      expect(Hero.exp).toBe(213_039);
+    } finally {
+      vi.useRealTimers();
+      said.mockRestore();
+    }
+  });
+
+  it('flushes a full packet without a remainder and clears pending chat on character switch', async () => {
+    const { Social } = await import('@/modules/social/social');
+    const said = vi.spyOn(Social, 'rewardMessage').mockImplementation(() => undefined);
+    vi.useFakeTimers();
+    try {
+      runInAction(() => { Hero.charClass = CharacterClassNumber.DarkWizard; Hero.level = 220; });
+      gain(65_535, 1);
+      vi.advanceTimersByTime(500);
+      expect(said.mock.calls).toEqual([['Obtained 65535 Exp']]);
+      gain(65_535, 2);
+      EventBus.emit('CharacterList', CharacterListPacket.createPacket(8).buffer);
+      vi.advanceTimersByTime(500);
+      expect(said).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+      said.mockRestore();
+    }
+  });
+
   it('says the experience obtained', async () => {
     const { Social } = await import('@/modules/social/social');
     const said = vi.spyOn(Social, 'rewardMessage').mockImplementation(() => undefined);

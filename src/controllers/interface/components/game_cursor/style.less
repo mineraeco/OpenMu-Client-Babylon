@@ -8,6 +8,13 @@ body.mu-cursor-hidden * {
   cursor: none !important;
 }
 
+// Native modal dialogs sit above the game's cursor, even at its highest z-index.
+body.mu-cursor-hidden:has(dialog:modal) .mu-cursor { visibility: hidden; }
+body.mu-cursor-hidden dialog:modal,
+body.mu-cursor-hidden dialog:modal *,
+body.mu-cursor-hidden dialog:modal::backdrop { cursor: default !important; }
+body.mu-cursor-hidden dialog:modal :is(button:enabled, summary, a[href]) { cursor: pointer !important; }
+
 .mu-cursor {
   position: fixed;
   left: 0;

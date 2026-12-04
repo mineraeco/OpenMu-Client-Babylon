@@ -35,11 +35,11 @@
   --compact-card-height: 48px;
   position: absolute; top: 8px; left: 8px; z-index: 10; display: flex; align-items: flex-start; gap: 6px;
   pointer-events: none;
-  .community-helper { box-sizing: border-box; height: var(--compact-card-height); display: flex; align-items: stretch; overflow: hidden; border: 1px solid #887043;
+  .community-helper { box-sizing: border-box; min-width: max-content; height: var(--compact-card-height); display: flex; align-items: stretch; overflow: hidden; border: 1px solid #887043;
     border-radius: 6px; background: linear-gradient(120deg,#2a2824f5,#141518f5); box-shadow: 0 2px 9px #0007; }
   .community-helper button { border: 0; background: transparent; }
   .community-helper button:hover, .helper-settings[aria-expanded=true] { background: #54462e85; color: #ffdf98; }
-  .helper-toggle { flex: 1; display: flex; align-items: center; gap: 9px; padding: 7px; text-align: left; }
+  .helper-toggle { flex: 1 0 auto; white-space: nowrap; display: flex; align-items: center; gap: 9px; padding: 7px; text-align: left; }
   .helper-play { display: grid; place-items: center; flex: 0 0 29px; height: 29px; border: 1px solid #d8b369; border-radius: 50%; color: #261f14; background: linear-gradient(#ffde91,#b48238); font: bold 14px sans-serif; }
   .helper-toggle[aria-pressed=false] .helper-play::before { content: ''; display: block; margin-left: 2px; border-block: 5px solid transparent; border-left: 8px solid currentColor; }
   .helper-toggle[aria-pressed=true] .helper-play { background: #add399; border-color: #bbe0a7; }
@@ -167,6 +167,8 @@
     border: 2px solid #b29963; border-radius: 50%; background: radial-gradient(ellipse at 50% 38%,#625948,#252322 64%,#101013);
     box-shadow: 0 0 0 1px #100e0b, inset 0 0 6px #000a; }
   .hero-master { color: #d8b7ff; }
+  .hero-power { white-space: nowrap; color: #b7d4df; font-size: 11px; }
+  .hero-power b { color: #dcf2fb; }
 
   .hero-vitals { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 3px; }
   .hero-vital { isolation: isolate; position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: center; gap: 3px; padding: 1px 4px; background: #111215; border: 1px solid #655946; border-radius: 2px; font: bold 11px/1.2 'Trebuchet MS',sans-serif; text-shadow: 0 1px 2px #000, 0 0 2px #000; }

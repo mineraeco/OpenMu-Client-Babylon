@@ -1,5 +1,6 @@
 import { ItemShop } from '@/modules/item_shop';
 import { InventoryConstants } from '@/core/inventoryConstants';
+import { DurabilityBar } from './durabilityBar';
 import { Capacity } from '@/modules/inventory/capacity';
 import { serverSetting } from '@/modules/servers/serverManifest';
 import { COMMUNITY_VAULT_WIDTH } from '../vault/layout';
@@ -256,6 +257,7 @@ const EquipmentSlot = observer(
         {!!item && (
           <span className="equipment-slot-item">
             <ItemIcon item={item} spin={spin} />
+            <DurabilityBar item={item} />
           </span>
         )}
       </div>

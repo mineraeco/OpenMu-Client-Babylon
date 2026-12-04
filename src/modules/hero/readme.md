@@ -112,7 +112,7 @@ the hero is a walk the client failed to stop; no walk at all means the server mo
   master level and points are `skills/masterLevel.ts`'s, whose listener runs first.
 - `ExperienceGained(Extended)`: adds exp, prints "Obtained N Exp" (or the master line, GlobalText 486 / 1750,
   WSclient.cpp:5745) and emits `experienceGained`. A master's exp goes to
-  `skills/masterLevel.ts` instead, whose listener runs first (skills installs before hero).
+  `skills/masterLevel.ts` instead, whose listener runs first (skills installs before hero). Classic awards over 65,535 arrive in fragments. The client credits each fragment immediately and groups consecutive fragments from the same target for the system log.
 - `FruitConsumptionResponse`: the fruit result (`ReceiveUseStateItem`). `BaseStatsExtended`: base stats.
 
 ## Depends on / used by

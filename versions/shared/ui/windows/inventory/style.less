@@ -4,6 +4,26 @@
 :is(.inventory, .inventory-extension) {
   font-size: 11px;
 
+  .inventory-durability {
+    position: absolute;
+    inset-inline: 3px;
+    bottom: 2px;
+    height: 3px;
+    box-sizing: content-box;
+    background: #261918;
+    border: 1px solid #110e0d;
+    border-radius: 2px;
+    overflow: hidden;
+    pointer-events: none;
+    > span { display: block; height: 100%; background: #85bb79; }
+    > [data-wear=low] { background: #edbc67; }
+    > [data-wear=critical] { background: #ef8071; }
+  }
+  :is(.equipment-slot-item, .inventory-item):has(.inventory-durability) {
+    box-sizing: border-box;
+    padding-bottom: 5px;
+  }
+
   .window-title {
     position: absolute;
     left: 0;

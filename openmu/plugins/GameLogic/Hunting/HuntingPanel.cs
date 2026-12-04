@@ -33,7 +33,7 @@ internal static class HuntingPanel
         Request? req;
         try { req = JsonSerializer.Deserialize<Request>(payload.Span, Json); }
         catch (JsonException) { return; }
-        if (req is null || (req.Op != "rewards" && player.PlayerState.CurrentState != PlayerState.EnteredWorld)) return;
+        if (req is null || (req.Op is not ("rewards" or "combatPower") && player.PlayerState.CurrentState != PlayerState.EnteredWorld)) return;
         object response;
         if (req.Op == "target")
         {
@@ -44,16 +44,31 @@ internal static class HuntingPanel
                 : null;
             response = new { req.Id, target };
         }
-        else if (req.Op == "ranking")
+        else if (req.Op == "combatPower")
         {
             await using var db = new NpgsqlConnection(PlaytimeRewardsPlugIn.ConnectionString.Value);
             await db.OpenAsync().ConfigureAwait(false);
-            await using var cmd = new NpgsqlCommand("SELECT mu_plugins.character_leaderboard(@actor,@classes,@level,@master,@resets)::text", db);
+            await using var cmd = new NpgsqlCommand("SELECT mu_plugins.character_combat_power(@actor)", db);
+            cmd.Parameters.AddWithValue("actor", actor.Id);
+            var cp = await cmd.ExecuteScalarAsync().ConfigureAwait(false) as double?;
+            response = new { req.Id, cp };
+        }
+        else if (req.Op is "ranking" or "combatRanking")
+        {
+            await using var db = new NpgsqlConnection(PlaytimeRewardsPlugIn.ConnectionString.Value);
+            await db.OpenAsync().ConfigureAwait(false);
+            var isCombat = req.Op == "combatRanking";
+            var query = isCombat ? "SELECT mu_plugins.combat_leaderboard(@actor,@classes)::text"
+                : "SELECT mu_plugins.character_leaderboard(@actor,@classes,@level,@master,@resets)::text";
+            await using var cmd = new NpgsqlCommand(query, db);
             cmd.Parameters.AddWithValue("actor", actor.Id);
             cmd.Parameters.AddWithValue("classes", req.Classes?.Select(number => (short)number).ToArray() ?? Array.Empty<short>());
-            cmd.Parameters.AddWithValue("level", Stats.Level.Id);
-            cmd.Parameters.AddWithValue("master", Stats.MasterLevel.Id);
-            cmd.Parameters.AddWithValue("resets", Stats.Resets.Id);
+            if (!isCombat)
+            {
+                cmd.Parameters.AddWithValue("level", Stats.Level.Id);
+                cmd.Parameters.AddWithValue("master", Stats.MasterLevel.Id);
+                cmd.Parameters.AddWithValue("resets", Stats.Resets.Id);
+            }
             var board = JsonNode.Parse((string)(await cmd.ExecuteScalarAsync().ConfigureAwait(false))!)!.AsObject();
             board["id"] = req.Id;
             response = board;

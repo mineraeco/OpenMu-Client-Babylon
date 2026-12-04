@@ -34,6 +34,7 @@ function walkDirection(rotYRadians: number): number {
 class HeroState {
   money = 0;
   wcoin: number | null = null;
+  combatPower: number | null = null;
 
   name = '';
   charClass: CharacterClassNumber = CharacterClassNumber.DarkKnight;
@@ -181,6 +182,7 @@ class HeroState {
   constructor() {
     makeObservable(this, {
       money: observable,
+      combatPower: observable,
       tileFlag: observable,
       currentHP: observable,
       maxHP: observable,
