@@ -49,5 +49,10 @@ export default {
   'shop.boxes': 'Сундуки',
   'shop.safeZone': 'Для покупки вернитесь в безопасную зону и закройте обмен или диалог с NPC.',
   'shop.lowBalance': 'Недостаточно средств.',
+  'shop.characterRemaining': "Доступно персонажу: {remaining}/{maximum}",
+  'shop.accountRemaining': "Доступно аккаунту: {remaining}/{maximum}",
+  'shop.awaitingClaim': "Ожидает получения на складе магазина",
+  'shop.backpackInstant': "Сразу добавляет 32 ячейки в инвентарь персонажа, совершившего покупку.",
+  'shop.vaultInstant': "Сразу добавляет 120 ячеек в общее хранилище аккаунта.",
   'shop.storage': 'Склад магазина',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -49,5 +49,10 @@ export default {
   'shop.boxes': '宝箱',
   'shop.safeZone': '请返回安全区并关闭交易或 NPC 对话窗口后购买。',
   'shop.lowBalance': '余额不足。',
+  'shop.characterRemaining': "此角色可购买 {remaining}/{maximum}",
+  'shop.accountRemaining': "此账号可购买 {remaining}/{maximum}",
+  'shop.awaitingClaim': "待从商城保管箱领取",
+  'shop.backpackInstant': "立即为购买的角色增加 32 格背包空间。",
+  'shop.vaultInstant': "立即为账号共用仓库增加 120 格空间。",
   'shop.storage': '商城仓库',
 } satisfies Partial<Record<keyof typeof en, string>>;

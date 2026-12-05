@@ -49,5 +49,10 @@ export default {
   'shop.boxes': 'Кутии',
   'shop.safeZone': 'За покупка се върнете в безопасна зона и затворете търговията или диалога с NPC.',
   'shop.lowBalance': 'Недостатъчна наличност.',
+  'shop.characterRemaining': "{remaining}/{maximum} налични за героя",
+  'shop.accountRemaining': "{remaining}/{maximum} налични за акаунта",
+  'shop.awaitingClaim': "За получаване от склада на магазина",
+  'shop.backpackInstant': "Веднага добавя 32 места в инвентара на героя, който купува.",
+  'shop.vaultInstant': "Веднага добавя 120 места в общия склад на акаунта.",
   'shop.storage': 'Склад на магазина',
 } satisfies Partial<Record<keyof typeof en, string>>;

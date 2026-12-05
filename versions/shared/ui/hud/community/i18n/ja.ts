@@ -49,5 +49,10 @@ export default {
   'shop.boxes': 'ボックス',
   'shop.safeZone': '購入するには安全地帯に戻り、取引やNPCとの会話を終了してください。',
   'shop.lowBalance': '残高が不足しています。',
+  'shop.characterRemaining': "このキャラクターの購入可能数 {remaining}/{maximum}",
+  'shop.accountRemaining': "このアカウントの購入可能数 {remaining}/{maximum}",
+  'shop.awaitingClaim': "ショップ保管庫で受け取り待ち",
+  'shop.backpackInstant': "購入したキャラクターのインベントリが即座に32マス拡張されます。",
+  'shop.vaultInstant': "アカウント共通の倉庫が即座に120マス拡張されます。",
   'shop.storage': 'ショップ保管庫',
 } satisfies Partial<Record<keyof typeof en, string>>;

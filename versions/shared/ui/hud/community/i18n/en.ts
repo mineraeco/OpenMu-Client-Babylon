@@ -47,6 +47,11 @@ const en = {
   'shop.boxes': 'Boxes',
   'shop.safeZone': 'Return to a safe zone and close any trade or NPC window to buy.',
   'shop.lowBalance': 'Insufficient balance.',
+  'shop.characterRemaining': '{remaining}/{maximum} available for this character',
+  'shop.accountRemaining': '{remaining}/{maximum} available for this account',
+  'shop.awaitingClaim': 'Awaiting claim in shop storage',
+  'shop.backpackInstant': 'Adds 32 inventory slots to the character making this purchase. The slots open immediately.',
+  'shop.vaultInstant': 'Immediately adds 120 slots to the shared vault.',
   'shop.storage': 'Shop storage',
 };
 

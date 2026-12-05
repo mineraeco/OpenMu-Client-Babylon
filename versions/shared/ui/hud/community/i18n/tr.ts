@@ -49,5 +49,10 @@ export default {
   'shop.boxes': 'Kutular',
   'shop.safeZone': 'Satın almak için güvenli bölgeye dön ve takas ya da NPC konuşmasını kapat.',
   'shop.lowBalance': 'Bakiye yetersiz.',
+  'shop.characterRemaining': "Bu karakter için kalan {remaining}/{maximum}",
+  'shop.accountRemaining': "Bu hesap için kalan {remaining}/{maximum}",
+  'shop.awaitingClaim': "Mağaza deposundan alınmayı bekliyor",
+  'shop.backpackInstant': "Satın alan karakterin envanterine hemen 32 yuva ekler.",
+  'shop.vaultInstant': "Hesabın ortak kasasına hemen 120 yuva ekler.",
   'shop.storage': 'Mağaza deposu',
 } satisfies Partial<Record<keyof typeof en, string>>;

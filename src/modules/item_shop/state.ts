@@ -1,3 +1,4 @@
+import { InventoryConstants } from '@/core/inventoryConstants';
 import { Capacity } from '@/modules/inventory/capacity';
 import { makeAutoObservable, runInAction } from 'mobx';
 import { serverSetting } from '../servers/serverManifest';
@@ -20,6 +21,25 @@ class ItemShopState {
   allowed = false;
   expansion: 162 | 163 | null = null;
   claimedExpansion: number | null = null;
+
+  expansionStock: { maximum: number; vaultStored: boolean } | null = null;
+
+  setExpansions(data: Uint8Array) {
+    if (data.length !== 4) return;
+    const [used, maximum, vault, stored] = data;
+    if (maximum > InventoryConstants.MaximumNumberOfExtensions || used > InventoryConstants.MaximumNumberOfExtensions || vault > 1 || stored > 1) return;
+    Capacity.setInventory(used);
+    Capacity.setVault(vault === 1);
+    this.expansionStock = { maximum, vaultStored: stored === 1 };
+  }
+
+  expansionLimit(product?: Product) {
+    const stock = this.expansionStock;
+    if (!stock || product?.group !== 14) return null;
+    if (product.number === 162) return { remaining: Math.max(0, stock.maximum - Capacity.extensions), maximum: stock.maximum, stored: false };
+    if (product.number === 163) return { remaining: Capacity.extendedVault || stock.vaultStored ? 0 : 1, maximum: 1, stored: stock.vaultStored };
+    return null;
+  }
 
   openExpansion(number: 162 | 163) {
     if (!this.open) this.toggle();
@@ -98,6 +118,7 @@ class ItemShopState {
     this.open = this.allowed = this.catalogFailed = false;
     this.pending = this.message = this.balances = this.packages = null;
     this.expansion = this.claimedExpansion = null;
+    this.expansionStock = null;
     this.storage = [];
     this.expectedStorageItems = null;
     this.page = this.pages = 1;
@@ -123,6 +144,8 @@ class ItemShopState {
 
   buy(pack: ShopPackage, priceId: number) {
     if (!this.allowed || this.pending || (serverSetting('wcoinOnlyShop') && pack.currency !== 0)) return;
+    const products = pack.bundle ? pack.products : pack.products.filter(p => p.id === priceId || (priceId === 0 && pack.products.length === 1));
+    if (products.some(p => this.expansionLimit(p)?.remaining === 0)) return;
     const packet = CashShopItemBuyRequestPacket.createPacket();
     packet.PackageMainIndex = pack.id;
     packet.ProductMainIndex = priceId;
@@ -145,7 +168,7 @@ class ItemShopState {
     if (!this.open || this.pending !== action) return;
     clearTimeout(this.timeout);
     this.pending = null;
-    if (action === 'claim' && code === 0) {
+    if (action === 'claim' && code === 0 && !this.expansionStock) {
       if (this.claimedExpansion === 162) Capacity.setInventory(Capacity.extensions + 1);
       if (this.claimedExpansion === 163) Capacity.setVault(true);
     }

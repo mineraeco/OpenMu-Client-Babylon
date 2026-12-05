@@ -49,5 +49,10 @@ export default {
   'shop.boxes': 'Caixes',
   'shop.safeZone': 'Per comprar, torna a una zona segura i tanca els intercanvis o el diàleg amb el PNJ.',
   'shop.lowBalance': 'Saldo insuficient.',
+  'shop.characterRemaining': "{remaining}/{maximum} disponibles per a aquest personatge",
+  'shop.accountRemaining': "{remaining}/{maximum} disponibles per a aquest compte",
+  'shop.awaitingClaim': "Pendent de recollir al dipòsit de la botiga",
+  'shop.backpackInstant': "Afegeix immediatament 32 espais a l’inventari del personatge que fa la compra.",
+  'shop.vaultInstant': "Afegeix immediatament 120 espais al bagul compartit del compte.",
   'shop.storage': 'Magatzem de la botiga',
 } satisfies Partial<Record<keyof typeof en, string>>;

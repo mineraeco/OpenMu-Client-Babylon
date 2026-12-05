@@ -49,5 +49,10 @@ export default {
   'shop.boxes': 'Kutije',
   'shop.safeZone': 'Za kupovinu se vrati u bezbednu zonu i zatvori trgovinu ili razgovor sa NPC likom.',
   'shop.lowBalance': 'Nedovoljno sredstava.',
+  'shop.characterRemaining': "{remaining}/{maximum} dostupno za ovog lika",
+  'shop.accountRemaining': "{remaining}/{maximum} dostupno za ovaj nalog",
+  'shop.awaitingClaim': "Čeka preuzimanje u skladištu prodavnice",
+  'shop.backpackInstant': "Odmah dodaje 32 mesta u inventar lika koji kupuje.",
+  'shop.vaultInstant': "Odmah dodaje 120 mesta u zajednički sef naloga.",
   'shop.storage': 'Skladište prodavnice',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -49,5 +49,10 @@ export default {
   'shop.boxes': 'Κουτιά',
   'shop.safeZone': 'Για αγορά, επιστρέψτε σε ασφαλή ζώνη και κλείστε τη συναλλαγή ή τον διάλογο με NPC.',
   'shop.lowBalance': 'Ανεπαρκές υπόλοιπο.',
+  'shop.characterRemaining': "{remaining}/{maximum} διαθέσιμες για αυτόν τον χαρακτήρα",
+  'shop.accountRemaining': "{remaining}/{maximum} διαθέσιμες για αυτόν τον λογαριασμό",
+  'shop.awaitingClaim': "Αναμένει παραλαβή στην αποθήκη του καταστήματος",
+  'shop.backpackInstant': "Προσθέτει αμέσως 32 θέσεις στο απόθεμα του χαρακτήρα που κάνει την αγορά.",
+  'shop.vaultInstant': "Προσθέτει αμέσως 120 θέσεις στην κοινή αποθήκη του λογαριασμού.",
   'shop.storage': 'Αποθήκη καταστήματος',
 } satisfies Partial<Record<keyof typeof en, string>>;

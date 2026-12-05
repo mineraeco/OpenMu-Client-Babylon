@@ -49,5 +49,10 @@ export default {
   'shop.boxes': 'صندوق',
   'shop.safeZone': 'خریدنے کے لیے محفوظ علاقے میں واپس جائیں اور تجارت یا NPC سے گفتگو بند کریں۔',
   'shop.lowBalance': 'بیلنس ناکافی ہے۔',
+  'shop.characterRemaining': "اس کردار کے لیے {remaining}/{maximum} دستیاب",
+  'shop.accountRemaining': "اس اکاؤنٹ کے لیے {remaining}/{maximum} دستیاب",
+  'shop.awaitingClaim': "دکان کے گودام سے وصول کریں",
+  'shop.backpackInstant': "خریدنے والے کردار کی انوینٹری میں فوراً 32 خانے شامل کرتا ہے۔",
+  'shop.vaultInstant': "اکاؤنٹ کی مشترکہ تجوری میں فوراً 120 خانے شامل کرتا ہے۔",
   'shop.storage': 'دکان کا گودام',
 } satisfies Partial<Record<keyof typeof en, string>>;

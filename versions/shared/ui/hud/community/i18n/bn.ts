@@ -49,5 +49,10 @@ export default {
   'shop.boxes': 'বাক্স',
   'shop.safeZone': 'কিনতে নিরাপদ এলাকায় ফিরুন এবং লেনদেন বা NPC সংলাপ বন্ধ করুন।',
   'shop.lowBalance': 'ব্যালেন্স যথেষ্ট নয়।',
+  'shop.characterRemaining': "এই চরিত্রের জন্য উপলব্ধ {remaining}/{maximum}",
+  'shop.accountRemaining': "এই অ্যাকাউন্টের জন্য উপলব্ধ {remaining}/{maximum}",
+  'shop.awaitingClaim': "দোকানের গুদাম থেকে সংগ্রহ করুন",
+  'shop.backpackInstant': "কেনার সঙ্গে সঙ্গে ক্রেতা চরিত্রের ইনভেন্টরিতে ৩২টি ঘর যোগ হয়।",
+  'shop.vaultInstant': "অ্যাকাউন্টের যৌথ ভল্টে সঙ্গে সঙ্গে ১২০টি ঘর যোগ হয়।",
   'shop.storage': 'দোকানের গুদাম',
 } satisfies Partial<Record<keyof typeof en, string>>;

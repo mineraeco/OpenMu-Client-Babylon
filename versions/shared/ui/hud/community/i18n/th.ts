@@ -49,5 +49,10 @@ export default {
   'shop.boxes': 'กล่อง',
   'shop.safeZone': 'หากต้องการซื้อ ให้กลับไปยังเขตปลอดภัยและปิดหน้าต่างแลกเปลี่ยนหรือบทสนทนากับ NPC',
   'shop.lowBalance': 'ยอดเงินไม่เพียงพอ',
+  'shop.characterRemaining': "ซื้อได้อีก {remaining}/{maximum} สำหรับตัวละครนี้",
+  'shop.accountRemaining': "ซื้อได้อีก {remaining}/{maximum} สำหรับบัญชีนี้",
+  'shop.awaitingClaim': "รอรับที่คลังร้านค้า",
+  'shop.backpackInstant': "เพิ่มช่องเก็บของ 32 ช่องให้ตัวละครที่ซื้อทันที",
+  'shop.vaultInstant': "เพิ่ม 120 ช่องในคลังส่วนกลางของบัญชีทันที",
   'shop.storage': 'คลังร้านค้า',
 } satisfies Partial<Record<keyof typeof en, string>>;

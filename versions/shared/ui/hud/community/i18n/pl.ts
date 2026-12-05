@@ -49,5 +49,10 @@ export default {
   'shop.boxes': 'Skrzynie',
   'shop.safeZone': 'Aby kupić, wróć do bezpiecznej strefy i zamknij handel lub rozmowę z NPC.',
   'shop.lowBalance': 'Za mało środków.',
+  'shop.characterRemaining': "Dostępne dla tej postaci: {remaining}/{maximum}",
+  'shop.accountRemaining': "Dostępne dla tego konta: {remaining}/{maximum}",
+  'shop.awaitingClaim': "Do odebrania w magazynie sklepu",
+  'shop.backpackInstant': "Natychmiast dodaje 32 pola do ekwipunku postaci dokonującej zakupu.",
+  'shop.vaultInstant': "Natychmiast dodaje 120 pól do wspólnego skarbca konta.",
   'shop.storage': 'Magazyn sklepu',
 } satisfies Partial<Record<keyof typeof en, string>>;

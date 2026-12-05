@@ -49,5 +49,10 @@ export default {
   'shop.boxes': 'बक्से',
   'shop.safeZone': 'खरीदने के लिए सुरक्षित क्षेत्र में लौटें और व्यापार या NPC संवाद बंद करें।',
   'shop.lowBalance': 'अपर्याप्त बैलेंस।',
+  'shop.characterRemaining': "इस पात्र के लिए {remaining}/{maximum} उपलब्ध",
+  'shop.accountRemaining': "इस खाते के लिए {remaining}/{maximum} उपलब्ध",
+  'shop.awaitingClaim': "दुकान के भंडार से प्राप्त करें",
+  'shop.backpackInstant': "खरीदने वाले पात्र की इन्वेंटरी में तुरंत 32 खाने जोड़ता है।",
+  'shop.vaultInstant': "खाते की साझा तिजोरी में तुरंत 120 खाने जोड़ता है।",
   'shop.storage': 'दुकान का भंडार',
 } satisfies Partial<Record<keyof typeof en, string>>;

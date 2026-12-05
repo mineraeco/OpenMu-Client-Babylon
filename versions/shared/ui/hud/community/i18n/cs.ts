@@ -49,5 +49,10 @@ export default {
   'shop.boxes': 'Schránky',
   'shop.safeZone': 'Pro nákup se vraťte do bezpečné zóny a zavřete obchod nebo rozhovor s NPC.',
   'shop.lowBalance': 'Nedostatečný zůstatek.',
+  'shop.characterRemaining': "Zbývá {remaining}/{maximum} pro tuto postavu",
+  'shop.accountRemaining': "Zbývá {remaining}/{maximum} pro tento účet",
+  'shop.awaitingClaim': "Čeká na vyzvednutí ve skladu obchodu",
+  'shop.backpackInstant': "Ihned přidá 32 políček do inventáře nakupující postavy.",
+  'shop.vaultInstant': "Ihned přidá 120 políček do společné truhly účtu.",
   'shop.storage': 'Sklad obchodu',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -10,6 +10,7 @@
     <OpenMuDir Condition="'$(OpenMuDir)' == ''">/openmu</OpenMuDir>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="GameServer/RemoteView/Modules/CashShopExpansionViewPlugIn.cs" Condition="'$(ShopExpansions)' != 'true'" />
     <!-- The browser-local OpenMU fork exposes the per-channel world event snapshot. -->
     <Compile Remove="GameLogic/Modules/WorldEventsPacketPlugIn.cs" Condition="'$(WorldEventSchedule)' != 'true'" />
     <Compile Remove="GameLogic/Modules/GuildRecruitmentPacketPlugIn.cs" Condition="'$(GuildRecruitment)' != 'true'" />

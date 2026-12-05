@@ -49,5 +49,10 @@ export default {
   'shop.boxes': 'Caixas',
   'shop.safeZone': 'Volte à zona segura e feche a troca ou o diálogo com o NPC para comprar.',
   'shop.lowBalance': 'Saldo insuficiente.',
+  'shop.characterRemaining': '{remaining}/{maximum} disponíveis neste personagem',
+  'shop.accountRemaining': '{remaining}/{maximum} disponíveis nesta conta',
+  'shop.awaitingClaim': 'Aguardando resgate no depósito',
+  'shop.backpackInstant': 'Abre 32 espaços no inventário do personagem que fizer a compra. A expansão é imediata.',
+  'shop.vaultInstant': 'Abre imediatamente 120 espaços no baú compartilhado da conta.',
   'shop.storage': 'Depósito da loja',
 } satisfies Partial<Record<keyof typeof en, string>>;

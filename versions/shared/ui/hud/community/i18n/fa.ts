@@ -49,5 +49,10 @@ export default {
   'shop.boxes': 'جعبه‌ها',
   'shop.safeZone': 'برای خرید به منطقه امن برگردید و پنجره معامله یا گفت‌وگو با NPC را ببندید.',
   'shop.lowBalance': 'موجودی کافی نیست.',
+  'shop.characterRemaining': "{remaining}/{maximum} برای این شخصیت موجود است",
+  'shop.accountRemaining': "{remaining}/{maximum} برای این حساب موجود است",
+  'shop.awaitingClaim': "در انتظار دریافت از انبار فروشگاه",
+  'shop.backpackInstant': "بلافاصله ۳۲ خانه به موجودی شخصیت خریدار اضافه می‌کند.",
+  'shop.vaultInstant': "بلافاصله ۱۲۰ خانه به صندوق مشترک حساب اضافه می‌کند.",
   'shop.storage': 'انبار فروشگاه',
 } satisfies Partial<Record<keyof typeof en, string>>;

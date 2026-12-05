@@ -49,5 +49,10 @@ export default {
   'shop.boxes': 'Kotak',
   'shop.safeZone': 'Untuk membeli, kembali ke zona aman dan tutup jendela perdagangan atau dialog NPC.',
   'shop.lowBalance': 'Saldo tidak cukup.',
+  'shop.characterRemaining': "{remaining}/{maximum} tersedia untuk karakter ini",
+  'shop.accountRemaining': "{remaining}/{maximum} tersedia untuk akun ini",
+  'shop.awaitingClaim': "Menunggu diambil di gudang toko",
+  'shop.backpackInstant': "Langsung menambah 32 slot inventaris karakter yang membeli.",
+  'shop.vaultInstant': "Langsung menambah 120 slot di brankas bersama akun.",
   'shop.storage': 'Gudang toko',
 } satisfies Partial<Record<keyof typeof en, string>>;

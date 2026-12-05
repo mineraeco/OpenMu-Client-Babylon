@@ -49,5 +49,10 @@ export default {
   'shop.boxes': 'Kutxak',
   'shop.safeZone': 'Erosteko, itzuli eremu segurura eta itxi trukea edo NPCarekin duzun elkarrizketa.',
   'shop.lowBalance': 'Saldo nahikorik ez.',
+  'shop.characterRemaining': "{remaining}/{maximum} eskuragarri pertsonaia honentzat",
+  'shop.accountRemaining': "{remaining}/{maximum} eskuragarri kontu honentzat",
+  'shop.awaitingClaim': "Dendako biltegian jasotzeko zain",
+  'shop.backpackInstant': "Erosketa egiten duen pertsonaiaren inbentarioari 32 toki gehitzen dizkio berehala.",
+  'shop.vaultInstant': "Kontuko kutxa partekatuari 120 toki gehitzen dizkio berehala.",
   'shop.storage': 'Dendako biltegia',
 } satisfies Partial<Record<keyof typeof en, string>>;

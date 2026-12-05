@@ -47,17 +47,33 @@ const StorageRows = observer(() => {
   })}</div>;
 });
 
+function expansionDescription(offer: Offer) {
+  const product = offer.products[0];
+  if (!ItemShop.expansionLimit(product)) return offer.description;
+  return t(product.number === 162 ? 'shop.backpackInstant' : 'shop.vaultInstant');
+}
+
+const ExpansionAvailability = observer(({ product }: { product: Product }) => {
+  const limit = ItemShop.expansionLimit(product);
+  if (!limit) return null;
+  return <small className="shop-availability">
+    {t(product.number === 162 ? 'shop.characterRemaining' : 'shop.accountRemaining', { remaining: limit.remaining, maximum: limit.maximum })}
+    {limit.stored && <> · {t('shop.awaitingClaim')}</>}
+  </small>;
+});
+
 const ProductCard = observer(({ entry, onSelect }: { entry: CatalogEntry; onSelect: (offer: Offer) => void }) => {
   const [priceId, setPriceId] = useState(entry.offers[0].id);
   const { pack, offers } = entry;
   const offer = offers.find(o => o.id === priceId) ?? offers[0];
   const product = offer.products[0];
+  const description = expansionDescription(offer);
   const label = <><Thumbnail product={product} /><span>{pack.name}</span></>;
   return <article className="shop-card">
-    {offer.description
+    {description
       ? <details className="shop-details" name="shop-item-benefits">
           <summary>{label}</summary>
-          <p className="shop-benefits">{offer.description}</p>
+          <p className="shop-benefits">{description}</p>
         </details>
       : <div className="shop-card-label">{label}</div>}
     {offers.length > 1
@@ -67,8 +83,9 @@ const ProductCard = observer(({ entry, onSelect }: { entry: CatalogEntry; onSele
         </option>)}
       </select>
       : <small>{pack.bundle ? offer.products.map(p => p.name).filter(Boolean).join(', ') : details(product)}</small>}
+    <ExpansionAvailability product={product} />
     <div className="shop-card-action"><strong>{offer.price} <span>{shopCurrencies()[pack.currency]}</span></strong>
-      <button disabled={!ItemShop.allowed || !!ItemShop.pending} onClick={() => onSelect(offer)}>{t('marketplace.buy')}</button>
+      <button disabled={!ItemShop.allowed || !!ItemShop.pending || ItemShop.expansionLimit(product)?.remaining === 0} onClick={() => onSelect(offer)}>{t('marketplace.buy')}</button>
     </div>
   </article>;
 });
@@ -115,7 +132,7 @@ export const ShopDialog = observer(() => {
   const needle = query.trim().toLowerCase();
   const filtered = entries.filter(o => (section === 'all' || section === o.section) &&
     (o.pack.name.toLowerCase().includes(needle) || o.pack.products.some(p => p.name?.toLowerCase().includes(needle))));
-  const confirmedDescription = confirm && metadata.get(confirm.pack.id)?.description;
+  const confirmedDescription = confirm && expansionDescription(confirm);
   const pages = storage ? ItemShop.pages : Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const active = storage ? ItemShop.page : Math.min(page, pages);
   const changePage = (n: number) => storage ? ItemShop.refresh(n) : setPage(n);
@@ -148,9 +165,10 @@ export const ShopDialog = observer(() => {
           <h3>{t('marketplace.buyThis')}</h3><Thumbnail product={confirm.products[0]} /><h4>{confirm.pack.name}</h4>
           {confirmedDescription && <p className="shop-benefits">{confirmedDescription}</p>}
           <ul>{confirm.products.map(p => <li key={p.id}>{confirm.pack.bundle && p.name} {details(p)}</li>)}</ul>
+          <ExpansionAvailability product={confirm.products[0]} />
           <strong>{confirm.price} {shopCurrencies()[confirm.pack.currency]}</strong>
           <div className="shop-confirm-actions"><button onClick={() => setConfirm(null)}>{t('common.cancel')}</button>
-          <button disabled={!ItemShop.allowed || !!ItemShop.pending} onClick={() => { ItemShop.buy(confirm.pack, confirm.id); if (confirm.products.some(p => p.group === 14 && (p.number === 162 || p.number === 163))) setStorage(true); setConfirm(null); }}>{t('marketplace.confirm')}</button></div>
+          <button disabled={!ItemShop.allowed || !!ItemShop.pending || confirm.products.some(p => ItemShop.expansionLimit(p)?.remaining === 0)} onClick={() => { ItemShop.buy(confirm.pack, confirm.id); if (!ItemShop.expansionStock && confirm.products.some(p => p.group === 14 && (p.number === 162 || p.number === 163))) setStorage(true); setConfirm(null); }}>{t('marketplace.confirm')}</button></div>
         </div> : storage ? <StorageRows /> : <CatalogCards entries={filtered.slice((active - 1) * PAGE_SIZE, active * PAGE_SIZE)} onSelect={setConfirm} />}
       </div>
     </div>

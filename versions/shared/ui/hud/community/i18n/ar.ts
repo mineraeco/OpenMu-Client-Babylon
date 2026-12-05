@@ -49,5 +49,10 @@ export default {
   'shop.boxes': 'الصناديق',
   'shop.safeZone': 'عد إلى منطقة آمنة وأغلق نافذة التجارة أو حوار الشخصية للشراء.',
   'shop.lowBalance': 'الرصيد غير كافٍ.',
+  'shop.characterRemaining': "{remaining}/{maximum} متاح لهذه الشخصية",
+  'shop.accountRemaining': "{remaining}/{maximum} متاح لهذا الحساب",
+  'shop.awaitingClaim': "بانتظار الاستلام في مستودع المتجر",
+  'shop.backpackInstant': "يفتح فورًا 32 خانة في مخزون الشخصية التي تجري الشراء.",
+  'shop.vaultInstant': "يفتح فورًا 120 خانة في خزنة الحساب المشتركة.",
   'shop.storage': 'مخزن المتجر',
 } satisfies Partial<Record<keyof typeof en, string>>;

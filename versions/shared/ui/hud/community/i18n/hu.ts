@@ -49,5 +49,10 @@ export default {
   'shop.boxes': 'Dobozok',
   'shop.safeZone': 'Vásárláshoz térj vissza a biztonságos zónába, és zárd be a kereskedést vagy az NPC párbeszédét.',
   'shop.lowBalance': 'Nincs elég fedezet.',
+  'shop.characterRemaining': "Ennél a karakternél elérhető: {remaining}/{maximum}",
+  'shop.accountRemaining': "Ezen a fiókon elérhető: {remaining}/{maximum}",
+  'shop.awaitingClaim': "Átvehető a bolt raktárában",
+  'shop.backpackInstant': "A vásárló karakter felszereléstárát azonnal 32 hellyel bővíti.",
+  'shop.vaultInstant': "Azonnal 120 hellyel bővíti a fiók közös ládáját.",
   'shop.storage': 'Bolti raktár',
 } satisfies Partial<Record<keyof typeof en, string>>;

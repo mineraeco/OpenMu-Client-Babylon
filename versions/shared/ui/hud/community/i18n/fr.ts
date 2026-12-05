@@ -49,5 +49,10 @@ export default {
   'shop.boxes': 'Coffrets',
   'shop.safeZone': 'Revenez en zone sûre et fermez tout échange ou dialogue avec un PNJ pour acheter.',
   'shop.lowBalance': 'Solde insuffisant.',
+  'shop.characterRemaining': "{remaining}/{maximum} disponibles pour ce personnage",
+  'shop.accountRemaining': "{remaining}/{maximum} disponibles pour ce compte",
+  'shop.awaitingClaim': "À retirer au dépôt de la boutique",
+  'shop.backpackInstant': "Ajoute immédiatement 32 places à l’inventaire du personnage qui effectue l’achat.",
+  'shop.vaultInstant': "Ajoute immédiatement 120 places au coffre partagé du compte.",
   'shop.storage': 'Dépôt de la boutique',
 } satisfies Partial<Record<keyof typeof en, string>>;

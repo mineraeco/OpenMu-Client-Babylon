@@ -49,5 +49,10 @@ export default {
   'shop.boxes': 'Kisten',
   'shop.safeZone': 'Kehre zum Kaufen in eine sichere Zone zurück und schließe Handel und NPC-Dialoge.',
   'shop.lowBalance': 'Guthaben reicht nicht aus.',
+  'shop.characterRemaining': "{remaining}/{maximum} für diesen Charakter verfügbar",
+  'shop.accountRemaining': "{remaining}/{maximum} für dieses Konto verfügbar",
+  'shop.awaitingClaim': "Im Shoplager abholbereit",
+  'shop.backpackInstant': "Schaltet beim Kauf sofort 32 Inventarplätze für diesen Charakter frei.",
+  'shop.vaultInstant': "Schaltet sofort 120 Plätze in der gemeinsamen Kontotruhe frei.",
   'shop.storage': 'Shoplager',
 } satisfies Partial<Record<keyof typeof en, string>>;

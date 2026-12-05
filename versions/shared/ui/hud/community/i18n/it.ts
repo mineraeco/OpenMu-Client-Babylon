@@ -49,5 +49,10 @@ export default {
   'shop.boxes': 'Forzieri',
   'shop.safeZone': 'Per acquistare, torna in una zona sicura e chiudi scambi e dialoghi con i PNG.',
   'shop.lowBalance': 'Saldo insufficiente.',
+  'shop.characterRemaining': "{remaining}/{maximum} disponibili per questo personaggio",
+  'shop.accountRemaining': "{remaining}/{maximum} disponibili per questo account",
+  'shop.awaitingClaim': "Da ritirare nel deposito del negozio",
+  'shop.backpackInstant': "Aggiunge subito 32 spazi all’inventario del personaggio che effettua l’acquisto.",
+  'shop.vaultInstant': "Aggiunge subito 120 spazi al forziere condiviso dell’account.",
   'shop.storage': 'Deposito del negozio',
 } satisfies Partial<Record<keyof typeof en, string>>;

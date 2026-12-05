@@ -42,6 +42,30 @@ describe('native shop settlement', () => {
     expect(ItemShop.pending).toBeNull();
   });
 
+  it('uses the server counts for the current character, the account and legacy storage claims', () => {
+    ItemShop.open = ItemShop.allowed = true;
+    const product = { id: 349, product: 281, group: 14, number: 162, quantity: 1, minutes: 0, price: 1, level: 0, name: null };
+    const backpack = { ...pack, products: [product] };
+    ItemShop.setExpansions(Uint8Array.of(4, 4, 0, 1));
+    expect(ItemShop.expansionLimit(product)).toMatchObject({ remaining: 0, maximum: 4 });
+    expect(ItemShop.expansionLimit({ ...product, number: 163 })).toMatchObject({ remaining: 0, maximum: 1, stored: true });
+    ItemShop.buy(backpack, product.id);
+    expect(ItemShop.pending).toBeNull();
+    ItemShop.reset();
+    ItemShop.open = ItemShop.allowed = true;
+    ItemShop.setExpansions(Uint8Array.of(0, 4, 1, 0));
+    expect(ItemShop.expansionLimit(product)?.remaining).toBe(4);
+    ItemShop.buy(backpack, product.id);
+    ItemShop.setExpansions(Uint8Array.of(1, 4, 1, 0));
+    ItemShop.result('buy', 0);
+    expect(ItemShop.expansionLimit(product)?.remaining).toBe(3);
+    ItemShop.packages = [backpack];
+    ItemShop.claim({ slot: 0, priceId: product.id, product: product.product });
+    ItemShop.setExpansions(Uint8Array.of(2, 4, 1, 0));
+    ItemShop.result('claim', 0);
+    expect(ItemShop.expansionLimit(product)?.remaining).toBe(2);
+  });
+
   it('requires a new open after an unanswered purchase', () => {
     vi.useFakeTimers();
     const send = vi.spyOn(Session, 'sendToGS').mockImplementation(() => {});

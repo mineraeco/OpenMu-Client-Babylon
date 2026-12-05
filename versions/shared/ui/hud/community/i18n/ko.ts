@@ -49,5 +49,10 @@ export default {
   'shop.boxes': '상자',
   'shop.safeZone': '구매하려면 안전 지대로 돌아가 거래 또는 NPC 대화 창을 닫으세요.',
   'shop.lowBalance': '잔액이 부족합니다.',
+  'shop.characterRemaining': "이 캐릭터의 구매 가능 수량 {remaining}/{maximum}",
+  'shop.accountRemaining': "이 계정의 구매 가능 수량 {remaining}/{maximum}",
+  'shop.awaitingClaim': "상점 보관함에서 수령 대기 중",
+  'shop.backpackInstant': "구매한 캐릭터의 인벤토리가 즉시 32칸 확장됩니다.",
+  'shop.vaultInstant': "계정 공용 창고가 즉시 120칸 확장됩니다.",
   'shop.storage': '상점 보관함',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -49,5 +49,10 @@ export default {
   'shop.boxes': 'Cutii',
   'shop.safeZone': 'Pentru a cumpăra, revino în zona sigură și închide schimbul sau dialogul cu NPC-ul.',
   'shop.lowBalance': 'Sold insuficient.',
+  'shop.characterRemaining': "{remaining}/{maximum} disponibile pentru acest personaj",
+  'shop.accountRemaining': "{remaining}/{maximum} disponibile pentru acest cont",
+  'shop.awaitingClaim': "De ridicat din depozitul magazinului",
+  'shop.backpackInstant': "Adaugă imediat 32 de locuri în inventarul personajului care cumpără.",
+  'shop.vaultInstant': "Adaugă imediat 120 de locuri în seiful comun al contului.",
   'shop.storage': 'Depozitul magazinului',
 } satisfies Partial<Record<keyof typeof en, string>>;

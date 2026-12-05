@@ -49,5 +49,10 @@ export default {
   'shop.boxes': 'Hộp',
   'shop.safeZone': 'Để mua, hãy về khu an toàn và đóng cửa sổ giao dịch hoặc hội thoại NPC.',
   'shop.lowBalance': 'Số dư không đủ.',
+  'shop.characterRemaining': "Còn {remaining}/{maximum} cho nhân vật này",
+  'shop.accountRemaining': "Còn {remaining}/{maximum} cho tài khoản này",
+  'shop.awaitingClaim': "Chờ nhận trong kho cửa hàng",
+  'shop.backpackInstant': "Mở ngay 32 ô hành trang cho nhân vật thực hiện giao dịch.",
+  'shop.vaultInstant': "Mở ngay 120 ô trong rương chung của tài khoản.",
   'shop.storage': 'Kho cửa hàng',
 } satisfies Partial<Record<keyof typeof en, string>>;

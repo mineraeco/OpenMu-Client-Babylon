@@ -49,5 +49,10 @@ export default {
   'shop.boxes': 'Mga kahon',
   'shop.safeZone': 'Para bumili, bumalik sa ligtas na lugar at isara ang kalakalan o usapan sa NPC.',
   'shop.lowBalance': 'Kulang ang balanse.',
+  'shop.characterRemaining': "{remaining}/{maximum} na magagamit ng karakter na ito",
+  'shop.accountRemaining': "{remaining}/{maximum} na magagamit ng account na ito",
+  'shop.awaitingClaim': "Kunin sa imbakan ng tindahan",
+  'shop.backpackInstant': "Agad na nagdaragdag ng 32 puwang sa imbentaryo ng karakter na bumili.",
+  'shop.vaultInstant': "Agad na nagdaragdag ng 120 puwang sa pinagsasaluhang baul ng account.",
   'shop.storage': 'Imbakan ng tindahan',
 } satisfies Partial<Record<keyof typeof en, string>>;

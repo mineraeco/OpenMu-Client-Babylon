@@ -49,5 +49,10 @@ export default {
   'shop.boxes': 'Скрині',
   'shop.safeZone': 'Щоб купити, поверніться в безпечну зону та закрийте обмін або діалог з NPC.',
   'shop.lowBalance': 'Недостатньо коштів.',
+  'shop.characterRemaining': "Доступно персонажу: {remaining}/{maximum}",
+  'shop.accountRemaining': "Доступно обліковому запису: {remaining}/{maximum}",
+  'shop.awaitingClaim': "Очікує отримання на складі магазину",
+  'shop.backpackInstant': "Одразу додає 32 комірки до інвентарю персонажа, який здійснює покупку.",
+  'shop.vaultInstant': "Одразу додає 120 комірок до спільного сховища облікового запису.",
   'shop.storage': 'Склад крамниці',
 } satisfies Partial<Record<keyof typeof en, string>>;
