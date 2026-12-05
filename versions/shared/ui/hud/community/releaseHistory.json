@@ -1,5 +1,22 @@
 [
   {
+    "version": "alpha-1.2.2",
+    "notes": {
+      "pt": [
+        "O Magic Backpack libera 32 espaços imediatamente e pode ser comprado até quatro vezes por personagem. A loja mostra quantas expansões ainda restam.",
+        "O Vault Expansion Certificate expande o baú uma vez por conta. Mochilas antigas no depósito continuam disponíveis para resgate por um personagem com espaço livre."
+      ],
+      "en": [
+        "Magic Backpack immediately unlocks 32 inventory spaces and can be purchased up to four times per character. The shop shows how many expansions remain.",
+        "Vault Expansion Certificate expands the vault once per account. Backpacks already in storage remain available for a character with room to claim."
+      ],
+      "es": [
+        "Magic Backpack desbloquea 32 espacios de inventario al instante y se puede comprar hasta cuatro veces por personaje. La tienda muestra cuántas expansiones quedan.",
+        "Vault Expansion Certificate amplía el baúl una vez por cuenta. Las mochilas que ya están en el depósito siguen disponibles para que las reclame un personaje con espacio."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.2.1",
     "notes": {
       "pt": [
