@@ -1123,6 +1123,8 @@ const ChatInput = observer(() => {
         <div>
           <label><input type="checkbox" checked={Social.blockWhisper} onChange={() => Social.toggle('blockWhisper')} />{t('chat.blockWhisper')}</label>
           <label><input type="checkbox" checked={Social.showSystemMessages} onChange={() => Social.toggle('showSystemMessages')} />{t('chat.system')}</label>
+          <label><input type="checkbox" checked={GameOptions.chatTimestamps}
+            onChange={e => setGameOption('chatTimestamps', e.target.checked)} />{t('options.chatTimestamps')}</label>
           <label><input type="checkbox" checked={GameOptions.communityChatOptimized}
             onChange={e => setGameOption('communityChatOptimized', e.target.checked)} />{t('chat.optimized')}</label>
           <button type="button" onClick={() => Social.cycleChatLogSize()}>{t('chat.size')}</button>
