@@ -15,6 +15,14 @@ import { isPackedJewel, itemLevelLook, stackCount } from '@/controllers/item_rul
 const IMG_PRIORITY = { fetchpriority: 'high' } as const;
 
 /**
+ * MekkaMU: measured zooms that read too large next to the other pets. The Dark Raven's
+ * spread wings left a small opaque box, so the measured zoom pushed them past its squares.
+ */
+const MEKKA_ICON_FIT: Readonly<Record<string, readonly [number, number, number]>> = {
+  '13_5': [2.2, 0.013, -0.063],
+};
+
+/**
  * The pack renders every item at one world scale into a canvas sized by its
  * inventory footprint, so a small item covers a small part of its own PNG and
  * fitting that canvas to the square left a jewel a few pixels across. The
@@ -28,7 +36,7 @@ const IMG_PRIORITY = { fetchpriority: 'high' } as const;
 function fitTransform(item: Item): string | undefined {
   const key = `${item.group}_${item.num}`;
   const levelKey = itemLevelLook(item.group, item.num, item.lvl) ? `${key}_${item.lvl}` : key;
-  const fit = ITEM_ICON_FIT[levelKey];
+  const fit = MEKKA_ICON_FIT[levelKey] ?? ITEM_ICON_FIT[levelKey];
   if (!fit) return undefined;
   const [zoom, dx, dy] = fit;
   return `scale(${zoom}) translate(${dx * 100}%, ${dy * 100}%)`;
