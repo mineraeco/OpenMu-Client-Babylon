@@ -4,6 +4,7 @@ import { observer } from 'mobx-react-lite';
 import { serverSetting } from '@/modules/servers/serverManifest';
 import { t } from '@/i18n';
 import { requestPartyCast } from './cast';
+import { mapName } from '@/modules/gm/gmMaps';
 import { Ecs } from '@/ecs/current';
 import { Hero } from '@/modules/hero';
 import { HeroSkills } from '@/modules/skills';
@@ -100,6 +101,7 @@ export const PartyList = observer(() => {
               if (look.sight !== 'far') castOn(member.name);
             }}>
             <span className="party-ally-name">{index === 0 && <span className="party-leader" title={t('party.leader')}>★</span>}{member.name}</span>
+            <small className="party-ally-map">{mapName(member.mapId)}</small>
             <span className="party-ally-health" role="meter" aria-label="HP" aria-valuemin={0} aria-valuemax={100}
               aria-valuenow={hp}><i style={{ width: `${hp}%` }} /></span>
           </button>
