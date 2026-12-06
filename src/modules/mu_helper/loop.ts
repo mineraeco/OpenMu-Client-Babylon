@@ -401,7 +401,9 @@ function shouldObtain(config: MuHelperConfig, e: Entity): boolean {
 function obtainItem(world: World, hero: Entity, config: MuHelperConfig): boolean {
   if (world.pickupTarget) return false; // still walking to one
 
-  const maxDistance = distanceByRange(config.obtainRange);
+  // MekkaMU: the obtaining range is a radius in tiles. The original's `ComputeDistanceByRange` widens
+  // it by the square's diagonal, which sent the hero after Zen half again as far as configured.
+  const maxDistance = config.obtainRange;
   const from = heroTile(hero);
   let best: Entity | null = null;
   let bestDist = maxDistance + 1;

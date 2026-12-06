@@ -329,13 +329,13 @@ describe('updateMuHelperLoop', () => {
   });
 
   /** One helper tick with a drop next to the hero: what it sends the hero to pick up. */
-  function pickupTick(pickupAsked: boolean): unknown {
+  function pickupTick(pickupAsked: boolean, dx = 1, obtainRange = 8): unknown {
     on.module = true;
-    on.state.config = { ...defaultMuHelperConfig(), pickAllItems: true };
+    on.state.config = { ...defaultMuHelperConfig(), pickAllItems: true, obtainRange };
     const drop = {
       netId: 5,
       worldIndex: 0,
-      transform: { pos: { x: 11, z: 10 } },
+      transform: { pos: { x: 10 + dx, z: 10 } },
       droppedItem: { isMoney: false, group: 14, num: 0, pickupAsked },
     };
     const world = {
@@ -357,6 +357,11 @@ describe('updateMuHelperLoop', () => {
   it('asks for a drop once: after its pickup request it is left alone (DeleteItem, MuHelper.cpp:1252)', () => {
     expect(pickupTick(false)).toBe('drop');
     expect(pickupTick(true)).toBeNull();
+  });
+
+  it('only goes for drops inside the obtaining radius', () => {
+    expect(pickupTick(false, 3, 3)).toBe('drop');
+    expect(pickupTick(false, 4, 3)).toBeNull();
   });
 
   /** Whether one tick goes for a lucky or plain Guardian Shield listed as `entry`, filters on or off. */
