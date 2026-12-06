@@ -240,5 +240,5 @@ export default {
   'item.packedJewelHint': 'Pode ser usado após desmontar',
   'item.ring.skeleton': 'Transforma o personagem em esqueleto',
   'item.ring.damage40': 'Dano, magia e maldição +40',
-  'item.ring.skeletonExp': 'Com o Pet Skeleton: experiência +30% (multiplica com o pet)',
+  'item.ring.skeletonExp': 'Com o Pet Skeleton: experiência +30%',
 } satisfies Partial<Record<keyof typeof en, string>>;

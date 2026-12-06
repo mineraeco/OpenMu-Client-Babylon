@@ -234,5 +234,5 @@ export default {
   'item.packedJewelHint': 'Można użyć po rozłożeniu',
   'item.ring.skeleton': 'Transforms you into a skeleton',
   'item.ring.damage40': 'Damage, wizardry and curse +40',
-  'item.ring.skeletonExp': 'With the Pet Skeleton: experience +30% (multiplies with the pet)',
+  'item.ring.skeletonExp': 'With the Pet Skeleton: experience +30%',
 } satisfies Partial<Record<keyof typeof en, string>>;
