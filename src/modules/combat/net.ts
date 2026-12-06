@@ -185,6 +185,8 @@ function sendTargetedSkill(skill: number, targetId: number): void {
 
 /** The original's `AttackPlayer`: who last sent an attack or skill animation, for Soul Barrier's hit shell. */
 let lastAttacker: Entity | null = null;
+/** A killing hit's damage by target, until `ObjectGotKilled` says whether a party member struck it. */
+const lethalDamage = new Map<number, number>();
 
 function applyObjectHit(p: ObjectHitView) {
   const world = Ecs.world;
@@ -196,8 +198,12 @@ function applyObjectHit(p: ObjectHitView) {
   if (obj.localPlayer) playBuffHits(world.scene, obj, lastAttacker);
 
   const totalDamage = p.HealthDamage + p.ShieldDamage;
-  // OpenMU sends monster hit packets to the responsible player (including summons).
-  if (obj.npcType !== undefined && totalDamage > 0) EventBus.emit('huntDamage', totalDamage);
+  // OpenMU sends monster hit packets to the responsible player (including summons). MekkaMU also
+  // sends a killing hit to the party: it counts once the kill packet names who struck it.
+  if (obj.npcType !== undefined && totalDamage > 0) {
+    if (p.HealthStatus === 0) lethalDamage.set(maskedId, (lethalDamage.get(maskedId) ?? 0) + totalDamage);
+    else EventBus.emit('huntDamage', totalDamage);
+  }
   combat.observeRageHit(p.IsRageFighterStreakHit, p.IsRageFighterStreakFinalHit);
 
   // AttackEffect (ZzzCharacter.cpp:5250-5307): a landed blow clinks; the
@@ -460,6 +466,12 @@ export function installNet(): void {
 
     const killedId = p.KilledId & 0x7fff;
     const obj = world.getByNetId(killedId);
+    const lethal = lethalDamage.get(killedId);
+    if (lethal !== undefined) {
+      lethalDamage.delete(killedId);
+      const killer = world.getByNetId(p.KillerId & 0x7fff);
+      if (!killer?.playerAnimation || killer.localPlayer) EventBus.emit('huntDamage', lethal);
+    }
 
     if (!obj) {
       if (killedId === Hero.playerId) {
