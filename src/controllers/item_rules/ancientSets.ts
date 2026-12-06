@@ -20,8 +20,14 @@ export function ancientSetOf(item: Item, tables?: ItemSetTables | null): ItemSet
   if (kind < 1 || kind > 2) return null;
   const sets = tables === undefined ? itemSetTables() : tables;
   if (!sets) return null;
-  const number = sets.setOf[(item.group * GROUP_STRIDE + item.num) * 2 + kind - 1];
-  return number !== 0 && number !== EMPTY ? sets.sets[number] ?? null : null;
+  const at = (item.group * GROUP_STRIDE + item.num) * 2;
+  const isSet = (n: number | undefined) => n !== undefined && n !== 0 && n !== EMPTY;
+  let number = sets.setOf[at + kind - 1];
+  // MekkaMU: older server data put the Karis helm and boots in slot 2, which the file leaves
+  // empty. Market listings and chat links keep those bytes, so an empty slot falls back to
+  // the item's only set.
+  if (!isSet(number)) number = sets.setOf[at + 2 - kind];
+  return isSet(number) ? sets.sets[number] ?? null : null;
 }
 
 /**

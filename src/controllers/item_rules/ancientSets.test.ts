@@ -31,7 +31,9 @@ describe('ancient set options', () => {
 
   it('finds the set by the discriminator', () => {
     expect(ancientSetOf(piece(8), TABLES)).toBe(SET);
-    expect(ancientSetOf({ ...piece(8), ancientDiscriminator: 2 }, TABLES)).toBeNull();
+    // MekkaMU: an empty slot falls back to the item's only set.
+    expect(ancientSetOf({ ...piece(8), ancientDiscriminator: 2 }, TABLES)).toBe(SET);
+    expect(ancientSetOf({ group: 8, num: 6, ancientDiscriminator: 1 }, TABLES)).toBeNull();
     expect(ancientSetOf({ ...piece(8), ancientDiscriminator: 0 }, TABLES)).toBeNull();
   });
 
