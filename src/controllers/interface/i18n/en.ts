@@ -239,6 +239,9 @@ const en = {
   'msgWin.cancelBuff': '%s\nWould you like to cancel it?',
   'item.packedJewel': '{count} {name} is combined',
   'item.packedJewelHint': 'Can be used after dismantling',
+  'item.ring.skeleton': 'Transforms you into a skeleton',
+  'item.ring.damage40': 'Damage, wizardry and curse +40',
+  'item.ring.skeletonExp': 'With the Pet Skeleton: experience +30% (multiplies with the pet)',
 };
 
 export default en;

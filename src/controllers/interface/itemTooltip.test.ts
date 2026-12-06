@@ -74,9 +74,12 @@ describe.skipIf(NO_DATA)('an ancient item', () => {
     expect(text[header + 1]).toMatchObject({ text: 'Increase strength +10', color: 'gray' });
   });
 
-  it('keeps only the header while fewer than two pieces are worn', () => {
+  // MekkaMU: the original client keeps only the header here; players asked to read the set before wearing it.
+  it('previews every set option, unlit, while fewer than two pieces are worn', () => {
     const text = lines(warrior(8), { worn: [], equipped: false });
-    expect(text.at(-1)?.text).toBe('Set Item option info');
+    const header = text.findIndex(l => l.text === 'Set Item option info');
+    expect(text[header + 1]).toMatchObject({ text: 'Increase strength +10', color: 'gray' });
+    expect(text.at(-1)).toMatchObject({ text: 'Increase strength +25', color: 'gray' });
   });
 });
 

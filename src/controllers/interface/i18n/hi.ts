@@ -233,4 +233,7 @@ export default {
   'msgWin.cancelBuff': '%s\nक्या आप इसे रद्द करना चाहते हैं?',
   'item.packedJewel': 'मिलाए गए रत्न: {count} {name}',
   'item.packedJewelHint': 'खोलने के बाद इस्तेमाल किया जा सकता है',
+  'item.ring.skeleton': 'Transforms you into a skeleton',
+  'item.ring.damage40': 'Damage, wizardry and curse +40',
+  'item.ring.skeletonExp': 'With the Pet Skeleton: experience +30% (multiplies with the pet)',
 } satisfies Partial<Record<keyof typeof en, string>>;

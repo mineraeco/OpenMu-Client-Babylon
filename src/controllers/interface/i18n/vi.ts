@@ -232,4 +232,7 @@ export default {
   'msgWin.cancelBuff': '%s\nBạn có muốn hủy không?',
   'item.packedJewel': '{count} {name} được kết hợp',
   'item.packedJewelHint': 'Có thể dùng sau khi tách ra',
+  'item.ring.skeleton': 'Transforms you into a skeleton',
+  'item.ring.damage40': 'Damage, wizardry and curse +40',
+  'item.ring.skeletonExp': 'With the Pet Skeleton: experience +30% (multiplies with the pet)',
 } satisfies Partial<Record<keyof typeof en, string>>;

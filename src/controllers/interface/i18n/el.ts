@@ -233,4 +233,7 @@ export default {
   'msgWin.cancelBuff': '%s\nΘέλετε να το ακυρώσετε;',
   'item.packedJewel': 'Ενωμένα: {name} ×{count}',
   'item.packedJewelHint': 'Χρησιμοποιείται μετά τη διάλυση',
+  'item.ring.skeleton': 'Transforms you into a skeleton',
+  'item.ring.damage40': 'Damage, wizardry and curse +40',
+  'item.ring.skeletonExp': 'With the Pet Skeleton: experience +30% (multiplies with the pet)',
 } satisfies Partial<Record<keyof typeof en, string>>;

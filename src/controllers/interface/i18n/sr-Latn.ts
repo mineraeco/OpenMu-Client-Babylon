@@ -233,4 +233,7 @@ export default {
   'msgWin.cancelBuff': '%s\nDa li želiš da ga otkažeš?',
   'item.packedJewel': '{name}: spojeno komada {count}',
   'item.packedJewelHint': 'Može da se koristi posle rastavljanja',
+  'item.ring.skeleton': 'Transforms you into a skeleton',
+  'item.ring.damage40': 'Damage, wizardry and curse +40',
+  'item.ring.skeletonExp': 'With the Pet Skeleton: experience +30% (multiplies with the pet)',
 } satisfies Partial<Record<keyof typeof en, string>>;

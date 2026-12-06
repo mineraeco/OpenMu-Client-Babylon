@@ -233,4 +233,7 @@ export default {
   'msgWin.cancelBuff': '%s\nهل تريد إلغاءه؟',
   'item.packedJewel': 'تم دمج {count} من {name}',
   'item.packedJewelHint': 'يمكن استخدامه بعد التفكيك',
+  'item.ring.skeleton': 'Transforms you into a skeleton',
+  'item.ring.damage40': 'Damage, wizardry and curse +40',
+  'item.ring.skeletonExp': 'With the Pet Skeleton: experience +30% (multiplies with the pet)',
 } satisfies Partial<Record<keyof typeof en, string>>;

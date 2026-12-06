@@ -339,6 +339,8 @@ const PET_LINES: Readonly<Record<number, readonly PetLine[]>> = {
   123: [['item.pet.zenCollect', 'blue'], ['item.pet.skeletonDamage', 'blue'], ['item.pet.attackSpeed10', 'blue'], ['item.pet.skeletonExp', 'blue']],
   80: [['item.pet.autoZen', 'blue'], ['item.pet.exp50', 'blue'], ['item.pet.defense50', 'blue']],
   106: [['item.pet.autoZen', 'blue'], ['item.pet.zen50', 'blue'], ['item.pet.defense50', 'blue']],
+  // MekkaMU: the Skeleton Transformation Ring, as the server configures it.
+  122: [['item.ring.skeleton', 'blue'], ['item.ring.damage40', 'blue'], ['item.ring.skeletonExp', 'blue']],
 };
 
 function petLines(out: Lines, def: ItemDef) {
@@ -863,7 +865,9 @@ function setOptionBlock(out: Lines, item: Item, hero: HeroStats, ancient?: Toolt
   out.add(t('item.setInfo'), 'yellow');
   out.blank();
   const pieces = ancient ? wornSetPieces(set, ancient.worn, withWornStats(hero, ancient.worn)) : 0;
-  for (const line of setOptionLines(set, pieces)) {
+  // MekkaMU: under two pieces the original lists nothing; preview the whole set, unlit.
+  const lines = pieces < 2 ? setOptionLines(set, set.itemCount).map(line => ({ ...line, active: false })) : setOptionLines(set, pieces);
+  for (const line of lines) {
     const key = SET_OPTION_TEXT[line.option];
     if (!key) continue;
     const lit = ancient?.equipped && line.active;

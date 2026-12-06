@@ -237,4 +237,7 @@ export default {
   'msgWin.cancelBuff': '%s\n¿Quieres cancelarlo?',
   'item.packedJewel': '{count} {name} están combinadas',
   'item.packedJewelHint': 'Se puede usar después de desarmar',
+  'item.ring.skeleton': 'Te transforma en esqueleto',
+  'item.ring.damage40': 'Daño, magia y maldición +40',
+  'item.ring.skeletonExp': 'Con la Mascota Esqueleto: experiencia +30% (se multiplica con la mascota)',
 } satisfies Partial<Record<keyof typeof en, string>>;

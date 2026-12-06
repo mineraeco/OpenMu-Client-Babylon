@@ -237,4 +237,7 @@ export default {
   'msgWin.cancelBuff': '%s\n解除しますか？',
   'item.packedJewel': '{name} {count}個が結合されています',
   'item.packedJewelHint': '分解後に使用できます',
+  'item.ring.skeleton': 'Transforms you into a skeleton',
+  'item.ring.damage40': 'Damage, wizardry and curse +40',
+  'item.ring.skeletonExp': 'With the Pet Skeleton: experience +30% (multiplies with the pet)',
 } satisfies Partial<Record<keyof typeof en, string>>;

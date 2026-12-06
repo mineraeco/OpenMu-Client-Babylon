@@ -238,4 +238,7 @@ export default {
   'msgWin.cancelBuff': '%s\nDorești să îl anulezi?',
   'item.packedJewel': '{count} {name} sunt combinate',
   'item.packedJewelHint': 'Se poate folosi după dezasamblare',
+  'item.ring.skeleton': 'Transforms you into a skeleton',
+  'item.ring.damage40': 'Damage, wizardry and curse +40',
+  'item.ring.skeletonExp': 'With the Pet Skeleton: experience +30% (multiplies with the pet)',
 } satisfies Partial<Record<keyof typeof en, string>>;

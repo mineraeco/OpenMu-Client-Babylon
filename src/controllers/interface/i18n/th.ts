@@ -237,4 +237,7 @@ export default {
   'msgWin.cancelBuff': '%s\nต้องการยกเลิกหรือไม่?',
   'item.packedJewel': '{name} {count} ชิ้นถูกรวมไว้',
   'item.packedJewelHint': 'ใช้ได้หลังจากแยกออก',
+  'item.ring.skeleton': 'Transforms you into a skeleton',
+  'item.ring.damage40': 'Damage, wizardry and curse +40',
+  'item.ring.skeletonExp': 'With the Pet Skeleton: experience +30% (multiplies with the pet)',
 } satisfies Partial<Record<keyof typeof en, string>>;
