@@ -1,5 +1,25 @@
 [
   {
+    "version": "alpha-1.2.3",
+    "notes": {
+      "pt": [
+        "A barra da party mostra o mapa de cada membro, e o golpe final de um membro aparece para todo o grupo. O chat ganhou a opção de mostrar o horário das mensagens.",
+        "Itens ancient mostram o nome e as opções do conjunto no chão, no inventário, no mercado e no chat, mesmo sem equipar. O Skeleton Transformation Ring descreve seus benefícios.",
+        "A coleta do MU Helper respeita o raio configurado. A Loja WCoin vende o Talisman of Chaos Assembly por 3.000 WCoin, e todos os cards têm a mesma altura. O portão de Kanturu Relics está alinhado."
+      ],
+      "en": [
+        "The party bar shows each member's map, and a member's finishing blow is shown to the whole party. Chat can now show message times.",
+        "Ancient items show their set name and options on the ground, in the inventory, market and chat, even when not equipped. The Skeleton Transformation Ring lists its benefits.",
+        "MU Helper pickup stays within the configured radius. The WCoin Shop sells Talisman of Chaos Assembly for 3,000 WCoin, and every card has the same height. The Kanturu Relics gate is aligned."
+      ],
+      "es": [
+        "La barra del grupo muestra el mapa de cada miembro, y el golpe final de un miembro se muestra a todo el grupo. El chat puede mostrar la hora de los mensajes.",
+        "Los objetos ancient muestran el nombre y las opciones del conjunto en el suelo, el inventario, el mercado y el chat, aunque no estén equipados. El Skeleton Transformation Ring muestra sus beneficios.",
+        "La recogida del MU Helper respeta el radio configurado. La Tienda WCoin vende Talisman of Chaos Assembly por 3.000 WCoin, y todas las tarjetas tienen la misma altura. La puerta de Kanturu Relics está alineada."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.2.2",
     "notes": {
       "pt": [
