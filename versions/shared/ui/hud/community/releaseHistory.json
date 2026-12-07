@@ -1,5 +1,19 @@
 [
   {
+    "version": "alpha-1.2.4",
+    "notes": {
+      "pt": [
+        "A lista do mercado mostra o nome do conjunto dos itens ancient, como no tooltip, por exemplo \"de Broy, Botas de adamantina\". A busca do mercado também encontra o item pelo nome do conjunto."
+      ],
+      "en": [
+        "The market list shows the set name of ancient items, as the tooltip does, for example \"Broy Adamantine Boots\". Market search also finds the item by its set name."
+      ],
+      "es": [
+        "La lista del mercado muestra el nombre del conjunto de los objetos ancient, como el tooltip, por ejemplo \"Broy Adamantine Boots\". La búsqueda del mercado también encuentra el objeto por el nombre del conjunto."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.2.3",
     "notes": {
       "pt": [
