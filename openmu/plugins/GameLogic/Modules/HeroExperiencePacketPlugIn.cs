@@ -52,7 +52,7 @@ public sealed class HeroExperiencePacketPlugIn : IModulePacketPlugIn
         if (payload.Length == 7 && payload.Span[4] is 2 or 3)
         {
             var number = BinaryPrimitives.ReadUInt16LittleEndian(payload.Span[5..]);
-            var values = new List<object>();
+            var values = new List<(AttributeDefinition Target, float Value, bool Percent, float? Maximum)>();
             if (payload.Span[4] == 2 && player.SkillList?.GetSkill(number) is { Skill.SkillType: SkillType.Buff, Skill.MagicEffectDef.Duration: not null } entry)
             {
                 if (entry.PowerUps is null)
@@ -87,7 +87,13 @@ public sealed class HeroExperiencePacketPlugIn : IModulePacketPlugIn
                 }
             }
 
-            var response = JsonSerializer.SerializeToUtf8Bytes(new { id = BinaryPrimitives.ReadUInt32LittleEndian(payload.Span), values, damage, heal });
+            var shown = values.Select(v => new
+            {
+                name = new LocalizedString(v.Target.Designation!).GetTranslation(player.Culture),
+                value = Math.Min(v.Value, v.Maximum ?? float.MaxValue) * (v.Percent ? 100 : 1),
+                percent = v.Percent,
+            });
+            var response = JsonSerializer.SerializeToUtf8Bytes(new { id = BinaryPrimitives.ReadUInt32LittleEndian(payload.Span), values = shown, damage, heal });
             await player.InvokeViewPlugInAsync<IModulePacketViewPlugIn>(view => view.SendModulePacketAsync(this.Key, response)).ConfigureAwait(false);
             return;
 
@@ -105,10 +111,22 @@ public sealed class HeroExperiencePacketPlugIn : IModulePacketPlugIn
                     || target == Stats.ExcellentDamageChance || target == Stats.DoubleDamageChance;
                 if (element.AggregateType == AggregateType.Multiplicate)
                 {
-                    value -= 1;
+                    values.Add((target, value - 1, percent, null));
+                    return;
                 }
 
-                values.Add(new { name = new LocalizedString(target.Designation).GetTranslation(player.Culture), value = percent ? value * 100 : value, percent });
+                // An attribute with a maximum never goes past it (Soul Barrier stops at 70%): its raw values are
+                // added up and shown capped, the same value as the character window.
+                var maximum = player.GameContext.Configuration.Attributes.FirstOrDefault(a => a == target)?.MaximumValue;
+                var index = maximum is null ? -1 : values.FindIndex(v => v.Target == target && v.Maximum is not null);
+                if (index < 0)
+                {
+                    values.Add((target, value, percent, maximum));
+                }
+                else
+                {
+                    values[index] = values[index] with { Value = values[index].Value + value };
+                }
             }
         }
 
@@ -175,8 +193,10 @@ public sealed class HeroExperiencePacketPlugIn : IModulePacketPlugIn
 #if VIP_TIERS
         effectiveRate *= (float)(Resets.VipResetTier.For(player)?.ExperienceMultiplier ?? 1);
 #endif
-        var partyRate = PartyClassMultiplier(player);
-        effectiveRate *= (float)partyRate;
+        // The class line bonus of the party is a share of the server rate added to the rate (see Party):
+        // 360 with two class lines and a server rate of 100 becomes 364.
+        var partyRate = serverRate * (player.CurrentMap?.Definition.ExpMultiplier ?? 1) * PartyClassBonus(player);
+        effectiveRate += (float)partyRate;
         var reply = new byte[sizeof(uint) + (3 * sizeof(double))];
         payload.CopyTo(reply);
         BinaryPrimitives.WriteDoubleLittleEndian(reply.AsSpan(4), serverRate);
@@ -221,17 +241,17 @@ public sealed class HeroExperiencePacketPlugIn : IModulePacketPlugIn
     /// for every class line among the members on the hero's map within <see cref="Stats.PartyExperienceBonusRange"/> steps,
     /// the hero included, when at least two members count (the same rule as OpenMU's PartyExperienceBonus, which is internal).
     /// </summary>
-    private static double PartyClassMultiplier(Player player)
+    private static double PartyClassBonus(Player player)
     {
         if (player.Party?.PartyList is not { Count: > 1 } members || members[0] is not Player { Attributes: { } attributes })
         {
-            return 1;
+            return 0;
         }
 
         var bonus = attributes[Stats.PartyClassExperienceBonus];
         if (!(bonus > 0) || !float.IsFinite(bonus))
         {
-            return 1;
+            return 0;
         }
 
         var range = attributes[Stats.PartyExperienceBonusRange];
@@ -241,14 +261,14 @@ public sealed class HeroExperiencePacketPlugIn : IModulePacketPlugIn
             .ToList();
         if (nearby.Count < 2)
         {
-            return 1;
+            return 0;
         }
 
         var lines = nearby.Select(member => LastClassOfLine(member.SelectedCharacter?.CharacterClass))
             .OfType<DataModel.Configuration.CharacterClass>()
             .Distinct(ReferenceEqualityComparer.Instance)
             .Count();
-        return 1 + (bonus * lines);
+        return bonus * lines;
     }
 
     private static DataModel.Configuration.CharacterClass? LastClassOfLine(DataModel.Configuration.CharacterClass? characterClass)

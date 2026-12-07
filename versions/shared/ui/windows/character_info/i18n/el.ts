@@ -61,7 +61,6 @@ export default {
   'charInfo.attackSpeed': 'Ταχύτητα επίθεσης: {value}',
   'charInfo.defenseRatePvpBonus': 'Αποφυγή: {value} (+{bonus})',
   'charInfo.curseSpellRate': ' Ξόρκι κατάρας: {min} ~ {max}(+{rate})',
-  'charInfo.bonus.soulBarrier': "Soul Barrier (active)",
   'charInfo.bonus.receiveDecrease': "Damage received decrease",
   'charInfo.bonus.totalReduction': "Total damage reduction",
 } satisfies Partial<Record<keyof typeof en, string>>;

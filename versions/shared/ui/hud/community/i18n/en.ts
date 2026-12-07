@@ -54,7 +54,7 @@ const en = {
   'shop.vaultInstant': 'Immediately adds 120 slots to the shared vault.',
   'shop.storage': 'Shop storage',
   'community.partyBonus': "Party",
-  'community.partyBonusHelp': "2% for each different class in the party within 10 steps of you, up to 10% with five classes. Already included in your rate.",
+  'community.partyBonusHelp': "Adds 2% of the server rate to your rate for each different class in the party within 10 steps of you, up to 10% with five classes (e.g. 360× becomes 364× with two classes). Already included in your rate.",
   'vip.until': "until {date}",
   'vip.renew': "Renew",
   'vip.upgrade': "Upgrade",

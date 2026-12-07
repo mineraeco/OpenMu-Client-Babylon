@@ -63,7 +63,6 @@ export default {
   'characterInfo.quest': 'Quest (T)',
   'characterInfo.pet': 'Begleiter',
   'characterInfo.masterTree': 'Meisterbaum (A)',
-  'charInfo.bonus.soulBarrier': "Soul Barrier (aktiv)",
   'charInfo.bonus.receiveDecrease': "Erlittener Schaden verringert",
   'charInfo.bonus.totalReduction': "Schadensreduktion gesamt",
 } satisfies Partial<Record<keyof typeof en, string>>;

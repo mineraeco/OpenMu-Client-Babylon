@@ -61,7 +61,6 @@ export default {
   'characterInfo.quest': 'مأموریت(T)',
   'characterInfo.pet': 'همراه',
   'characterInfo.masterTree': 'درخت مهارت استادی (A)',
-  'charInfo.bonus.soulBarrier': "Soul Barrier (active)",
   'charInfo.bonus.receiveDecrease': "Damage received decrease",
   'charInfo.bonus.totalReduction': "Total damage reduction",
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -56,7 +56,7 @@ export default {
   'shop.vaultInstant': "Schaltet sofort 120 Plätze in der gemeinsamen Kontotruhe frei.",
   'shop.storage': 'Shoplager',
   'community.partyBonus': "Gruppe",
-  'community.partyBonusHelp': "2 % für jede andere Klasse in der Gruppe bis 10 Schritte entfernt, bis zu 10 % mit fünf Klassen. Bereits in deiner Rate enthalten.",
+  'community.partyBonusHelp': "Addiert 2 % der Serverrate zu deiner Rate für jede andere Klasse in der Gruppe bis 10 Schritte entfernt, bis zu 10 % mit fünf Klassen (z. B. wird 360× mit zwei Klassen zu 364×). Bereits in deiner Rate enthalten.",
   'vip.until': "bis {date}",
   'vip.renew': "Verlängern",
   'vip.upgrade': "Upgrade",

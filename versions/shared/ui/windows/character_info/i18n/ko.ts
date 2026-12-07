@@ -63,7 +63,6 @@ export default {
   'characterInfo.quest': '퀘스트(T)',
   'characterInfo.pet': '펫',
   'characterInfo.masterTree': '마스터 스킬 트리(A)',
-  'charInfo.bonus.soulBarrier': "Soul Barrier (active)",
   'charInfo.bonus.receiveDecrease': "Damage received decrease",
   'charInfo.bonus.totalReduction': "Total damage reduction",
 } satisfies Partial<Record<keyof typeof en, string>>;

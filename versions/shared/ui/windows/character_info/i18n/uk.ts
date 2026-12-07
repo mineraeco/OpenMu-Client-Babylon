@@ -61,7 +61,6 @@ export default {
   'charInfo.attackSpeed': 'Швидкість атаки: {value}',
   'charInfo.defenseRatePvpBonus': 'Шанс захисту: {value} (+{bonus})',
   'charInfo.curseSpellRate': 'Шкода прокльону: {min} ~ {max} (+{rate})',
-  'charInfo.bonus.soulBarrier': "Soul Barrier (active)",
   'charInfo.bonus.receiveDecrease': "Damage received decrease",
   'charInfo.bonus.totalReduction': "Total damage reduction",
 } satisfies Partial<Record<keyof typeof en, string>>;

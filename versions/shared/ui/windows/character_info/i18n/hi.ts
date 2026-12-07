@@ -61,7 +61,6 @@ export default {
   'charInfo.attackSpeed': 'हमले की गति: {value}',
   'charInfo.defenseRatePvpBonus': 'रक्षा दर: {value} (+{bonus})',
   'charInfo.curseSpellRate': 'श्राप शक्ति: {min} ~ {max}(+{rate})',
-  'charInfo.bonus.soulBarrier': "Soul Barrier (active)",
   'charInfo.bonus.receiveDecrease': "Damage received decrease",
   'charInfo.bonus.totalReduction': "Total damage reduction",
 } satisfies Partial<Record<keyof typeof en, string>>;

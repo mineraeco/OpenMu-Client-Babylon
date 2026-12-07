@@ -61,7 +61,6 @@ export default {
   'charInfo.attackSpeed': 'Saldırı hızı: {value}',
   'charInfo.defenseRatePvpBonus': 'Savunma oranı: {value} (+{bonus})',
   'charInfo.curseSpellRate': 'Lanet Büyüsü: {min} ~ {max}(+{rate})',
-  'charInfo.bonus.soulBarrier': "Soul Barrier (active)",
   'charInfo.bonus.receiveDecrease': "Damage received decrease",
   'charInfo.bonus.totalReduction': "Total damage reduction",
 } satisfies Partial<Record<keyof typeof en, string>>;

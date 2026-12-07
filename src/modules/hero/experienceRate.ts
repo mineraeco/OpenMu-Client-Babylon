@@ -2,7 +2,7 @@ import { EventBus } from '@/core/eventBus';
 import { Hero } from './state';
 import type { InProcessApi } from '../_api/host';
 
-/** `party` is the party's class line multiplier (1 without one), already part of `effective`. */
+/** `party` is what the party's class line bonus adds to the rate (0 without one), already part of `effective`. */
 export type ExperienceRates = { server: number; effective: number; party?: number };
 
 let channel: InProcessApi | undefined;
@@ -98,7 +98,7 @@ export function watchExperienceRate(update: (rates: ExperienceRates | null) => v
     if (![server, effective].every(value => Number.isFinite(value) && value >= 0)) return;
     const party = bytes.byteLength === 28 ? reply.getFloat64(20, true) : undefined;
     window.clearTimeout(timeout);
-    update(party !== undefined && Number.isFinite(party) && party >= 1 ? { server, effective, party } : { server, effective });
+    update(party !== undefined && Number.isFinite(party) && party >= 0 ? { server, effective, party } : { server, effective });
   });
 
   const refresh = () => {

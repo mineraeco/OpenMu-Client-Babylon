@@ -56,7 +56,7 @@ export default {
   'shop.vaultInstant': "Aggiunge subito 120 spazi al forziere condiviso dell’account.",
   'shop.storage': 'Deposito del negozio',
   'community.partyBonus': "Gruppo",
-  'community.partyBonusHelp': "2% per ogni classe diversa del gruppo entro 10 passi, fino al 10% con cinque classi. Già incluso nel tuo tasso.",
+  'community.partyBonusHelp': "Aggiunge al tuo tasso il 2% del tasso del server per ogni classe diversa del gruppo entro 10 passi, fino al 10% con cinque classi (es. 360× diventa 364× con due classi). Già incluso nel tuo tasso.",
   'vip.until': "fino al {date}",
   'vip.renew': "Rinnova",
   'vip.upgrade': "Passa a questo piano",

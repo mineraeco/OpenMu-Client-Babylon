@@ -28,10 +28,16 @@ it('keeps equipment HP percentages and fixed mana in the resource group', () => 
   expect(html).toContain('MP');
 });
 
-it('adds the active Soul Barrier and the total of all reductions of the damage taken', () => {
+it('counts the active Soul Barrier in the total of the damage taken without a row of its own', () => {
   const rows = damageTaken({ armorReduction: 0.1, receiveDecrease: 0.2, soulBarrier: 0.25, reflect: 0, zenBonus: 0, criticalBonus: 0, excellentBonus: 0 });
-  expect(rows.map(([key]) => key)).toEqual(['charInfo.bonus.armorReduction', 'charInfo.bonus.receiveDecrease', 'charInfo.bonus.soulBarrier', 'charInfo.bonus.totalReduction']);
-  expect(rows[3][1]).toBeCloseTo(1 - 0.9 * 0.8 * 0.75);
+  expect(rows.map(([key]) => key)).toEqual(['charInfo.bonus.armorReduction', 'charInfo.bonus.receiveDecrease', 'charInfo.bonus.totalReduction']);
+  expect(rows[2][1]).toBeCloseTo(1 - 0.9 * 0.8 * 0.75);
+});
+
+it('shows the total for the armor and an active Soul Barrier alone', () => {
+  const rows = damageTaken({ armorReduction: 0.07, soulBarrier: 0.7, reflect: 0, zenBonus: 0, criticalBonus: 0, excellentBonus: 0 });
+  expect(rows.map(([key]) => key)).toEqual(['charInfo.bonus.armorReduction', 'charInfo.bonus.totalReduction']);
+  expect(rows[1][1]).toBeCloseTo(1 - 0.93 * 0.3);
 });
 
 it('shows no Soul Barrier and no total while only the armor reduces', () => {

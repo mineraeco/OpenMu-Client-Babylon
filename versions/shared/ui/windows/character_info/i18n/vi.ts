@@ -61,7 +61,6 @@ export default {
   'characterInfo.quest': 'Nhiệm vụ (T)',
   'characterInfo.pet': 'Linh thú',
   'characterInfo.masterTree': 'Cây kỹ năng Master (A)',
-  'charInfo.bonus.soulBarrier': "Soul Barrier (active)",
   'charInfo.bonus.receiveDecrease': "Damage received decrease",
   'charInfo.bonus.totalReduction': "Total damage reduction",
 } satisfies Partial<Record<keyof typeof en, string>>;

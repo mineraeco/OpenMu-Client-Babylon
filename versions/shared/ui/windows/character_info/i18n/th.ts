@@ -63,7 +63,6 @@ export default {
   'characterInfo.quest': 'เควส (T)',
   'characterInfo.pet': 'สัตว์เลี้ยง',
   'characterInfo.masterTree': 'ผังสกิลมาสเตอร์ (A)',
-  'charInfo.bonus.soulBarrier': "Soul Barrier (active)",
   'charInfo.bonus.receiveDecrease': "Damage received decrease",
   'charInfo.bonus.totalReduction': "Total damage reduction",
 } satisfies Partial<Record<keyof typeof en, string>>;

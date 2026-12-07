@@ -61,7 +61,6 @@ export default {
   'charInfo.attackSpeed': 'আক্রমণের গতি: {value}',
   'charInfo.defenseRatePvpBonus': 'প্রতিরক্ষার হার: {value} (+{bonus})',
   'charInfo.curseSpellRate': ' অভিশাপ মন্ত্র: {min} ~ {max}(+{rate})',
-  'charInfo.bonus.soulBarrier': "Soul Barrier (active)",
   'charInfo.bonus.receiveDecrease': "Damage received decrease",
   'charInfo.bonus.totalReduction': "Total damage reduction",
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -61,7 +61,6 @@ export default {
   'characterInfo.quest': '任務（T）',
   'characterInfo.pet': '寵物',
   'characterInfo.masterTree': '大師技能樹（A）',
-  'charInfo.bonus.soulBarrier': "Soul Barrier (active)",
   'charInfo.bonus.receiveDecrease': "Damage received decrease",
   'charInfo.bonus.totalReduction': "Total damage reduction",
 } satisfies Partial<Record<keyof typeof en, string>>;
