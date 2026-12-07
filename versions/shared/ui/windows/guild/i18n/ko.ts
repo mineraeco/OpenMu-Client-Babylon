@@ -67,4 +67,5 @@ export default {
   'guild.kickHint': "캐릭터 '{name}'을(를) 추방하려면,",
   'guild.enterSecurityCode': '계정 보안 코드를 입력하세요.',
   'guild.securityCode': '코드',
+  'guild.applicationsPending': "New applications are waiting for your answer",
 } satisfies Partial<Record<keyof typeof en, string>>;

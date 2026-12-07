@@ -67,4 +67,5 @@ export default {
   'guild.kickHint': "Чтобы исключить персонажа «{name}»,",
   'guild.enterSecurityCode': 'введите код безопасности вашего аккаунта.',
   'guild.securityCode': 'Код',
+  'guild.applicationsPending': "New applications are waiting for your answer",
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -11,6 +11,11 @@ const en = {
   'social.hostilityDeclare': '{name} declares your guilds hostile.',
   'social.hostilityEnd': '{name} wants to end the hostility.',
   'social.friendRequest': '{name} wants to add you as a friend.',
+  'social.title.party': "Party invite",
+  'social.title.guild': "Guild request",
+  'social.title.war': "Guild war",
+  'social.title.alliance': "Guild relations",
+  'social.title.friend': "Friend request",
 };
 
 export default en;

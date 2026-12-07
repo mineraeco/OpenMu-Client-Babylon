@@ -13,4 +13,9 @@ export default {
   'social.hostilityDeclare': 'El jugador {name} declara hostils els vostres gremis.',
   'social.hostilityEnd': 'El jugador {name} vol posar fi a l\'hostilitat.',
   'social.friendRequest': 'El jugador {name} et vol afegir a la seva llista d\'amics.',
+  'social.title.party': "Party invite",
+  'social.title.guild': "Guild request",
+  'social.title.war': "Guild war",
+  'social.title.alliance': "Guild relations",
+  'social.title.friend': "Friend request",
 } satisfies Partial<Record<keyof typeof en, string>>;

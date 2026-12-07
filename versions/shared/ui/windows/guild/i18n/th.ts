@@ -67,4 +67,5 @@ export default {
   'guild.kickHint': "หากต้องการขับตัวละคร '{name}' ออก",
   'guild.enterSecurityCode': 'กรุณากรอกรหัสความปลอดภัยของบัญชีคุณ',
   'guild.securityCode': 'รหัส',
+  'guild.applicationsPending': "New applications are waiting for your answer",
 } satisfies Partial<Record<keyof typeof en, string>>;

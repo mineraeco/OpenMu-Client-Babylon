@@ -66,4 +66,5 @@ export default {
   'guild.kickHint': 'Untuk mengeluarkan karakter \'{name}\',',
   'guild.enterSecurityCode': 'masukkan kode keamanan akunmu.',
   'guild.securityCode': 'Kode',
+  'guild.applicationsPending': "New applications are waiting for your answer",
 } satisfies Partial<Record<keyof typeof en, string>>;

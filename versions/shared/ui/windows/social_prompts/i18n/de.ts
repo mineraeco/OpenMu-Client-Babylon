@@ -13,4 +13,9 @@ export default {
   'social.hostilityDeclare': '{name} erklärt eure Gilden zu Feinden.',
   'social.hostilityEnd': '{name} möchte die Feindschaft beenden.',
   'social.friendRequest': '{name} möchte dich als Freund hinzufügen.',
+  'social.title.party': "Gruppeneinladung",
+  'social.title.guild': "Gildenanfrage",
+  'social.title.war': "Gildenkrieg",
+  'social.title.alliance': "Gildenbeziehungen",
+  'social.title.friend': "Freundschaftsanfrage",
 } satisfies Partial<Record<keyof typeof en, string>>;

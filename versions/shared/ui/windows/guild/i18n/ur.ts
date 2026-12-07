@@ -66,4 +66,5 @@ export default {
   'guild.kickHint': 'کردار \'{name}\' کو گلڈ سے نکالنے کے لیے،',
   'guild.enterSecurityCode': 'براہ کرم اپنے اکاؤنٹ کا حفاظتی کوڈ درج کریں۔',
   'guild.securityCode': 'کوڈ',
+  'guild.applicationsPending': "New applications are waiting for your answer",
 } satisfies Partial<Record<keyof typeof en, string>>;

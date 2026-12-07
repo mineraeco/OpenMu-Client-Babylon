@@ -120,6 +120,12 @@
   .guild-row-role { color: var(--panel-muted); }
   .guild-hint { color: var(--panel-muted); font-size: 11px; line-height: 1.45; }
   .player-guild-action { position: absolute; width: 60px; min-height: 22px; padding: 2px; font-size: 10px; }
+  // "!" on Applications while candidates wait for the master's answer.
+  .guild-alert {
+    position: absolute; top: -6px; right: -6px; display: grid; place-items: center;
+    width: 14px; height: 14px; border-radius: 50%; border: 1px solid #ffd27a;
+    background: #c4372b; color: #fff; font: bold 10px/1 sans-serif; pointer-events: none;
+  }
   .guild-member-actions {
     position: absolute; inset-inline: 8px; bottom: 8px;
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px;

@@ -1,7 +1,7 @@
 import { observer } from 'mobx-react-lite';
 import { useEffect, useRef, useState } from 'react';
 import { t } from '@/i18n';
-import { guildDirectory, type GuildBoard } from '@/modules/guild/recruitment';
+import { guildDirectory, noteGuildBoard, type GuildBoard } from '@/modules/guild/recruitment';
 import { Hero } from '@/modules/hero';
 import { Social } from '@/modules/social/social';
 import { NpcPrompt } from '../_shared/npcPanel';
@@ -25,7 +25,9 @@ export const GuildRecruitment = observer(({ manage, back }: { manage: boolean; b
     setError(false);
     const timer = setTimeout(() => {
       guildDirectory({ op: 'list', page, search }).then(result => {
-        if (!scope.signal.aborted) setBoard(result);
+        if (scope.signal.aborted) return;
+        setBoard(result);
+        if (manage && page === 0) noteGuildBoard(result, true);
       }).catch(() => { if (!scope.signal.aborted) setError(true); })
         .finally(() => { if (!scope.signal.aborted) setPending(false); });
     }, 120);
@@ -41,6 +43,7 @@ export const GuildRecruitment = observer(({ manage, back }: { manage: boolean; b
       const result = await guildDirectory({ op, target, page, search });
       if (scope.signal.aborted) return;
       setBoard(result);
+      if (manage && page === 0) noteGuildBoard(result, true);
       setError(!result.success);
       if (manage && result.success && (op === 'approve' || op === 'transfer' || op === 'list')) Social.requestGuildList();
       if (op === 'transfer' && result.success) back?.();

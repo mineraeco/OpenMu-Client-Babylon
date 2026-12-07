@@ -66,4 +66,5 @@ export default {
   'guild.kickHint': 'Para alisin ang karakter na \'{name}\',',
   'guild.enterSecurityCode': 'ilagay ang security code ng iyong account.',
   'guild.securityCode': 'Code',
+  'guild.applicationsPending': "New applications are waiting for your answer",
 } satisfies Partial<Record<keyof typeof en, string>>;

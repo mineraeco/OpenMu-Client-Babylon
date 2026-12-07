@@ -67,4 +67,5 @@ export default {
   'guild.kickHint': "Per espellere il personaggio '{name}',",
   'guild.enterSecurityCode': 'inserisci il codice di sicurezza del tuo account.',
   'guild.securityCode': 'Codice',
+  'guild.applicationsPending': "Nuove candidature attendono la tua risposta",
 } satisfies Partial<Record<keyof typeof en, string>>;

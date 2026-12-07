@@ -66,4 +66,5 @@ export default {
   'guild.kickHint': 'Για να αποβάλετε τον χαρακτήρα «{name}»,',
   'guild.enterSecurityCode': 'εισαγάγετε τον κωδικό ασφαλείας του λογαριασμού σας.',
   'guild.securityCode': 'Κωδικός',
+  'guild.applicationsPending': "New applications are waiting for your answer",
 } satisfies Partial<Record<keyof typeof en, string>>;

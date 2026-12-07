@@ -1,9 +1,11 @@
 import './style.less';
-import { t } from '@/i18n';
-import { useEffect } from 'react';
+import { t, type TextKey } from '@/i18n';
+import { useEffect, type ReactNode } from 'react';
 import { observer } from 'mobx-react-lite';
 import { Social } from '@/modules/social/social';
 import { Messenger } from '@/modules/friends/messenger';
+import { serverSetting } from '@/modules/servers/serverManifest';
+import { RequestCard } from '../_shared/requestCard';
 import { GuildRelationshipTypeEnum } from '@versions/shared/packets/ClientToServerPackets';
 import { MuButton } from '@/controllers/interface/components/mu_button';
 import { MuSpriteFrame } from '@/controllers/interface/components/mu_sprite';
@@ -37,6 +39,13 @@ function relationText(request: {
   return request.join
     ? t('social.hostilityDeclare', { name })
     : t('social.hostilityEnd', { name });
+}
+
+/** The sentence with the asker's name set apart, for the request card. */
+function withName(key: TextKey, name: string, vars: Record<string, string> = {}): ReactNode {
+  const marker = '\u0000';
+  const [before, after = ''] = t(key, { ...vars, name: marker }).split(marker);
+  return <>{before}<strong>{name}</strong>{after}</>;
 }
 
 /**
@@ -76,8 +85,10 @@ export const SocialPrompts = observer(() => {
             ? t('social.friendRequest', { name: friend.name })
             : '';
 
+  const community = serverSetting('communityHud');
+
   useEffect(() => {
-    if (!text) return;
+    if (!text || community) return;
     const handler = (e: KeyboardEvent) => {
       if (e.key === 'Enter') answer(true);
       else if (e.key === 'Escape') answer(false);
@@ -89,6 +100,27 @@ export const SocialPrompts = observer(() => {
   });
 
   if (!text) return null;
+
+  if (community) {
+    const card: { title: TextKey; body: ReactNode } = party
+      ? { title: 'social.title.party', body: withName('social.partyInvite', party.requesterName) }
+      : guild
+        ? { title: 'social.title.guild', body: withName(Social.myGuild ? 'social.guildJoin' : 'social.guildInvite', guild.requesterName) }
+        : war
+          ? { title: 'social.title.war', body: withName(war.soccer ? 'social.battleSoccer' : 'social.guildWar', war.guildName) }
+          : relation
+            ? { title: 'social.title.alliance', body: text }
+            : { title: 'social.title.friend', body: friend ? withName('social.friendRequest', friend.name) : text };
+    return (
+      <RequestCard
+        title={t(card.title)}
+        text={card.body}
+        acceptLabel={t('prompt.tradeAccept')}
+        declineLabel={t('prompt.tradeDecline')}
+        onAnswer={answer}
+      />
+    );
+  }
 
   return (
     <div className="social-prompt-layer">

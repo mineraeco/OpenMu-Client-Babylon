@@ -13,4 +13,9 @@ export default {
   'social.hostilityDeclare': 'Hráč {name} vyhlašuje nepřátelství mezi vašimi cechy.',
   'social.hostilityEnd': 'Hráč {name} chce ukončit nepřátelství.',
   'social.friendRequest': 'Hráč {name} si tě chce přidat do přátel.',
+  'social.title.party': "Party invite",
+  'social.title.guild': "Guild request",
+  'social.title.war': "Guild war",
+  'social.title.alliance': "Guild relations",
+  'social.title.friend': "Friend request",
 } satisfies Partial<Record<keyof typeof en, string>>;

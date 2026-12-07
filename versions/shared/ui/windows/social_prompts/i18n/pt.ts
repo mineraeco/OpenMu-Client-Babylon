@@ -13,4 +13,9 @@ export default {
   'social.hostilityDeclare': '{name} declara as guildas hostis.',
   'social.hostilityEnd': '{name} quer encerrar a hostilidade.',
   'social.friendRequest': '{name} quer adicionar você como amigo.',
+  'social.title.party': "Convite de grupo",
+  'social.title.guild': "Pedido de guilda",
+  'social.title.war': "Guerra de guildas",
+  'social.title.alliance': "Relações da guilda",
+  'social.title.friend': "Pedido de amizade",
 } satisfies Partial<Record<keyof typeof en, string>>;

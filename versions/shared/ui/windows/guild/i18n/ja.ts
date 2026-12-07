@@ -67,4 +67,5 @@ export default {
   'guild.kickHint': 'キャラクター「{name}」を除名するには、',
   'guild.enterSecurityCode': 'アカウントのセキュリティコードを入力してください。',
   'guild.securityCode': 'コード',
+  'guild.applicationsPending': "New applications are waiting for your answer",
 } satisfies Partial<Record<keyof typeof en, string>>;

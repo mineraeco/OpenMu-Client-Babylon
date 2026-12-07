@@ -65,6 +65,7 @@ const en = {
   'guild.kickHint': "To release character '{name}',",
   'guild.enterSecurityCode': 'please enter your account security code.',
   'guild.securityCode': 'Code',
+  'guild.applicationsPending': "New applications are waiting for your answer",
 };
 
 export default en;

@@ -63,4 +63,5 @@ export default {
   'guild.kickHint': '若要逐出角色「{name}」，',
   'guild.enterSecurityCode': '請輸入你的帳號安全碼。',
   'guild.securityCode': '安全碼',
+  'guild.applicationsPending': "New applications are waiting for your answer",
 } satisfies Partial<Record<keyof typeof en, string>>;

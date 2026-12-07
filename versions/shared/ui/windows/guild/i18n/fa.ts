@@ -65,4 +65,5 @@ export default {
   'guild.kickHint': 'برای بیرون کردن کاراکتر «{name}»،',
   'guild.enterSecurityCode': 'لطفاً کد امنیتی حساب خود را وارد کنید.',
   'guild.securityCode': 'کد',
+  'guild.applicationsPending': "New applications are waiting for your answer",
 } satisfies Partial<Record<keyof typeof en, string>>;

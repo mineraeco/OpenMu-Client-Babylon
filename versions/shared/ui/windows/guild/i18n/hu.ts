@@ -66,4 +66,5 @@ export default {
   'guild.kickHint': 'Ha ki akarod zárni ezt a karaktert: „{name}”,',
   'guild.enterSecurityCode': 'add meg a fiókod biztonsági kódját.',
   'guild.securityCode': 'Kód',
+  'guild.applicationsPending': "New applications are waiting for your answer",
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -14,4 +14,9 @@ export default {
     'Idineklara ni {name} na magkalaban ang kanyang guild at ang iyong guild.',
   'social.hostilityEnd': 'Gustong wakasan ni {name} ang pagkakalaban.',
   'social.friendRequest': 'Gusto kang idagdag ni {name} bilang kaibigan.',
+  'social.title.party': "Party invite",
+  'social.title.guild': "Guild request",
+  'social.title.war': "Guild war",
+  'social.title.alliance': "Guild relations",
+  'social.title.friend': "Friend request",
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -13,4 +13,9 @@ export default {
   'social.hostilityDeclare': 'يعلن اللاعب {name} العداء بين نقابتيكما.',
   'social.hostilityEnd': 'يريد اللاعب {name} إنهاء العداء.',
   'social.friendRequest': 'يريد اللاعب {name} إضافتك صديقا.',
+  'social.title.party': "Party invite",
+  'social.title.guild': "Guild request",
+  'social.title.war': "Guild war",
+  'social.title.alliance': "Guild relations",
+  'social.title.friend': "Friend request",
 } satisfies Partial<Record<keyof typeof en, string>>;

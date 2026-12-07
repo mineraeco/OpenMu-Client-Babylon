@@ -13,4 +13,9 @@ export default {
   'social.hostilityDeclare': '{name} declară breslele voastre ostile.',
   'social.hostilityEnd': '{name} vrea să pună capăt ostilității.',
   'social.friendRequest': '{name} vrea să te adauge ca prieten.',
+  'social.title.party': "Party invite",
+  'social.title.guild': "Guild request",
+  'social.title.war': "Guild war",
+  'social.title.alliance': "Guild relations",
+  'social.title.friend': "Friend request",
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -66,4 +66,5 @@ export default {
   'guild.kickHint': 'Aby zwolnić postać „{name}”,',
   'guild.enterSecurityCode': 'wpisz kod zabezpieczający konta.',
   'guild.securityCode': 'Kod',
+  'guild.applicationsPending': "New applications are waiting for your answer",
 } satisfies Partial<Record<keyof typeof en, string>>;

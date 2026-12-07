@@ -65,4 +65,5 @@ export default {
   'guild.kickHint': 'Để khai trừ nhân vật \'{name}\',',
   'guild.enterSecurityCode': 'hãy nhập mã bảo mật tài khoản.',
   'guild.securityCode': 'Mã',
+  'guild.applicationsPending': "New applications are waiting for your answer",
 } satisfies Partial<Record<keyof typeof en, string>>;

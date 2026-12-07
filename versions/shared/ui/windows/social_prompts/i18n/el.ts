@@ -13,4 +13,9 @@ export default {
   'social.hostilityDeclare': 'Ο παίκτης {name} κηρύσσει τις συντεχνίες σας εχθρικές.',
   'social.hostilityEnd': 'Ο παίκτης {name} θέλει να λήξει η εχθρότητα.',
   'social.friendRequest': 'Ο παίκτης {name} θέλει να σας προσθέσει στους φίλους.',
+  'social.title.party': "Party invite",
+  'social.title.guild': "Guild request",
+  'social.title.war': "Guild war",
+  'social.title.alliance': "Guild relations",
+  'social.title.friend': "Friend request",
 } satisfies Partial<Record<keyof typeof en, string>>;

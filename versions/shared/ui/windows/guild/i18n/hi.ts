@@ -66,4 +66,5 @@ export default {
   'guild.kickHint': 'किरदार \'{name}\' को निकालने के लिए,',
   'guild.enterSecurityCode': 'कृपया अपने अकाउंट का सुरक्षा कोड डालें।',
   'guild.securityCode': 'कोड',
+  'guild.applicationsPending': "New applications are waiting for your answer",
 } satisfies Partial<Record<keyof typeof en, string>>;

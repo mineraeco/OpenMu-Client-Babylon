@@ -65,4 +65,5 @@ export default {
   'guild.kickHint': 'لطرد الشخصية «{name}»،',
   'guild.enterSecurityCode': 'يرجى إدخال رمز أمان حسابك.',
   'guild.securityCode': 'الرمز',
+  'guild.applicationsPending': "New applications are waiting for your answer",
 } satisfies Partial<Record<keyof typeof en, string>>;

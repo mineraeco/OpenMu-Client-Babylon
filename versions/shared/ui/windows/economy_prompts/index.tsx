@@ -19,6 +19,7 @@ import { QuickItemActions } from '@/modules/inventory/quickItemActions';
 import { MAX_BULK_BUY } from '@/modules/inventory/quickItemRules';
 import { MuSpriteFrame } from '@/controllers/interface/components/mu_sprite';
 import { MuButton } from '@/controllers/interface/components/mu_button';
+import { RequestCard } from '../_shared/requestCard';
 import { TEXT_COLOR } from '@/controllers/interface/components/mu_text';
 import {
   BACK_SPRITE,
@@ -554,36 +555,15 @@ export const EconomyPrompts = observer(() => {
  */
 export const TradePrompt = observer(() => {
   const request = Economy.tradeRequest;
-
-  useEffect(() => {
-    if (!request) return;
-    const handler = (event: KeyboardEvent) => {
-      if (event.key === 'Enter') Economy.answerTradeRequest(true);
-      else if (event.key === 'Escape') Economy.answerTradeRequest(false);
-      else return;
-      event.preventDefault();
-    };
-    window.addEventListener('keydown', handler);
-    return () => window.removeEventListener('keydown', handler);
-  });
-
   if (!request) return null;
-
   return (
-    <div className="economy-prompt-layer trade-request-layer">
-      <div className="trade-request" role="alertdialog" aria-labelledby="trade-request-title">
-        <div className="trade-request-title" id="trade-request-title">{t('prompt.tradeRequest')}</div>
-        <div className="trade-request-name">{request.name}</div>
-        <div className="trade-request-text">{t('prompt.wantsToTradeYou')}</div>
-        <div className="trade-request-buttons">
-          <button type="button" className="trade-request-btn is-accept" onClick={() => Economy.answerTradeRequest(true)}>
-            {t('prompt.tradeAccept')}<kbd>Enter</kbd>
-          </button>
-          <button type="button" className="trade-request-btn" onClick={() => Economy.answerTradeRequest(false)}>
-            {t('prompt.tradeDecline')}<kbd>Esc</kbd>
-          </button>
-        </div>
-      </div>
-    </div>
+    <RequestCard
+      title={t('prompt.tradeRequest')}
+      name={request.name}
+      text={t('prompt.wantsToTradeYou')}
+      acceptLabel={t('prompt.tradeAccept')}
+      declineLabel={t('prompt.tradeDecline')}
+      onAnswer={accepted => Economy.answerTradeRequest(accepted)}
+    />
   );
 });

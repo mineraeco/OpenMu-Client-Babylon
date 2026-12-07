@@ -66,4 +66,5 @@ export default {
   'guild.kickHint': '“{name}” adlı karakteri loncadan çıkarmak için,',
   'guild.enterSecurityCode': 'lütfen hesap güvenlik kodunu gir.',
   'guild.securityCode': 'Kod',
+  'guild.applicationsPending': "New applications are waiting for your answer",
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -66,4 +66,5 @@ export default {
   'guild.kickHint': 'Chceš-li propustit postavu „{name}“,',
   'guild.enterSecurityCode': 'zadej bezpečnostní kód svého účtu.',
   'guild.securityCode': 'Kód',
+  'guild.applicationsPending': "New applications are waiting for your answer",
 } satisfies Partial<Record<keyof typeof en, string>>;

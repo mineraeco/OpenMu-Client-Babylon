@@ -13,4 +13,9 @@ export default {
   'social.hostilityDeclare': '{name}님이 양 길드를 적대 관계로 선언했습니다.',
   'social.hostilityEnd': '{name}님이 적대 관계를 끝내려 합니다.',
   'social.friendRequest': '{name}님이 친구 추가를 요청했습니다.',
+  'social.title.party': "Party invite",
+  'social.title.guild': "Guild request",
+  'social.title.war': "Guild war",
+  'social.title.alliance': "Guild relations",
+  'social.title.friend': "Friend request",
 } satisfies Partial<Record<keyof typeof en, string>>;

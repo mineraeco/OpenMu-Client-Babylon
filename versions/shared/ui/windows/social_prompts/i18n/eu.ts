@@ -13,4 +13,9 @@ export default {
   'social.hostilityDeclare': '{name} jokalariak etsaitasuna adierazi dio zure gremioari.',
   'social.hostilityEnd': '{name} jokalariak etsaitasuna amaitu nahi du.',
   'social.friendRequest': '{name} jokalariak lagun gisa gehitu nahi zaitu.',
+  'social.title.party': "Party invite",
+  'social.title.guild': "Guild request",
+  'social.title.war': "Guild war",
+  'social.title.alliance': "Guild relations",
+  'social.title.friend': "Friend request",
 } satisfies Partial<Record<keyof typeof en, string>>;

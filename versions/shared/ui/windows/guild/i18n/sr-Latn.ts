@@ -66,4 +66,5 @@ export default {
   'guild.kickHint': 'Za razrešenje lika „{name}“,',
   'guild.enterSecurityCode': 'unesi bezbednosni kod naloga.',
   'guild.securityCode': 'Kod',
+  'guild.applicationsPending': "New applications are waiting for your answer",
 } satisfies Partial<Record<keyof typeof en, string>>;

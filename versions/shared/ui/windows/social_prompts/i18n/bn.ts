@@ -13,4 +13,9 @@ export default {
   'social.hostilityDeclare': 'খেলোয়াড় {name} আপনাদের গিল্ডকে শত্রু ঘোষণা করেছেন।',
   'social.hostilityEnd': 'খেলোয়াড় {name} শত্রুতা শেষ করতে চান।',
   'social.friendRequest': 'খেলোয়াড় {name} আপনাকে বন্ধু হিসেবে যোগ করতে চান।',
+  'social.title.party': "Party invite",
+  'social.title.guild': "Guild request",
+  'social.title.war': "Guild war",
+  'social.title.alliance': "Guild relations",
+  'social.title.friend': "Friend request",
 } satisfies Partial<Record<keyof typeof en, string>>;

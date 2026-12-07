@@ -1,0 +1,103 @@
+@import (reference) '@/controllers/interface/components/mu_text/style.less';
+
+// The request card (MekkaMU style, like the Mercado's confirmation): the game stays visible and
+// playable behind it, so the layer lets clicks through and only the card catches them.
+.request-card-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 18vh;
+  pointer-events: none;
+  .mu-font();
+  user-select: none;
+}
+
+.request-card {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  width: 260px;
+  max-width: 92vw;
+  padding: 16px 18px 14px;
+  background: linear-gradient(180deg, #1e2431 0%, #131720 100%);
+  border: 1px solid rgba(224, 188, 106, 0.45);
+  border-radius: 6px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  text-align: center;
+
+  .request-card-title {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(224, 188, 106, 0.85);
+  }
+
+  .request-card-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #f3e2b5;
+    overflow-wrap: anywhere;
+  }
+
+  .request-card-text {
+    font-size: 11px;
+    line-height: 1.45;
+    color: #c9ced8;
+    overflow-wrap: anywhere;
+
+    strong {
+      color: #f3e2b5;
+    }
+  }
+
+  .request-card-buttons {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  .request-card-btn {
+    flex: 1 1 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 10px;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    color: #d7dbe4;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 3px;
+    cursor: pointer;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    &.is-accept {
+      color: #1a1206;
+      background: linear-gradient(180deg, #e8c77c 0%, #c69a3e 100%);
+      border-color: #8a6a26;
+
+      &:hover {
+        background: #ecd08f;
+      }
+    }
+
+    kbd {
+      font: inherit;
+      font-size: 9px;
+      font-weight: 400;
+      opacity: 0.7;
+    }
+  }
+}

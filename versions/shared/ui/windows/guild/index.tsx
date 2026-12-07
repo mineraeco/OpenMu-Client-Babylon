@@ -1,4 +1,5 @@
 import { GuildNotice, GuildRecruitment } from './recruitment';
+import { GuildApplications, guildDirectory, noteGuildBoard } from '@/modules/guild/recruitment';
 import { serverSetting } from '@/modules/servers/serverManifest';
 import { PlayerWindow } from '../_shared/playerWindow';
 import { isKey } from '@/controllers/interface/keyBindings';
@@ -42,6 +43,7 @@ import {
   WIN_WIDTH,
 } from '@/controllers/interface/components/msg_window';
 import { useNearbyPlayers } from '../_shared/nearby_players';
+import { NpcPrompt } from '../_shared/npcPanel';
 
 /**
  * `CNewUIGuildInfoWindow` (Guild/NewUIGuildInfoWindow.cpp) - the three tabs
@@ -96,6 +98,9 @@ const BUTTON_ROW_Y = 360;
 const UNION_BUTTON_Y = 230;
 const EXIT_BUTTON = { x: 13, y: 392, width: 36, height: 29 };
 
+/** How often an open guild window asks whether new applications arrived. */
+const APPLICATIONS_REFRESH_MS = 60_000;
+
 const EXIT_SPRITE = 'newui_exit_00.OZT';
 const BUTTON_SPRITE = 'newui_btn_empty_small.OZT';
 const TAB_STRIP_SPRITE = 'newui_guild_tab01.OZT';
@@ -133,6 +138,7 @@ const GuildButton = observer(({
   label,
   disabled,
   title,
+  alert,
   onClick,
 }: {
   x: number;
@@ -140,10 +146,13 @@ const GuildButton = observer(({
   label: string;
   disabled?: boolean;
   title?: string;
+  /** Marks the button with a "!" badge: something waits for the hero there. */
+  alert?: boolean;
   onClick: () => void;
 }) => {
+  const badge = alert ? <span className="guild-alert" aria-hidden="true">!</span> : null;
   if (serverSetting('communityHud')) return <button type="button" data-no-drag className="player-guild-action"
-    title={title} disabled={disabled} style={{ left: x, top: y }} onClick={uiClick(onClick)}>{label}</button>;
+    title={title} disabled={disabled} style={{ left: x, top: y }} onClick={uiClick(onClick)}>{label}{badge}</button>;
   return (
     <div
       data-no-drag="true"
@@ -595,6 +604,15 @@ export const GuildWindow = observer(() => {
   const mayManage = recruitment && Social.guildWindowEnabled && Social.isGuildMaster;
   const manage = mayManage && managing;
   useEffect(() => { if (!mayManage) setManaging(false); }, [mayManage]);
+  // The master's "!" on Applications: read the list when the window opens, then once a minute.
+  useEffect(() => {
+    if (!mayManage || managing) return undefined;
+    let live = true;
+    const read = () => guildDirectory({ op: 'list' }).then(board => { if (live) noteGuildBoard(board, true); }).catch(() => {});
+    void read();
+    const timer = window.setInterval(() => void read(), APPLICATIONS_REFRESH_MS);
+    return () => { live = false; clearInterval(timer); };
+  }, [mayManage, managing]);
   const toggle = () => {
     runInAction(() => {
       Social.guildWindowEnabled = !Social.guildWindowEnabled;
@@ -649,7 +667,9 @@ export const GuildWindow = observer(() => {
           <TabStrip />
           {tab === 'info' && <InfoTab />}
           {tab === 'info' && recruitment && Social.isGuildMaster && <GuildButton x={18} y={350}
-            label={t('guild.applications')} onClick={() => { Social.requestGuildList(); setManaging(true); }} />}
+            label={t('guild.applications')} alert={GuildApplications.pending > 0}
+            title={GuildApplications.pending > 0 ? t('guild.applicationsPending') : undefined}
+            onClick={() => { Social.requestGuildList(); setManaging(true); }} />}
           {tab === 'members' && <MembersTab />}
           {tab === 'alliance' && <AllianceTab />}
         </>
@@ -698,6 +718,18 @@ export const GuildMasterDialog = observer(() => {
   }, [open]);
 
   if (!open) return null;
+
+  if (serverSetting('communityHud')) {
+    return (
+      <NpcPrompt title={t('guild.title')} actions={<>
+        <button type="button" onClick={uiClick(() => Social.guildMasterAnswer(false))}>{t('common.cancel')}</button>
+        <button type="button" onClick={uiClick(() => Social.guildMasterAnswer(true))}>{t('common.ok')}</button>
+      </>}>
+        <p>{t('guild.foundQuestion')}</p>
+        <p>{t('guild.foundCost')}</p>
+      </NpcPrompt>
+    );
+  }
 
   return (
     <div className="guild-dialog-layer">

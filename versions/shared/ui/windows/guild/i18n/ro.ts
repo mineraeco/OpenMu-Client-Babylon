@@ -67,4 +67,5 @@ export default {
   'guild.kickHint': "Ca să excluzi personajul '{name}',",
   'guild.enterSecurityCode': 'introdu codul de securitate al contului tău.',
   'guild.securityCode': 'Cod',
+  'guild.applicationsPending': "New applications are waiting for your answer",
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -66,4 +66,5 @@ export default {
   'guild.kickHint': '\'{name}\' pertsonaia kanporatzeko,',
   'guild.enterSecurityCode': 'idatzi zure kontuaren segurtasun-kodea.',
   'guild.securityCode': 'Kodea',
+  'guild.applicationsPending': "New applications are waiting for your answer",
 } satisfies Partial<Record<keyof typeof en, string>>;
