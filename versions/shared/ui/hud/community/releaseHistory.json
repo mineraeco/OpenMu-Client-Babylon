@@ -1,5 +1,22 @@
 [
   {
+    "version": "alpha-1.2.7",
+    "notes": {
+      "pt": [
+        "O bônus de XP da party agora soma à sua taxa: cada classe diferente a até 10 passos acrescenta 2 pontos (360× vira 364× com duas classes, 370× com cinco). Membros da mesma classe contam como uma só.",
+        "O tooltip do Soul Barrier mostra o valor que realmente vale, no máximo 70%, igual à janela C. A janela C não mostra mais a linha do Soul Barrier, que continua contando na redução total."
+      ],
+      "en": [
+        "The party experience bonus now adds to your rate: each different class within 10 steps adds 2 points (360× becomes 364× with two classes, 370× with five). Members of the same class count as one.",
+        "The Soul Barrier tooltip shows the value that really applies, at most 70%, the same as the character window. The character window no longer lists Soul Barrier on its own line; it still counts in the total reduction."
+      ],
+      "es": [
+        "El bono de experiencia del grupo ahora se suma a tu tasa: cada clase distinta a 10 pasos o menos añade 2 puntos (360× pasa a 364× con dos clases, 370× con cinco). Los miembros de la misma clase cuentan como una.",
+        "El tooltip de Soul Barrier muestra el valor que realmente se aplica, como máximo 70%, igual que la ventana C. La ventana C ya no muestra la línea de Soul Barrier, que sigue contando en la reducción total."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.2.6",
     "notes": {
       "pt": [
