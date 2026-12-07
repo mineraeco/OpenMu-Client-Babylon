@@ -1,5 +1,45 @@
 [
   {
+    "version": "alpha-1.2.9",
+    "notes": {
+      "pt": [
+        "A refinação da Gemstone em Jewel of Harmony na Elpis tem 80% de chance e custa 1.000.000 zen por Gemstone. A janela da Elpis mostra a chance e o custo antes de combinar.",
+        "O baú da Refinaria fica em 81,180, à direita do pilar da Elpis. A Lumen Barmaid passou a vender Gemstone e Jewel of Guardian.",
+        "Kalima 7 também dropa Jewel of Guardian, com 0,1% de chance, igual a Land of Trials."
+      ],
+      "en": [
+        "Refining a Gemstone into a Jewel of Harmony at Elpis has an 80% chance and costs 1,000,000 zen per Gemstone. Elpis' window shows the chance and the cost before you combine.",
+        "The Refinery chest stands at 81,180, right of Elpis' pillar. Lumen the Barmaid now sells Gemstones and Jewels of Guardian.",
+        "Kalima 7 also drops the Jewel of Guardian, at a 0.1% chance, like Land of Trials."
+      ],
+      "es": [
+        "Refinar una Gemstone en Jewel of Harmony con Elpis tiene 80% de probabilidad y cuesta 1.000.000 zen por Gemstone. La ventana de Elpis muestra la probabilidad y el costo antes de combinar.",
+        "El cofre de la Refinería está en 81,180, a la derecha del pilar de Elpis. Lumen la Tabernera ahora vende Gemstone y Jewel of Guardian.",
+        "Kalima 7 también suelta Jewel of Guardian, con 0,1% de probabilidad, igual que Land of Trials."
+      ]
+    }
+  },
+  {
+    "version": "alpha-1.2.8",
+    "notes": {
+      "pt": [
+        "As mensagens de abertura e fechamento dos eventos saem inteiras no idioma do jogo, por exemplo \"Castelo do Caos está aberto e fecha em 5 minuto(s).\" O nome do evento segue a opção de nomes em inglês.",
+        "A janela de entrada da Refinaria de Kanturu usa o visual novo, com Atualizar, Entrar (Enter) e Fechar (Esc). O baú ao lado da Elpis foi para a direita do pilar.",
+        "A Gemstone não some mais ao ser colocada na Elpis: ela aparece na bandeja e pode ser refinada em Jewel of Harmony."
+      ],
+      "en": [
+        "Event opening and closing messages are fully shown in the game's language, for example \"Chaos Castle entrance is open and closes in 5 minute(s).\" The event name follows the English event names option.",
+        "The Kanturu Refinery entrance window uses the new look, with Refresh, Enter (Enter) and Close (Esc). The chest next to Elpis moved to the right of the pillar.",
+        "A Gemstone no longer disappears when placed in Elpis: it shows in the tray and can be refined into a Jewel of Harmony."
+      ],
+      "es": [
+        "Los mensajes de apertura y cierre de los eventos salen completos en el idioma del juego, por ejemplo \"Castillo del Caos está abierto y cierra en 5 minuto(s).\" El nombre del evento sigue la opción de nombres en inglés.",
+        "La ventana de entrada de la Refinería de Kanturu usa el aspecto nuevo, con Actualizar, Entrar (Enter) y Cerrar (Esc). El cofre junto a Elpis pasó a la derecha del pilar.",
+        "La Gemstone ya no desaparece al colocarla en Elpis: aparece en la bandeja y se puede refinar en Jewel of Harmony."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.2.7",
     "notes": {
       "pt": [
