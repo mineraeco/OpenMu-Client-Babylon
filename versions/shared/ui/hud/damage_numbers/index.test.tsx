@@ -16,4 +16,10 @@ describe('damage numbers', () => {
     vi.stubGlobal('document', { hidden: false });
     expect(spawnsFor(hit, false)).toHaveLength(1);
   });
+
+  it('draws a party member\'s killing hit once, grey and plain, so it never reads as the hero\'s', () => {
+    vi.stubGlobal('document', { hidden: false });
+    const party = { ...hit, kind: 2, isTriple: true, shieldDamage: 30, fromParty: true };
+    expect(spawnsFor(party, false)).toEqual([{ value: 150, colour: [0.65, 0.65, 0.65], scale: 15, height: 0 }]);
+  });
 });

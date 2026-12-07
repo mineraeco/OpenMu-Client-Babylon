@@ -30,6 +30,7 @@ import { playerPlaySpeed } from '@/controllers/anim/playSpeed';
 import { runInAction } from 'mobx';
 import { heldWeapons } from '@/controllers/actors';
 import { serverSetting } from '../servers/serverManifest';
+import { isPartyKillHit } from './partyHit';
 
 /** `SetAction_Fenrir_Damage` (ZzzAI.cpp:283-311): the rider's flinch, by what is in hand. */
 function fenrirDamageAction(obj: Entity): PlayerAction {
@@ -185,8 +186,6 @@ function sendTargetedSkill(skill: number, targetId: number): void {
 
 /** The original's `AttackPlayer`: who last sent an attack or skill animation, for Soul Barrier's hit shell. */
 let lastAttacker: Entity | null = null;
-/** A killing hit's damage by target, until `ObjectGotKilled` says whether a party member struck it. */
-const lethalDamage = new Map<number, number>();
 
 function applyObjectHit(p: ObjectHitView) {
   const world = Ecs.world;
@@ -198,12 +197,10 @@ function applyObjectHit(p: ObjectHitView) {
   if (obj.localPlayer) playBuffHits(world.scene, obj, lastAttacker);
 
   const totalDamage = p.HealthDamage + p.ShieldDamage;
-  // OpenMU sends monster hit packets to the responsible player (including summons). MekkaMU also
-  // sends a killing hit to the party: it counts once the kill packet names who struck it.
-  if (obj.npcType !== undefined && totalDamage > 0) {
-    if (p.HealthStatus === 0) lethalDamage.set(maskedId, (lethalDamage.get(maskedId) ?? 0) + totalDamage);
-    else EventBus.emit('huntDamage', totalDamage);
-  }
+  // OpenMU sends monster hit packets to the responsible player (including summons); a party
+  // member's killing hit (MekkaMU) is only shown.
+  const partyHit = isPartyKillHit(obj);
+  if (obj.npcType !== undefined && totalDamage > 0 && !partyHit) EventBus.emit('huntDamage', totalDamage);
   combat.observeRageHit(p.IsRageFighterStreakHit, p.IsRageFighterStreakFinalHit);
 
   // AttackEffect (ZzzCharacter.cpp:5250-5307): a landed blow clinks; the
@@ -288,6 +285,7 @@ function applyObjectHit(p: ObjectHitView) {
       kind: p.Kind,
       isDouble: p.IsDoubleDamage,
       isTriple: p.IsTripleDamage,
+      fromParty: partyHit,
     });
   }
 }
@@ -466,12 +464,6 @@ export function installNet(): void {
 
     const killedId = p.KilledId & 0x7fff;
     const obj = world.getByNetId(killedId);
-    const lethal = lethalDamage.get(killedId);
-    if (lethal !== undefined) {
-      lethalDamage.delete(killedId);
-      const killer = world.getByNetId(p.KillerId & 0x7fff);
-      if (!killer?.playerAnimation || killer.localPlayer) EventBus.emit('huntDamage', lethal);
-    }
 
     if (!obj) {
       if (killedId === Hero.playerId) {

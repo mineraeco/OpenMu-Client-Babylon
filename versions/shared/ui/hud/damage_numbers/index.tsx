@@ -46,6 +46,8 @@ type Rgb = readonly [number, number, number];
 const SHIELD_COLOUR: Rgb = [0.8, 1, 0];
 const MISS_SELF_COLOUR: Rgb = [1, 1, 1];
 const MISS_OTHER_COLOUR: Rgb = [0.5, 0.5, 0.5];
+/** MekkaMU: a party member's killing hit is grey and plain, so it never reads as the hero's own. */
+const PARTY_COLOUR: Rgb = [0.65, 0.65, 0.65];
 
 function shade(colour: Rgb, amount: number): Rgb {
   return [
@@ -96,10 +98,16 @@ type Spawn = {
 };
 
 export function spawnsFor(event: Events['objectDamaged'], onSelf: boolean): Spawn[] {
-  const { healthDamage, shieldDamage, kind, isDouble, isTriple } = event;
+  const { healthDamage, shieldDamage, kind, isDouble, isTriple, fromParty } = event;
   const spawns: Spawn[] = [];
   // A hidden page draws nothing: these would all rise together when it shows (the original's run out unseen).
   if (pageHidden()) return spawns;
+
+  if (fromParty) {
+    const total = healthDamage + shieldDamage;
+    if (total > 0) spawns.push({ value: total, colour: PARTY_COLOUR, scale: NORMAL_SCALE, height: 0 });
+    return spawns;
+  }
 
   if (healthDamage === 0) {
     spawns.push({

@@ -744,6 +744,8 @@ declare module '@/core/eventBus/events' {
       kind: number;
       isDouble: boolean;
       isTriple: boolean;
+      /** MekkaMU: a party member's killing hit, shown apart from the hero's own damage. */
+      fromParty?: boolean;
     };
     /** Server asked to show an effect on an object (level-up beam, shield potion/lost). */
     objectEffect: {
