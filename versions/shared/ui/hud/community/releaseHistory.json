@@ -1,5 +1,34 @@
 [
   {
+    "version": "alpha-1.3.0",
+    "notes": {
+      "pt": [
+        "Upar offline (/offlevel) agora tem limite diário por conta, somando todos os personagens: FREE 0h, Bronze 2h, Prata 5h e Gold 8h. O tempo recomeça à meia-noite de São Paulo e a tabela de VIP mostra as horas de cada plano.",
+        "Quem está upando offline conta como online no jogo e no site.",
+        "A hora do servidor agora é a de São Paulo (UTC-3). Os horários dos eventos seguem esse relógio.",
+        "O convite de party e os pedidos de guilda, guerra, aliança e amizade usam o card novo, com Aceitar (Enter) e Recusar (Esc). A pergunta do Guild Master para criar guilda também ganhou o visual novo.",
+        "O botão Inscrições da janela de guilda (G) mostra um ! quando há inscrições esperando o Guild Master.",
+        "O card do MU Helper mostra há quanto tempo ele está ligado, e o Dark Raven equipado voltou ao tamanho certo no inventário."
+      ],
+      "en": [
+        "Offline leveling (/offlevel) now has a daily limit per account, shared by all characters: FREE 0h, Bronze 2h, Silver 5h and Gold 8h. The time starts over at midnight in São Paulo, and the VIP table shows the hours of each plan.",
+        "Characters leveling offline count as online in the game and on the website.",
+        "Server time is now São Paulo time (UTC-3). Event times follow this clock.",
+        "Party invites and guild, war, alliance and friend requests use the new card, with Accept (Enter) and Decline (Esc). The Guild Master's question to found a guild also has the new look.",
+        "The Applications button in the guild window (G) shows a ! when applications are waiting for the Guild Master.",
+        "The MU Helper card shows how long it has been on, and the equipped Dark Raven is back to the right size in the inventory."
+      ],
+      "es": [
+        "Subir offline (/offlevel) ahora tiene un límite diario por cuenta, sumando todos los personajes: FREE 0h, Bronce 2h, Plata 5h y Gold 8h. El tiempo se reinicia a medianoche en São Paulo y la tabla de VIP muestra las horas de cada plan.",
+        "Quien sube offline cuenta como en línea en el juego y en el sitio.",
+        "La hora del servidor ahora es la de São Paulo (UTC-3). Los horarios de los eventos siguen ese reloj.",
+        "La invitación de grupo y las solicitudes de gremio, guerra, alianza y amistad usan la tarjeta nueva, con Aceptar (Enter) y Rechazar (Esc). La pregunta del Guild Master para fundar un gremio también tiene el aspecto nuevo.",
+        "El botón Inscripciones de la ventana del gremio (G) muestra un ! cuando hay inscripciones esperando al Guild Master.",
+        "La tarjeta del MU Helper muestra cuánto tiempo lleva encendido, y el Dark Raven equipado volvió al tamaño correcto en el inventario."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.2.9",
     "notes": {
       "pt": [
