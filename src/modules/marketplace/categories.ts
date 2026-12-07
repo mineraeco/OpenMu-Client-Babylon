@@ -2,6 +2,7 @@ import { marketJewels, type MarketCurrency } from '../../core/marketCurrency';
 import type { Item } from '../../ecs/world';
 import { itemBaseName } from '@versions/shared/items/itemsDatabase';
 import { t, type TextKey } from '../../i18n';
+import { ancientSetOf } from '../../controllers/item_rules/ancientSets';
 
 /**
  * Categories are derived from the item database rather than hand listed, so a
@@ -86,12 +87,17 @@ function formatLot(item: Item): string {
 
 /**
  * The name a player reads on a card: the base name with the upgrade level and
- * the excellent / ancient markers the tooltip would also show.
+ * the excellent / ancient markers the tooltip would also show. An ancient takes
+ * its set's name in front, as the tooltip does; the generic prefix is only for
+ * when the set tables are not loaded or the item names no set.
  */
 export function displayName(item: Item): string {
   const base = itemName(item);
   const level = item.lvl ? ` +${item.lvl}` : '';
-  if (item.isAncient) return `${t('item.ancientPrefix', { name: base })}${level}`;
+  if (item.isAncient) {
+    const set = ancientSetOf(item);
+    return `${set ? `${set.name} ${base}` : t('item.ancientPrefix', { name: base })}${level}`;
+  }
   if (item.isExcellent) return `${t('item.excellentPrefix', { name: base })}${level}`;
   return `${base}${level}`;
 }
