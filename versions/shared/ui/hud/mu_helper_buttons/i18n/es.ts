@@ -6,4 +6,6 @@ export default {
   'muHelperButtons.start': 'Activar ayudante',
   'muHelperButtons.stop': 'Detener ayudante',
   'muHelperButtons.settings': 'Ajustes del ayudante',
+  'muHelperButtons.nextLevel': "Próx. nivel ~{time}",
+  'muHelperButtons.nextLevelHelp': "Faltan {amount} de experiencia para el próximo nivel, al ritmo del último minuto",
 } satisfies Partial<Record<keyof typeof en, string>>;

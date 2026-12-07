@@ -30,4 +30,8 @@ export default {
   'prompt.bundleAsk': '要將{count}個{name}合成一組嗎？',
   'prompt.unbundle': '拆解',
   'prompt.unbundleAsk': '要拆解{count}個{name}的寶石組嗎？',
+  'prompt.tradeRequest': "Trade request",
+  'prompt.wantsToTradeYou': "wants to trade with you.",
+  'prompt.tradeAccept': "Accept",
+  'prompt.tradeDecline': "Decline",
 } satisfies Partial<Record<keyof typeof en, string>>;

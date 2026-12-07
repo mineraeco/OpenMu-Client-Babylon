@@ -61,4 +61,7 @@ export default {
   'characterInfo.quest': 'مہم (T)',
   'characterInfo.pet': 'پالتو',
   'characterInfo.masterTree': 'ماسٹر سکل درخت (A)',
+  'charInfo.bonus.soulBarrier': "Soul Barrier (active)",
+  'charInfo.bonus.receiveDecrease': "Damage received decrease",
+  'charInfo.bonus.totalReduction': "Total damage reduction",
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -30,4 +30,8 @@ export default {
   'prompt.bundleAsk': '{name}を{count}個まとめますか？',
   'prompt.unbundle': 'ばらす',
   'prompt.unbundleAsk': '{name}{count}個の束をばらしますか？',
+  'prompt.tradeRequest': "Trade request",
+  'prompt.wantsToTradeYou': "wants to trade with you.",
+  'prompt.tradeAccept': "Accept",
+  'prompt.tradeDecline': "Decline",
 } satisfies Partial<Record<keyof typeof en, string>>;

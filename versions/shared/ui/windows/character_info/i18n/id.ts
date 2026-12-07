@@ -61,4 +61,7 @@ export default {
   'charInfo.attackSpeed': 'Kecepatan Serang: {value}',
   'charInfo.defenseRatePvpBonus': 'Tingkat Pertahanan: {value} (+{bonus})',
   'charInfo.curseSpellRate': 'Mantra Kutukan: {min} ~ {max}(+{rate})',
+  'charInfo.bonus.soulBarrier': "Soul Barrier (active)",
+  'charInfo.bonus.receiveDecrease': "Damage received decrease",
+  'charInfo.bonus.totalReduction': "Total damage reduction",
 } satisfies Partial<Record<keyof typeof en, string>>;

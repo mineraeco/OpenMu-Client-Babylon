@@ -4,6 +4,8 @@ const en = {
   'muHelperButtons.start': 'Start helper',
   'muHelperButtons.stop': 'Stop helper',
   'muHelperButtons.settings': 'Helper settings',
+  'muHelperButtons.nextLevel': "Next level ~{time}",
+  'muHelperButtons.nextLevelHelp': "{amount} experience to the next level, at the pace of the last minute",
 };
 
 export default en;

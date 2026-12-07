@@ -450,4 +450,6 @@ export default {
   'options.modules.notAsked': 'Non chiesto',
   'options.modules.notNeeded': 'Non serve',
   'options.modules.forget': 'Dimentica',
+  'options.englishEventNames': "Nomi degli eventi in inglese",
+  'options.help.englishEventNames': "Keeps the names of the events (Blood Castle, Devil Square, invasions…) in English in the server messages, as players and guides call them. Off: they read in the interface language.",
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -2,7 +2,8 @@ import { EventBus } from '@/core/eventBus';
 import { Hero } from './state';
 import type { InProcessApi } from '../_api/host';
 
-export type ExperienceRates = { server: number; effective: number };
+/** `party` is the party's class line multiplier (1 without one), already part of `effective`. */
+export type ExperienceRates = { server: number; effective: number; party?: number };
 
 let channel: InProcessApi | undefined;
 let nextRequest = 0;
@@ -19,6 +20,10 @@ export type CharacterTotals = Record<CharacterTotalKey, number> & {
   gear?: Record<string, { flat: number; rate: number }>;
   bonuses?: {
     armorReduction: number;
+    /** The share Soul Barrier takes off, while it is active. */
+    soulBarrier?: number;
+    /** The share the damage factor of wings and options takes off. */
+    receiveDecrease?: number;
     reflect: number;
     zenBonus: number;
     criticalBonus: number;
@@ -36,7 +41,7 @@ export function watchCharacterTotals(update: (totals: CharacterTotals | null) =>
   if (!api) return () => {};
   let request = 0;
   const stop = api.onPacket(bytes => {
-    if (bytes[0] !== 123 || bytes.length === 20) return;
+    if (bytes[0] !== 123 || bytes.length === 20 || bytes.length === 28) return;
     let reply;
     try { reply = JSON.parse(new TextDecoder().decode(bytes)); } catch { return; }
     if (reply?.id !== request || !totalKeys.every(key => Number.isFinite(reply.data?.[key]))) return;
@@ -84,14 +89,16 @@ export function watchExperienceRate(update: (rates: ExperienceRates | null) => v
   let request = 0;
   let timeout: number;
   const stopPackets = api.onPacket(bytes => {
-    if (bytes.byteLength !== 20) return;
+    // 20 bytes from a server without the party bonus, 28 with it.
+    if (bytes.byteLength !== 20 && bytes.byteLength !== 28) return;
     const reply = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
     if (reply.getUint32(0, true) !== request) return;
     const server = reply.getFloat64(4, true);
     const effective = reply.getFloat64(12, true);
     if (![server, effective].every(value => Number.isFinite(value) && value >= 0)) return;
+    const party = bytes.byteLength === 28 ? reply.getFloat64(20, true) : undefined;
     window.clearTimeout(timeout);
-    update({ server, effective });
+    update(party !== undefined && Number.isFinite(party) && party >= 1 ? { server, effective, party } : { server, effective });
   });
 
   const refresh = () => {
@@ -121,8 +128,21 @@ export function watchExperienceRate(update: (rates: ExperienceRates | null) => v
 
 export type BuffValue = { name: string; value: number; percent: boolean };
 
+/** What the server adds for a skill: its damage range for the caster as he is now, or what a heal restores. */
+export type SkillPower = { damage?: { min: number; max: number }; heal?: number };
+
+function skillPower(reply: { damage?: unknown; heal?: unknown }): SkillPower {
+  const power: SkillPower = {};
+  const damage = reply.damage as { min?: unknown; max?: unknown } | null | undefined;
+  if (damage && Number.isFinite(damage.min) && Number.isFinite(damage.max) && (damage.max as number) > 0) {
+    power.damage = { min: damage.min as number, max: damage.max as number };
+  }
+  if (typeof reply.heal === 'number' && Number.isFinite(reply.heal) && reply.heal > 0) power.heal = reply.heal;
+  return power;
+}
+
 /** Request only the effect being inspected, from the current character's channel. */
-export function watchBuffValues(kind: 'skill' | 'effect', number: number, update: (values: BuffValue[]) => void) {
+export function watchBuffValues(kind: 'skill' | 'effect', number: number, update: (values: BuffValue[], power?: SkillPower) => void) {
   update([]);
   const api = channel;
   if (!api || !Number.isInteger(number)) return () => {};
@@ -132,7 +152,7 @@ export function watchBuffValues(kind: 'skill' | 'effect', number: number, update
     let reply;
     try { reply = JSON.parse(new TextDecoder().decode(bytes)); } catch { return; }
     if (reply?.id === id && Array.isArray(reply.values)) {
-      update(reply.values.filter((v: BuffValue) => typeof v?.name === 'string' && Number.isFinite(v.value)));
+      update(reply.values.filter((v: BuffValue) => typeof v?.name === 'string' && Number.isFinite(v.value)), skillPower(reply));
     }
   });
   const data = new DataView(new ArrayBuffer(7));
@@ -141,4 +161,38 @@ export function watchBuffValues(kind: 'skill' | 'effect', number: number, update
   data.setUint16(5, number, true);
   api.sendPacket(new Uint8Array(data.buffer));
   return stop;
+}
+
+let nextStatRequest = 0x60000000;
+
+/**
+ * Ours: adds `amount` points to a stat in one request (request 5 of the hero module), the way the
+ * server's `/add str 100` does, instead of the protocol's one point per request. The server answers
+ * with the points it added and refreshes the character's stats itself. Null without the module.
+ */
+export function requestStatPoints(stat: number, amount: number): Promise<number> | null {
+  const api = channel;
+  if (!api) return null;
+  // The server reads a hero packet that starts with '{' (123) as a hunting panel request.
+  do nextStatRequest = (nextStatRequest + 1) >>> 0; while ((nextStatRequest & 0xff) === 123);
+  const id = nextStatRequest;
+  return new Promise((resolve, reject) => {
+    const stop = api.onPacket(bytes => {
+      if (bytes[0] !== 123) return;
+      let reply;
+      try { reply = JSON.parse(new TextDecoder().decode(bytes)); } catch { return; }
+      if (reply?.id !== id || !Number.isInteger(reply.added)) return;
+      clearTimeout(timeout);
+      stop();
+      resolve(Math.max(0, reply.added));
+    });
+    const timeout = setTimeout(() => { stop(); reject(new Error('stat points request timed out')); }, 5000);
+    const bytes = new Uint8Array(8);
+    const view = new DataView(bytes.buffer);
+    view.setUint32(0, id, true);
+    bytes[4] = 5;
+    bytes[5] = stat;
+    view.setUint16(6, Math.min(amount, 0xffff), true);
+    api.sendPacket(bytes);
+  });
 }

@@ -62,4 +62,5 @@ export default {
   'seed.sphere': 'Tohum Küresi Birleştirme',
   'seed.apply': 'Tohum Küresi uygulama',
   'seed.destroy': 'Tohum Küresi yok etme',
+  'chaos.elpis': "Jewel of Harmony Refinery",
 } satisfies Partial<Record<keyof typeof en, string>>;

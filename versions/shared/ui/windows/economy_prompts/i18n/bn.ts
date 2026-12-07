@@ -30,4 +30,8 @@ export default {
   'prompt.bundleAsk': '{name}: {count} পিস একসাথে স্তূপ করবেন?',
   'prompt.unbundle': 'স্তূপ ভাঙুন',
   'prompt.unbundleAsk': '{name}: {count} পিসের স্তূপটি ভাঙবেন?',
+  'prompt.tradeRequest': "Trade request",
+  'prompt.wantsToTradeYou': "wants to trade with you.",
+  'prompt.tradeAccept': "Accept",
+  'prompt.tradeDecline': "Decline",
 } satisfies Partial<Record<keyof typeof en, string>>;

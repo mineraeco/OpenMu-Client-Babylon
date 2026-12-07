@@ -1,7 +1,6 @@
 import { reaction } from 'mobx';
 import { t } from '../../i18n';
 import { Hero } from './state';
-import { skills } from '../skills';
 import { GameOptions } from '@/controllers/settings';
 import { Notices } from '../chat/notices';
 import { InventoryConstants } from '@/core/inventoryConstants';
@@ -21,9 +20,6 @@ import type { Item } from '../../ecs/world';
 
 /** Durability crossings that are worth a line, high to low. */
 const DURABILITY_STEPS = [30, 10] as const;
-
-/** A buff gets one warning this many seconds before it drops. */
-const BUFF_WARNING_SECONDS = 30;
 
 const GRID_COLUMNS = InventoryConstants.RowSize;
 const GRID_ROWS = InventoryConstants.InventoryRows;
@@ -82,7 +78,6 @@ export function watchStateWarnings(): void {
   const warnedDurability = new Map<number, number>();
   let warnedFull = false;
   let warnedPotions = false;
-  const warnedBuffs = new Set<number>();
 
   reaction(
     () =>
@@ -140,31 +135,5 @@ export function watchStateWarnings(): void {
     }
   );
 
-  // Buffs: the list is observable, the remaining seconds are not, so the
-  // check rides a slow interval rather than a reaction.
-  setInterval(() => {
-    if (!GameOptions.stateWarnings) return;
-
-    const active = new Set<number>();
-    for (const buff of skills.activeBuffs) {
-      active.add(buff.id);
-      if (buff.kind === 'debuff') continue;
-
-      const remaining = skills.buffRemaining(buff.id);
-      if (remaining === null || remaining > BUFF_WARNING_SECONDS) {
-        // Recast: the effect id stays, the clock does not, so it may warn again.
-        warnedBuffs.delete(buff.id);
-        continue;
-      }
-      if (warnedBuffs.has(buff.id)) continue;
-
-      warnedBuffs.add(buff.id);
-      warn(t('warn.buffEnding', { name: buff.name }));
-    }
-
-    // A buff that dropped (or was recast) may warn again.
-    for (const id of warnedBuffs) {
-      if (!active.has(id)) warnedBuffs.delete(id);
-    }
-  }, 1000);
+  // Buffs no longer warn before they end: the bar shows each one's time (MekkaMU asked for no such notice).
 }

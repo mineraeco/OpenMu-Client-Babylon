@@ -9,6 +9,7 @@ using System.Runtime.InteropServices;
 using System.Text.Json;
 using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.Interfaces;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.Views.Modules;
@@ -38,6 +39,16 @@ public sealed class HeroExperiencePacketPlugIn : IModulePacketPlugIn
             return;
         }
 #endif
+        if (payload.Length == 8 && payload.Span[4] == 5)
+        {
+            // Several stat points at once, as `/add str 100` adds them: [id][5][stat 0-4][amount u16].
+            // The protocol's own request adds one point; the original client repeats it point by point.
+            var added = await AddStatPointsAsync(player, payload.Span[5], BinaryPrimitives.ReadUInt16LittleEndian(payload.Span[6..])).ConfigureAwait(false);
+            var answer = JsonSerializer.SerializeToUtf8Bytes(new { id = BinaryPrimitives.ReadUInt32LittleEndian(payload.Span), added });
+            await player.InvokeViewPlugInAsync<IModulePacketViewPlugIn>(view => view.SendModulePacketAsync(this.Key, answer)).ConfigureAwait(false);
+            return;
+        }
+
         if (payload.Length == 7 && payload.Span[4] is 2 or 3)
         {
             var number = BinaryPrimitives.ReadUInt16LittleEndian(payload.Span[5..]);
@@ -62,7 +73,21 @@ public sealed class HeroExperiencePacketPlugIn : IModulePacketPlugIn
                 }
             }
 
-            var response = JsonSerializer.SerializeToUtf8Bytes(new { id = BinaryPrimitives.ReadUInt32LittleEndian(payload.Span), values });
+            object? damage = null;
+            float? heal = null;
+            if (payload.Span[4] == 2 && player.SkillList?.GetSkill(number) is { Skill: { } skill } skillEntry)
+            {
+                if (skill.SkillType == SkillType.Regeneration)
+                {
+                    heal = HealAmount(player, skillEntry);
+                }
+                else if (skill.SkillType is not (SkillType.Buff or SkillType.SummonMonster or SkillType.PassiveBoost) && TryGetBaseDamage(player, skillEntry, out var minimum, out var maximum))
+                {
+                    damage = new { min = minimum, max = maximum };
+                }
+            }
+
+            var response = JsonSerializer.SerializeToUtf8Bytes(new { id = BinaryPrimitives.ReadUInt32LittleEndian(payload.Span), values, damage, heal });
             await player.InvokeViewPlugInAsync<IModulePacketViewPlugIn>(view => view.SendModulePacketAsync(this.Key, response)).ConfigureAwait(false);
             return;
 
@@ -85,6 +110,17 @@ public sealed class HeroExperiencePacketPlugIn : IModulePacketPlugIn
 
                 values.Add(new { name = new LocalizedString(target.Designation).GetTranslation(player.Culture), value = percent ? value * 100 : value, percent });
             }
+        }
+
+        if (payload.Length == 5 && payload.Span[4] == 4)
+        {
+            // The effects of the hero and of every party member on this server, with the seconds they have left:
+            // the browser client counts them down and drops them at zero, also for members out of sight.
+            var party = player.Party?.PartyList.OfType<Player>().Where(member => member != player)
+                .Select(member => new { name = member.Name, effects = DescribeEffects(member) }).ToList();
+            var effectsReply = JsonSerializer.SerializeToUtf8Bytes(new { id = BinaryPrimitives.ReadUInt32LittleEndian(payload.Span), effects = DescribeEffects(player), party });
+            await player.InvokeViewPlugInAsync<IModulePacketViewPlugIn>(view => view.SendModulePacketAsync(this.Key, effectsReply)).ConfigureAwait(false);
+            return;
         }
 
         if (payload.Length == 5 && payload.Span[4] == 1)
@@ -113,6 +149,9 @@ public sealed class HeroExperiencePacketPlugIn : IModulePacketPlugIn
                 bonuses = new
                 {
                     armorReduction = attributes[Stats.ArmorDamageDecrease],
+                    // Soul Barrier and the damage factor of wings and options reduce what the armor left, one after the other (AttackableExtensions).
+                    soulBarrier = attributes[Stats.SoulBarrierManaTollPerHit] > 0 ? Math.Clamp(attributes[Stats.SoulBarrierReceiveDecrement], 0f, 0.9f) : 0f,
+                    receiveDecrease = Math.Clamp(1f - attributes[Stats.DamageReceiveDecrement], 0f, 1f),
                     reflect = attributes[Stats.DamageReflection],
                     zenBonus = attributes[Stats.MoneyAmountRate] - 1f,
                     criticalBonus = attributes[Stats.CriticalDamageBonus],
@@ -136,11 +175,162 @@ public sealed class HeroExperiencePacketPlugIn : IModulePacketPlugIn
 #if VIP_TIERS
         effectiveRate *= (float)(Resets.VipResetTier.For(player)?.ExperienceMultiplier ?? 1);
 #endif
-        var reply = new byte[sizeof(uint) + (2 * sizeof(double))];
+        var partyRate = PartyClassMultiplier(player);
+        effectiveRate *= (float)partyRate;
+        var reply = new byte[sizeof(uint) + (3 * sizeof(double))];
         payload.CopyTo(reply);
         BinaryPrimitives.WriteDoubleLittleEndian(reply.AsSpan(4), serverRate);
         BinaryPrimitives.WriteDoubleLittleEndian(reply.AsSpan(12), effectiveRate);
+        BinaryPrimitives.WriteDoubleLittleEndian(reply.AsSpan(20), partyRate);
         await player.InvokeViewPlugInAsync<IModulePacketViewPlugIn>(view => view.SendModulePacketAsync(this.Key, reply)).ConfigureAwait(false);
+    }
+
+    private static readonly PlayerActions.Character.IncreaseStatsAction IncreaseStats = new();
+
+    /// <summary>Adds up to <paramref name="amount"/> points to a stat (the client's order: str, agi, vit, ene, cmd) and returns how many were added.</summary>
+    private static async ValueTask<int> AddStatPointsAsync(Player player, byte stat, ushort amount)
+    {
+        var attribute = stat switch
+        {
+            0 => Stats.BaseStrength,
+            1 => Stats.BaseAgility,
+            2 => Stats.BaseVitality,
+            3 => Stats.BaseEnergy,
+            4 => Stats.BaseLeadership,
+            _ => null,
+        };
+        if (attribute is null || amount == 0 || player.SelectedCharacter is not { } character || player.Attributes is not { } attributes
+            || player.PlayerState.CurrentState != PlayerState.EnteredWorld)
+        {
+            return 0;
+        }
+
+        amount = (ushort)Math.Min(amount, character.LevelUpPoints);
+        if (amount == 0)
+        {
+            return 0;
+        }
+
+        var before = attributes[attribute];
+        await IncreaseStats.IncreaseStatsAsync(player, attribute, amount).ConfigureAwait(false);
+        return (int)(attributes[attribute] - before);
+    }
+
+    /// <summary>
+    /// The party's class line bonus as the hero would get it for a kill now: <see cref="Stats.PartyClassExperienceBonus"/>
+    /// for every class line among the members on the hero's map within <see cref="Stats.PartyExperienceBonusRange"/> steps,
+    /// the hero included, when at least two members count (the same rule as OpenMU's PartyExperienceBonus, which is internal).
+    /// </summary>
+    private static double PartyClassMultiplier(Player player)
+    {
+        if (player.Party?.PartyList is not { Count: > 1 } members || members[0] is not Player { Attributes: { } attributes })
+        {
+            return 1;
+        }
+
+        var bonus = attributes[Stats.PartyClassExperienceBonus];
+        if (!(bonus > 0) || !float.IsFinite(bonus))
+        {
+            return 1;
+        }
+
+        var range = attributes[Stats.PartyExperienceBonusRange];
+        var nearby = members.OfType<Player>()
+            .Where(member => member == player || (member.CurrentMap == player.CurrentMap
+                && (range <= 0 || member.GetDistanceTo(player) <= range)))
+            .ToList();
+        if (nearby.Count < 2)
+        {
+            return 1;
+        }
+
+        var lines = nearby.Select(member => LastClassOfLine(member.SelectedCharacter?.CharacterClass))
+            .OfType<DataModel.Configuration.CharacterClass>()
+            .Distinct(ReferenceEqualityComparer.Instance)
+            .Count();
+        return 1 + (bonus * lines);
+    }
+
+    private static DataModel.Configuration.CharacterClass? LastClassOfLine(DataModel.Configuration.CharacterClass? characterClass)
+    {
+        var steps = 0;
+        while (characterClass?.NextGenerationClass is { } next && steps++ < 8)
+        {
+            characterClass = next;
+        }
+
+        return characterClass;
+    }
+
+    /// <summary>`AttackableExtensions.GetBaseDmg` is private to OpenMU; the tooltip reads it once by reflection, and shows no range if it is renamed.</summary>
+    private static readonly System.Reflection.MethodInfo? BaseDamageMethod = typeof(AttackableExtensions).GetMethod(
+        "GetBaseDmg", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+
+    /// <summary>The skill's damage range for the caster as it is now (stats, items, skill level), before the target's defense and the rolls.</summary>
+    private static bool TryGetBaseDamage(Player player, SkillEntry skillEntry, out int minimum, out int maximum)
+    {
+        minimum = maximum = 0;
+        if (BaseDamageMethod is null || player.Attributes is null)
+        {
+            return false;
+        }
+
+        var arguments = new object?[] { player, skillEntry, 0, 0, DamageType.Physical };
+        try
+        {
+            BaseDamageMethod.Invoke(null, arguments);
+        }
+        catch (System.Reflection.TargetInvocationException)
+        {
+            return false;
+        }
+
+        minimum = (int)arguments[2]!;
+        maximum = (int)arguments[3]!;
+        return maximum > 0;
+    }
+
+    /// <summary>The health one cast restores, as `AttackableExtensions.ApplyRegenerationAsync` adds it.</summary>
+    private static float? HealAmount(Player player, SkillEntry skillEntry)
+    {
+        if (player.Attributes is null || skillEntry.Skill?.MagicEffectDef is not { } effect)
+        {
+            return null;
+        }
+
+        var total = 0f;
+        foreach (var powerUp in effect.PowerUpDefinitions)
+        {
+            if (powerUp.TargetAttribute != Stats.CurrentHealth)
+            {
+                continue;
+            }
+
+            var value = player.Attributes.CreateElement(powerUp).Value;
+            total += value + (skillEntry.Level == 0 ? 0 : value * skillEntry.CalculateValue() / 100);
+        }
+
+        return total > 0 ? total : null;
+    }
+
+    /// <summary>Effects which last longer than this are shown without a time, like the original's item effects without one.</summary>
+    private static readonly TimeSpan LongestShownDuration = TimeSpan.FromDays(1);
+
+    private static List<object> DescribeEffects(Player player)
+    {
+        var result = new List<object>();
+        foreach (var effect in player.MagicEffectList.GetActiveEffectsSnapshot())
+        {
+            if (effect.Definition.Number <= 0 || effect.IsDisposing || effect.IsDisposed)
+            {
+                continue;
+            }
+
+            var left = effect.TimeLeft;
+            result.Add(new { id = effect.Definition.Number, left = effect.Duration > LongestShownDuration ? (double?)null : Math.Ceiling(left.TotalSeconds), total = effect.Duration > LongestShownDuration ? (double?)null : Math.Ceiling(effect.Duration.TotalSeconds) });
+        }
+
+        return result;
     }
 
     // Only live equipment and active set wrappers contribute. Attribute relationships also

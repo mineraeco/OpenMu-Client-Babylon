@@ -6,6 +6,7 @@ import { Commands } from '@/modules/chat/commands';
 import { Hero } from '@/modules/hero';
 import { Social } from '@/modules/social/social';
 import { requestRecruitment, type Recruitment, type PartyRule } from '@/modules/party/recruitment';
+import { MuResizeGrip, useContentWindowChrome } from '@/controllers/interface/components/mu_window';
 
 const RecruitmentSettings = observer(({ rule, max, busy, save, close }: {
   rule: PartyRule | null; max: number; busy: boolean; save(rule: PartyRule): Promise<void>; close(): void;
@@ -63,6 +64,8 @@ export const CommunityParty = observer(({ close, cast, nearby }: { close(): void
   const page = useRef(0);
   const generation = useRef(0);
   const canManage = !Social.inParty || Social.isPartyLeader;
+  // Moved and resized like the other community panels: drag the header or body, the corner grip scales it.
+  const chrome = useContentWindowChrome('community-party', 345, 420, close);
 
   function send(command: Parameters<typeof requestRecruitment>[0], wanted = page.current): Promise<void> {
     if (command.op === 'list') return pending.current ? Promise.resolve() : execute(command, wanted);
@@ -102,13 +105,16 @@ export const CommunityParty = observer(({ close, cast, nearby }: { close(): void
 
   const members = Social.partyMembers;
   const candidate = Social.isPartyLeader && members.some(m => m.name === transfer && m.name !== Hero.name) ? transfer : '';
-  return <section className="community-party" role="dialog" aria-label={t('party.title')}>
-    <header><h2>{t('party.title')}</h2><button type="button" aria-label={t('common.close')} onClick={close}>×</button></header>
-    <nav>
+  return <section className="community-party" role="dialog" aria-label={t('party.title')} ref={chrome.ref}
+    style={{ ...chrome.style, width: undefined, height: undefined,
+      ...(chrome.anchored ? { transform: `translateY(-50%) scale(${chrome.scale})`, transformOrigin: '100% 50%' } : {}) }}
+    onPointerDown={event => { event.stopPropagation(); chrome.onPointerDown(event); }}>
+    <header><h2>{t('party.title')}</h2><button type="button" data-no-drag aria-label={t('common.close')} onClick={close}>×</button></header>
+    <nav data-no-drag>
       <button aria-pressed={tab === 'members'} onClick={() => setTab('members')}>{t('party.title')}</button>
       {state && <button aria-pressed={tab === 'auto'} onClick={() => setTab('auto')}>AutoParty</button>}
     </nav>
-    <div className="party-scroll">
+    <div className="party-scroll" data-no-drag>
       {error && <p role="status">{t('party.unavailable')}</p>}
       {tab === 'members' ? <>
         {members.length === 0 && <p>{t('party.notInParty')}</p>}
@@ -152,5 +158,6 @@ export const CommunityParty = observer(({ close, cast, nearby }: { close(): void
         </div>}
       </>}
     </div>
+    <MuResizeGrip id="community-party" width={chrome.width} />
   </section>;
 });

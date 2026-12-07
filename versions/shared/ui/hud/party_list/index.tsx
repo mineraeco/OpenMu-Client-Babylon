@@ -6,7 +6,9 @@ import { t } from '@/i18n';
 import { requestPartyCast } from './cast';
 import { mapName } from '@/modules/gm/gmMaps';
 import { Ecs } from '@/ecs/current';
-import { Hero } from '@/modules/hero';
+import { Hero, PartyEffects, memberEffectSeconds } from '@/modules/hero';
+import { skills } from '@/modules/skills';
+import { BUFF_ICON_HEIGHT, BUFF_ICON_WIDTH, buffIconCell, buffRecipe } from '@/modules/skills/recipes';
 import { HeroSkills } from '@/modules/skills';
 import { MAX_PARTY_MEMBERS, Social } from '@/modules/social/social';
 import { GameOptions } from '@/controllers/settings';
@@ -61,6 +63,23 @@ function sampleLooks(): RowLook[] {
   return rowLooks(Social.partyMembers, Hero.name, players);
 }
 
+/** Ours: a member's buffs as half-size icons beside the map name, each with its name and time as tip. */
+const MemberBuffs = observer(function MemberBuffs({ name }: { name: string }) {
+  const now = PartyEffects.now;
+  const effects = name === Hero.name
+    ? skills.activeBuffs.map(b => ({ id: b.id, seconds: skills.buffRemaining(b.id), kind: b.kind }))
+    : PartyEffects.effectsOf(name).map(e => ({ id: e.id, seconds: memberEffectSeconds(e, now), kind: buffRecipe(e.id).kind }));
+  if (effects.length === 0) return null;
+  return <span className="party-ally-buffs">{effects.map(effect => {
+    const cell = buffIconCell(effect.id);
+    const recipe = buffRecipe(effect.id);
+    const time = effect.seconds === null ? '' : ` · ${Math.floor(effect.seconds / 60)}:${String(Math.ceil(effect.seconds) % 60).padStart(2, '0')}`;
+    return <span key={effect.id} className={`party-ally-buff ${effect.kind}`} title={recipe.name + time}>
+      {cell && <MuSpriteFrame file={cell.file} x={cell.x} y={cell.y} width={BUFF_ICON_WIDTH} height={BUFF_ICON_HEIGHT} />}
+    </span>;
+  })}</span>;
+});
+
 function castOn(name: string): void {
   requestPartyCast(Ecs.world, Hero.charClass, HeroSkills.currentSkill, name);
 }
@@ -101,7 +120,7 @@ export const PartyList = observer(() => {
               if (look.sight !== 'far') castOn(member.name);
             }}>
             <span className="party-ally-name">{index === 0 && <span className="party-leader" title={t('party.leader')}>★</span>}{member.name}</span>
-            <small className="party-ally-map">{mapName(member.mapId)}</small>
+            <span className="party-ally-place"><small className="party-ally-map">{mapName(member.mapId)}</small><MemberBuffs name={member.name} /></span>
             <span className="party-ally-health" role="meter" aria-label="HP" aria-valuemin={0} aria-valuemax={100}
               aria-valuenow={hp}><i style={{ width: `${hp}%` }} /></span>
           </button>

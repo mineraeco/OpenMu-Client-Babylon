@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import Stripe from 'stripe';
 import postgres from 'postgres';
-import { paidPass, vipService } from './vip';
+import { paidPass, paidUpgrade, upgradeCents, vipService } from './vip';
 
 const account = '12345678-1234-1234-1234-123456789abc';
 type Confirmation = Parameters<typeof paidPass>[0];
@@ -58,5 +58,30 @@ test('enables signed webhook handling from private mount files after rotation', 
   } finally {
     await sql.end();
     rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('prices an upgrade as the plan difference for the days left of the paid period', () => {
+  const now = new Date('2026-12-01T00:00:00Z');
+  const day = 24 * 3600 * 1000;
+  expect(upgradeCents(1, 3, new Date(now.getTime() + 30 * day), now)).toBe(2000);
+  expect(upgradeCents(1, 2, new Date(now.getTime() + 15 * day), now)).toBe(500);
+  expect(upgradeCents(2, 3, new Date(now.getTime() + day), now)).toBe(50); // 33 centavos, raised to Stripe's minimum
+  expect(upgradeCents(2, 2, new Date(now.getTime() + day), now)).toBeNull();
+  expect(upgradeCents(3, 1, new Date(now.getTime() + day), now)).toBeNull();
+  expect(upgradeCents(1, 2, new Date(now.getTime() - day), now)).toBeNull();
+});
+
+test('accepts an upgrade only with the amount and tiers our checkout set', () => {
+  const upgrade: Confirmation = { ...valid, amount_total: 734,
+    metadata: { product: 'mekkamu-vip-upgrade', tier: '3', from: '1', until: '2026-12-20T00:00:00.000Z', cents: '734' } };
+  expect(paidUpgrade(upgrade)).toEqual({ tier: 3, from: 1, until: new Date('2026-12-20T00:00:00.000Z'),
+    accountId: account, sessionId: 'cs_test_vip' });
+  expect(paidPass(upgrade)).toBeNull();
+  expect(paidUpgrade(valid)).toBeNull();
+  for (const change of [{ amount_total: 733 }, { payment_status: 'unpaid' },
+    { metadata: { ...upgrade.metadata, from: '3' } }, { metadata: { ...upgrade.metadata, cents: '2001', } },
+    { metadata: { ...upgrade.metadata, until: 'soon' } }] satisfies Partial<Confirmation>[]) {
+    expect(paidUpgrade({ ...upgrade, ...change })).toBeNull();
   }
 });

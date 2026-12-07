@@ -6,4 +6,6 @@ export default {
   'muHelperButtons.start': 'مددگار شروع کریں',
   'muHelperButtons.stop': 'مددگار روکیں',
   'muHelperButtons.settings': 'مددگار کی ترتیبات',
+  'muHelperButtons.nextLevel': "Next level ~{time}",
+  'muHelperButtons.nextLevelHelp': "{amount} experience to the next level, at the pace of the last minute",
 } satisfies Partial<Record<keyof typeof en, string>>;

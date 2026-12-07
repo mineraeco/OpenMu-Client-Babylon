@@ -61,6 +61,7 @@ const en = {
   'seed.sphere': 'Seed Sphere Assembly',
   'seed.apply': 'Seed sphere application',
   'seed.destroy': 'Seed sphere destruction',
+  'chaos.elpis': "Jewel of Harmony Refinery",
 };
 
 export default en;

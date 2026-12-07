@@ -61,4 +61,7 @@ export default {
   'charInfo.attackSpeed': 'Velocitat d\'atac: {value}',
   'charInfo.defenseRatePvpBonus': 'Taxa de defensa: {value} (+{bonus})',
   'charInfo.curseSpellRate': 'Maledicció: {min} ~ {max}(+{rate})',
+  'charInfo.bonus.soulBarrier': "Soul Barrier (active)",
+  'charInfo.bonus.receiveDecrease': "Damage received decrease",
+  'charInfo.bonus.totalReduction': "Total damage reduction",
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -63,4 +63,7 @@ export default {
   'characterInfo.quest': 'Quête (T)',
   'characterInfo.pet': 'Familier',
   'characterInfo.masterTree': 'Arbre de maîtrise (A)',
+  'charInfo.bonus.soulBarrier': "Soul Barrier (actif)",
+  'charInfo.bonus.receiveDecrease': "Réduction des dégâts subis",
+  'charInfo.bonus.totalReduction': "Réduction totale des dégâts",
 } satisfies Partial<Record<keyof typeof en, string>>;

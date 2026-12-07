@@ -30,4 +30,8 @@ export default {
   'prompt.bundleAsk': 'Bạn muốn gộp {count} {name}?',
   'prompt.unbundle': 'Tách',
   'prompt.unbundleAsk': 'Bạn muốn tách gói {count} {name}?',
+  'prompt.tradeRequest': "Trade request",
+  'prompt.wantsToTradeYou': "wants to trade with you.",
+  'prompt.tradeAccept': "Accept",
+  'prompt.tradeDecline': "Decline",
 } satisfies Partial<Record<keyof typeof en, string>>;

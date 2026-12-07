@@ -474,6 +474,8 @@ const en = {
   'options.modules.notAsked': 'Not asked',
   'options.modules.notNeeded': 'Not needed',
   'options.modules.forget': 'Forget',
+  'options.englishEventNames': "Event names in English",
+  'options.help.englishEventNames': "Keeps the names of the events (Blood Castle, Devil Square, invasions…) in English in the server messages, as players and guides call them. Off: they read in the interface language.",
 };
 
 export default en;

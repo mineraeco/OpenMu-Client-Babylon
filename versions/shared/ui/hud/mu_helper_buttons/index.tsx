@@ -9,12 +9,28 @@ import { MuHelper } from '@/modules/mu_helper';
 import { MuHelperState, toggleMuHelperWindow } from '@/modules/mu_helper/state';
 import { eventSchedule } from '@/modules/events/schedule';
 import { t } from '@/i18n';
+import { Hero } from '@/modules/hero';
+import { masterExperienceActive } from '@/modules/hero/characterStats';
 import {
   EVENT_ROW_GAP,
   EVENT_ROW_HEIGHT,
   MINIMAP_SLOT_HEIGHT,
   MINIMAP_SLOT_TOP,
 } from '../../windows/events/layout';
+
+/**
+ * The time to the next level at the last minute's pace. The experience bar counts the total since
+ * level 1, so a level needs only the gap to the next total, which this makes visible.
+ */
+export function nextLevelEta(perMinute: number, hero: Pick<typeof Hero, 'exp' | 'expToNextLvl' | 'charClass' | 'level'> = Hero): string | null {
+  if (perMinute <= 0 || masterExperienceActive(hero.charClass, hero.level)) return null;
+  const left = hero.expToNextLvl - hero.exp;
+  if (left <= 0) return null;
+  const totalSeconds = Math.ceil(left / perMinute * 60);
+  const minutes = Math.floor(totalSeconds / 60);
+  return minutes >= 60 ? `${Math.floor(minutes / 60)}h${String(minutes % 60).padStart(2, '0')}`
+    : `${minutes}:${String(totalSeconds % 60).padStart(2, '0')}`;
+}
 
 const HelperRates = observer(function HelperRates() {
   const [now, setNow] = useState(Date.now);
@@ -24,8 +40,11 @@ const HelperRates = observer(function HelperRates() {
   }, []);
   const seconds = Math.max(1, (now - MuHelper.startedAt) / 1000);
   const format = (n: number) => Math.round(n).toLocaleString();
-  return <div className="helper-rates"><span>XP/min {format(MuHelper.experienceLastMinute(now))}</span>
-    <span>DPS {format(MuHelper.damage / seconds)}</span><span>{t('session.kills')} {MuHelper.kills}</span></div>;
+  const perMinute = MuHelper.experienceLastMinute(now);
+  const eta = nextLevelEta(perMinute);
+  return <div className="helper-rates"><span>XP/min {format(perMinute)}</span>
+    <span>DPS {format(MuHelper.damage / seconds)}</span><span>{t('session.kills')} {MuHelper.kills}</span>
+    {eta && <span title={t('muHelperButtons.nextLevelHelp', { amount: format(Hero.expToNextLvl - Hero.exp) })}>{t('muHelperButtons.nextLevel', { time: eta })}</span>}</div>;
 });
 
 const RIGHT = 10;

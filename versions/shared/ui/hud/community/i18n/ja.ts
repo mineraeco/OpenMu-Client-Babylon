@@ -55,4 +55,13 @@ export default {
   'shop.backpackInstant': "購入したキャラクターのインベントリが即座に32マス拡張されます。",
   'shop.vaultInstant': "アカウント共通の倉庫が即座に120マス拡張されます。",
   'shop.storage': 'ショップ保管庫',
+  'community.partyBonus': "Party",
+  'community.partyBonusHelp': "2% for each different class in the party within 10 steps of you, up to 10% with five classes. Already included in your rate.",
+  'vip.until': "until {date}",
+  'vip.renew': "Renew",
+  'vip.upgrade': "Upgrade",
+  'vip.upgradePrice': "{price} now, until {date}",
+  'vip.upgradeHelp': "You pay only the difference for the days left of your plan. Then the plan renews at {price}.",
+  'vip.lower': "Lower plan",
+  'vip.lowerHelp': "Available when your current plan ends.",
 } satisfies Partial<Record<keyof typeof en, string>>;

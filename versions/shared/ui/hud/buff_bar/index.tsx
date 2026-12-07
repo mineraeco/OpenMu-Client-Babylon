@@ -47,7 +47,7 @@ const BuffTip = ({ buff, x, y }: { buff: ActiveBuff; x: number; y: number }) => 
     <div className="buff-tip" style={{ left: x, top: y }}>
       <div className="buff-tip-name">{buff.name}</div>
       {strengths.map((line, i) => <div key={i}>{line}</div>)}
-      {remaining !== null && <div>{formatRemaining(remaining)}</div>}
+      {remaining !== null && remaining > 0 && <div className="buff-tip-time">{formatRemaining(remaining)}</div>}
       {buff.kind === 'debuff' && <div className="buff-tip-debuff">{t('buff.debuff')}</div>}
     </div>
   );
@@ -65,6 +65,23 @@ function askCancel(buff: ActiveBuff): void {
  * as 20×28 cells of `newui_statusicon*.OZJ`, 8 to a line, 5 px apart, in the
  * 640×480 stage. Hovering an icon shows its tip under the icon's centre.
  */
+/** The short time under an icon: minutes while above one, then seconds. */
+export function shortRemaining(seconds: number): string {
+  const s = Math.ceil(seconds);
+  return s >= 60 ? `${Math.floor(s / 60)}m` : `${s}s`;
+}
+
+/** Ours: the time left under each icon, refreshed with the tip's clock. */
+const BuffTime = ({ id }: { id: number }) => {
+  const [, setTick] = useState(0);
+  useEffect(() => {
+    const timer = window.setInterval(() => setTick(t => t + 1), TICK_MS);
+    return () => window.clearInterval(timer);
+  }, []);
+  const remaining = skills.buffRemaining(id);
+  return remaining === null ? null : <div className="buff-time">{shortRemaining(remaining)}</div>;
+};
+
 export const BuffBar = observer(({inline = false}: {inline?: boolean}) => {
   const buffs = skills.activeBuffs;
   const scale = useUiStageScale();
@@ -105,6 +122,7 @@ export const BuffBar = observer(({inline = false}: {inline?: boolean}) => {
             ) : (
               <div className="buff-text">{buff.name.slice(0, 3)}</div>
             )}
+            {inline && <BuffTime id={buff.id} />}
             {hovered === buff.id && (
               <BuffTip buff={buff} x={BUFF_ICON_WIDTH / 2} y={BUFF_ICON_WIDTH} />
             )}

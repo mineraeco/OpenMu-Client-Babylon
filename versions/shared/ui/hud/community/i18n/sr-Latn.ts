@@ -55,4 +55,13 @@ export default {
   'shop.backpackInstant': "Odmah dodaje 32 mesta u inventar lika koji kupuje.",
   'shop.vaultInstant': "Odmah dodaje 120 mesta u zajednički sef naloga.",
   'shop.storage': 'Skladište prodavnice',
+  'community.partyBonus': "Party",
+  'community.partyBonusHelp': "2% for each different class in the party within 10 steps of you, up to 10% with five classes. Already included in your rate.",
+  'vip.until': "until {date}",
+  'vip.renew': "Renew",
+  'vip.upgrade': "Upgrade",
+  'vip.upgradePrice': "{price} now, until {date}",
+  'vip.upgradeHelp': "You pay only the difference for the days left of your plan. Then the plan renews at {price}.",
+  'vip.lower': "Lower plan",
+  'vip.lowerHelp': "Available when your current plan ends.",
 } satisfies Partial<Record<keyof typeof en, string>>;

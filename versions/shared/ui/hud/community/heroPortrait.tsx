@@ -26,6 +26,10 @@ export const HeroPortrait = observer(({ children }: { children?: ReactNode }) =>
   const experience = <details className="hero-xp"><summary>XP {multiplier(rates?.effective)}</summary>
       <dl>
         <dt>{t('gm.kind.server')}</dt><dd>{multiplier(rates?.server)}</dd>
+        {rates?.party !== undefined && rates.party > 1 && <>
+          <dt title={t('community.partyBonusHelp')}>{t('community.partyBonus')}</dt>
+          <dd>+{number.format(Math.round((rates.party - 1) * 1000) / 10)}%</dd>
+        </>}
         <dt>{name}</dt><dd>{multiplier(rates?.effective)}</dd>
         <dt>{t('exp.title')}{master && ' (ML)'}</dt>
         <dd>{number.format(master ? masterExperience().current : Hero.exp)}</dd>

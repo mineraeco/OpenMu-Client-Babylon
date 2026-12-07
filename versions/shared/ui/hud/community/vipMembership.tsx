@@ -2,12 +2,34 @@ import { observer } from 'mobx-react-lite';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { i18n, t } from '@/i18n';
-import { vipStatus, vipCheckout, type VipStatus } from '@/modules/marketplace/api';
+import { vipStatus, vipCheckout, type VipPlan, type VipStatus } from '@/modules/marketplace/api';
 
 import { Social } from '@/modules/social/social';
 import { PlaytimeRewards, usePlaytimeRewards } from './playtimeRewards';
 
 const tierName = (tier: number) => ['FREE', 'Bronze', t('vip.silver'), 'Gold'][tier] ?? '–';
+
+/**
+ * A plan's button against the running paid pass: the same plan renews (30 more days after it), a higher
+ * one is an upgrade that costs only the difference for the days left, and a lower one can't be bought.
+ */
+function PlanAction({ plan, status, money, disabled, onBuy }: {
+  plan: VipPlan; status: VipStatus; money: Intl.NumberFormat; disabled: boolean; onBuy(): void;
+}) {
+  const paid = status.paidTier ?? 0;
+  if (paid > 0 && plan.tier < paid) {
+    return <footer><button disabled title={t('vip.lowerHelp')}>{t('vip.lower')}</button></footer>;
+  }
+  if (paid > 0 && plan.tier > paid && typeof plan.upgradeCents === 'number') {
+    const until = status.until ? new Date(status.until).toLocaleDateString(i18n.language) : '';
+    return <footer className="vip-upgrade">
+      <small>{t('vip.upgradePrice', { price: money.format(plan.upgradeCents / 100), date: until })}</small>
+      <button disabled={disabled} onClick={onBuy}>{t('vip.upgrade')}</button>
+      <small>{t('vip.upgradeHelp', { price: money.format(plan.cents / 100) })}</small>
+    </footer>;
+  }
+  return <footer><button disabled={disabled} onClick={onBuy}>{t(paid > 0 && plan.tier === paid ? 'vip.renew' : 'marketplace.buy')}</button></footer>;
+}
 
 export const VipMembership = observer(({ portrait, experience }: { portrait: ReactNode; experience: ReactNode }) => {
   const rewards = usePlaytimeRewards();
@@ -69,7 +91,8 @@ export const VipMembership = observer(({ portrait, experience }: { portrait: Rea
       {failed && <p role="alert">{t('vip.failed')} <button onClick={() => setRefresh(n => n + 1)}>{t('vip.retry')}</button></p>}
       {!status && !failed && <p aria-busy="true">{t('common.loading')}</p>}
       {status && <>
-        <div className="vip-account"><div><small>{t('vip.current')}</small><strong>{tierName(status.tier)}</strong></div>
+        <div className="vip-account"><div><small>{t('vip.current')}</small><strong>{tierName(status.tier)}</strong>
+          {status.until && <small className="vip-until">{t('vip.until', { date: new Date(status.until).toLocaleDateString(i18n.language) })}</small>}</div>
           <div className="vip-tools">{(['stats', 'master'] as const).map(action => {
             const allowed = status.plans.find(p => p.tier === status.tier)?.[action] === true;
             return <button key={action} disabled={!allowed} onClick={() => setConfirm(action)}>
@@ -96,7 +119,7 @@ export const VipMembership = observer(({ portrait, experience }: { portrait: Rea
               {plan.master && <li>{t('hunt.master')}</li>}
               {plan.stats && <li>{t('hunt.stats')}</li>}
             </ul>
-            <footer><button disabled={!status.checkout || buying} onClick={() => void buy(plan.tier)}>{t('marketplace.buy')}</button></footer>
+            <PlanAction plan={plan} status={status} money={money} disabled={!status.checkout || buying} onBuy={() => void buy(plan.tier)} />
           </li>)}</ul>
         {status.plans.filter(plan => plan.tier === 0).map(plan => <div key={plan.tier} className="vip-free">
           <b>{tierName(plan.tier)}</b><span>{t('vip.reset')} {plan.level}</span><span>{plan.coinsPerReset} {t('vip.coinsPerReset')}</span>

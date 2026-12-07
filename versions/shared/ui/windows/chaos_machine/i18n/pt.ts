@@ -62,4 +62,5 @@ export default {
   'seed.sphere': 'Montar esfera de semente',
   'seed.apply': 'Aplicar esfera de semente',
   'seed.destroy': 'Destruir esfera de semente',
+  'chaos.elpis': "Refinaria da Jewel of Harmony",
 } satisfies Partial<Record<keyof typeof en, string>>;

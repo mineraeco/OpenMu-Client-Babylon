@@ -62,4 +62,5 @@ export default {
   'seed.sphere': 'Perakitan Bola Benih',
   'seed.apply': 'Pemasangan Bola Benih',
   'seed.destroy': 'Penghancuran Bola Benih',
+  'chaos.elpis': "Jewel of Harmony Refinery",
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -62,4 +62,5 @@ export default {
   'seed.sphere': 'Maggömb összeállítása',
   'seed.apply': 'Maggömb behelyezése',
   'seed.destroy': 'Maggömb megsemmisítése',
+  'chaos.elpis': "Jewel of Harmony Refinery",
 } satisfies Partial<Record<keyof typeof en, string>>;

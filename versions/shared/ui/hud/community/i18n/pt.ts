@@ -55,4 +55,13 @@ export default {
   'shop.backpackInstant': 'Abre 32 espaços no inventário do personagem que fizer a compra. A expansão é imediata.',
   'shop.vaultInstant': 'Abre imediatamente 120 espaços no baú compartilhado da conta.',
   'shop.storage': 'Depósito da loja',
+  'community.partyBonus': "Party",
+  'community.partyBonusHelp': "2% por classe diferente na party a até 10 passos de você, até 10% com cinco classes. Já incluído na sua taxa.",
+  'vip.until': "até {date}",
+  'vip.renew': "Renovar",
+  'vip.upgrade': "Fazer upgrade",
+  'vip.upgradePrice': "{price} agora, até {date}",
+  'vip.upgradeHelp': "Você paga só a diferença pelos dias que faltam do seu plano. Depois, a renovação custa {price}.",
+  'vip.lower': "Plano inferior",
+  'vip.lowerHelp': "Disponível quando o plano atual terminar.",
 } satisfies Partial<Record<keyof typeof en, string>>;

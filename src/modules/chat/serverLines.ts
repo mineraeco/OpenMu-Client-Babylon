@@ -1,4 +1,5 @@
-import { matchServerText, translateServerText } from '@/i18n/serverText';
+import { matchServerText } from '@/i18n/serverText';
+import { serverLine } from './eventNames';
 
 /** The reason line and the refusal arrive in the same burst; this is generous. */
 const FRESH_MS = 2000;
@@ -19,8 +20,8 @@ export function entryRefusalReason(now = performance.now(), since?: number): str
   const line = last;
   last = null;
   if (!line || now - line.at > FRESH_MS) return null;
-  if (since !== undefined && line.at >= since) return translateServerText(line.text);
+  if (since !== undefined && line.at >= since) return serverLine(line.text);
   const key = matchServerText(line.text)?.key;
   if (key !== 'serverMessage.cantEnterEventWithItem' && key !== 'serverMessage.missingMapRequirement') return null;
-  return translateServerText(line.text);
+  return serverLine(line.text);
 }

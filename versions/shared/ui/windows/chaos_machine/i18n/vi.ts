@@ -62,4 +62,5 @@ export default {
   'seed.sphere': 'Lắp ráp cầu hạt giống',
   'seed.apply': 'Gắn cầu hạt giống',
   'seed.destroy': 'Phá hủy cầu hạt giống',
+  'chaos.elpis': "Jewel of Harmony Refinery",
 } satisfies Partial<Record<keyof typeof en, string>>;

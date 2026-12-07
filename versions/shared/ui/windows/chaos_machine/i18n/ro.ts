@@ -62,4 +62,5 @@ export default {
   'seed.sphere': 'Asamblare sferă cu sămânță',
   'seed.apply': 'Aplicare sferă cu sămânță',
   'seed.destroy': 'Distrugere sferă cu sămânță',
+  'chaos.elpis': "Jewel of Harmony Refinery",
 } satisfies Partial<Record<keyof typeof en, string>>;

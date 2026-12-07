@@ -30,4 +30,8 @@ export default {
   'prompt.bundleAsk': 'Vols agrupar {count} {name} en un paquet?',
   'prompt.unbundle': 'Desfés el paquet',
   'prompt.unbundleAsk': 'Vols desfer el paquet de {count} {name}?',
+  'prompt.tradeRequest': "Trade request",
+  'prompt.wantsToTradeYou': "wants to trade with you.",
+  'prompt.tradeAccept': "Accept",
+  'prompt.tradeDecline': "Decline",
 } satisfies Partial<Record<keyof typeof en, string>>;

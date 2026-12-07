@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'fs';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { GameOptions } from '../controllers/settings/gameOptions';
 import { i18n } from './index';
 import { SPANISH_ITEM_NAMES } from './itemNames';
 import { spanishLayer } from './spanish';
@@ -31,8 +32,14 @@ const code = (key: string) => {
 };
 
 describe('Spanish item names', () => {
+  // MekkaMU shows the English names by default; the translated table is what the option turns on.
+  const english = GameOptions.englishItemNames;
   beforeEach(() => {
     i18n.setLanguage('es');
+    GameOptions.englishItemNames = false;
+  });
+  afterEach(() => {
+    GameOptions.englishItemNames = english;
   });
 
   it('is wired into the layer', () => {

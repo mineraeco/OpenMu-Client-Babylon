@@ -9,7 +9,7 @@ vi.mock('@/modules/servers/serverManifest', async importOriginal => ({
   ...await importOriginal<typeof import('@/modules/servers/serverManifest')>(),
   serverSetting: vi.fn().mockReturnValue(false),
 }));
-const { MuHelperButtons } = await import('.');
+const { MuHelperButtons, nextLevelEta } = await import('.');
 const { Ecs } = await import('@/ecs/current');
 
 describe('the MU Helper HUD buttons (muHelperButtons)', () => {
@@ -46,5 +46,17 @@ describe('the MU Helper HUD buttons (muHelperButtons)', () => {
       Ecs.world = { playerEntity: {} } as never;
     });
     expect(renderToStaticMarkup(<MuHelperButtons />)).toBe('');
+  });
+});
+
+describe('the time to the next level', () => {
+  it('divides the gap to the next total by the pace, not the whole total', () => {
+    // 36 M per minute and 3 M left of a 320 M total: five seconds, as the player saw.
+    expect(nextLevelEta(36_000_000, { exp: 317_000_000, expToNextLvl: 320_000_000, charClass: 0, level: 300 })).toBe('0:05');
+    expect(nextLevelEta(1_000_000, { exp: 0, expToNextLvl: 90_000_000, charClass: 0, level: 300 })).toBe('1h30');
+  });
+
+  it('shows nothing without experience coming in', () => {
+    expect(nextLevelEta(0, { exp: 0, expToNextLvl: 100, charClass: 0, level: 1 })).toBeNull();
   });
 });

@@ -12,6 +12,7 @@ using MUnique.OpenMU.GameLogic.Offline;
 using MUnique.OpenMU.GameLogic.PlayerActions;
 using MUnique.OpenMU.GameLogic.PlayerActions.Party;
 using MUnique.OpenMU.GameLogic.Views.Modules;
+using MUnique.OpenMU.Pathfinding;
 using MUnique.OpenMU.PlugIns;
 
 /// <summary>Lets the party master advertise vacancies and admit players on this game channel.</summary>
@@ -121,11 +122,16 @@ public sealed class AutoPartyPacketPlugIn : IModulePacketPlugIn
                 return null;
             }
 
+            // Walls split some maps into areas only a gate reaches (Kanturu 3 inside Kanturu Ruins),
+            // so the gate is chosen by the walk from the member to it, not by the straight distance.
+            var steps = WalkingSteps(map.Terrain, point);
             warp = player.GameContext.Configuration.WarpList
                 .Where(w => w.IsWarpable && w.Gate?.Map == map.Definition && w.Costs <= player.Money && w.IsAllowedFor(player))
-                .OrderBy(w => Math.Max(Math.Abs((w.Gate!.X1 + w.Gate.X2) / 2 - point.X), Math.Abs((w.Gate.Y1 + w.Gate.Y2) / 2 - point.Y)))
-                .ThenBy(w => w.Costs)
-                .Select(w => (int?)w.Index).FirstOrDefault();
+                .Select(w => (Warp: w, Steps: GateSteps(steps, w.Gate!)))
+                .Where(e => e.Steps < int.MaxValue)
+                .OrderBy(e => e.Steps)
+                .ThenBy(e => e.Warp.Costs)
+                .Select(e => (int?)e.Warp.Index).FirstOrDefault();
             if (warp is null)
             {
                 return null;
@@ -134,6 +140,60 @@ public sealed class AutoPartyPacketPlugIn : IModulePacketPlugIn
 
         return target.Party is not null && target.Party == player.Party && target.CurrentMap == map
             ? new Location(map.MapId, point.X, point.Y, warp) : null;
+    }
+
+    /// <summary>Steps from the start to every square that can be walked to from it (8 directions); <see cref="int.MaxValue"/> elsewhere.</summary>
+    internal static int[,] WalkingSteps(GameMapTerrain terrain, Point start)
+    {
+        var size = terrain.WalkMap.GetLength(0);
+        var steps = new int[size, size];
+        for (var x = 0; x < size; x++)
+        {
+            for (var y = 0; y < size; y++)
+            {
+                steps[x, y] = int.MaxValue;
+            }
+        }
+
+        var queue = new Queue<(int X, int Y)>();
+        steps[start.X, start.Y] = 0;
+        queue.Enqueue((start.X, start.Y));
+        while (queue.TryDequeue(out var square))
+        {
+            var next = steps[square.X, square.Y] + 1;
+            for (var dx = -1; dx <= 1; dx++)
+            {
+                for (var dy = -1; dy <= 1; dy++)
+                {
+                    var x = square.X + dx;
+                    var y = square.Y + dy;
+                    if (x < 0 || y < 0 || x >= size || y >= size || steps[x, y] != int.MaxValue || !terrain.WalkMap[x, y])
+                    {
+                        continue;
+                    }
+
+                    steps[x, y] = next;
+                    queue.Enqueue((x, y));
+                }
+            }
+        }
+
+        return steps;
+    }
+
+    /// <summary>The fewest steps to any square of the gate's area, <see cref="int.MaxValue"/> when none can be walked to.</summary>
+    internal static int GateSteps(int[,] steps, DataModel.Configuration.ExitGate gate)
+    {
+        var best = int.MaxValue;
+        for (var x = Math.Min(gate.X1, gate.X2); x <= Math.Max(gate.X1, gate.X2); x++)
+        {
+            for (var y = Math.Min(gate.Y1, gate.Y2); y <= Math.Max(gate.Y1, gate.Y2); y++)
+            {
+                best = Math.Min(best, steps[x, y]);
+            }
+        }
+
+        return best;
     }
 
     private sealed record Location(ushort Map, byte X, byte Y, int? Warp);

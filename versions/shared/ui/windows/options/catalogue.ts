@@ -868,6 +868,7 @@ export const CATEGORIES: Category[] = [
                 helpKey: 'options.help.language',
               },
               toggle('englishItemNames', { needs: [{ kind: 'notEnglish' }] }),
+              toggle('englishEventNames', { needs: [{ kind: 'notEnglish' }] }),
             ],
           },
         ],

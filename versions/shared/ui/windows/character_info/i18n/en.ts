@@ -60,6 +60,9 @@ const en = {
   'characterInfo.quest': 'Quest(T)',
   'characterInfo.pet': 'Pet',
   'characterInfo.masterTree': 'Master skill tree (A)',
+  'charInfo.bonus.soulBarrier': "Soul Barrier (active)",
+  'charInfo.bonus.receiveDecrease': "Damage received decrease",
+  'charInfo.bonus.totalReduction': "Total damage reduction",
 };
 
 export default en;

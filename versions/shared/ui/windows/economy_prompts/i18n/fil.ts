@@ -30,4 +30,8 @@ export default {
   'prompt.bundleAsk': 'I-bundle ang {count} {name}?',
   'prompt.unbundle': 'Hiwalayin',
   'prompt.unbundleAsk': 'Hiwalayin ang bundle ng {count} {name}?',
+  'prompt.tradeRequest': "Trade request",
+  'prompt.wantsToTradeYou': "wants to trade with you.",
+  'prompt.tradeAccept': "Accept",
+  'prompt.tradeDecline': "Decline",
 } satisfies Partial<Record<keyof typeof en, string>>;

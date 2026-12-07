@@ -62,4 +62,5 @@ export default {
   'seed.sphere': 'Samensphäre zusammensetzen',
   'seed.apply': 'Samensphäre einsetzen',
   'seed.destroy': 'Samensphäre zerstören',
+  'chaos.elpis': "Raffinerie des Jewel of Harmony",
 } satisfies Partial<Record<keyof typeof en, string>>;

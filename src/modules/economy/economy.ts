@@ -21,6 +21,7 @@ import { socketsOf } from '@/controllers/item_rules';
 import {
   CHAOS_CARD_WIRE_STORAGE,
   PET_TRAINER_WIRE_STORAGE,
+  ELPIS_WIRE_STORAGE,
   SEED_WIRE_STORAGES,
   MIX_SLOTS,
   PERSONAL_SHOP_SLOTS,
@@ -94,6 +95,8 @@ export const MIX_TYPE = {
   option380: 2,
   /** `MIXTYPE_TRAINER`, the Pet Trainer's Dark Horse / Dark Raven. */
   trainer: 4,
+  /** `MIXTYPE_ELPIS`: Elpis refines a Gemstone into a Jewel of Harmony (Mix.bmd type 7, mix 33). */
+  elpis: 7,
   chaosCard: 8,
   extractSeed: 10,
   seedSphere: 11,
@@ -105,6 +108,7 @@ export const MIX_TYPE = {
 const MIX_STORAGE: Readonly<Record<number, number>> = {
   [MIX_TYPE.chaosCard]: CHAOS_CARD_WIRE_STORAGE,
   [MIX_TYPE.trainer]: PET_TRAINER_WIRE_STORAGE,
+  [MIX_TYPE.elpis]: ELPIS_WIRE_STORAGE,
   [MIX_TYPE.extractSeed]: SEED_WIRE_STORAGES[0],
   [MIX_TYPE.seedSphere]: SEED_WIRE_STORAGES[1],
   [MIX_TYPE.attachSocket]: SEED_WIRE_STORAGES[2],
@@ -512,8 +516,9 @@ export const Economy = new (class _Economy {
   // =========================================================================
 
   /** `NpcWindowResponse(ChaosMachine / ChaosCardCombination)` → `OpeningProcess`. */
-  openMix(kind: 'chaosMachine' | 'chaosCard' | 'petTrainer' = 'chaosMachine'): void {
-    this.openTray(kind === 'chaosCard' ? MIX_TYPE.chaosCard : kind === 'petTrainer' ? MIX_TYPE.trainer : MIX_TYPE.regular);
+  openMix(kind: 'chaosMachine' | 'chaosCard' | 'petTrainer' | 'elpis' = 'chaosMachine'): void {
+    this.openTray(kind === 'chaosCard' ? MIX_TYPE.chaosCard : kind === 'petTrainer' ? MIX_TYPE.trainer
+      : kind === 'elpis' ? MIX_TYPE.elpis : MIX_TYPE.regular);
   }
 
   /** `SetMixType` + `Show(INTERFACE_MIXINVENTORY)` + `OpeningProcess` (NewUIMixInventory.cpp:118-128). */

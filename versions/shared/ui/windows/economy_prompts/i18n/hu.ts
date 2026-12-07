@@ -30,4 +30,8 @@ export default {
   'prompt.bundleAsk': 'Szeretnéd köteggé fogni ezt: {count} db {name}?',
   'prompt.unbundle': 'Szétbontás',
   'prompt.unbundleAsk': 'Szeretnéd szétbontani ezt a köteget: {count} db {name}?',
+  'prompt.tradeRequest': "Trade request",
+  'prompt.wantsToTradeYou': "wants to trade with you.",
+  'prompt.tradeAccept': "Accept",
+  'prompt.tradeDecline': "Decline",
 } satisfies Partial<Record<keyof typeof en, string>>;

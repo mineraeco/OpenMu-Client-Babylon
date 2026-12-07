@@ -379,4 +379,6 @@ export default {
   'options.modules.notAsked': '묻지 않음',
   'options.modules.notNeeded': '필요 없음',
   'options.modules.forget': '잊기',
+  'options.englishEventNames': "Event names in English",
+  'options.help.englishEventNames': "Keeps the names of the events (Blood Castle, Devil Square, invasions…) in English in the server messages, as players and guides call them. Off: they read in the interface language.",
 } satisfies Partial<Record<keyof typeof en, string>>;

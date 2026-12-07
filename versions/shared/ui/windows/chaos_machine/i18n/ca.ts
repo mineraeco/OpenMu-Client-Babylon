@@ -62,4 +62,5 @@ export default {
   'seed.sphere': 'Muntatge d\'esfera de llavor',
   'seed.apply': 'Aplicació d\'esfera de llavor',
   'seed.destroy': 'Destrucció d\'esfera de llavor',
+  'chaos.elpis': "Jewel of Harmony Refinery",
 } satisfies Partial<Record<keyof typeof en, string>>;

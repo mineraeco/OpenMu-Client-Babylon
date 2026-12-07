@@ -62,4 +62,5 @@ export default {
   'seed.sphere': 'سرهم‌کردن گوی دانه',
   'seed.apply': 'نشاندن گوی دانه',
   'seed.destroy': 'تخریب گوی دانه',
+  'chaos.elpis': "Jewel of Harmony Refinery",
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -62,4 +62,5 @@ export default {
   'seed.sphere': 'Hazi-esferaren muntaketa',
   'seed.apply': 'Hazi-esferaren aplikazioa',
   'seed.destroy': 'Hazi-esferaren suntsiketa',
+  'chaos.elpis': "Jewel of Harmony Refinery",
 } satisfies Partial<Record<keyof typeof en, string>>;

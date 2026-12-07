@@ -1,5 +1,5 @@
-import { watchBuffValues, type BuffValue } from '@/modules/hero/experienceRate';
-import { i18n, t } from '@/i18n';
+import { watchBuffValues, type BuffValue, type SkillPower } from '@/modules/hero/experienceRate';
+import { i18n, t, type TextKey } from '@/i18n';
 import './style.less';
 import { observer } from 'mobx-react-lite';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -127,11 +127,51 @@ export const MuTipList = observer(({ lines, x, y }: { lines: TipLine[]; x: numbe
   );
 });
 
+/** Ours: the server names a buff's attributes in English; these read them in the interface language. */
+export const BUFF_STAT_KEYS: Record<string, TextKey> = {
+  "Final Defense": 'buffStat.finalDefense',
+  "Greater Damage Bonus": 'buffStat.greaterDamage',
+  "Soul Barrier Damage Receive Decrement": 'buffStat.soulBarrierDecrement',
+  "Soul Barrier Mana Toll Per Received Hit": 'buffStat.soulBarrierManaToll',
+  "Critical Damage Chance": 'buffStat.criticalChance',
+  "Defense Rate (PvM)": 'buffStat.defenseRate',
+  "Attack Speed Any": 'buffStat.attackSpeed',
+  "Swell Life Health Increase": 'buffStat.swellHealth',
+  "Swell Life Mana Increase": 'buffStat.swellMana',
+  "Maximum Wizardry Base Damage": 'buffStat.maxWizardry',
+  "Minimum Wizardry Base Damage": 'buffStat.minWizardry',
+  "Defense Decrement": 'buffStat.defenseDecrement',
+  "Increase Block Bonus": 'buffStat.blockBonus',
+  "Movement Speed Factor": 'buffStat.movementSpeed',
+  "Defense Ignore Chance": 'buffStat.ignoreDefense',
+  "Total Vitality": 'buffStat.vitality',
+  "Mana Usage Reduction": 'buffStat.manaUsage',
+};
+
+/** One line an attribute: two power-ups of the same attribute (a base and a bonus) are summed, as the server applies them. */
+export function mergeBuffValues(values: BuffValue[]): BuffValue[] {
+  const merged = new Map<string, BuffValue>();
+  for (const value of values) {
+    const key = `${value.name}\u0000${value.percent ? 1 : 0}`;
+    const seen = merged.get(key);
+    merged.set(key, seen ? { ...seen, value: seen.value + value.value } : value);
+  }
+  return [...merged.values()];
+}
+
+const buffStatName = (name: string) => (BUFF_STAT_KEYS[name] ? t(BUFF_STAT_KEYS[name]) : name);
+
 export function useBuffValues(kind: 'skill' | 'effect', number: number) {
-  const [values, setValues] = useState<BuffValue[]>([]);
-  useEffect(() => watchBuffValues(kind, number, setValues), [kind, number]);
+  const [values, setValues] = useState<{ values: BuffValue[]; power?: SkillPower }>({ values: [] });
+  useEffect(() => watchBuffValues(kind, number, (values, power) => setValues({ values, power })), [kind, number]);
   const format = new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 2, signDisplay: 'exceptZero' });
-  return values.map(v => `${v.name}: ${format.format(v.value)}${v.percent ? '%' : ''}`);
+  const whole = new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 0 });
+  const power = values.power;
+  return [
+    ...(power?.damage ? [t('skillTip.damageRange', { min: whole.format(power.damage.min), max: whole.format(power.damage.max) })] : []),
+    ...(power?.heal ? [t('skillTip.healAmount', { amount: whole.format(power.heal) })] : []),
+    ...mergeBuffValues(values.values).map(v => `${buffStatName(v.name)}: ${format.format(v.value)}${v.percent ? '%' : ''}`),
+  ];
 }
 
 /** The server supplies the power of a buff for the current caster. */

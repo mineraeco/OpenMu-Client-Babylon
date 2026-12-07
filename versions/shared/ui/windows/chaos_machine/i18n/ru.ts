@@ -62,4 +62,5 @@ export default {
   'seed.sphere': 'Сборка сферы семени',
   'seed.apply': 'Вставка сферы семени',
   'seed.destroy': 'Разрушение сферы семени',
+  'chaos.elpis': "Jewel of Harmony Refinery",
 } satisfies Partial<Record<keyof typeof en, string>>;

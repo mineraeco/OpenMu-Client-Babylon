@@ -4,6 +4,7 @@ import { Hero } from '../hero';
 import { Social } from '../social/social';
 import { onMapChanged, onMapChangeRequested, warpCommandRequest } from '../warp';
 import { locatePartyMember } from './recruitment';
+import { MuHelper } from '../mu_helper';
 
 type Tile = { x: number; y: number };
 const distance = (a: Tile, b: Tile) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
@@ -88,7 +89,12 @@ export const PartyVisit = new class {
 
         if (requestedMap !== undefined && requestedMap !== world.mapIndex) { fail(); return; }
         const from = tile(world.playerEntity.transform.pos);
-        if (distance(from, location) <= 1) { this.cancel(); return; }
+        if (distance(from, location) <= 1) {
+          this.cancel();
+          // Arrived next to the member: hunt with them. The helper itself refuses in a safe zone.
+          if (!MuHelper.active) MuHelper.toggleMuHelper();
+          return;
+        }
         stalled = previous && distance(from, previous) === 0 ? stalled + 1 : 0;
         previous = from;
         if (stalled >= 5) { fail(); return; }

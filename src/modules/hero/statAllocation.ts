@@ -2,6 +2,7 @@ import { makeAutoObservable, observable } from 'mobx';
 import { EventBus } from '../../core/eventBus';
 import { Hero } from './state';
 import { clampAmount, nextStep } from './statAmounts';
+import { requestStatPoints } from './experienceRate';
 import type { StatType } from './characterStats';
 
 /**
@@ -64,9 +65,22 @@ export const StatAllocation = new (class _StatAllocation {
     if (wanted <= 0) return;
 
     this.run = { stat, sent: 0, added: 0, wanted };
+    // MekkaMU's server adds the whole amount in one request; elsewhere the run goes point by point.
+    const bulk = wanted > 1 ? requestStatPoints(stat, wanted) : null;
+    if (bulk) {
+      const run = this.run;
+      this.run = { ...run, sent: wanted };
+      bulk.then(
+        // The server has already sent the new stats (`CharacterInformation`) and, for a refusal, its message.
+        () => { if (this.run?.stat === stat) this.cancel(); },
+        () => { if (this.run?.stat === stat) this.cancel(); },
+      );
+      return;
+    }
     this.listen();
     this.step();
   }
+
 
   cancel(): void {
     this.clearTimer();

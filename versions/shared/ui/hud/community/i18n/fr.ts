@@ -55,4 +55,13 @@ export default {
   'shop.backpackInstant': "Ajoute immédiatement 32 places à l’inventaire du personnage qui effectue l’achat.",
   'shop.vaultInstant': "Ajoute immédiatement 120 places au coffre partagé du compte.",
   'shop.storage': 'Dépôt de la boutique',
+  'community.partyBonus': "Groupe",
+  'community.partyBonusHelp': "2 % par classe différente du groupe à 10 pas ou moins, jusqu'à 10 % avec cinq classes. Déjà inclus dans ton taux.",
+  'vip.until': "jusqu'au {date}",
+  'vip.renew': "Renouveler",
+  'vip.upgrade': "Passer à ce plan",
+  'vip.upgradePrice': "{price} maintenant, jusqu'au {date}",
+  'vip.upgradeHelp': "Tu ne paies que la différence pour les jours restants de ton plan. Ensuite, le renouvellement coûte {price}.",
+  'vip.lower': "Plan inférieur",
+  'vip.lowerHelp': "Disponible à la fin de ton plan actuel.",
 } satisfies Partial<Record<keyof typeof en, string>>;

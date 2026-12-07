@@ -50,6 +50,11 @@ export function installNet(): void {
         Merchant.dropNpcTalk();
         Economy.openMix('petTrainer');
         break;
+      // Elpis: her tray refines a Gemstone into a Jewel of Harmony (MIXTYPE_ELPIS).
+      case NpcWindowResponseNpcWindowEnum.ElphisRefinery:
+        Merchant.dropNpcTalk();
+        Economy.openMix('elpis');
+        break;
       case NpcWindowResponseNpcWindowEnum.ChaosCardCombination:
         Merchant.dropNpcTalk();
         Economy.openMix('chaosCard');

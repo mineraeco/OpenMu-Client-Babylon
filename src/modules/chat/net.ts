@@ -15,7 +15,7 @@ import { Ecs } from '@/ecs/current';
 import { playUiSound } from '@/controllers/sound/sfx';
 import { runInAction } from 'mobx';
 import { startEmojiBubble } from '@/ecs/systems/emojiBubbleSystem';
-import { translateServerText } from '@/i18n/serverText';
+import { serverLine } from './eventNames';
 import { noteServerLine } from './serverLines';
 
 /**
@@ -135,7 +135,7 @@ export function installNet(): void {
     // through the same catalogue as `ServerMessage`; unknown text passes through.
     EventBus.emit('objectMessage', {
       netId: p.ObjectId & 0x7fff,
-      message: translateServerText(cleanName(p.Message)),
+      message: serverLine(cleanName(p.Message)),
     });
   });
 
@@ -151,7 +151,7 @@ export function installNet(): void {
     // 10..15 are the slide-help marquee, which has no window here yet.
     switch (p.Type) {
       case 0:
-        Notices.create(translateServerText(text));
+        Notices.create(serverLine(text));
         break;
       case 1:
         // OpenMU's only self-defense signal is this blue line
@@ -162,9 +162,9 @@ export function installNet(): void {
         noteServerLine(text);
         if (/^\[(?:Market|Mercado)\]\s/i.test(text)) {
           const seller = /^\[[^\]]+\]\s+(\S{1,10})(?=\s)/.exec(text)?.[1];
-          Social.addChatLine('', translateServerText(text), ChatLineType.Chat, seller);
+          Social.addChatLine('', serverLine(text), ChatLineType.Chat, seller);
         } else {
-          Social.systemMessage(translateServerText(text));
+          Social.systemMessage(serverLine(text));
         }
         break;
       case 2:
@@ -190,7 +190,7 @@ export function installNet(): void {
           break;
         }
         console.log(`ServerMessage type ${p.Type}: ${text}`);
-        Social.systemMessage(translateServerText(text));
+        Social.systemMessage(serverLine(text));
         break;
     }
   });

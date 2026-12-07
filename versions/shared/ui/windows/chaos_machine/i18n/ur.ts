@@ -62,4 +62,5 @@ export default {
   'seed.sphere': 'بیج کرہ جوڑنا',
   'seed.apply': 'بیج کرہ لگانا',
   'seed.destroy': 'بیج کرہ توڑنا',
+  'chaos.elpis': "Jewel of Harmony Refinery",
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -30,4 +30,8 @@ export default {
   'prompt.bundleAsk': 'ต้องการรวม {name} {count} ชิ้นหรือไม่?',
   'prompt.unbundle': 'แยก',
   'prompt.unbundleAsk': 'ต้องการแยกชุด {name} {count} ชิ้นหรือไม่?',
+  'prompt.tradeRequest': "Trade request",
+  'prompt.wantsToTradeYou': "wants to trade with you.",
+  'prompt.tradeAccept': "Accept",
+  'prompt.tradeDecline': "Decline",
 } satisfies Partial<Record<keyof typeof en, string>>;

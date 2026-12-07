@@ -30,4 +30,8 @@ export default {
   'prompt.bundleAsk': 'Θέλετε να στοιβάξετε {name} ×{count};',
   'prompt.unbundle': 'Διάλυση στοίβας',
   'prompt.unbundleAsk': 'Θέλετε να διαλύσετε τη στοίβα {name} ×{count};',
+  'prompt.tradeRequest': "Trade request",
+  'prompt.wantsToTradeYou': "wants to trade with you.",
+  'prompt.tradeAccept': "Accept",
+  'prompt.tradeDecline': "Decline",
 } satisfies Partial<Record<keyof typeof en, string>>;

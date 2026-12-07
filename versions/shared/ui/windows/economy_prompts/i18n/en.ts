@@ -28,6 +28,10 @@ const en = {
   'prompt.bundleAsk': 'Do you want to bundle {count} {name}?',
   'prompt.unbundle': 'Unbundle',
   'prompt.unbundleAsk': 'Do you want to unbundle the bundle of {count} {name}?',
+  'prompt.tradeRequest': "Trade request",
+  'prompt.wantsToTradeYou': "wants to trade with you.",
+  'prompt.tradeAccept': "Accept",
+  'prompt.tradeDecline': "Decline",
 };
 
 export default en;

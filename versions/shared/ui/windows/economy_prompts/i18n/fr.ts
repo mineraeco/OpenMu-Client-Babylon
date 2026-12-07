@@ -31,4 +31,8 @@ export default {
   'prompt.bundleAsk': 'Voulez-vous regrouper {count} {name} ?',
   'prompt.unbundle': 'Séparer',
   'prompt.unbundleAsk': 'Voulez-vous séparer le lot de {count} {name} ?',
+  'prompt.tradeRequest': "Demande d'échange",
+  'prompt.wantsToTradeYou': "veut faire un échange avec toi.",
+  'prompt.tradeAccept': "Accepter",
+  'prompt.tradeDecline': "Refuser",
 } satisfies Partial<Record<keyof typeof en, string>>;

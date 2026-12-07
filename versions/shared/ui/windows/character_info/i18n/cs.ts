@@ -61,4 +61,7 @@ export default {
   'charInfo.attackSpeed': 'Rychlost útoku: {value}',
   'charInfo.defenseRatePvpBonus': 'Úspěšnost obrany: {value} (+{bonus})',
   'charInfo.curseSpellRate': 'Poškození kletbou: {min} ~ {max}(+{rate})',
+  'charInfo.bonus.soulBarrier': "Soul Barrier (active)",
+  'charInfo.bonus.receiveDecrease': "Damage received decrease",
+  'charInfo.bonus.totalReduction': "Total damage reduction",
 } satisfies Partial<Record<keyof typeof en, string>>;

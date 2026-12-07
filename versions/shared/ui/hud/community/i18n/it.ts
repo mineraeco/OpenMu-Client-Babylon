@@ -55,4 +55,13 @@ export default {
   'shop.backpackInstant': "Aggiunge subito 32 spazi all’inventario del personaggio che effettua l’acquisto.",
   'shop.vaultInstant': "Aggiunge subito 120 spazi al forziere condiviso dell’account.",
   'shop.storage': 'Deposito del negozio',
+  'community.partyBonus': "Gruppo",
+  'community.partyBonusHelp': "2% per ogni classe diversa del gruppo entro 10 passi, fino al 10% con cinque classi. Già incluso nel tuo tasso.",
+  'vip.until': "fino al {date}",
+  'vip.renew': "Rinnova",
+  'vip.upgrade': "Passa a questo piano",
+  'vip.upgradePrice': "{price} ora, fino al {date}",
+  'vip.upgradeHelp': "Paghi solo la differenza per i giorni rimanenti del tuo piano. Poi il rinnovo costa {price}.",
+  'vip.lower': "Piano inferiore",
+  'vip.lowerHelp': "Disponibile alla fine del piano attuale.",
 } satisfies Partial<Record<keyof typeof en, string>>;

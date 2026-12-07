@@ -548,7 +548,10 @@ export const EconomyPrompts = observer(() => {
   );
 });
 
-/** `CTradeMsgBoxLayout`: "<name> wants to trade with you." */
+/**
+ * "<name> wants to trade with you" (`CTradeMsgBoxLayout`), in MekkaMU's card style instead of the
+ * original's small sprite box: who asks, and Accept / Decline with their keys.
+ */
 export const TradePrompt = observer(() => {
   const request = Economy.tradeRequest;
 
@@ -567,24 +570,20 @@ export const TradePrompt = observer(() => {
   if (!request) return null;
 
   return (
-    <div className="economy-prompt-layer">
-      <SmallBox>
-        <PromptText
-          title={t('prompt.trade')}
-          hint={t('prompt.wantsToTrade', { name: request.name })}
-          inset={TEXT_INSET_X}
-          top={TEXT_TOP}
-          lineHeight={TEXT_LINE_HEIGHT}
-          lines={TEXT_LINES}
-        />
-        <PromptButtons
-          okX={BTN_BOTH_OK_X}
-          cancelX={BTN_BOTH_CANCEL_X}
-          top={BTN_Y}
-          onOk={() => Economy.answerTradeRequest(true)}
-          onCancel={() => Economy.answerTradeRequest(false)}
-        />
-      </SmallBox>
+    <div className="economy-prompt-layer trade-request-layer">
+      <div className="trade-request" role="alertdialog" aria-labelledby="trade-request-title">
+        <div className="trade-request-title" id="trade-request-title">{t('prompt.tradeRequest')}</div>
+        <div className="trade-request-name">{request.name}</div>
+        <div className="trade-request-text">{t('prompt.wantsToTradeYou')}</div>
+        <div className="trade-request-buttons">
+          <button type="button" className="trade-request-btn is-accept" onClick={() => Economy.answerTradeRequest(true)}>
+            {t('prompt.tradeAccept')}<kbd>Enter</kbd>
+          </button>
+          <button type="button" className="trade-request-btn" onClick={() => Economy.answerTradeRequest(false)}>
+            {t('prompt.tradeDecline')}<kbd>Esc</kbd>
+          </button>
+        </div>
+      </div>
     </div>
   );
 });

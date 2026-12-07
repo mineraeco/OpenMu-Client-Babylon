@@ -62,4 +62,5 @@ export default {
   'seed.sphere': 'Pagbuo ng Binhing Globo',
   'seed.apply': 'Pagkakabit ng Binhing Globo',
   'seed.destroy': 'Pagsira ng Binhing Globo',
+  'chaos.elpis': "Jewel of Harmony Refinery",
 } satisfies Partial<Record<keyof typeof en, string>>;

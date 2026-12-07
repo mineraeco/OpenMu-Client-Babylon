@@ -20,6 +20,36 @@ export function paidPass(session: PaymentConfirmation) {
   return { tier, accountId: session.client_reference_id, sessionId: session.id };
 }
 
+const PERIOD_MS = 720 * 3600 * 1000;
+/** Stripe's smallest charge in BRL. */
+const MINIMUM_CENTS = 50;
+
+/**
+ * What an upgrade during a paid period costs: the price difference between the two plans for the
+ * time left of the period (30 days = the whole difference), rounded up to whole centavos.
+ */
+export function upgradeCents(fromTier: number, tier: number, periodEnd: Date, now = new Date()) {
+  if (!(tier > fromTier) || !cents[tier] || !cents[fromTier]) return null;
+  const left = Math.min(Math.max(periodEnd.getTime() - now.getTime(), 0), PERIOD_MS);
+  if (left <= 0) return null;
+  return Math.max(MINIMUM_CENTS, Math.ceil((cents[tier] - cents[fromTier]) * left / PERIOD_MS));
+}
+
+/** A paid upgrade checkout, checked as strictly as a pass: the metadata comes from our own `buy`. */
+export function paidUpgrade(session: PaymentConfirmation) {
+  const tier = Number(session.metadata?.tier);
+  const from = Number(session.metadata?.from);
+  const amount = Number(session.metadata?.cents);
+  const until = new Date(session.metadata?.until ?? '');
+  if (session.metadata?.product !== 'mekkamu-vip-upgrade' || session.mode !== 'payment' ||
+    session.payment_status !== 'paid' || session.currency !== 'brl' ||
+    !Number.isInteger(tier) || !Number.isInteger(from) || from < 1 || tier <= from || tier > 3 ||
+    !Number.isInteger(amount) || amount < MINIMUM_CENTS || amount > cents[tier] - cents[from] ||
+    session.amount_total !== amount || Number.isNaN(until.getTime()) ||
+    !session.client_reference_id?.match(/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i)) return null;
+  return { tier, from, until, accountId: session.client_reference_id, sessionId: session.id };
+}
+
 export function vipService(sql: ReturnType<typeof postgres>, env = process.env) {
   const credentials = env.STRIPE_CREDENTIALS_FILE
     ? JSON.parse(readFileSync(env.STRIPE_CREDENTIALS_FILE, 'utf8')) as { apiKey?: string; webhookSecret?: string }
@@ -45,18 +75,43 @@ export function vipService(sql: ReturnType<typeof postgres>, env = process.env) 
     const plans = rules.map(rule => ({ tier: rule.Tier, level: rule.RequiredLevel, xp: rule.ExperienceMultiplier,
       coinsPerReset: rule.CoinsPerReset ?? Number(row.reward), dailyCoinLimit: rule.DailyCoinLimit ?? Number(row.cap),
       stats: !!rule.ResetStats, master: !!rule.ResetMaster, cents: cents[rule.Tier] }));
-    return { id: String(row.id), tier: Number(row.tier), plans, checkout: !!checkout };
+    // The running paid pass (the highest tier when an upgrade runs beside it): its end is the upgrade's end.
+    const [paid] = await sql`
+      SELECT tier, ends_at FROM mu_plugins.vip_payment
+      WHERE account_id=${row.id} AND starts_at<=now() AND ends_at>now()
+      ORDER BY tier DESC, ends_at DESC LIMIT 1`.catch(() => []);
+    const period = paid ? { tier: Number(paid.tier), until: new Date(paid.ends_at) } : null;
+    return { id: String(row.id), tier: Number(row.tier), plans, checkout: !!checkout, period };
   }
   return {
     async info(account: string) {
       const data = await status(account);
       if (!data) return null;
-      return { tier: data.tier, plans: data.plans, checkout: data.checkout };
+      const now = new Date();
+      const plans = data.plans.map(plan => ({ ...plan,
+        upgradeCents: data.period ? upgradeCents(data.period.tier, plan.tier, data.period.until, now) : null }));
+      return { tier: data.tier, plans, checkout: data.checkout,
+        paidTier: data.period?.tier ?? 0, until: data.period?.until.toISOString() ?? null };
     },
     async buy(account: string, tier: number, attempt: string) {
       if (!checkout || !returnUrl || !Number.isInteger(tier) || tier < 1 || tier > 3) return null;
       const data = await status(account);
       if (!data?.plans.some(plan => plan.tier === tier)) return null;
+      if (data.period && tier < data.period.tier) return null;
+      if (data.period && tier > data.period.tier) {
+        const amount = upgradeCents(data.period.tier, tier, data.period.until);
+        if (amount === null) return null;
+        const names = ['FREE', 'Bronze', 'Prata', 'Gold'];
+        const upgrade = await checkout.checkout.sessions.create({
+          mode: 'payment', client_reference_id: data.id, success_url: returnUrl, cancel_url: returnUrl,
+          metadata: { product: 'mekkamu-vip-upgrade', tier: String(tier), from: String(data.period.tier),
+            until: data.period.until.toISOString(), cents: String(amount) },
+          line_items: [{ quantity: 1, price_data: { currency: 'brl', unit_amount: amount,
+            product_data: { name: 'MekkaMU VIP upgrade ' + names[data.period.tier] + ' → ' + names[tier]
+              + ' (até ' + data.period.until.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' }) + ')' } } }],
+        }, { idempotencyKey: 'vip-up-' + data.id + '-' + tier + '-' + amount + '-' + attempt });
+        return upgrade.url;
+      }
       const session = await checkout.checkout.sessions.create({
         mode: 'payment', client_reference_id: data.id, success_url: returnUrl, cancel_url: returnUrl,
         metadata: { product: 'mekkamu-vip', tier: String(tier) },
@@ -73,6 +128,8 @@ export function vipService(sql: ReturnType<typeof postgres>, env = process.env) 
       if (event.type === 'checkout.session.completed' || event.type === 'checkout.session.async_payment_succeeded') {
         const pass = paidPass(event.data.object);
         if (pass) await writer`SELECT mu_plugins.redeem_vip(${pass.sessionId},${pass.accountId}::uuid,${pass.tier}::int)`;
+        const upgrade = paidUpgrade(event.data.object);
+        if (upgrade) await writer`SELECT mu_plugins.upgrade_vip(${upgrade.sessionId},${upgrade.accountId}::uuid,${upgrade.tier}::int,${upgrade.from}::int,${upgrade.until.toISOString()}::timestamptz)`;
       }
       return 200;
     },

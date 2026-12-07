@@ -61,4 +61,7 @@ export default {
   'charInfo.attackSpeed': 'Támadási sebesség: {value}',
   'charInfo.defenseRatePvpBonus': 'Védési arány: {value} (+{bonus})',
   'charInfo.curseSpellRate': 'Átoksebzés: {min} ~ {max}(+{rate})',
+  'charInfo.bonus.soulBarrier': "Soul Barrier (active)",
+  'charInfo.bonus.receiveDecrease': "Damage received decrease",
+  'charInfo.bonus.totalReduction': "Total damage reduction",
 } satisfies Partial<Record<keyof typeof en, string>>;

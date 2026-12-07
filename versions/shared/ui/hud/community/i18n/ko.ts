@@ -55,4 +55,13 @@ export default {
   'shop.backpackInstant': "구매한 캐릭터의 인벤토리가 즉시 32칸 확장됩니다.",
   'shop.vaultInstant': "계정 공용 창고가 즉시 120칸 확장됩니다.",
   'shop.storage': '상점 보관함',
+  'community.partyBonus': "Party",
+  'community.partyBonusHelp': "2% for each different class in the party within 10 steps of you, up to 10% with five classes. Already included in your rate.",
+  'vip.until': "until {date}",
+  'vip.renew': "Renew",
+  'vip.upgrade': "Upgrade",
+  'vip.upgradePrice': "{price} now, until {date}",
+  'vip.upgradeHelp': "You pay only the difference for the days left of your plan. Then the plan renews at {price}.",
+  'vip.lower': "Lower plan",
+  'vip.lowerHelp': "Available when your current plan ends.",
 } satisfies Partial<Record<keyof typeof en, string>>;

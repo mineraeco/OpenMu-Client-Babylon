@@ -474,6 +474,11 @@ export type GameOptions = {
    */
   englishItemNames: boolean;
   /**
+   * Ours: event names in English inside the server's messages (Blood Castle, invasions...), as the
+   * item names; off reads them in the interface language (`modules/chat/eventNames.ts`).
+   */
+  englishEventNames: boolean;
+  /**
    * MU Helper extra items (ours): `+` words are filters (+Luck +Skill +Exc +Anc +Opt N +level)
    * and an entry may run past the 14 characters the server keeps (`modules/mu_helper`). Off is
    * the original: a name the item's name contains.
@@ -719,7 +724,9 @@ const DEFAULTS: GameOptions = {
   compareTooltips: 2,
   eventTimers: true,
   questTracker: true,
-  englishItemNames: false,
+  // MekkaMU: item and event names read in English by default, as players and guides call them.
+  englishItemNames: true,
+  englishEventNames: true,
   helperItemFilters: false,
   partyInviteReply: 0,
   fidelity: FIDELITY_DEFAULT,

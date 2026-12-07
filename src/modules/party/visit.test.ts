@@ -4,8 +4,9 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 const api = vi.hoisted(() => ({
   locate: vi.fn(), warp: vi.fn(), error: vi.fn(), loading: undefined as ((m: number) => void) | undefined, ready: undefined as ((map: number) => void) | undefined,
   hero: { name: 'Elf' }, members: [{ name: 'Knight' }], move: { point: { x: 0, y: 0 }, handled: true, sendToServer: false },
-  pos: { x: 10, z: 10 }, path: vi.fn(), world: { mapIndex: 0 },
+  pos: { x: 10, z: 10 }, path: vi.fn(), world: { mapIndex: 0 }, helper: { active: false, toggleMuHelper: vi.fn() },
 }));
+vi.mock('../mu_helper', () => ({ MuHelper: api.helper }));
 vi.mock('./recruitment', () => ({ locatePartyMember: api.locate }));
 vi.mock('../warp', () => ({ warpCommandRequest: api.warp, onMapChangeRequested(fn: (m: number) => void) {
   api.loading = fn; return () => { api.loading = undefined; };
@@ -85,4 +86,22 @@ it('refuses a route that cannot reach the member and never retries a refused war
   await vi.advanceTimersByTimeAsync(60000);
   expect(api.warp).toHaveBeenCalledTimes(1);
   expect(PartyVisit.target).toBeNull();
+});
+
+it('starts the helper once the hero stands next to the member', async () => {
+  api.locate.mockResolvedValue({ map: 0, x: 11, y: 10, warp: null });
+  api.helper.active = false;
+  PartyVisit.start('Knight');
+  await vi.advanceTimersByTimeAsync(0);
+  expect(api.helper.toggleMuHelper).toHaveBeenCalledTimes(1);
+  expect(PartyVisit.target).toBeNull();
+});
+
+it('leaves a running helper alone on arrival', async () => {
+  api.locate.mockResolvedValue({ map: 0, x: 11, y: 10, warp: null });
+  api.helper.active = true;
+  PartyVisit.start('Knight');
+  await vi.advanceTimersByTimeAsync(0);
+  expect(api.helper.toggleMuHelper).not.toHaveBeenCalled();
+  api.helper.active = false;
 });

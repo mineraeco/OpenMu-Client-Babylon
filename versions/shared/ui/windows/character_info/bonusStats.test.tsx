@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
-import { BonusStats } from './bonusStats';
+import { BonusStats, damageTaken } from './bonusStats';
 
 it('shows percentages and flat damage separately, including zero bonuses', () => {
   const html = renderToStaticMarkup(<BonusStats bonuses={{
@@ -26,4 +26,15 @@ it('keeps equipment HP percentages and fixed mana in the resource group', () => 
   expect(html).toContain('+30');
   expect(html).toContain('HP');
   expect(html).toContain('MP');
+});
+
+it('adds the active Soul Barrier and the total of all reductions of the damage taken', () => {
+  const rows = damageTaken({ armorReduction: 0.1, receiveDecrease: 0.2, soulBarrier: 0.25, reflect: 0, zenBonus: 0, criticalBonus: 0, excellentBonus: 0 });
+  expect(rows.map(([key]) => key)).toEqual(['charInfo.bonus.armorReduction', 'charInfo.bonus.receiveDecrease', 'charInfo.bonus.soulBarrier', 'charInfo.bonus.totalReduction']);
+  expect(rows[3][1]).toBeCloseTo(1 - 0.9 * 0.8 * 0.75);
+});
+
+it('shows no Soul Barrier and no total while only the armor reduces', () => {
+  const rows = damageTaken({ armorReduction: 0.1, soulBarrier: 0, reflect: 0, zenBonus: 0, criticalBonus: 0, excellentBonus: 0 });
+  expect(rows.map(([key]) => key)).toEqual(['charInfo.bonus.armorReduction']);
 });

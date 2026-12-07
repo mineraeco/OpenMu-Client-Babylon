@@ -62,4 +62,5 @@ export default {
   'seed.sphere': 'Συναρμολόγηση σφαίρας σπόρου',
   'seed.apply': 'Εφαρμογή σφαίρας σπόρου',
   'seed.destroy': 'Καταστροφή σφαίρας σπόρου',
+  'chaos.elpis': "Jewel of Harmony Refinery",
 } satisfies Partial<Record<keyof typeof en, string>>;

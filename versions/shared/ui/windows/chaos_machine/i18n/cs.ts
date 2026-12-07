@@ -62,4 +62,5 @@ export default {
   'seed.sphere': 'Sestavení semenné sféry',
   'seed.apply': 'Vsazení semenné sféry',
   'seed.destroy': 'Zničení semenné sféry',
+  'chaos.elpis': "Jewel of Harmony Refinery",
 } satisfies Partial<Record<keyof typeof en, string>>;

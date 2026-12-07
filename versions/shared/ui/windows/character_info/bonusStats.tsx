@@ -7,6 +7,23 @@ type Props = Pick<CharacterTotals, 'bonuses' | 'gear'> & {
 };
 type Row = readonly [string, string];
 
+type Bonuses = NonNullable<CharacterTotals['bonuses']>;
+
+/**
+ * The reductions of the damage taken, in the order the server applies them (armor, the factor of wings
+ * and options, then Soul Barrier on what is left), and their product: Soul Barrier shows only while
+ * it is active, the total only when more than one source reduces.
+ */
+export function damageTaken(bonuses: Bonuses): [`charInfo.bonus.${'armorReduction' | 'receiveDecrease' | 'soulBarrier' | 'totalReduction'}`, number][] {
+  const parts: [`charInfo.bonus.${'armorReduction' | 'receiveDecrease' | 'soulBarrier'}`, number][] = [['charInfo.bonus.armorReduction', bonuses.armorReduction]];
+  if (bonuses.receiveDecrease) parts.push(['charInfo.bonus.receiveDecrease', bonuses.receiveDecrease]);
+  if (bonuses.soulBarrier) parts.push(['charInfo.bonus.soulBarrier', bonuses.soulBarrier]);
+  const sources = parts.filter(([, value]) => value > 0);
+  if (sources.length < 2) return parts;
+  const total = 1 - sources.reduce((left, [, value]) => left * (1 - value), 1);
+  return [...parts, ['charInfo.bonus.totalReduction', total]];
+}
+
 export const BonusStats = observer(function BonusStats({ bonuses, gear, chances }: Props) {
   if (!bonuses && !gear && !chances) return null;
   const percent = new Intl.NumberFormat(i18n.language, { style: 'percent', maximumFractionDigits: 2 });
@@ -42,8 +59,8 @@ export const BonusStats = observer(function BonusStats({ bonuses, gear, chances 
         ['sdBypass', t('charInfo.group.sdBypass')], ['sdPierce', t('charInfo.group.sdPierce')]]),
     ])}
     {section(defense, [
-      ...(bonuses ? [[t('charInfo.bonus.armorReduction'), percent.format(bonuses.armorReduction)],
-        [t('charInfo.bonus.reflect'), percent.format(bonuses.reflect)]] as Row[] : []),
+      ...(bonuses ? damageTaken(bonuses).map(([key, value]): Row => [t(key), percent.format(value)]) : []),
+      ...(bonuses ? [[t('charInfo.bonus.reflect'), percent.format(bonuses.reflect)]] as Row[] : []),
       ...gearRows([['armor', t('charInfo.group.gearDefense')], ['defense', t('charInfo.group.extraDefense')],
         ['withShield', t('charInfo.group.withShield')], ['pvpDefense', 'PvP · ' + defense], ['shield', t('charInfo.group.shieldDefense')],
         ['sdAbsorb', t('charInfo.group.sdAbsorb')], ['pvmBlock', t('item.defenseRate', { value: 'PvM' })],

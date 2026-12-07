@@ -55,4 +55,13 @@ export default {
   'shop.backpackInstant': "Schaltet beim Kauf sofort 32 Inventarplätze für diesen Charakter frei.",
   'shop.vaultInstant': "Schaltet sofort 120 Plätze in der gemeinsamen Kontotruhe frei.",
   'shop.storage': 'Shoplager',
+  'community.partyBonus': "Gruppe",
+  'community.partyBonusHelp': "2 % für jede andere Klasse in der Gruppe bis 10 Schritte entfernt, bis zu 10 % mit fünf Klassen. Bereits in deiner Rate enthalten.",
+  'vip.until': "bis {date}",
+  'vip.renew': "Verlängern",
+  'vip.upgrade': "Upgrade",
+  'vip.upgradePrice': "{price} jetzt, bis {date}",
+  'vip.upgradeHelp': "Du zahlst nur die Differenz für die restlichen Tage deines Plans. Danach kostet die Verlängerung {price}.",
+  'vip.lower': "Niedrigerer Plan",
+  'vip.lowerHelp': "Verfügbar, wenn dein aktueller Plan endet.",
 } satisfies Partial<Record<keyof typeof en, string>>;

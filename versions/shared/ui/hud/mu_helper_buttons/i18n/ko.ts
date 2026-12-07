@@ -6,4 +6,6 @@ export default {
   'muHelperButtons.start': '헬퍼 시작',
   'muHelperButtons.stop': '헬퍼 중지',
   'muHelperButtons.settings': '헬퍼 설정',
+  'muHelperButtons.nextLevel': "Next level ~{time}",
+  'muHelperButtons.nextLevelHelp': "{amount} experience to the next level, at the pace of the last minute",
 } satisfies Partial<Record<keyof typeof en, string>>;

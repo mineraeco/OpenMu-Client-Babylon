@@ -72,6 +72,13 @@
   .party-ally:hover:enabled, .party-ally:focus-visible { background: #51402b; color: #ffe2a6; }
   .party-ally-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: bold; }
   .party-ally-map { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #b5a78f; font-size: 9px; line-height: 1.1; }
+  .party-ally-place { display: flex; align-items: center; gap: 4px; min-width: 0; }
+  .party-ally-place .party-ally-map { flex: 0 1 auto; min-width: 0; }
+  .party-ally-buffs { display: flex; flex-wrap: wrap; gap: 1px; min-width: 0; }
+  // A 20x28 cell of the buff atlas at half size.
+  .party-ally-buff { position: relative; width: 8px; height: 11px; overflow: hidden; flex: none; border-radius: 1px; }
+  .party-ally-buff > * { transform: scale(.4); transform-origin: 0 0; }
+  .party-ally-buff.debuff { box-shadow: 0 1px 0 #ff3c3ce6; }
   .party-leader { color: #eec270; font-size: 10px; margin-right: 4px; }
   .party-ally-health { display: block; margin-top: 3px; height: 3px; border-radius: 2px; overflow: hidden; background: #090a0c; }
   .party-ally-health i { display: block; height: 100%; background: linear-gradient(90deg,#a33936,#e47860); }

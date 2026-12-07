@@ -62,4 +62,5 @@ export default {
   'seed.sphere': '시드 스피어 조합',
   'seed.apply': '시드 스피어 장착',
   'seed.destroy': '시드 스피어 파괴',
+  'chaos.elpis': "Jewel of Harmony Refinery",
 } satisfies Partial<Record<keyof typeof en, string>>;
