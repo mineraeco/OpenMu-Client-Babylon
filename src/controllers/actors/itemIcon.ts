@@ -38,6 +38,15 @@ const M = 1 / 100;
 /** `if (1 == Select) ObjectSelect.Angle[1] = WorldTime * 0.45f` (ZzzInventory.cpp:8856-8859): degrees a millisecond. */
 const HOVER_SPIN = 0.45;
 
+/**
+ * MekkaMU: model sizes that read too large next to the other pets. The Dark Raven's spread wings
+ * left its squares at the original's scale; this matches the zoom its still picture got
+ * (`MEKKA_ICON_FIT` in components/item_icon, 2.2 of the measured 3.41).
+ */
+const MEKKA_ICON_SCALE: Readonly<Record<string, number>> = {
+  '13_5': 0.0032,
+};
+
 /** The shot of `item`'s icon, or null when it has no model (Gladiator's Glory, 13/95). */
 export function itemIconJob(scene: Scene, item: Item): IconShotJob | null {
   const def = ItemsDatabase.getItem(item.group, item.num);
@@ -45,7 +54,7 @@ export function itemIconJob(scene: Scene, item: Item): IconShotJob | null {
   const key = `${item.group}_${item.num}`;
   const pose = itemIconPose(item.group, item.num, item.lvl ?? 0, isTwoHanded(item));
   const file = pose.model?.file ?? def.szModelFolder + def.szModelName;
-  const scale = pose.model?.scale ?? ITEM_ICON_SCALE[key] ?? ITEM_ICON_SCALE_DEFAULT;
+  const scale = pose.model?.scale ?? MEKKA_ICON_SCALE[key] ?? ITEM_ICON_SCALE[key] ?? ITEM_ICON_SCALE_DEFAULT;
   const width = (def.X || 1) * SQUARE;
   const height = (def.Y || 1) * SQUARE;
   const unit = ITEM_ICON_UNITS_PER_PIXEL * M;
