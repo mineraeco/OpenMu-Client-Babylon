@@ -95,7 +95,49 @@ const DialogText = ({ subject, lines }: { subject: string; lines: readonly strin
   </div>
 );
 
-export const KanturuWindow = observer(() => {
+/**
+ * Ours: the entry dialog as a card in the community interface's look (the trade request's), with the same
+ * texts and buttons; Enter enters when the gateway lets in, Esc closes.
+ */
+const KanturuCard = observer(() => {
+  const dialog = kanturuDialog();
+
+  useEffect(() => {
+    if (!dialog.open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeKanturu();
+      else if (event.key === 'Enter' && dialog.canEnter) enterKanturu();
+      else return;
+      event.preventDefault();
+      event.stopPropagation();
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [dialog.open, dialog.canEnter]);
+
+  if (!dialog.open) return null;
+
+  return (
+    <div className="kanturu-card-layer">
+      <div className="kanturu-card" role="dialog" aria-labelledby="kanturu-card-title">
+        <div className="kanturu-card-title" id="kanturu-card-title">{EVENT_TEXT.ktTitle}</div>
+        <div className="kanturu-card-subject">{dialog.subject}</div>
+        {dialog.lines.map((line, i) => <div key={i} className={i === 0 ? 'kanturu-card-line is-first' : 'kanturu-card-line'}>{line}</div>)}
+        <div className="kanturu-card-buttons">
+          <button type="button" className="kanturu-card-btn" onClick={refreshKanturu}>{EVENT_TEXT.ktRefresh}</button>
+          <button type="button" className="kanturu-card-btn is-enter" disabled={!dialog.canEnter} onClick={enterKanturu}>
+            {EVENT_TEXT.ktEnter}<kbd>Enter</kbd>
+          </button>
+          <button type="button" className="kanturu-card-btn" onClick={() => closeKanturu()}>
+            {EVENT_TEXT.close}<kbd>Esc</kbd>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+});
+
+const ClassicKanturuWindow = observer(() => {
   const dialog = kanturuDialog();
   const at = useStage();
 
@@ -133,6 +175,8 @@ export const KanturuWindow = observer(() => {
     </MsgBoxFrame>
   );
 });
+
+export const KanturuWindow = observer(() => serverSetting('communityHud') ? <KanturuCard /> : <ClassicKanturuWindow />);
 
 function phaseLabel(phase: NonNullable<ReturnType<typeof kanturuHud>['phase']>): string {
   switch (phase) {
