@@ -32,6 +32,28 @@ export function nextLevelEta(perMinute: number, hero: Pick<typeof Hero, 'exp' | 
     : `${minutes}:${String(totalSeconds % 60).padStart(2, '0')}`;
 }
 
+/** How long the helper has been on, as `m:ss` or `h:mm:ss`. */
+export function helperUptime(startedAt: number, now: number): string {
+  const total = Math.max(0, Math.floor((now - startedAt) / 1000));
+  const hours = Math.floor(total / 3600);
+  const minutes = Math.floor(total / 60) % 60;
+  const seconds = String(total % 60).padStart(2, '0');
+  return hours > 0 ? `${hours}:${String(minutes).padStart(2, '0')}:${seconds}` : `${minutes}:${seconds}`;
+}
+
+/** The helper's time on, in the card's free width; it ticks every second. */
+const HelperUptime = observer(function HelperUptime() {
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+  if (!MuHelper.active || !MuHelper.startedAt) return null;
+  return <span className="helper-uptime" title={t('muHelperButtons.uptimeHelp')}>
+    <small>{t('muHelperButtons.uptime')}</small><strong>{helperUptime(MuHelper.startedAt, now)}</strong>
+  </span>;
+});
+
 const HelperRates = observer(function HelperRates() {
   const [now, setNow] = useState(Date.now);
   useEffect(() => {
@@ -65,6 +87,7 @@ export const MuHelperButtons = observer(({ inline = false }: { inline?: boolean 
         onClick={() => MuHelper.toggleMuHelper()}>
         <span className="helper-play" aria-hidden="true">{MuHelper.active ? 'Ⅱ' : null}</span>
         <span><strong>{t('muHelper.title')}</strong><small>{action}</small></span>
+        <HelperUptime />
       </button>
       <button type="button" className="helper-settings" aria-label={t('muHelperButtons.settings')}
         title={t('muHelperButtons.settings')} aria-expanded={MuHelperState.windowOpen}

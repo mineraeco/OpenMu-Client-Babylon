@@ -8,4 +8,6 @@ export default {
   'muHelperButtons.settings': "Réglages de l'assistant",
   'muHelperButtons.nextLevel': "Niveau suivant ~{time}",
   'muHelperButtons.nextLevelHelp': "{amount} experience to the next level, at the pace of the last minute",
+  'muHelperButtons.uptime': "Actif depuis",
+  'muHelperButtons.uptimeHelp': "Depuis combien de temps l'assistant tourne",
 } satisfies Partial<Record<keyof typeof en, string>>;

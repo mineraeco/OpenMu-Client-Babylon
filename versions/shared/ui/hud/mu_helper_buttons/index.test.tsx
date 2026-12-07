@@ -9,7 +9,7 @@ vi.mock('@/modules/servers/serverManifest', async importOriginal => ({
   ...await importOriginal<typeof import('@/modules/servers/serverManifest')>(),
   serverSetting: vi.fn().mockReturnValue(false),
 }));
-const { MuHelperButtons, nextLevelEta } = await import('.');
+const { MuHelperButtons, nextLevelEta, helperUptime } = await import('.');
 const { Ecs } = await import('@/ecs/current');
 
 describe('the MU Helper HUD buttons (muHelperButtons)', () => {
@@ -58,5 +58,13 @@ describe('the time to the next level', () => {
 
   it('shows nothing without experience coming in', () => {
     expect(nextLevelEta(0, { exp: 0, expToNextLvl: 100, charClass: 0, level: 1 })).toBeNull();
+  });
+});
+
+describe('the helper time on', () => {
+  it('shows minutes under an hour and hours past it', () => {
+    expect(helperUptime(0, 65_000)).toBe('1:05');
+    expect(helperUptime(0, 3_725_000)).toBe('1:02:05');
+    expect(helperUptime(10_000, 0)).toBe('0:00');
   });
 });
