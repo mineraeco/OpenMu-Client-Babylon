@@ -1,5 +1,22 @@
 [
   {
+    "version": "alpha-1.2.5",
+    "notes": {
+      "pt": [
+        "O golpe final de outro membro do grupo aparece em cinza e não conta mais no seu DPS nem nos seus abates do MU Helper. Os seus golpes continuam com as cores de sempre.",
+        "O Corvo negro não fica mais gigante ao passar o mouse sobre ele na bolsa ou equipado."
+      ],
+      "en": [
+        "Another party member's killing hit shows in grey and no longer counts toward your MU Helper DPS or kills. Your own hits keep their usual colours.",
+        "The Dark Raven no longer looks huge when the cursor is over it in the bag or equipped."
+      ],
+      "es": [
+        "El golpe final de otro miembro del grupo aparece en gris y ya no cuenta en tu DPS ni en tus muertes del MU Helper. Tus golpes mantienen sus colores de siempre.",
+        "El Cuervo oscuro ya no se ve gigante al pasar el cursor sobre él en la bolsa o equipado."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.2.4",
     "notes": {
       "pt": [
