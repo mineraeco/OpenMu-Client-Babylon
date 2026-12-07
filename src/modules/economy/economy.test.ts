@@ -147,6 +147,20 @@ describe.skipIf(!existsSync(MIX))('the mix button', () => {
     expect(Economy.mixPending).toBe(true);
   });
 
+  it("shows the server's Gemstone refinery rate and fee in Elpis' tray", () => {
+    tray({ group: 14, num: 41, durability: 1 });
+    runInAction(() => {
+      Economy.mixInventoryType = MIX_TYPE.elpis;
+    });
+    const check = Economy.mixCheck;
+    runInAction(() => {
+      Economy.mixInventoryType = MIX_TYPE.regular;
+    });
+    expect(check.recipe).not.toBeNull();
+    expect(check.successRate).toBe(80);
+    expect(check.requiredZen).toBe(1_000_000);
+  });
+
   it('sends nothing when no recipe matches', () => {
     tray({ group: 12, num: 15, durability: 1 });
     Economy.mix();

@@ -104,6 +104,12 @@ export const MIX_TYPE = {
   detachSocket: 13,
 } as const;
 
+/**
+ * What the server's Gemstone Refinery (crafting 33) asks: Mix.bmd carries no fee for Elpis, so the
+ * tray shows these instead. Keep them in step with `mekkamu-world.sql`.
+ */
+export const ELPIS_REFINERY = { successRate: 80, zen: 1_000_000 } as const;
+
 /** `GetMixStorageType` (MixMgr.cpp:1153-1186): the storage byte a tray moves items under; 3 otherwise. */
 const MIX_STORAGE: Readonly<Record<number, number>> = {
   [MIX_TYPE.chaosCard]: CHAOS_CARD_WIRE_STORAGE,
@@ -582,7 +588,12 @@ export const Economy = new (class _Economy {
 
   /** `CheckMixInventory`: the recipe the tray makes, against this window's `Mix.bmd` list. */
   get mixCheck(): MixCheck {
-    return checkMix(mixRecipes()?.[this.mixInventoryType] ?? [], this.mixItems);
+    const check = checkMix(mixRecipes()?.[this.mixInventoryType] ?? [], this.mixItems);
+    if (this.mixInventoryType === MIX_TYPE.elpis && check.recipe) {
+      check.successRate = ELPIS_REFINERY.successRate;
+      check.requiredZen = ELPIS_REFINERY.zen;
+    }
+    return check;
   }
 
   /**

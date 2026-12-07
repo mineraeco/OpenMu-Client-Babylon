@@ -173,8 +173,8 @@ const RecipeText = observer(({ check, type }: { check: MixCheck; type: number })
   const community = serverSetting('communityHud');
   const names = check.recipe ? recipeNameLines(check.recipe, check.firstItemType)
     : [t(community && check.empty ? 'chaos.uploadItems' : 'chaos.improper')];
-  // The rate shows for the goblin and the Seed Master; the zen for them and the Seed Researcher too.
-  const rated = isGoblin(type) || type === MIX_TYPE.extractSeed || type === MIX_TYPE.seedSphere;
+  // The rate shows for the goblin, the Seed Master and Elpis; the zen for them and the Seed Researcher too.
+  const rated = isGoblin(type) || type === MIX_TYPE.extractSeed || type === MIX_TYPE.seedSphere || type === MIX_TYPE.elpis;
   const priced = rated || isSocketTray(type);
   const taxed = Math.trunc(check.requiredZen + (check.requiredZen * Economy.chaosTaxRate) / 100);
   const potion = ready && check.recipe?.zenType === 'C';
