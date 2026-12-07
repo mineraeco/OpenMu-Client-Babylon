@@ -275,7 +275,9 @@ export function history() {
 }
 
 /** `upgradeCents`: what moving the running paid pass up to this plan costs now (the difference for the days left), or null. */
-export type VipPlan = { coinsPerReset: number; dailyCoinLimit: number; tier: number; level: number; xp: number; stats: boolean; master: boolean; cents: number; upgradeCents?: number | null };
+export type VipPlan = { coinsPerReset: number; dailyCoinLimit: number; tier: number; level: number; xp: number; stats: boolean; master: boolean; cents: number; upgradeCents?: number | null;
+  /** Hours of /offlevel a day; null when the server sets no limit. */
+  offlineHours?: number | null };
 /** `paidTier` / `until`: the running paid pass and when it ends (0 / null without one; the trial is not a paid pass). */
 export type VipStatus = { tier: number; plans: VipPlan[]; checkout: boolean; paidTier?: number; until?: string | null };
 

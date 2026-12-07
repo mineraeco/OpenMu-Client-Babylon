@@ -6,7 +6,7 @@ const cents = [0, 1000, 2000, 3000] as const;
 const attribute = '195474d6-59a2-4033-9c30-8628ecc0097e';
 const resetFeature = '6a9d585d-79d7-4674-b6ea-7e87392fa501';
 
-type Rule = { Tier: number; RequiredLevel: number; ExperienceMultiplier: number; CoinsPerReset?: number; DailyCoinLimit?: number; ResetStats?: boolean; ResetMaster?: boolean };
+type Rule = { Tier: number; RequiredLevel: number; ExperienceMultiplier: number; CoinsPerReset?: number; DailyCoinLimit?: number; ResetStats?: boolean; ResetMaster?: boolean; OfflineLevelingHoursPerDay?: number | null };
 
 type PaymentConfirmation = Pick<Stripe.Checkout.Session,
   'id' | 'client_reference_id' | 'mode' | 'currency' | 'payment_status' | 'amount_total' | 'metadata'>;
@@ -74,7 +74,8 @@ export function vipService(sql: ReturnType<typeof postgres>, env = process.env) 
     const rules: Rule[] = Array.isArray(row.rules) ? row.rules : row.rules.$values;
     const plans = rules.map(rule => ({ tier: rule.Tier, level: rule.RequiredLevel, xp: rule.ExperienceMultiplier,
       coinsPerReset: rule.CoinsPerReset ?? Number(row.reward), dailyCoinLimit: rule.DailyCoinLimit ?? Number(row.cap),
-      stats: !!rule.ResetStats, master: !!rule.ResetMaster, cents: cents[rule.Tier] }));
+      stats: !!rule.ResetStats, master: !!rule.ResetMaster, offlineHours: rule.OfflineLevelingHoursPerDay ?? null,
+      cents: cents[rule.Tier] }));
     // The running paid pass (the highest tier when an upgrade runs beside it): its end is the upgrade's end.
     const [paid] = await sql`
       SELECT tier, ends_at FROM mu_plugins.vip_payment

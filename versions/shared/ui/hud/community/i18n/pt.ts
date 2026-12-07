@@ -64,4 +64,6 @@ export default {
   'vip.upgradeHelp': "Você paga só a diferença pelos dias que faltam do seu plano. Depois, a renovação custa {price}.",
   'vip.lower': "Plano inferior",
   'vip.lowerHelp': "Disponível quando o plano atual terminar.",
+  'vip.offline': "Upar offline {hours}h por dia",
+  'vip.noOffline': "Sem upar offline",
 } satisfies Partial<Record<keyof typeof en, string>>;

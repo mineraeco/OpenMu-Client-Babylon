@@ -118,12 +118,14 @@ export const VipMembership = observer(({ portrait, experience }: { portrait: Rea
               <li>{t('vip.reset')} {plan.level}</li>
               {plan.master && <li>{t('hunt.master')}</li>}
               {plan.stats && <li>{t('hunt.stats')}</li>}
+              {typeof plan.offlineHours === 'number' && plan.offlineHours > 0 && <li>{t('vip.offline', { hours: plan.offlineHours })}</li>}
             </ul>
             <PlanAction plan={plan} status={status} money={money} disabled={!status.checkout || buying} onBuy={() => void buy(plan.tier)} />
           </li>)}</ul>
         {status.plans.filter(plan => plan.tier === 0).map(plan => <div key={plan.tier} className="vip-free">
           <b>{tierName(plan.tier)}</b><span>{t('vip.reset')} {plan.level}</span><span>{plan.coinsPerReset} {t('vip.coinsPerReset')}</span>
           <span>{t('vip.dailyCap')} · {plan.dailyCoinLimit} WCoin</span>
+          {typeof plan.offlineHours === 'number' && <span>{plan.offlineHours > 0 ? t('vip.offline', { hours: plan.offlineHours }) : t('vip.noOffline')}</span>}
         </div>)}
         <p className="vip-cap-note">{t('vip.resetCap')}</p>
         <p className="vip-footnote">{t(status.checkout ? 'vip.relogin' : 'vip.soon')}</p></>}
