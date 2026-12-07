@@ -1,4 +1,4 @@
-import { CHAOS_CARD_WIRE_STORAGE, PET_TRAINER_WIRE_STORAGE, SEED_WIRE_STORAGES, StorageKind, localIndexOf } from './itemStorage';
+import { CHAOS_CARD_WIRE_STORAGE, ELPIS_WIRE_STORAGE, PET_TRAINER_WIRE_STORAGE, SEED_WIRE_STORAGES, StorageKind, localIndexOf } from './itemStorage';
 import { PeriodItemInfoPacket, CharacterInventoryPacket, InventoryItemUpgradedPacket, InventoryMoneyUpdatePacket, ItemAddedToInventoryPacket, ItemDurabilityChangedPacket, ItemMovedPacket, ItemPickUpRequestFailedItemPickUpFailReasonEnum, ItemPickUpRequestFailedPacket, ItemRemovedPacket } from '@versions/shared/packets/ServerToClientPackets';
 import { Economy } from '../economy/economy';
 import { EventBus } from '@/core/eventBus';
@@ -91,6 +91,7 @@ export function installNet(): void {
     const storage = (
       p.TargetStorageType === CHAOS_CARD_WIRE_STORAGE ||
       p.TargetStorageType === PET_TRAINER_WIRE_STORAGE || // the Pet Trainer's tray
+      p.TargetStorageType === ELPIS_WIRE_STORAGE || // Elpis' tray
       SEED_WIRE_STORAGES.includes(p.TargetStorageType)
         ? StorageKind.ChaosMachine
         : p.TargetStorageType

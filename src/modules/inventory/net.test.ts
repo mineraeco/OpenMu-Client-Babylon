@@ -114,3 +114,18 @@ describe('confirmed pickup notices', () => {
     }
   });
 });
+
+// Elpis' tray (OpenMU `Storages.Refinery`, wire byte 6) is the chaos machine's grid here.
+describe('ItemMoved', () => {
+  it('lands an item moved into Elpis\' tray in the mix grid', async () => {
+    const { ItemMovedPacket } = await import('@versions/shared/packets/ServerToClientPackets');
+    const { StorageKind } = await import('./itemStorage');
+    const confirm = vi.spyOn(Bag, 'confirmItemMove').mockImplementation(() => {});
+    const p = ItemMovedPacket.createPacket(12);
+    p.TargetStorageType = 6;
+    p.TargetSlot = 3;
+    EventBus.emit('ItemMoved', p.buffer);
+    expect(confirm).toHaveBeenCalledWith(3, expect.anything(), StorageKind.ChaosMachine);
+    confirm.mockRestore();
+  });
+});
