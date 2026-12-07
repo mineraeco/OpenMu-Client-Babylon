@@ -18,6 +18,7 @@ const EVENT_NAMES: readonly (readonly [english: string, key: TextKey])[] = ([
   ['Happy Hour', 'eventName.happyHour'],
   ['Castle Siege', 'eventName.castleSiege'],
   ['Doppelganger', 'eventName.doppelganger'],
+  ['Kanturu Refinery Tower', 'eventName.kanturuRefineryTower'],
 ] as const).slice().sort((a, b) => b[0].length - a[0].length);
 
 /** The line with every known event name in the interface language, when the option asks for it. */

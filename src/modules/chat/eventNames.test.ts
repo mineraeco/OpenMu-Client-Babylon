@@ -27,3 +27,14 @@ it('translates the Kanturu announcements into Spanish', () => {
   i18n.setLanguage('es');
   expect(serverLine('The Kanturu Tower has closed.')).not.toBe('The Kanturu Tower has closed.');
 });
+
+it('translates the whole entrance line, with the event name following the option', () => {
+  i18n.setLanguage('pt');
+  GameOptions.englishEventNames = true;
+  expect(serverLine('Chaos Castle entrance is open and closes in 5 minute(s).')).toBe('Chaos Castle está aberto e fecha em 5 minuto(s).');
+  expect(serverLine('Kanturu Refinery Tower entrance closed.')).toBe('Kanturu Refinery Tower fechou.');
+  GameOptions.englishEventNames = false;
+  expect(serverLine('Chaos Castle entrance is open and closes in 5 minute(s).')).toBe('Castelo do Caos está aberto e fecha em 5 minuto(s).');
+  i18n.setLanguage('en');
+  expect(serverLine('Chaos Castle entrance is open and closes in 5 minute(s).')).toBe('Chaos Castle entrance is open and closes in 5 minute(s).');
+});

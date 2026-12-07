@@ -369,6 +369,8 @@ export default {
   'serverMessage.periodicInvasionStarted': "Invasion has started!",
   'serverMessage.periodicInvasionEnded': "Invasion has ended!",
   'serverMessage.happyHourEnded': "Happy Hour event has ended!",
+  'serverMessage.eventEntranceOpened': "{0} ist geöffnet und schließt in {1} Minute(n).",
+  'serverMessage.eventEntranceClosed': "{0} ist geschlossen.",
   'eventName.bloodCastle': "Blutburg",
   'eventName.devilSquare': "Teufelsplatz",
   'eventName.chaosCastle': "Chaosburg",
@@ -379,4 +381,5 @@ export default {
   'eventName.happyHour': "Happy Hour",
   'eventName.castleSiege': "Burgbelagerung",
   'eventName.doppelganger': "Doppelgänger",
+  'eventName.kanturuRefineryTower': "Raffinerieturm von Kanturu",
 } satisfies Partial<Record<keyof typeof en, string>>;
