@@ -1,5 +1,31 @@
 [
   {
+    "version": "alpha-1.2.6",
+    "notes": {
+      "pt": [
+        "Os buffs mostram quanto tempo falta, também para os membros da party, e somem quando acabam. A barra da party mostra os buffs de cada membro ao lado do mapa. O Soul Barrier dura o tempo certo para quem recebe e renova quando é lançado de novo.",
+        "A janela C mostra a redução de dano do Soul Barrier e a redução total. As magias mostram o dano atual e a Cura mostra quanto HP recupera. Os pontos digitados entram de uma vez.",
+        "A party ganha 2% de XP por classe diferente a até 10 passos, até 10% com cinco classes, e o card de XP mostra esse bônus. Ao chegar num membro com o \"ir\", o MU Helper liga sozinho, e o \"ir\" encontra Kanturu 3.",
+        "As mensagens de eventos aparecem no idioma do jogo. Os nomes de itens e de eventos ficam em inglês por padrão, com opções para traduzir. A Elpis refina Gemstones em Jewel of Harmony, e há um baú ao lado dela.",
+        "No plano VIP, o upgrade cobra só a diferença pelos dias que faltam do plano atual. O pedido de troca e os detalhes dos buffs ganharam o visual novo."
+      ],
+      "en": [
+        "Buffs show the time left, for party members too, and disappear when they end. The party bar shows each member's buffs next to the map. Soul Barrier lasts the right time for whoever receives it and renews when cast again.",
+        "The character window shows Soul Barrier's damage reduction and the total reduction. Spells show their current damage and Heal shows how much HP it restores. Typed stat points are added at once.",
+        "A party gets 2% experience for each different class within 10 steps, up to 10% with five classes, and the experience card shows the bonus. Going to a member starts the MU Helper on arrival, and it now finds Kanturu 3.",
+        "Event messages appear in the game language. Item and event names stay in English by default, with options to translate them. Elpis refines Gemstones into Jewels of Harmony, and a vault stands next to her.",
+        "A VIP upgrade costs only the difference for the days left of the current plan. The trade request and buff details have the new look."
+      ],
+      "es": [
+        "Los buffs muestran cuánto tiempo les queda, también a los miembros del grupo, y desaparecen al terminar. La barra del grupo muestra los buffs de cada miembro junto al mapa. Soul Barrier dura el tiempo correcto para quien lo recibe y se renueva al lanzarlo de nuevo.",
+        "La ventana del personaje muestra la reducción de daño de Soul Barrier y la reducción total. Las magias muestran su daño actual y Curar muestra cuánta HP recupera. Los puntos escritos se suman de una vez.",
+        "El grupo gana 2% de experiencia por cada clase distinta a 10 pasos o menos, hasta 10% con cinco clases, y la tarjeta de experiencia muestra el bono. Al llegar a un miembro con \"ir\", el MU Helper se activa solo, y ahora encuentra Kanturu 3.",
+        "Los mensajes de eventos aparecen en el idioma del juego. Los nombres de objetos y eventos quedan en inglés por defecto, con opciones para traducirlos. Elpis refina Gemstones en Jewel of Harmony, y hay un baúl junto a ella.",
+        "En el plan VIP, la mejora cobra solo la diferencia por los días que le quedan al plan actual. La solicitud de comercio y los detalles de los buffs tienen el nuevo aspecto."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.2.5",
     "notes": {
       "pt": [
