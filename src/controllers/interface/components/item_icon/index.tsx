@@ -23,6 +23,15 @@ const MEKKA_ICON_FIT: Readonly<Record<string, readonly [number, number, number]>
 };
 
 /**
+ * MekkaMU: the zoom in an equipment slot, which is taller and wider than the item's squares. The
+ * bag zoom filled the Dark Raven's whole hand slot there; this keeps it about the size of its
+ * turning model.
+ */
+const MEKKA_EQUIPPED_ICON_FIT: Readonly<Record<string, readonly [number, number, number]>> = {
+  '13_5': [1.4, 0.013, -0.063],
+};
+
+/**
  * The pack renders every item at one world scale into a canvas sized by its
  * inventory footprint, so a small item covers a small part of its own PNG and
  * fitting that canvas to the square left a jewel a few pixels across. The
@@ -33,10 +42,10 @@ const MEKKA_ICON_FIT: Readonly<Record<string, readonly [number, number, number]>
  * The zoom never overflows: it is capped by the canvas, and the canvas is
  * what `max-width/height: 100%` has already fitted into the box.
  */
-function fitTransform(item: Item): string | undefined {
+function fitTransform(item: Item, equipped = false): string | undefined {
   const key = `${item.group}_${item.num}`;
   const levelKey = itemLevelLook(item.group, item.num, item.lvl) ? `${key}_${item.lvl}` : key;
-  const fit = MEKKA_ICON_FIT[levelKey] ?? ITEM_ICON_FIT[levelKey];
+  const fit = (equipped ? MEKKA_EQUIPPED_ICON_FIT[levelKey] : undefined) ?? MEKKA_ICON_FIT[levelKey] ?? ITEM_ICON_FIT[levelKey];
   if (!fit) return undefined;
   const [zoom, dx, dy] = fit;
   return `scale(${zoom}) translate(${dx * 100}%, ${dy * 100}%)`;
@@ -84,7 +93,7 @@ const Spin = observer(function Spin({ item, still }: { item: Item; still: ReactN
  * subscribed the whole grid to all fourteen fields of every item.)
  */
 export const ItemIcon = memo(
-  observer(function ItemIcon({ item, spin = false }: { item: Item; spin?: boolean }) {
+  observer(function ItemIcon({ item, spin = false, equipped = false }: { item: Item; spin?: boolean; equipped?: boolean }) {
     const key = itemIconKey(item);
     /** Which URL of the pack chain is showing; past the end = no file at all. */
     const [fallbackStep, setFallbackStep] = useState(0);
@@ -92,7 +101,7 @@ export const ItemIcon = memo(
       setFallbackStep(0);
     }, [key]);
     const chain = itemIconPackChain(item);
-    const still = stillIcon(item, chain, fallbackStep, setFallbackStep);
+    const still = stillIcon(item, chain, fallbackStep, setFallbackStep, equipped);
     if (isPackedJewel(item.group, item.num)) return still;
     return spin ? <Spin item={item} still={still} /> : still;
   })
@@ -103,7 +112,8 @@ function stillIcon(
   item: Item,
   chain: readonly string[],
   fallbackStep: number,
-  setFallbackStep: (next: (step: number) => number) => void
+  setFallbackStep: (next: (step: number) => number) => void,
+  equipped: boolean
 ): ReactNode {
   if (fallbackStep >= chain.length) {
     if (isPackedJewel(item.group, item.num)) return <span className="item-icon">{stackCount(item)}</span>;
@@ -124,7 +134,7 @@ function stillIcon(
     <img
       src={chain[fallbackStep]}
       className="item-icon"
-      style={{ transform: fitTransform(item) }}
+      style={{ transform: fitTransform(item, equipped) }}
       alt={isPackedJewel(item.group, item.num) ? String(stackCount(item)) : ''}
       draggable={false}
       decoding="async"

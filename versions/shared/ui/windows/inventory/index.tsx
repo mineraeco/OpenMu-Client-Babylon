@@ -256,7 +256,7 @@ const EquipmentSlot = observer(
         />
         {!!item && (
           <span className="equipment-slot-item">
-            <ItemIcon item={item} spin={spin} />
+            <ItemIcon item={item} spin={spin} equipped />
             <DurabilityBar item={item} />
           </span>
         )}
