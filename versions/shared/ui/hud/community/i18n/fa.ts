@@ -3,6 +3,12 @@ import type en from './en';
 export default {
   'ranking.yours': "رتبه شما",
   'ranking.overall': "کلی",
+  'ranking.guilds': "انجمن‌ها",
+  'ranking.guild': "انجمن",
+  'ranking.members': "اعضا",
+  'ranking.castleOwner': "مالک محاصره قلعه",
+  'ranking.noCastleOwner': "هنوز هیچ انجمنی مالک قلعه نیست",
+  'ranking.master': "رهبر",
   'worldEvents.serverTime': 'زمان سرور',
   'worldEvents.remind': "۵ دقیقه پیش از رویداد یادآوری کن",
   'worldEvents.alive': 'زنده', 'worldEvents.active': 'در حال برگزاری',

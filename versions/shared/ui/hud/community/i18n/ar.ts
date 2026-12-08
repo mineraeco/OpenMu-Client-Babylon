@@ -3,6 +3,12 @@ import type en from './en';
 export default {
   'ranking.yours': "مركزك",
   'ranking.overall': "الترتيب العام",
+  'ranking.guilds': "النقابات",
+  'ranking.guild': "النقابة",
+  'ranking.members': "الأعضاء",
+  'ranking.castleOwner': "مالك حصار القلعة",
+  'ranking.noCastleOwner': "لا توجد نقابة تملك القلعة بعد",
+  'ranking.master': "القائد",
   'worldEvents.serverTime': 'وقت الخادم',
   'worldEvents.remind': "ذكّرني قبل الفعالية بخمس دقائق",
   'worldEvents.alive': 'حي', 'worldEvents.active': 'نشط',

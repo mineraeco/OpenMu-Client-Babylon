@@ -3,6 +3,12 @@ import type en from './en';
 export default {
   'ranking.yours': "Zure postua",
   'ranking.overall': "Orokorra",
+  'ranking.guilds': "Gremioak",
+  'ranking.guild': "Gremioa",
+  'ranking.members': "Kideak",
+  'ranking.castleOwner': "Castle Siegeren jabea",
+  'ranking.noCastleOwner': "Oraindik ez dago gazteluaren jabe den gremiorik",
+  'ranking.master': "Maisua",
   'worldEvents.serverTime': 'Zerbitzariaren ordua',
   'worldEvents.remind': "Abisatu ekitaldia baino 5 minutu lehenago",
   'worldEvents.alive': 'Bizirik', 'worldEvents.active': 'Aktibo',

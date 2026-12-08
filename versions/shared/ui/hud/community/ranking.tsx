@@ -6,7 +6,9 @@ import { RailWindow } from './railWindow';
 import type { CharacterClassNumber } from '@/core/types';
 import { i18n, t } from '@/i18n';
 import { classFamilyShortcuts, getClassName } from '@/modules/hero/characterStats';
-import { characterRanking, formatCombatPower, type CharacterLeaderboard, type RankingMode } from '@/modules/hero/hunting';
+import { characterRanking, formatCombatPower, guildRanking, type CharacterLeaderboard, type GuildLeaderboard, type RankingMode } from '@/modules/hero/hunting';
+
+type MenuMode = RankingMode | 'guilds';
 
 const RankingResults = observer(function RankingResults({ classes, mode }: { classes: CharacterClassNumber[]; mode: RankingMode }) {
   const [board, setBoard] = useState<CharacterLeaderboard>();
@@ -37,14 +39,48 @@ const RankingResults = observer(function RankingResults({ classes, mode }: { cla
   </>;
 });
 
+// The castle owner sits where the class filter is on the character boards.
+const GuildResults = observer(function GuildResults() {
+  const [board, setBoard] = useState<GuildLeaderboard>();
+  const [failed, setFailed] = useState(false);
+  const [attempt, retry] = useState(0);
+  useEffect(() => {
+    let active = true;
+    guildRanking().then(list => { if (active) setBoard(list); })
+      .catch(() => { if (active) setFailed(true); });
+    return () => { active = false; };
+  }, [attempt]);
+  if (failed) return <button onClick={() => { setFailed(false); retry(n => n + 1); }}>{t('vip.retry')}</button>;
+  if (!board) return <p className="ranking-message" role="status">{t('common.loading')}</p>;
+  const { ranking: rows, castleOwner: owner } = board;
+  return <>
+    <section className="ranking-own ranking-castle" aria-label={t('ranking.castleOwner')}>
+      <h3>{t('ranking.castleOwner')}{owner && <span>{owner.name}</span>}</h3>
+      {owner ? <dl><div><dt>CP</dt><dd>{formatCombatPower(owner.cp, i18n.language)}</dd></div>
+        <div><dt>{t('ranking.members')}</dt><dd>{owner.members}</dd></div>
+        {owner.master && <div><dt>{t('ranking.master')}</dt><dd>{owner.master}</dd></div>}</dl>
+        : <p>{t('ranking.noCastleOwner')}</p>}
+    </section>
+    {!rows.length ? <p className="ranking-message" role="status">{t('marketplace.noMatch')}</p> :
+    <div className="ranking-scroll" onWheel={e => e.stopPropagation()} tabIndex={0}><table>
+    <thead><tr><th>#</th><th>{t('ranking.guild')}</th><th>CP</th><th>{t('ranking.members')}</th></tr></thead>
+    <tbody>{rows.map(row => <tr key={row.name} className={row.name === owner?.name ? 'is-self' : undefined}>
+      <td>{row.position}</td><th scope="row">{row.name}</th><td>{formatCombatPower(row.cp, i18n.language)}</td><td>{row.members}</td>
+    </tr>)}</tbody>
+  </table></div>}
+  </>;
+});
+
 export const RankingMenu = observer(function RankingMenu({ onClose }: { onClose: () => void }) {
-  const [mode, setMode] = useState<RankingMode>('resets');
+  const [mode, setMode] = useState<MenuMode>('resets');
   const [classes, setClasses] = useState<CharacterClassNumber[]>([]);
   return <RailWindow id="community-ranking" title="Ranking" onClose={onClose}>
       {serverSetting('combatPowerRanking') && <div className="ranking-classes" role="group" aria-label="Ranking">
         <button type="button" aria-pressed={mode === 'resets'} onClick={() => setMode('resets')}>Resets</button>
         <button type="button" aria-pressed={mode === 'cp'} onClick={() => setMode('cp')}>CP</button>
+        <button type="button" aria-pressed={mode === 'guilds'} onClick={() => setMode('guilds')}>{t('ranking.guilds')}</button>
       </div>}
+      {mode === 'guilds' ? <GuildResults /> : <>
       <div className="ranking-classes" role="group" aria-label={t('gm.live.col.class')}>
         <button type="button" aria-pressed={!classes.length} onClick={() => setClasses([])}>{t('marketplace.cat.all')}</button>
         {classFamilyShortcuts.map(([label, id]) => <button type="button" key={id}
@@ -54,5 +90,6 @@ export const RankingMenu = observer(function RankingMenu({ onClose }: { onClose:
         </button>)}
       </div>
       <RankingResults key={mode + classes.join(',')} classes={classes} mode={mode} />
+      </>}
   </RailWindow>;
 });

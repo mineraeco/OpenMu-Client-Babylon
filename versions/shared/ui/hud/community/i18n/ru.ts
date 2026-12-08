@@ -3,6 +3,12 @@ import type en from './en';
 export default {
   'ranking.yours': "Ваше место",
   'ranking.overall': "Общий",
+  'ranking.guilds': "Гильдии",
+  'ranking.guild': "Гильдия",
+  'ranking.members': "Участники",
+  'ranking.castleOwner': "Владелец замка",
+  'ranking.noCastleOwner': "Замком пока не владеет ни одна гильдия",
+  'ranking.master': "Мастер",
   'worldEvents.serverTime': 'Время сервера',
   'worldEvents.remind': "Напомнить за 5 минут до события",
   'worldEvents.alive': 'Жив', 'worldEvents.active': 'Идёт',

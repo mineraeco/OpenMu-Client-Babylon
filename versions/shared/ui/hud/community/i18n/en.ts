@@ -1,6 +1,12 @@
 const en = {
   'ranking.yours': "Your position",
   'ranking.overall': "Overall",
+  'ranking.guilds': "Guilds",
+  'ranking.guild': "Guild",
+  'ranking.members': "Members",
+  'ranking.castleOwner': "Castle Siege owner",
+  'ranking.noCastleOwner': "No guild owns the castle yet",
+  'ranking.master': "Master",
   'worldEvents.serverTime': 'Server time',
   'worldEvents.remind': "Remind me 5 minutes before the event",
   'worldEvents.alive': 'Alive', 'worldEvents.active': 'Active',

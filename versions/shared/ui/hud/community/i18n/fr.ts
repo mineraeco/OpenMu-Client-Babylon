@@ -3,6 +3,12 @@ import type en from './en';
 export default {
   'ranking.yours': "Votre position",
   'ranking.overall': "Général",
+  'ranking.guilds': "Guildes",
+  'ranking.guild': "Guilde",
+  'ranking.members': "Membres",
+  'ranking.castleOwner': "Propriétaire du siège du château",
+  'ranking.noCastleOwner': "Aucune guilde ne possède encore le château",
+  'ranking.master': "Maître",
   'worldEvents.serverTime': 'Heure du serveur',
   'worldEvents.remind': "Me prévenir 5 minutes avant l’événement",
   'worldEvents.alive': 'En vie', 'worldEvents.active': 'En cours',

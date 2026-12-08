@@ -3,6 +3,12 @@ import type en from './en';
 export default {
   'ranking.yours': "La teva posició",
   'ranking.overall': "General",
+  'ranking.guilds': "Gremis",
+  'ranking.guild': "Gremi",
+  'ranking.members': "Membres",
+  'ranking.castleOwner': "Propietari del Castle Siege",
+  'ranking.noCastleOwner': "Cap gremi domina el castell encara",
+  'ranking.master': "Mestre",
   'worldEvents.serverTime': 'Hora del servidor',
   'worldEvents.remind': "Avisa’m 5 minuts abans de l’esdeveniment",
   'worldEvents.alive': 'Viu', 'worldEvents.active': 'Actiu',

@@ -3,6 +3,12 @@ import type en from './en';
 export default {
   'ranking.yours': "Твоята позиция",
   'ranking.overall': "Общо",
+  'ranking.guilds': "Гилдии",
+  'ranking.guild': "Гилдия",
+  'ranking.members': "Членове",
+  'ranking.castleOwner': "Владетел на Castle Siege",
+  'ranking.noCastleOwner': "Още никоя гилдия не владее замъка",
+  'ranking.master': "Водач",
   'worldEvents.serverTime': 'Сървърно време',
   'worldEvents.remind': "Напомни ми 5 минути преди събитието",
   'worldEvents.alive': 'Жив', 'worldEvents.active': 'Активно',

@@ -3,6 +3,12 @@ import type en from './en';
 export default {
   'ranking.yours': "อันดับของคุณ",
   'ranking.overall': "โดยรวม",
+  'ranking.guilds': "กิลด์",
+  'ranking.guild': "กิลด์",
+  'ranking.members': "สมาชิก",
+  'ranking.castleOwner': "เจ้าของปราสาท",
+  'ranking.noCastleOwner': "ยังไม่มีกิลด์ใดครองปราสาท",
+  'ranking.master': "มาสเตอร์",
   'worldEvents.serverTime': 'เวลาเซิร์ฟเวอร์',
   'worldEvents.remind': "แจ้งเตือนก่อนกิจกรรม 5 นาที",
   'worldEvents.alive': 'มีชีวิต', 'worldEvents.active': 'กำลังดำเนินอยู่',

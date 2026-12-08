@@ -3,6 +3,12 @@ import type en from './en';
 export default {
   'ranking.yours': "Tvoje mesto",
   'ranking.overall': "Ukupno",
+  'ranking.guilds': "Gilde",
+  'ranking.guild': "Gilda",
+  'ranking.members': "Članovi",
+  'ranking.castleOwner': "Vlasnik Castle Siege",
+  'ranking.noCastleOwner': "Nijedna gilda još ne poseduje zamak",
+  'ranking.master': "Majstor",
   'worldEvents.serverTime': 'Vreme servera',
   'worldEvents.remind': "Podseti me 5 minuta pre događaja",
   'worldEvents.alive': 'Živ', 'worldEvents.active': 'Aktivno',

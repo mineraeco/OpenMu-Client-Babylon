@@ -3,6 +3,12 @@ import type en from './en';
 export default {
   'ranking.yours': "Tvoje umístění",
   'ranking.overall': "Celkově",
+  'ranking.guilds': "Gildy",
+  'ranking.guild': "Gilda",
+  'ranking.members': "Členové",
+  'ranking.castleOwner': "Vlastník Castle Siege",
+  'ranking.noCastleOwner': "Hrad zatím nevlastní žádná gilda",
+  'ranking.master': "Mistr",
   'worldEvents.serverTime': 'Čas serveru',
   'worldEvents.remind': "Upozornit 5 minut před událostí",
   'worldEvents.alive': 'Žije', 'worldEvents.active': 'Aktivní',

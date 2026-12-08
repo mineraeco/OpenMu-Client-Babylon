@@ -3,6 +3,12 @@ import type en from './en';
 export default {
   'ranking.yours': "آپ کی پوزیشن",
   'ranking.overall': "مجموعی",
+  'ranking.guilds': "گلڈز",
+  'ranking.guild': "گلڈ",
+  'ranking.members': "اراکین",
+  'ranking.castleOwner': "کیسل سیج کا مالک",
+  'ranking.noCastleOwner': "ابھی تک کسی گلڈ کے پاس قلعہ نہیں",
+  'ranking.master': "ماسٹر",
   'worldEvents.serverTime': 'سرور کا وقت',
   'worldEvents.remind': "ایونٹ سے 5 منٹ پہلے یاد دلائیں",
   'worldEvents.alive': 'زندہ', 'worldEvents.active': 'جاری ہے',

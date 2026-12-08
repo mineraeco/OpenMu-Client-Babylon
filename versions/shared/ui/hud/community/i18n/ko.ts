@@ -3,6 +3,12 @@ import type en from './en';
 export default {
   'ranking.yours': "내 순위",
   'ranking.overall': "전체",
+  'ranking.guilds': "길드",
+  'ranking.guild': "길드",
+  'ranking.members': "길드원",
+  'ranking.castleOwner': "공성전 성주",
+  'ranking.noCastleOwner': "아직 성을 소유한 길드가 없습니다",
+  'ranking.master': "마스터",
   'worldEvents.serverTime': '서버 시간',
   'worldEvents.remind': "이벤트 시작 5분 전에 알림",
   'worldEvents.alive': '생존', 'worldEvents.active': '진행 중',

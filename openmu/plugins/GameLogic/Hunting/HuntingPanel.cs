@@ -73,6 +73,15 @@ internal static class HuntingPanel
             board["id"] = req.Id;
             response = board;
         }
+        else if (req.Op == "guildRanking")
+        {
+            await using var db = new NpgsqlConnection(PlaytimeRewardsPlugIn.ConnectionString.Value);
+            await db.OpenAsync().ConfigureAwait(false);
+            await using var cmd = new NpgsqlCommand("SELECT mu_plugins.guild_leaderboard()::text", db);
+            var board = JsonNode.Parse((string)(await cmd.ExecuteScalarAsync().ConfigureAwait(false))!)!.AsObject();
+            board["id"] = req.Id;
+            response = board;
+        }
         else if (req.Op == "rewards" && req.Milestone is (>= -7 and <= 0) or 30 or 60 or 120 or 240 or 600)
         {
             var rewards = await player.RunPersistenceExclusiveAsync(async () =>

@@ -3,6 +3,12 @@ import type en from './en';
 export default {
   'ranking.yours': "Twoja pozycja",
   'ranking.overall': "Ogólnie",
+  'ranking.guilds': "Gildie",
+  'ranking.guild': "Gildia",
+  'ranking.members': "Członkowie",
+  'ranking.castleOwner': "Właściciel Castle Siege",
+  'ranking.noCastleOwner': "Żadna gildia nie posiada jeszcze zamku",
+  'ranking.master': "Mistrz",
   'worldEvents.serverTime': 'Czas serwera',
   'worldEvents.remind': "Przypomnij 5 minut przed wydarzeniem",
   'worldEvents.alive': 'Żyje', 'worldEvents.active': 'Aktywne',

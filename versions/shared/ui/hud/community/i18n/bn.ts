@@ -3,6 +3,12 @@ import type en from './en';
 export default {
   'ranking.yours': "আপনার অবস্থান",
   'ranking.overall': "সামগ্রিক",
+  'ranking.guilds': "গিল্ড",
+  'ranking.guild': "গিল্ড",
+  'ranking.members': "সদস্য",
+  'ranking.castleOwner': "ক্যাসল সিজের মালিক",
+  'ranking.noCastleOwner': "এখনও কোনো গিল্ড দুর্গের মালিক নয়",
+  'ranking.master': "মাস্টার",
   'worldEvents.serverTime': 'সার্ভারের সময়',
   'worldEvents.remind': "ইভেন্টের ৫ মিনিট আগে মনে করিয়ে দিন",
   'worldEvents.alive': 'জীবিত', 'worldEvents.active': 'সক্রিয়',

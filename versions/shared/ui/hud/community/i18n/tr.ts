@@ -3,6 +3,12 @@ import type en from './en';
 export default {
   'ranking.yours': "Sıralaman",
   'ranking.overall': "Genel",
+  'ranking.guilds': "Loncalar",
+  'ranking.guild': "Lonca",
+  'ranking.members': "Üyeler",
+  'ranking.castleOwner': "Kale Kuşatması sahibi",
+  'ranking.noCastleOwner': "Henüz hiçbir lonca kaleye sahip değil",
+  'ranking.master': "Usta",
   'worldEvents.serverTime': 'Sunucu saati',
   'worldEvents.remind': "Etkinlikten 5 dakika önce hatırlat",
   'worldEvents.alive': 'Hayatta', 'worldEvents.active': 'Etkin',

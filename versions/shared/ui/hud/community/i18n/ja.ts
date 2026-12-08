@@ -3,6 +3,12 @@ import type en from './en';
 export default {
   'ranking.yours': "自分の順位",
   'ranking.overall': "総合",
+  'ranking.guilds': "ギルド",
+  'ranking.guild': "ギルド",
+  'ranking.members': "メンバー",
+  'ranking.castleOwner': "攻城戦の城主",
+  'ranking.noCastleOwner': "まだ城を所有するギルドはありません",
+  'ranking.master': "マスター",
   'worldEvents.serverTime': 'サーバー時刻',
   'worldEvents.remind': "イベント開始の5分前に通知",
   'worldEvents.alive': '生存', 'worldEvents.active': '開催中',

@@ -1,7 +1,7 @@
 import { afterEach, expect, it } from 'vitest';
 import { CharacterClassNumber } from '@/core/types';
 import type { InProcessApi } from '../_api/host';
-import { characterRanking, installHunting } from './hunting';
+import { characterRanking, guildRanking, installHunting } from './hunting';
 
 afterEach(() => installHunting());
 
@@ -33,6 +33,23 @@ it('requests the CP board with the same family filters and personal placement', 
     },
   } as InProcessApi);
   expect((await characterRanking([CharacterClassNumber.DarkKnight], 'cp')).own?.cp).toBe(712.5);
+});
+
+it('asks for the guild board and reads the castle owner, or none', async () => {
+  let receive: (packet: Uint8Array) => void;
+  const owners = [{ name: 'Mekka', cp: 900, members: 10, master: 'Lord', position: 2 }, undefined];
+  installHunting({
+    onPacket(callback) { receive = callback; return () => {}; },
+    sendPacket(packet) {
+      const command = JSON.parse(new TextDecoder().decode(packet));
+      expect(command.op).toBe('guildRanking');
+      receive(new TextEncoder().encode(JSON.stringify({ id: command.id, ranking: [{ name: 'OVO', cp: 1200, members: 3, position: 1 }], castleOwner: owners.shift() })));
+    },
+  } as InProcessApi);
+  const board = await guildRanking();
+  expect(board.ranking[0]).toMatchObject({ name: 'OVO', cp: 1200, members: 3 });
+  expect(board.castleOwner?.name).toBe('Mekka');
+  expect((await guildRanking()).castleOwner).toBeNull();
 });
 
 it('shows the integer part of CP in the selected language, including values just below a whole point', async () => {

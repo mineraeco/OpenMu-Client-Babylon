@@ -3,6 +3,12 @@ import type en from './en';
 export default {
   'ranking.yours': "Dein Platz",
   'ranking.overall': "Gesamt",
+  'ranking.guilds': "Gilden",
+  'ranking.guild': "Gilde",
+  'ranking.members': "Mitglieder",
+  'ranking.castleOwner': "Besitzer der Burgbelagerung",
+  'ranking.noCastleOwner': "Noch keine Gilde besitzt die Burg",
+  'ranking.master': "Meister",
   'worldEvents.serverTime': 'Serverzeit',
   'worldEvents.remind': "5 Minuten vor dem Ereignis erinnern",
   'worldEvents.alive': 'Am Leben', 'worldEvents.active': 'Aktiv',

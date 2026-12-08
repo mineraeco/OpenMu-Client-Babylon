@@ -3,6 +3,12 @@ import type en from './en';
 export default {
   'ranking.yours': "Helyezésed",
   'ranking.overall': "Összesített",
+  'ranking.guilds': "Céhek",
+  'ranking.guild': "Céh",
+  'ranking.members': "Tagok",
+  'ranking.castleOwner': "A Castle Siege tulajdonosa",
+  'ranking.noCastleOwner': "Még egyetlen céh sem birtokolja a várat",
+  'ranking.master': "Mester",
   'worldEvents.serverTime': 'Szerveridő',
   'worldEvents.remind': "Emlékeztető az esemény előtt 5 perccel",
   'worldEvents.alive': 'Él', 'worldEvents.active': 'Aktív',

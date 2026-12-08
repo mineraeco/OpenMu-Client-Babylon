@@ -3,6 +3,12 @@ import type en from './en';
 export default {
   'ranking.yours': "Peringkatmu",
   'ranking.overall': "Keseluruhan",
+  'ranking.guilds': "Guild",
+  'ranking.guild': "Guild",
+  'ranking.members': "Anggota",
+  'ranking.castleOwner': "Pemilik Castle Siege",
+  'ranking.noCastleOwner': "Belum ada guild yang menguasai kastil",
+  'ranking.master': "Master",
   'worldEvents.serverTime': 'Waktu server',
   'worldEvents.remind': "Ingatkan 5 menit sebelum acara",
   'worldEvents.alive': 'Hidup', 'worldEvents.active': 'Aktif',

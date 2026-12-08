@@ -3,6 +3,12 @@ import type en from './en';
 export default {
   'ranking.yours': "आपकी रैंक",
   'ranking.overall': "समग्र",
+  'ranking.guilds': "गिल्ड",
+  'ranking.guild': "गिल्ड",
+  'ranking.members': "सदस्य",
+  'ranking.castleOwner': "कैसल सीज का मालिक",
+  'ranking.noCastleOwner': "अभी तक किसी गिल्ड के पास किला नहीं है",
+  'ranking.master': "मास्टर",
   'worldEvents.serverTime': 'सर्वर का समय',
   'worldEvents.remind': "इवेंट से 5 मिनट पहले याद दिलाएँ",
   'worldEvents.alive': 'जीवित', 'worldEvents.active': 'सक्रिय',

@@ -3,6 +3,12 @@ import type en from './en';
 export default {
   'ranking.yours': "Poziția ta",
   'ranking.overall': "General",
+  'ranking.guilds': "Bresle",
+  'ranking.guild': "Breaslă",
+  'ranking.members': "Membri",
+  'ranking.castleOwner': "Proprietarul Castle Siege",
+  'ranking.noCastleOwner': "Nicio breaslă nu deține încă castelul",
+  'ranking.master': "Maestru",
   'worldEvents.serverTime': 'Ora serverului',
   'worldEvents.remind': "Anunță-mă cu 5 minute înainte de eveniment",
   'worldEvents.alive': 'În viață', 'worldEvents.active': 'Activ',

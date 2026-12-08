@@ -3,6 +3,12 @@ import type en from './en';
 export default {
   'ranking.yours': "Hạng của bạn",
   'ranking.overall': "Tổng thể",
+  'ranking.guilds': "Bang hội",
+  'ranking.guild': "Bang hội",
+  'ranking.members': "Thành viên",
+  'ranking.castleOwner': "Chủ thành Castle Siege",
+  'ranking.noCastleOwner': "Chưa có bang hội nào chiếm thành",
+  'ranking.master': "Chủ bang",
   'worldEvents.serverTime': 'Giờ máy chủ',
   'worldEvents.remind': "Nhắc tôi 5 phút trước sự kiện",
   'worldEvents.alive': 'Còn sống', 'worldEvents.active': 'Đang diễn ra',

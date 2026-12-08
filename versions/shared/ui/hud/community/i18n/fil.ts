@@ -3,6 +3,12 @@ import type en from './en';
 export default {
   'ranking.yours': "Puwesto mo",
   'ranking.overall': "Pangkalahatan",
+  'ranking.guilds': "Mga guild",
+  'ranking.guild': "Guild",
+  'ranking.members': "Mga miyembro",
+  'ranking.castleOwner': "May-ari ng Castle Siege",
+  'ranking.noCastleOwner': "Wala pang guild na may-ari ng kastilyo",
+  'ranking.master': "Master",
   'worldEvents.serverTime': 'Oras ng server',
   'worldEvents.remind': "Ipaalala 5 minuto bago ang kaganapan",
   'worldEvents.alive': 'Buhay', 'worldEvents.active': 'Aktibo',

@@ -3,6 +3,12 @@ import type en from './en';
 export default {
   'ranking.yours': "你的排名",
   'ranking.overall': "總排名",
+  'ranking.guilds': "公會",
+  'ranking.guild': "公會",
+  'ranking.members': "成員",
+  'ranking.castleOwner': "攻城戰城主",
+  'ranking.noCastleOwner': "目前尚無公會佔領城堡",
+  'ranking.master': "會長",
   'worldEvents.serverTime': '伺服器時間',
   'worldEvents.remind': "活動開始前 5 分鐘提醒我",
   'worldEvents.alive': '存活', 'worldEvents.active': '進行中',

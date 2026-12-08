@@ -22,9 +22,17 @@ const rewards = moduleRequest<{ id: number; rewards: Rewards }>('Playtime', r =>
 export type RankingMode = 'resets' | 'cp';
 export type RankedCharacter = { name: string; classNumber: CharacterClassNumber; level?: number; masterLevel?: number; resets?: number; cp?: number; position?: number };
 export type CharacterLeaderboard = { ranking: RankedCharacter[]; own?: { overall: number; family: number; cp?: number } | null };
-const ranking = moduleRequest<CharacterLeaderboard & { id: number }>('Ranking', r => Array.isArray(r.ranking));
+export type RankedGuild = { name: string; cp: number; members: number; master?: string | null; position: number };
+export type GuildLeaderboard = { ranking: RankedGuild[]; castleOwner: RankedGuild | null };
+// One channel for both boards, so their request ids never collide.
+const ranking = moduleRequest<(CharacterLeaderboard | GuildLeaderboard) & { id: number }>('Ranking', r => Array.isArray(r.ranking));
 export function characterRanking(classes: readonly CharacterClassNumber[] = [], mode: RankingMode = 'resets'): Promise<CharacterLeaderboard> {
-  return ranking.request({ op: mode === 'cp' ? 'combatRanking' : 'ranking', classes: classes.length ? classes : undefined });
+  return ranking.request({ op: mode === 'cp' ? 'combatRanking' : 'ranking', classes: classes.length ? classes : undefined }) as Promise<CharacterLeaderboard>;
+}
+/** The guilds by the summed CP of their members, with the Castle Siege owner (`mu_plugins.guild_leaderboard`). */
+export async function guildRanking(): Promise<GuildLeaderboard> {
+  const board = await ranking.request({ op: 'guildRanking' }) as GuildLeaderboard;
+  return { ranking: board.ranking, castleOwner: board.castleOwner ?? null };
 }
 const monsters = moduleRequest<{ id: number; target: MonsterHealth | null }>('Monster health', r => 'target' in r);
 const power = moduleRequest<{ id: number; cp: number | null }>('Combat power', r => r.cp === null || Number.isFinite(r.cp));

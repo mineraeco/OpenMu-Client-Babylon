@@ -3,6 +3,12 @@ import type en from './en';
 export default {
   'ranking.yours': "Η θέση σου",
   'ranking.overall': "Γενική",
+  'ranking.guilds': "Συντεχνίες",
+  'ranking.guild': "Συντεχνία",
+  'ranking.members': "Μέλη",
+  'ranking.castleOwner': "Κάτοχος του Castle Siege",
+  'ranking.noCastleOwner': "Καμία συντεχνία δεν κατέχει ακόμη το κάστρο",
+  'ranking.master': "Αρχηγός",
   'worldEvents.serverTime': 'Ώρα διακομιστή',
   'worldEvents.remind': "Υπενθύμιση 5 λεπτά πριν από το συμβάν",
   'worldEvents.alive': 'Ζωντανός', 'worldEvents.active': 'Σε εξέλιξη',
