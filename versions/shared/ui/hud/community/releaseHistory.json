@@ -1,5 +1,49 @@
 [
   {
+    "version": "alpha-1.3.2",
+    "notes": {
+      "pt": [
+        "Castle Siege: o guarda de Valley of Loren abre a janela de inscrição da guild e do Sign of Lord, com o dono do castelo, o período e a data da batalha.",
+        "O NPC Senior tem janela nova para o dono do castelo: impostos, saque do tesouro, entrada da Land of Trials (guild e aliança, ou todos) e compra, reparo e melhoria de portões e estátuas.",
+        "O guarda da Land of Trials mostra se a entrada está aberta e a taxa. A entrada só abre quando uma guild é dona do castelo.",
+        "O Sign of Lord agora cai de todos os monstros normais a partir do nível 30 (0,5%), sem contar os bosses.",
+        "Doppelganger: janela nova do Lugard, relógio com fase, monstros que chegaram ao círculo (3 encerram o evento) e o monstro da frente. O personagem não fica mais pequeno ao sair.",
+        "Prêmios dos baús do Doppelganger: 2% Talisman of Chaos Assembly, 5% Talisman of Luck, 13% pacote de 30 joias, 20% pacote de 20, 25% pacote de 10 e 35% uma joia aleatória.",
+        "Kundun e as ilusões de Kalima 1 a 7 ficaram duas vezes mais fortes.",
+        "Nomes corrigidos: Spheres, Seed Spheres (agora Mono a Penta, com o bônus no detalhe do item), Sign e Mirror of Dimensions, Suspicious Scrap of Paper, os Orbs de invocação da elf e os cristais e pergaminhos das últimas habilidades.",
+        "Sign of Dimensions e Suspicious Scrap of Paper mostram a quantidade (1/5 a 5/5) no inventário.",
+        "MU Helper: não trava mais numa habilidade ou coleta que não sai, e o cartão do helper não muda de largura.",
+        "Botão do grupo do MekkaMU no WhatsApp ao lado da versão e no site."
+      ],
+      "en": [
+        "Castle Siege: the Valley of Loren guard opens the guild and Sign of Lord registration window, with the castle owner, the period and the battle date.",
+        "The Senior NPC has a new window for the castle owner: taxes, treasury withdrawal, Land of Trials entry (guild and alliance, or everyone) and buying, repairing and upgrading gates and statues.",
+        "The Land of Trials guard shows whether the entry is open and the fee. The entry only opens when a guild owns the castle.",
+        "The Sign of Lord now drops from every normal monster of level 30 or more (0.5%), bosses excluded.",
+        "Doppelganger: new Lugard window, a clock with the phase, the monsters that reached the circle (3 end the event) and the leading monster. The character no longer stays small after leaving.",
+        "Doppelganger chest prizes: 2% Talisman of Chaos Assembly, 5% Talisman of Luck, 13% a bundle of 30 jewels, 20% a bundle of 20, 25% a bundle of 10 and 35% one random jewel.",
+        "Kundun and his illusions of Kalima 1 to 7 are twice as strong.",
+        "Fixed names: Spheres, Seed Spheres (now Mono to Penta, with the bonus in the item details), Sign and Mirror of Dimensions, Suspicious Scrap of Paper, the elf's summoning Orbs and the crystals and scrolls of the last skills.",
+        "Sign of Dimensions and Suspicious Scrap of Paper show their count (1/5 to 5/5) in the inventory.",
+        "MU Helper: no longer gets stuck on a skill or pickup that never goes out, and the helper card keeps its width.",
+        "A button for the MekkaMU WhatsApp group next to the version and on the website."
+      ],
+      "es": [
+        "Castle Siege: el guardia de Valley of Loren abre la ventana de inscripción de la guild y del Sign of Lord, con el dueño del castillo, el período y la fecha de la batalla.",
+        "El NPC Senior tiene una ventana nueva para el dueño del castillo: impuestos, retiro del tesoro, entrada a Land of Trials (guild y alianza, o todos) y compra, reparación y mejora de puertas y estatuas.",
+        "El guardia de Land of Trials muestra si la entrada está abierta y la tarifa. La entrada solo se abre cuando una guild es dueña del castillo.",
+        "El Sign of Lord ahora cae de todos los monstruos normales desde el nivel 30 (0,5%), sin contar a los jefes.",
+        "Doppelganger: ventana nueva de Lugard, reloj con la fase, los monstruos que llegaron al círculo (3 terminan el evento) y el monstruo de adelante. El personaje ya no queda pequeño al salir.",
+        "Premios de los cofres del Doppelganger: 2% Talisman of Chaos Assembly, 5% Talisman of Luck, 13% paquete de 30 joyas, 20% paquete de 20, 25% paquete de 10 y 35% una joya al azar.",
+        "Kundun y sus ilusiones de Kalima 1 a 7 son el doble de fuertes.",
+        "Nombres corregidos: Spheres, Seed Spheres (ahora Mono a Penta, con el bono en el detalle del objeto), Sign y Mirror of Dimensions, Suspicious Scrap of Paper, los Orbs de invocación de la elfa y los cristales y pergaminos de las últimas habilidades.",
+        "Sign of Dimensions y Suspicious Scrap of Paper muestran la cantidad (1/5 a 5/5) en el inventario.",
+        "MU Helper: ya no se traba en una habilidad o recogida que nunca sale, y la tarjeta del helper mantiene su ancho.",
+        "Botón del grupo de MekkaMU en WhatsApp junto a la versión y en el sitio."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.3.1",
     "notes": {
       "pt": [
