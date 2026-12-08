@@ -39,6 +39,7 @@ import {
 } from './doppelganger';
 import { closeGoldenArcher } from './goldenArcher';
 import { closeKanturu, kanturuDialog } from './kanturu';
+import { castleSiegeWindow, closeCastleSiege, openCastleSiege } from './castleSiege';
 import { matchCountdownLine } from './matchNotices';
 
 export type { EventLayer, EventEntryState } from './layer';
@@ -179,6 +180,11 @@ class Events {
     quitDuelChannel();
   }
 
+  /** `NpcWindowResponse` CastleSiegeGuardsman: the guardsman's registration window. */
+  openCastleSiege(): void {
+    openCastleSiege();
+  }
+
   /** `NpcWindowResponse` LugardDoppelgangerEntry: Lugard's gate window. */
   openDoppelganger(): void {
     openDoppelganger();
@@ -203,6 +209,8 @@ class Events {
     // check that assignment.
     const gateway = kanturuDialog().open;
     closeChaosCastlePrompt();
+    // The guardsman's window sends its own CloseNpcRequest.
+    if (castleSiegeWindow().open) closeCastleSiege();
     // The Golden Archer dialog closes with its own packet (EventChipExitDialog).
     closeGoldenArcher();
     closeKanturu();

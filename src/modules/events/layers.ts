@@ -9,6 +9,7 @@ import { doppelgangerLayer } from './doppelganger';
 import { crywolfLayer } from './crywolf';
 import { goldenArcherLayer } from './goldenArcher';
 import { kanturuLayer } from './kanturu';
+import { castleSiegeLayer } from './castleSiege';
 import { scheduleLayer } from './schedule';
 
 /**
@@ -30,5 +31,6 @@ export const EVENT_LAYERS: readonly EventLayer[] = [
   crywolfLayer,
   goldenArcherLayer, // Rena registration dialog, no match of its own
   kanturuLayer, // the Refinery Tower gateway and the in-event figure
+  castleSiegeLayer, // the guardsman's registration window
   scheduleLayer, // when the three events next open, for the HUD rows
 ];

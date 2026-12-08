@@ -9,6 +9,7 @@ import { installDevilSquare } from './devilSquare';
 import { installCrywolf } from './crywolf';
 import { installGoldenArcher } from './goldenArcher';
 import { installKanturu } from './kanturu';
+import { installCastleSiege } from './castleSiege';
 import { installRaklion } from './raklion';
 
 // Optional: a server may run without events (readme.md "When it is off"). A packet several entries
@@ -26,6 +27,7 @@ export default defineModule({
     installCrywolf();
     installGoldenArcher();
     installKanturu();
+    installCastleSiege();
     installRaklion();
   },
 });

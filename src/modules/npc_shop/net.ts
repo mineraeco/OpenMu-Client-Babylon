@@ -26,6 +26,9 @@ export function installNet(): void {
     else if (p.TaxType === CastleSiegeTaxTypeEnum.Store) Merchant.setStoreTaxRate(p.TaxRate);
   });
 
+  /** `NpcWindow.CastleSiegeGuardsman` (13) of OpenMU, which the generated enum does not list. */
+  const CASTLE_SIEGE_GUARDSMAN = 13 as NpcWindowResponseNpcWindowEnum;
+
   EventBus.on('NpcWindowResponse', packet => {
     const p = new NpcWindowResponsePacket(packet);
 
@@ -70,6 +73,9 @@ export function installNet(): void {
       case NpcWindowResponseNpcWindowEnum.DoorkeeperTitusDuelWatch:
         Merchant.dropNpcTalk();
         events.openDuelWatch();
+        break;
+      case CASTLE_SIEGE_GUARDSMAN:
+        events.openCastleSiege();
         break;
       case NpcWindowResponseNpcWindowEnum.LugardDoppelgangerEntry:
         Merchant.dropNpcTalk();

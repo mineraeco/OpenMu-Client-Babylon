@@ -1,5 +1,6 @@
 import { serverSetting } from '@/modules/servers/serverManifest';
 import { NpcPanel, NpcPrompt } from '../_shared/npcPanel';
+import { CastleSiegeWindow } from './castleSiegeWindow';
 import './style.less';
 import { observer } from 'mobx-react-lite';
 import { Hero } from '@/modules/hero';
@@ -897,6 +898,7 @@ export const EventWindows = observer(() => (
     <DevilSquareWindow />
     <DoppelgangerWindow />
     <GoldenArcherWindow />
+    <CastleSiegeWindow />
     <KanturuWindow />
     <KanturuFigure />
     <KanturuResult />
