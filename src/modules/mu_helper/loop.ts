@@ -108,6 +108,21 @@ const TARGET_RETRY_MS = 2000;
 const ATTACKER_MEMORY_MS = 2500;
 const ATTACKER_STALLED_TICKS = 1 / TICK_SECONDS;
 let strikeInPlace: Entity | null = null;
+/**
+ * MekkaMU: the helper never waits forever on its own request. A cast or a pickup that is still
+ * pending this long, with the hero on the same tile, is not going out (an approach that cannot
+ * close, a cast the client keeps holding), so it is dropped and the loop moves on. Before this,
+ * only a right click (which replaces the request) or switching the helper off and on freed it.
+ */
+const STUCK_TICKS = 2 / TICK_SECONDS;
+let helperCast: World['castRequest'] = null;
+let helperCastSkill = 0;
+/** A buff or a heal that did not go out waits this long before the helper tries it again. */
+const SKILL_RETRY_MS = 10000;
+let skillRetryAfter = new Map<number, number>();
+let watchedRequest: object | null = null;
+let watchedTile: Point | null = null;
+let watchedTicks = 0;
 let retryAfter = new WeakMap<Entity, number>();
 let petActivated = false;
 let timerBuffOngoing = false;
@@ -131,6 +146,12 @@ function resetRuntime(): void {
   approachDistance = Infinity;
   stalledTicks = 0;
   strikeInPlace = null;
+  helperCast = null;
+  helperCastSkill = 0;
+  skillRetryAfter = new Map();
+  watchedRequest = null;
+  watchedTile = null;
+  watchedTicks = 0;
   retryAfter = new WeakMap();
   petActivated = false;
   timerBuffOngoing = false;
@@ -167,6 +188,10 @@ function entityTile(e: Entity): Point {
   return { x: ~~pos.x, y: ~~pos.z };
 }
 
+function isHeroAttacker(mob: Entity, now: number): boolean {
+  return now - (heroAttackedAt(mob) ?? -Infinity) <= ATTACKER_MEMORY_MS;
+}
+
 function isLearned(num: number): boolean {
   return num > 0 && HeroSkills.skills.some(s => s.number === num);
 }
@@ -188,10 +213,13 @@ function castSkill(world: World, num: number, target: Entity, forced = false): b
     // A queued approach may yield to healing or buffing before it gets into reach.
     releaseHuntTarget(world, world.playerEntity);
   }
+  if ((skillRetryAfter.get(num) ?? 0) > performance.now()) return false;
   if (HeroSkills.currentSkill !== num) HeroSkills.selectSkill(num);
   if (HeroSkills.currentSkill !== num) return false;
   const pos = target.transform!.pos;
   world.castRequest = { target, point: { x: pos.x, y: pos.z }, ...(forced && { forced }) };
+  helperCast = world.castRequest;
+  helperCastSkill = num;
   return true;
 }
 
@@ -510,7 +538,7 @@ function selectHuntTarget(world: World, hero: Hunter, huntDistance: number, skil
         stalledTicks = 0;
       }
     } else {
-      const attacking = now - (heroAttackedAt(mob) ?? -Infinity) <= ATTACKER_MEMORY_MS;
+      const attacking = isHeroAttacker(mob, now);
       if (!attacking && (retryAfter.get(mob) ?? 0) > now) continue;
       if (mob === currentTarget && mob !== strikeInPlace) {
         if (distance < approachDistance) {
@@ -582,6 +610,12 @@ function attack(world: World, hero: Hunter, config: MuHelperConfig, recoverySkil
   if (target !== currentTarget || (queued && skillNum !== HeroSkills.currentSkill)) {
     releaseHuntTarget(world, hero);
     currentTarget = target;
+  } else if (queued && target === strikeInPlace && !huntCast?.forced) {
+    // The walk toward a monster hitting the hero stalled: call it off, so the cast below goes out
+    // from where the hero stands. Left queued, it walked on forever and the forced cast never went.
+    releaseHuntTarget(world, hero);
+    currentTarget = target;
+    strikeInPlace = target;
   }
   if (!target) {
     comboState = 0;
@@ -596,6 +630,47 @@ function attack(world: World, hero: Hunter, config: MuHelperConfig, recoverySkil
   huntCast = world.castRequest;
   if (combo && !queued) comboState = (comboState + 1) % 3;
   return true;
+}
+
+/** Drops a cast or a pickup of the helper's own that has stood still for `STUCK_TICKS`. */
+function dropStalledRequest(world: World, hero: Hunter): void {
+  const tile = heroTile(hero);
+  const cast = world.castRequest !== null && world.castRequest === helperCast ? helperCast : null;
+  const pending: object | null = cast ?? world.pickupTarget;
+  if (!pending || pending !== watchedRequest || !watchedTile || tileDistance(tile, watchedTile) > 0) {
+    watchedRequest = pending;
+    watchedTile = tile;
+    watchedTicks = 0;
+    return;
+  }
+  if (++watchedTicks < STUCK_TICKS) return;
+  watchedRequest = null;
+  watchedTicks = 0;
+
+  if (!cast) {
+    // One request per drop: an item the hero cannot get to is left where it lies.
+    const drop = world.pickupTarget;
+    if (drop?.droppedItem) drop.droppedItem.pickupAsked = true;
+    world.pickupTarget = null;
+    return;
+  }
+  const target = cast === huntCast ? currentTarget : null;
+  if (target) {
+    releaseHuntTarget(world, hero);
+    if (isHeroAttacker(target, performance.now())) {
+      // It is hitting the hero: strike it from here and let the server judge the range.
+      currentTarget = target;
+      strikeInPlace = target;
+    } else {
+      retryAfter.set(target, performance.now() + TARGET_RETRY_MS);
+    }
+    return;
+  }
+  // A buff or a heal: hunt on and try it again later.
+  skillRetryAfter.set(helperCastSkill, performance.now() + SKILL_RETRY_MS);
+  world.castRequest = null;
+  world.castApproach = null;
+  helperCast = null;
 }
 
 /** `CMuHelper::RepairEquipments` at the 50% durability line, throttled. */
@@ -699,6 +774,7 @@ export function updateMuHelperLoop(world: World, dt: number): void {
   tickAccum = Math.min(tickAccum - TICK_SECONDS, TICK_SECONDS);
 
   try {
+    dropStalledRequest(world, hero);
     work(world, hero, MuHelperState.config);
   } catch {
     // `Work` swallows too: one bad tick must not kill the loop.

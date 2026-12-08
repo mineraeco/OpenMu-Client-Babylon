@@ -275,14 +275,16 @@ describe('updateMuHelperLoop', () => {
     try {
       h.first.transform.pos.x = 16;
       h.tick();
-      expect(h.world.castRequest).toMatchObject({ target: h.first });
-      expect(h.world.castRequest?.forced).toBeUndefined();
-      // Its swings name the hero, but the client still draws it 6 tiles away and the approach is stuck.
+      const approach = h.world.castRequest;
+      expect(approach).toMatchObject({ target: h.first });
+      expect(approach?.forced).toBeUndefined();
+      // Its swings name the hero, but the client still draws it 6 tiles away and the approach walk,
+      // still queued, gets no closer: the queued walk gives way to a cast from where the hero stands.
       for (let i = 0; i < 6; i++) {
         markHeroAttacker(h.first as unknown as Entity);
-        h.world.castRequest = null;
         h.tick();
       }
+      expect(h.world.castRequest).not.toBe(approach);
       expect(h.world.castRequest).toMatchObject({ target: h.first, forced: true });
       // Once it stops hitting, it is skipped like any monster the hero can't get to.
       resetHeroAttackers();
@@ -290,6 +292,39 @@ describe('updateMuHelperLoop', () => {
       h.tick();
       expect(h.world.castRequest).toBeNull();
     } finally { resetHeroAttackers(); h.stop(); }
+  });
+
+  it('drops a cast of its own that does not go out, instead of waiting on it forever', () => {
+    const h = hunt(263);
+    try {
+      h.tick();
+      const stuck = h.world.castRequest;
+      expect(stuck).toMatchObject({ target: h.first });
+      // The monster stands in reach, but nothing ever takes the cast: two seconds later it is let go.
+      for (let i = 0; i < 9 && h.world.castRequest === stuck; i++) h.tick();
+      expect(h.world.castRequest).not.toBe(stuck);
+      // A monster hitting the hero is struck from where he stands.
+      markHeroAttacker(h.first as unknown as Entity);
+      const again = h.world.castRequest;
+      for (let i = 0; i < 9 && h.world.castRequest === again; i++) {
+        markHeroAttacker(h.first as unknown as Entity);
+        h.tick();
+      }
+      expect(h.world.castRequest).toMatchObject({ target: h.first, forced: true });
+    } finally { resetHeroAttackers(); h.stop(); }
+  });
+
+  it('gives up a buff of its own that never goes out, and goes back to hunting', () => {
+    const h = hunt(263, { buffs: [28, 0, 0] });
+    try {
+      HeroSkills.setSkillList([{ number: 263, index: 0, level: 0 }, { number: 28, index: 1, level: 0 }]);
+      h.tick();
+      expect(h.world.castRequest).toMatchObject({ target: h.hero });
+      const buffCast = h.world.castRequest;
+      for (let i = 0; i < 9 && h.world.castRequest === buffCast; i++) h.tick();
+      h.tick();
+      expect(h.world.castRequest).toMatchObject({ target: h.first });
+    } finally { h.stop(); }
   });
 
   it('checks a buff by skill number, as BuffTarget does (MuHelper.cpp:490)', () => {
