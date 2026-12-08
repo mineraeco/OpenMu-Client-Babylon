@@ -10,7 +10,7 @@ export default defineItem({
   Serial: 1,
   Opt: 1,
   Drop: 1,
-  ItemName: 'Scroll of Magic Circle',
+  ItemName: 'Scroll of Wizardry Enhance',
   Lvl: 100,
   ReqLvl: 220,
   Energy: 118,

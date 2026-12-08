@@ -510,11 +510,11 @@ end
 41	7	0	4	2	1	1	1	"Wing of Mistery"		100	10	200	180	0	0	0	0	0	1	0	0	0	0	1
 42	7	0	4	3	1	1	1	"Wing of Despair"		150	30	200	215	0	0	0	0	0	2	0	0	0	0	2
 43	7	0	4	3	1	1	1	"Wings of Violent Wind"		150	45	220	220	0	0	0	0	0	2	0	0	0	0	3
-44	-1	0	1	1	1	1	1	"Orb of Explotion"		100	0	0	220	0	0	0	0	380000	0	2	0	0	0	0
-45	-1	0	1	1	1	1	1	"Orb of Five Shot"		100	0	0	220	0	0	0	0	380000	0	0	2	0	0	0
-46	-1	0	1	1	1	1	1	"Orb of Reduce Damage Shield"	100	0	0	220	37	0	0	0	250000	0	0	2	0	0	0
-47	-1	0	1	1	1	1	1	"Orb of Sword Slash"		100	0	0	220	0	0	0	0	380000	0	0	0	1	0	0
-48	-1	0	1	2	1	1	1	"Scroll of Birds"		100	0	0	220	16	0	0	0	380000	0	0	0	0	1	0
+44	-1	0	1	1	1	1	1	"Crystal of Destruction"		100	0	0	220	0	0	0	0	380000	0	2	0	0	0	0
+45	-1	0	1	1	1	1	1	"Crystal of Multi-Shot"		100	0	0	220	0	0	0	0	380000	0	0	2	0	0	0
+46	-1	0	1	1	1	1	1	"Crystal of Recovery"	100	0	0	220	37	0	0	0	250000	0	0	2	0	0	0
+47	-1	0	1	1	1	1	1	"Crystal of Flame Strike"		100	0	0	220	0	0	0	0	380000	0	0	0	1	0	0
+48	-1	0	1	2	1	1	1	"Scroll of Chaotic Diseier"		100	0	0	220	16	0	0	0	380000	0	0	0	0	1	0
 60	-1	0	1	1	1	1	1	"Seed of Fire"			150	0	0	0	0	0	0	0	500000	1	1	1	1	1	1
 61	-1	0	1	1	1	1	1	"Seed of Water"			150	0	0	0	0	0	0	0	500000	1	1	1	1	1	1
 62	-1	0	1	1	1	1	1	"Seed of Ice"			150	0	0	0	0	0	0	0	500000	1	1	1	1	1	1
@@ -741,6 +741,6 @@ end
 25	-1	0	1	2	1	1	1	"Scroll of Magic Speed Up"	40	0	185	3928	1	0	0	0	0	1
 26	-1	0	1	2	1	1	1	"Scroll of Magic Defense Up"	93	0	173	410000	2	0	0	0	0	2
 27	-1	0	1	2	1	1	1	"Scroll of Red Storm"		111	0	201	450000	2	0	0	0	0	2
-28	-1	0	1	2	1	1	1	"Scroll of Magic Circle"	100	220	118	425000	2	0	0	0	0	0
-29	-1	0	1	2	1	1	1	"Scroll of Lighting Storm"	100	220	118	380000	0	0	0	1	0	0
+28	-1	0	1	2	1	1	1	"Scroll of Wizardry Enhance"	100	220	118	425000	2	0	0	0	0	0
+29	-1	0	1	2	1	1	1	"Scroll of Gigantic Storm"	100	220	118	380000	0	0	0	1	0	0
 end

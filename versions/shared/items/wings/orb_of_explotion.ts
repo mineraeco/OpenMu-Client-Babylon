@@ -10,7 +10,7 @@ export default defineItem({
   Serial: 1,
   Opt: 1,
   Drop: 1,
-  ItemName: 'Orb of Explotion',
+  ItemName: 'Crystal of Destruction',
   Lvl: 100,
   Def: 0,
   Dur: 0,

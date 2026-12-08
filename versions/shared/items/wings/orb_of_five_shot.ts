@@ -10,7 +10,7 @@ export default defineItem({
   Serial: 1,
   Opt: 1,
   Drop: 1,
-  ItemName: 'Orb of Five Shot',
+  ItemName: 'Crystal of Multi-Shot',
   Lvl: 100,
   Def: 0,
   Dur: 0,
