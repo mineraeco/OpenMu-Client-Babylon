@@ -10,7 +10,7 @@ export default defineItem({
   Serial: 1,
   Opt: 1,
   Drop: 1,
-  ItemName: 'Seed Sphere (Fire) (4)',
+  ItemName: 'Seed Sphere (Fire) (Tetra)',
   Lvl: 4,
   Def: 0,
   Dur: 0,

@@ -197,6 +197,13 @@ describe.skipIf(NO_OPTIONS)('the extra options in the tooltip', () => {
     expect(requirement(blade(0x35), 'Required Strength', weak)).toMatchObject({ line: { color: 'red' }, next: { text: '(4 more needed)', color: 'red' } });
   });
 
+  it("names a Seed Sphere's bonus, its level picking the option and its number the sphere", () => {
+    // Seed Sphere (Fire) (Di) +3 is the same bonus as the socket byte 50 + 3 above.
+    const text = lines({ group: 12, num: 106, lvl: 3, durability: 1 });
+    expect(text[0].text).toBe('Seed Sphere (Fire) (Di)');
+    expect(text.some(l => l.text === 'Fire(Minimum attack/Wizardry increase +22)' && l.color === 'blue')).toBe(true);
+  });
+
   it('works the level-type socket option off the hero level', () => {
     const text = lines({ group: 0, num: 26, durability: 50, sockets: [0], socketCount: 1 });
     expect(text.some(l => l.text === 'Socket 1: Fire((Level type)Attack/Wizardry increase +20)')).toBe(true);

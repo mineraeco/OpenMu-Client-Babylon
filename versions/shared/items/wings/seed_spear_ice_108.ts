@@ -10,7 +10,7 @@ export default defineItem({
   Serial: 1,
   Opt: 1,
   Drop: 1,
-  ItemName: 'Seed Sphere (Ice) (2)',
+  ItemName: 'Seed Sphere (Ice) (Di)',
   Lvl: 2,
   Def: 0,
   Dur: 0,

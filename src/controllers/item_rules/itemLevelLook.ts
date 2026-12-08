@@ -78,6 +78,14 @@ const ORB_OF_SUMMONING: readonly TextKey[] = [
   'item.orbOfDarkKnight', 'item.orbOfBali', 'item.orbOfSoldier',
 ];
 
+const SEED_SPHERE_FIRST = 100;
+const SEED_SPHERE_LAST = 129;
+
+/** Seed Sphere (Fire) (Mono) .. Seed Sphere (Ground) (Penta). */
+export function isSeedSphere(group: number, num: number): boolean {
+  return group === 12 && num >= SEED_SPHERE_FIRST && num <= SEED_SPHERE_LAST;
+}
+
 export function itemLevelLook(
   group: number,
   num: number,
@@ -104,6 +112,8 @@ export function itemLevelName(
   if (group === 14 && num === 21 && lvl === 3) return text('item.signOfLord');
   const orb = group === 12 && num === 11 ? ORB_OF_SUMMONING[lvl ?? 0] : undefined;
   if (orb) return text(orb);
+  // MekkaMU: a Seed Sphere's level picks its bonus, shown in the tooltip, so its name carries no "+N".
+  if (isSeedSphere(group, num)) return base;
   const look = itemLevelLook(group, num, lvl);
   if (look?.nameKey) {
     const name = text(look.nameKey);

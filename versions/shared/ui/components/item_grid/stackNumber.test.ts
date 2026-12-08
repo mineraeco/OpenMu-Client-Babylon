@@ -27,3 +27,8 @@ it('shows the Castle Siege mark quantity for stacked signs', () => {
   expect(stackNumberAt({ group: 14, num: 21, lvl: 3, durability: 10 }, 20)?.value).toBe(10);
   expect(stackNumberAt({ group: 14, num: 21, lvl: 0, durability: 10 }, 20)).toBeNull();
 });
+
+it('counts the Suspicious Scrap of Paper and the Sign of Dimensions out of five', () => {
+  expect(stackNumberAt({ group: 14, num: 101, durability: 3 }, 20)?.value).toBe(3);
+  expect(stackNumberAt({ group: 14, num: 110, durability: 5 }, 20)?.value).toBe(5);
+});

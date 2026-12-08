@@ -58,3 +58,8 @@ it('names each Orb of Summoning by the creature it calls', () => {
   expect(itemLevelName(12, 11, 5, 'Orb of Summoning')).toBe('Orb of Bali');
   expect(itemLevelName(12, 11, 6, 'Orb of Summoning')).toBe('Orb of Soldier');
 });
+
+it('names a Seed Sphere without its level, which picks its bonus', () => {
+  expect(itemLevelName(12, 127, 5, 'Seed Sphere (Wind) (Penta)')).toBe('Seed Sphere (Wind) (Penta)');
+  expect(itemLevelName(12, 130, 2, 'Other')).toBe('Other +2');
+});

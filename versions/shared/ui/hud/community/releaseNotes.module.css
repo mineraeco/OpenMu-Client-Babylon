@@ -6,9 +6,27 @@
   right: var(--edge-x);
   bottom: var(--edge-y);
   pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font: 13px/1.5 system-ui, sans-serif;
   text-align: left;
 }
+
+.whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  box-sizing: border-box;
+  border: 1px solid #1f8f4d;
+  border-radius: 4px;
+  color: #fff;
+  background: #25a35a;
+}
+.whatsapp:hover { background: #1f8f4d; }
+.whatsapp:focus-visible { outline: 2px solid #ffda88; outline-offset: 2px; }
 
 .trigger, .heading button {
   border: 1px solid #766043;

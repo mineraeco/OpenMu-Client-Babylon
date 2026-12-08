@@ -1,6 +1,6 @@
 import { observer } from 'mobx-react-lite';
 import type { Item } from '@/ecs/world';
-import { isPackedJewel, stackCount } from '@/controllers/item_rules';
+import { isFiveCountPiece, isPackedJewel, stackCount } from '@/controllers/item_rules';
 import { MuNumber } from '@/controllers/interface/components/mu_number';
 
 type Stackable = Pick<Item, 'group' | 'num' | 'lvl' | 'durability'>;
@@ -14,7 +14,7 @@ export function stackNumberAt(item: Stackable, width: number): { value: number; 
 
 /** The count in the original's bitmap digits (`RenderNumber`, newui_number1), over an item `width` px wide. */
 export const StackNumber = observer(function StackNumber({ item, width }: { item: Stackable; width: number }) {
-  if (item.group === 14 && item.num === 29) {
+  if (isFiveCountPiece(item.group, item.num)) {
     return <span style={{ position: 'absolute', right: 0, top: 0, color: 'white', font: 'bold 10px/1 sans-serif', textShadow: '0 1px 2px black', pointerEvents: 'none' }}>{stackCount(item)}/5</span>;
   }
   const at = stackNumberAt(item, width);

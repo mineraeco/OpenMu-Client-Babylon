@@ -45,7 +45,7 @@ import {
   type WingOption,
 } from '@/controllers/item_rules';
 import { itemBaseName } from '@versions/shared/items/itemsDatabase';
-import { isPackedJewel, itemLevelName, stackCount } from '@/controllers/item_rules';
+import { isPackedJewel, isSeedSphere, itemLevelName, stackCount } from '@/controllers/item_rules';
 import { learnableSkill } from '@/controllers/item_rules';
 import { itemOptionTables, skillDisplayName, type SocketOption } from '@/controllers/assets';
 
@@ -531,6 +531,7 @@ export function buildItemTooltip(
   equipmentLines(out, item, stats, have, worn, cut);
   setOptionBlock(out, item, hero, extras);
   socketLines(out, item, hero, extras);
+  seedSphereLine(out, def, level, hero, extras);
 
   const requirementsFail =
     have.level < stats.reqLvl ||
@@ -949,6 +950,25 @@ export function socketOptionText(socket: { seed: number; level: number }, hero: 
   if (!info) return null;
   const element = SOCKET_ELEMENT[info.category - 1];
   return `${element ? t(element) : ''}(${info.name} ${socketValue(info, info.values[socket.level - 1] ?? 0, hero, extras)})`;
+}
+
+/** Where each element's options start in the socket table: fire, water, ice, wind, lightning, earth. */
+const SEED_OPTION_OFFSETS = [0, 10, 16, 21, 29, 36] as const;
+const SEED_ELEMENTS = SEED_OPTION_OFFSETS.length;
+const SEED_SPHERE_FIRST = 100;
+
+/**
+ * MekkaMU: the bonus a Seed Sphere gives once mounted. Its number orders the spheres by element, then
+ * by sphere (Mono .. Penta); its level is the option within that element.
+ */
+function seedSphereLine(out: Lines, def: ItemDef, level: number, hero: HeroStats, extras?: SocketMaxima) {
+  if (!isSeedSphere(def.group, def.index)) return;
+  const offset = def.index - SEED_SPHERE_FIRST;
+  const seed = SEED_OPTION_OFFSETS[offset % SEED_ELEMENTS] + level;
+  const option = socketOptionText({ seed, level: Math.trunc(offset / SEED_ELEMENTS) + 1 }, hero, extras);
+  if (!option) return;
+  out.blank();
+  out.add(option, 'blue');
 }
 
 /** `AttachToolTipForSocketItem` (SocketSystem.cpp:218-266): each socket, then the bonus option. */

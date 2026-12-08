@@ -16,3 +16,10 @@ it.each([
   expect(markup).toContain('aria-haspopup="dialog"');
   expect(markup).toContain('<dialog');
 });
+
+it('links the WhatsApp group next to the version', () => {
+  const markup = renderToStaticMarkup(<ReleaseNotes language="pt" />);
+  expect(markup).toContain('href="https://chat.whatsapp.com/EVOAic3UZVLF2SlNsOE2SL"');
+  expect(markup).toContain('aria-label="Grupo do MekkaMU no WhatsApp"');
+  expect(markup).toContain('rel="noopener noreferrer"');
+});

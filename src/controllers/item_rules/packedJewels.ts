@@ -10,11 +10,19 @@ export function isPackedJewel(group: number, num: number): boolean {
   return group === 12 && PACKED.has(num);
 }
 
+/**
+ * MekkaMU: the pieces that are counted out of five - the Symbol of Kundun, the Suspicious Scrap of
+ * Paper and the Sign of Dimensions - show their count as "n/5".
+ */
+export function isFiveCountPiece(group: number, num: number): boolean {
+  return group === 14 && (num === 29 || num === 101 || num === 110);
+}
+
 /** The number drawn on a square: a packed jewel's `(Level + 1) * 10` loose jewels (`CalcCompiledCount`), a potion's pieces; 1 or less draws none. */
 export function stackCount(item: { group: number; num: number; lvl?: number; durability?: number }): number {
   if (isPackedJewel(item.group, item.num)) return ((item.lvl ?? 0) + 1) * 10;
   if (item.group !== 14) return 0;
-  if (item.num === 29 || (item.num === 21 && item.lvl === 3)) return item.durability ?? 0;
+  if (item.num === 29 || (item.num === 21 && item.lvl === 3) || isFiveCountPiece(item.group, item.num)) return item.durability ?? 0;
   for (const [first, last] of STACKING_POTIONS) {
     if (item.num >= first && item.num <= last) return item.durability ?? 0;
   }
