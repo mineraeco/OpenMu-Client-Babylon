@@ -1,6 +1,8 @@
 import { serverSetting } from '@/modules/servers/serverManifest';
 import { NpcPanel, NpcPrompt } from '../_shared/npcPanel';
 import { CastleSiegeWindow } from './castleSiegeWindow';
+import { DoppelgangerCard, DoppelgangerClock } from './doppelgangerWindow';
+import { CastleSeniorWindow, LandOfTrialsGuardWindow } from './castleSeniorWindow';
 import './style.less';
 import { observer } from 'mobx-react-lite';
 import { Hero } from '@/modules/hero';
@@ -370,6 +372,7 @@ function dgIntroRows(): string[] {
 const DoppelgangerWindow = observer(() => {
   const w = doppelgangerWindow();
   if (!w.open) return null;
+  if (serverSetting('communityHud')) return <DoppelgangerCard />;
 
   const locked = w.remainMinutes !== 0;
   const timeLine = locked
@@ -897,8 +900,11 @@ export const EventWindows = observer(() => (
     <BloodCastleWindow />
     <DevilSquareWindow />
     <DoppelgangerWindow />
+    <DoppelgangerClock />
     <GoldenArcherWindow />
     <CastleSiegeWindow />
+    <CastleSeniorWindow />
+    <LandOfTrialsGuardWindow />
     <KanturuWindow />
     <KanturuFigure />
     <KanturuResult />

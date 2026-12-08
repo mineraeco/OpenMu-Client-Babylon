@@ -77,6 +77,9 @@ export function installNet(): void {
       case CASTLE_SIEGE_GUARDSMAN:
         events.openCastleSiege();
         break;
+      case NpcWindowResponseNpcWindowEnum.CastleSeniorNPC:
+        events.openCastleSenior();
+        break;
       case NpcWindowResponseNpcWindowEnum.LugardDoppelgangerEntry:
         Merchant.dropNpcTalk();
         events.openDoppelganger();

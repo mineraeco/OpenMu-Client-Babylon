@@ -54,6 +54,16 @@ describe('the camera view across a warp', () => {
     expect(camera.alpha).toBeCloseTo(DEFAULT_HEADING_DEG * RAD);
   });
 
+  it('goes back to the default frame when it leaves a map that pins its distance', () => {
+    EventBus.emit('warpCompleted', { map: ENUM_WORLD.WD_65DOPPLEGANGER1 });
+    frame();
+    const pinnedRadius = camera.radius;
+    EventBus.emit('warpCompleted', { map: ENUM_WORLD.WD_3NORIA });
+    for (let i = 0; i < 200; i++) frame();
+    expect(camera.radius).toBeLessThan(pinnedRadius);
+    expect(cameraView.moved).toBe(false);
+  });
+
   it('resets on every warp on Classic (WSclient.cpp:600) and offers no reset', () => {
     setFidelityChoice(FIDELITY_CLASSIC, {});
     frame(['Insert']);

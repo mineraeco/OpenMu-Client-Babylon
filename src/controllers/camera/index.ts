@@ -302,9 +302,15 @@ export function installCameraControl(
   // World change resets the level (WSclient.cpp:600); heading, pitch and
   // distance snap with it so the new map opens on its own default frame.
   // `cameraKeepsView` keeps the player's view unless the map pins a distance.
+  // Leaving a pinned map (Doppelganger, PK Field) goes back to the default frame as well, or the
+  // pinned distance would follow the hero out and leave the character small on screen.
+  let wasPinned = false;
   EventBus.on('warpCompleted', ({ map }) => {
     openingLevel = openingLevelFor(map);
-    if (isOn('cameraKeepsView') && byWorld.get(map)?.distance === undefined) return;
+    const pinned = byWorld.get(map)?.distance !== undefined;
+    const leftPinned = wasPinned && !pinned;
+    wasPinned = pinned;
+    if (isOn('cameraKeepsView') && !pinned && !leftPinned) return;
     resetCamera();
     distance = DISTANCE_BY_LEVEL[level];
   });

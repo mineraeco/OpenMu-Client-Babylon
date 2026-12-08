@@ -40,6 +40,7 @@ import {
 import { closeGoldenArcher } from './goldenArcher';
 import { closeKanturu, kanturuDialog } from './kanturu';
 import { castleSiegeWindow, closeCastleSiege, openCastleSiege } from './castleSiege';
+import { castleSenior, closeCastleSenior, closeLandOfTrialsGuard, landOfTrialsGuard, openCastleSenior } from './castleSenior';
 import { matchCountdownLine } from './matchNotices';
 
 export type { EventLayer, EventEntryState } from './layer';
@@ -185,6 +186,11 @@ class Events {
     openCastleSiege();
   }
 
+  /** `NpcWindowResponse` CastleSeniorNPC: the castle owner's management window. */
+  openCastleSenior(): void {
+    openCastleSenior();
+  }
+
   /** `NpcWindowResponse` LugardDoppelgangerEntry: Lugard's gate window. */
   openDoppelganger(): void {
     openDoppelganger();
@@ -211,6 +217,8 @@ class Events {
     closeChaosCastlePrompt();
     // The guardsman's window sends its own CloseNpcRequest.
     if (castleSiegeWindow().open) closeCastleSiege();
+    if (castleSenior().open) closeCastleSenior();
+    if (landOfTrialsGuard()) closeLandOfTrialsGuard();
     // The Golden Archer dialog closes with its own packet (EventChipExitDialog).
     closeGoldenArcher();
     closeKanturu();

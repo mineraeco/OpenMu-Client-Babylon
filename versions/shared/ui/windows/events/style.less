@@ -361,3 +361,40 @@
   li small { display: inline; margin-left: 6px; }
 }
 .castle-siege-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: auto; }
+
+// MekkaMU: Lugard's community window and the Doppelganger clock.
+.doppelganger-mirror {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin: .4rem 0;
+}
+.doppelganger-mirror-icon {
+  position: relative;
+  display: inline-block;
+  width: 2.6rem;
+  height: 2.6rem;
+}
+.doppelganger-clock {
+  .doppelganger-goal.is-hit { color: #ff9a7a; font-weight: bold; }
+  .doppelganger-ice { color: #9fd8ff; }
+}
+
+// MekkaMU: the Senior's castle management.
+.castle-senior-note { color: #c7bca5; font-size: .8rem; }
+.castle-senior-row {
+  display: grid;
+  grid-template-columns: 1fr 7rem auto;
+  gap: .4rem;
+  align-items: center;
+  margin: .25rem 0;
+  input { width: 100%; box-sizing: border-box; }
+}
+.castle-senior-defense {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  li { display: grid; grid-template-columns: 1fr auto; gap: .2rem .6rem; padding: .35rem 0; border-bottom: 1px solid #3a3326; }
+  small { color: #c7bca5; justify-self: end; }
+  .castle-senior-upgrades { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .3rem; }
+}
