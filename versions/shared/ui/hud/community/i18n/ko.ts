@@ -66,4 +66,9 @@ export default {
   'vip.lowerHelp': "Available when your current plan ends.",
   'vip.offline': "Offline leveling {hours}h a day",
   'vip.noOffline': "No offline leveling",
+  'vip.tabPlans': "VIP",
+  'vip.tabRewards': "보상",
+  'vip.tabBenefits': "VIP 혜택",
+  'vip.offlineLeft': "오늘 남은 오프라인 레벨업 시간",
+  'vip.offlineResets': "자정에 초기화됩니다 (서버 시간).",
 } satisfies Partial<Record<keyof typeof en, string>>;

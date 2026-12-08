@@ -66,4 +66,9 @@ export default {
   'vip.lowerHelp': "Disponível quando o plano atual terminar.",
   'vip.offline': "Upar offline {hours}h por dia",
   'vip.noOffline': "Sem upar offline",
+  'vip.tabPlans': "VIP",
+  'vip.tabRewards': "Recompensas",
+  'vip.tabBenefits': "Benefícios VIP",
+  'vip.offlineLeft': "Upar offline restante hoje",
+  'vip.offlineResets': "Recomeça à meia-noite (horário do servidor).",
 } satisfies Partial<Record<keyof typeof en, string>>;

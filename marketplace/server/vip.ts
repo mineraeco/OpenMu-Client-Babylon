@@ -5,6 +5,12 @@ import Stripe from 'stripe';
 const cents = [0, 1000, 2000, 3000] as const;
 const attribute = '195474d6-59a2-4033-9c30-8628ecc0097e';
 const resetFeature = '6a9d585d-79d7-4674-b6ea-7e87392fa501';
+/** The game server's `Stats.OfflineLevelingDay` / `Stats.OfflineLevelingSeconds` account counters. */
+const offlineDay = '744ec69f-b6a7-41c5-af6f-fa6df221723b';
+const offlineSeconds = '2ad3577c-7799-4b77-bb7c-3f35e954a1a8';
+/** `DateOnly.DayNumber` of 1970-01-01: the counter's day is counted from 0001-01-01. */
+const UNIX_EPOCH_DAY_NUMBER = 719_162;
+const DAY_MS = 86_400_000;
 
 type Rule = { Tier: number; RequiredLevel: number; ExperienceMultiplier: number; CoinsPerReset?: number; DailyCoinLimit?: number; ResetStats?: boolean; ResetMaster?: boolean; OfflineLevelingHoursPerDay?: number | null };
 
@@ -18,6 +24,26 @@ export function paidPass(session: PaymentConfirmation) {
     !Number.isInteger(tier) || tier < 1 || tier > 3 || session.amount_total !== cents[tier] ||
     !session.client_reference_id?.match(/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i)) return null;
   return { tier, accountId: session.client_reference_id, sessionId: session.id };
+}
+
+/** The `DateOnly.DayNumber` of the calendar day in the time zone at `now`. */
+export function localDayNumber(zone: string, now: Date): number {
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' })
+    .formatToParts(now);
+  const part = (type: string) => Number(parts.find(p => p.type === type)?.value);
+  return Date.UTC(part('year'), part('month') - 1, part('day')) / DAY_MS + UNIX_EPOCH_DAY_NUMBER;
+}
+
+/**
+ * The /offlevel time the account has left today: the plan's daily hours less what the game server
+ * counted for today (its counter starts over at midnight of the reset reward time zone). Null without
+ * a limit. The server writes the counter with the character's periodic save, so it lags a few minutes.
+ */
+export function offlineSecondsLeft(hours: number | null | undefined, counter: { day: number | null; seconds: number | null },
+  zone: string, now = new Date()): number | null {
+  if (typeof hours !== 'number') return null;
+  const used = counter.day === localDayNumber(zone, now) ? counter.seconds ?? 0 : 0;
+  return Math.max(0, Math.round(Math.max(0, hours) * 3600 - used));
 }
 
 const PERIOD_MS = 720 * 3600 * 1000;
@@ -67,7 +93,10 @@ export function vipService(sql: ReturnType<typeof postgres>, env = process.env) 
           WHERE "AccountId"=a."Id" AND "AttributeId"=${attribute} AND ("ValidUntil" IS NULL OR "ValidUntil">now())),0)
         + COALESCE((SELECT sum("Value") FROM data."StatAttribute" WHERE "AccountId"=a."Id" AND "DefinitionId"=${attribute}),0) AS tier,
         p."CustomConfiguration"::jsonb->'VipTiers' AS rules,
-        p."CustomConfiguration"::jsonb->'CoinsPerReset' AS reward, p."CustomConfiguration"::jsonb->'DailyCoinLimit' AS cap
+        p."CustomConfiguration"::jsonb->'CoinsPerReset' AS reward, p."CustomConfiguration"::jsonb->'DailyCoinLimit' AS cap,
+        p."CustomConfiguration"::jsonb->>'RewardTimeZone' AS zone,
+        (SELECT max("Value") FROM data."StatAttribute" WHERE "AccountId"=a."Id" AND "DefinitionId"=${offlineDay}) AS offline_day,
+        (SELECT max("Value") FROM data."StatAttribute" WHERE "AccountId"=a."Id" AND "DefinitionId"=${offlineSeconds}) AS offline_seconds
       FROM data."Account" a JOIN config."PlugInConfiguration" p ON p."TypeId"=${resetFeature} AND p."IsActive"
       WHERE a."LoginName"=${account}`;
     if (!row || !row.rules) return null;
@@ -82,7 +111,14 @@ export function vipService(sql: ReturnType<typeof postgres>, env = process.env) 
       WHERE account_id=${row.id} AND starts_at<=now() AND ends_at>now()
       ORDER BY tier DESC, ends_at DESC LIMIT 1`.catch(() => []);
     const period = paid ? { tier: Number(paid.tier), until: new Date(paid.ends_at) } : null;
-    return { id: String(row.id), tier: Number(row.tier), plans, checkout: !!checkout, period };
+    const tier = Number(row.tier);
+    const counter = { day: row.offline_day === null ? null : Number(row.offline_day),
+      seconds: row.offline_seconds === null ? null : Number(row.offline_seconds) };
+    let offlineLeft: number | null = null;
+    try {
+      offlineLeft = offlineSecondsLeft(plans.find(plan => plan.tier === tier)?.offlineHours, counter, row.zone || 'UTC');
+    } catch { /* an unknown time zone: show no time rather than a wrong one */ }
+    return { id: String(row.id), tier, plans, checkout: !!checkout, period, offlineLeft };
   }
   return {
     async info(account: string) {
@@ -92,7 +128,8 @@ export function vipService(sql: ReturnType<typeof postgres>, env = process.env) 
       const plans = data.plans.map(plan => ({ ...plan,
         upgradeCents: data.period ? upgradeCents(data.period.tier, plan.tier, data.period.until, now) : null }));
       return { tier: data.tier, plans, checkout: data.checkout,
-        paidTier: data.period?.tier ?? 0, until: data.period?.until.toISOString() ?? null };
+        paidTier: data.period?.tier ?? 0, until: data.period?.until.toISOString() ?? null,
+        offlineSecondsLeft: data.offlineLeft };
     },
     async buy(account: string, tier: number, attempt: string) {
       if (!checkout || !returnUrl || !Number.isInteger(tier) || tier < 1 || tier > 3) return null;

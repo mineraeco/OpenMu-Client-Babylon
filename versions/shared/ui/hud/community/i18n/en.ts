@@ -64,6 +64,11 @@ const en = {
   'vip.lowerHelp': "Available when your current plan ends.",
   'vip.offline': "Offline leveling {hours}h a day",
   'vip.noOffline': "No offline leveling",
+  'vip.tabPlans': "VIP",
+  'vip.tabRewards': "Rewards",
+  'vip.tabBenefits': "VIP benefits",
+  'vip.offlineLeft': "Offline leveling left today",
+  'vip.offlineResets': "Starts over at midnight, server time.",
 };
 
 export default en;

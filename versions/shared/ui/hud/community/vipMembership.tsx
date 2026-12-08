@@ -9,6 +9,22 @@ import { PlaytimeRewards, usePlaytimeRewards } from './playtimeRewards';
 
 const tierName = (tier: number) => ['FREE', 'Bronze', t('vip.silver'), 'Gold'][tier] ?? '–';
 
+type VipTab = 'plans' | 'rewards' | 'benefits';
+const tabs = [['plans', 'vip.tabPlans'], ['rewards', 'vip.tabRewards'], ['benefits', 'vip.tabBenefits']] as const;
+
+/** The /offlevel time the account has left today, or why there is none. */
+function offlineLeft(status: VipStatus): string {
+  const hours = status.plans.find(plan => plan.tier === status.tier)?.offlineHours;
+  if (typeof status.offlineSecondsLeft !== 'number' || typeof hours !== 'number') return '–';
+  return hours > 0 ? formatDuration(status.offlineSecondsLeft) : t('vip.noOffline');
+}
+
+/** Seconds as "3h 05min". */
+export function formatDuration(seconds: number): string {
+  const minutes = Math.floor(Math.max(0, seconds) / 60);
+  return `${Math.floor(minutes / 60)}h ${String(minutes % 60).padStart(2, '0')}min`;
+}
+
 /**
  * A plan's button against the running paid pass: the same plan renews (30 more days after it), a higher
  * one is an upgrade that costs only the difference for the days left, and a lower one can't be bought.
@@ -41,6 +57,7 @@ export const VipMembership = observer(({ portrait, experience }: { portrait: Rea
   const [failed, setFailed] = useState(false);
   const [payError, setPayError] = useState(false);
   const [confirm, setConfirm] = useState<'stats' | 'master' | null>(null);
+  const [tab, setTab] = useState<VipTab>('plans');
   const [buying, setBuying] = useState(false);
   useEffect(() => {
     let active = true;
@@ -84,26 +101,19 @@ export const VipMembership = observer(({ portrait, experience }: { portrait: Rea
     <button className="vip-tier" onClick={() => setOpen(true)} aria-label={t('vip.current') + ' ' + tierName(status?.tier ?? -1)}>
       {tierName(status?.tier ?? -1)}
     </button>
-    {open && createPortal(<dialog ref={dialog} className="vip-membership" aria-labelledby="vip-title" onClose={() => { setOpen(false); setConfirm(null); }}>
+    {open && createPortal(<dialog ref={dialog} className="vip-membership" aria-labelledby="vip-title" onClose={() => { setOpen(false); setConfirm(null); setTab('plans'); }}>
       <header className="vip-heading"><div><h2 id="vip-title">{t('vip.title')}</h2>
         </div><button className="vip-close" autoFocus aria-label={t('common.close')} onClick={() => dialog.current?.close()}>×</button></header>
-      <div className="vip-body">
-      {failed && <p role="alert">{t('vip.failed')} <button onClick={() => setRefresh(n => n + 1)}>{t('vip.retry')}</button></p>}
-      {!status && !failed && <p aria-busy="true">{t('common.loading')}</p>}
-      {status && <>
-        <div className="vip-account"><div><small>{t('vip.current')}</small><strong>{tierName(status.tier)}</strong>
-          {status.until && <small className="vip-until">{t('vip.until', { date: new Date(status.until).toLocaleDateString(i18n.language) })}</small>}</div>
-          <div className="vip-tools">{(['stats', 'master'] as const).map(action => {
-            const allowed = status.plans.find(p => p.tier === status.tier)?.[action] === true;
-            return <button key={action} disabled={!allowed} onClick={() => setConfirm(action)}>
-              <b>{t(action === 'stats' ? 'hunt.stats' : 'hunt.master')}</b><small>{action === 'stats' ? tierName(3) : 'VIP'}</small></button>;
-          })}</div></div>
-        {confirm && <div className="vip-confirm" role="group" aria-label={t('hunt.confirm')}>
-          <strong>{t(confirm === 'stats' ? 'hunt.stats' : 'hunt.master')}?</strong>
-          <button onClick={() => setConfirm(null)}>{t('common.cancel')}</button>
-          <button onClick={() => {
-            if (Social.sendChat(confirm === 'stats' ? '/resetstats' : '/resetmaster')) dialog.current?.close();
-          }}>{t('hunt.confirm')}</button></div>}
+      <div className="vip-tabs" role="tablist">{tabs.map(([id, label]) =>
+        <button key={id} role="tab" id={'vip-tab-' + id} aria-selected={tab === id} aria-controls="vip-panel"
+          tabIndex={tab === id ? 0 : -1} onClick={() => setTab(id)}>{t(label)}{id === 'rewards' && rewards.ready &&
+          <b className="reward-badge" aria-label={t('hunt.claim')}>!</b>}</button>)}</div>
+      <div className="vip-body" role="tabpanel" id="vip-panel" aria-labelledby={'vip-tab-' + tab}>
+      {tab !== 'rewards' && failed && <p role="alert">{t('vip.failed')} <button onClick={() => setRefresh(n => n + 1)}>{t('vip.retry')}</button></p>}
+      {tab !== 'rewards' && !status && !failed && <p aria-busy="true">{t('common.loading')}</p>}
+      {tab !== 'rewards' && status && <div className="vip-account"><div><small>{t('vip.current')}</small><strong>{tierName(status.tier)}</strong>
+        {status.until && <small className="vip-until">{t('vip.until', { date: new Date(status.until).toLocaleDateString(i18n.language) })}</small>}</div></div>}
+      {tab === 'plans' && status && <>
         <ul className="vip-plans">{status.plans.filter(plan => plan.tier > 0).map(plan =>
           <li key={plan.tier} className={'metal-' + plan.tier + (status.tier === plan.tier ? ' current' : '')}>
             <h3>{tierName(plan.tier)}</h3>
@@ -128,9 +138,26 @@ export const VipMembership = observer(({ portrait, experience }: { portrait: Rea
           {typeof plan.offlineHours === 'number' && <span>{plan.offlineHours > 0 ? t('vip.offline', { hours: plan.offlineHours }) : t('vip.noOffline')}</span>}
         </div>)}
         <p className="vip-cap-note">{t('vip.resetCap')}</p>
-        <p className="vip-footnote">{t(status.checkout ? 'vip.relogin' : 'vip.soon')}</p></>}
-      <PlaytimeRewards rewards={rewards} />
-      {payError && <p role="alert">{t('vip.checkoutError')}</p>}
+        <p className="vip-footnote">{t(status.checkout ? 'vip.relogin' : 'vip.soon')}</p>
+        {payError && <p role="alert">{t('vip.checkoutError')}</p>}</>}
+      {tab === 'benefits' && status && <>
+        <div className="vip-tools">{(['stats', 'master'] as const).map(action => {
+          const allowed = status.plans.find(p => p.tier === status.tier)?.[action] === true;
+          return <button key={action} disabled={!allowed} onClick={() => setConfirm(action)}>
+            <b>{t(action === 'stats' ? 'hunt.stats' : 'hunt.master')}</b><small>{action === 'stats' ? tierName(3) : 'VIP'}</small></button>;
+        })}</div>
+        {confirm && <div className="vip-confirm" role="group" aria-label={t('hunt.confirm')}>
+          <strong>{t(confirm === 'stats' ? 'hunt.stats' : 'hunt.master')}?</strong>
+          <button onClick={() => setConfirm(null)}>{t('common.cancel')}</button>
+          <button onClick={() => {
+            if (Social.sendChat(confirm === 'stats' ? '/resetstats' : '/resetmaster')) dialog.current?.close();
+          }}>{t('hunt.confirm')}</button></div>}
+        <div className="vip-offline">
+          <small>{t('vip.offlineLeft')}</small>
+          <strong>{offlineLeft(status)}</strong>
+          <small>{t('vip.offlineResets')}</small>
+        </div></>}
+      {tab === 'rewards' && <PlaytimeRewards rewards={rewards} />}
       </div>
     </dialog>, document.fullscreenElement ?? document.body)}
   </>;

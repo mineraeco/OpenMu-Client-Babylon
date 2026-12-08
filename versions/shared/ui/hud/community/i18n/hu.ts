@@ -66,4 +66,9 @@ export default {
   'vip.lowerHelp': "Available when your current plan ends.",
   'vip.offline': "Offline leveling {hours}h a day",
   'vip.noOffline': "No offline leveling",
+  'vip.tabPlans': "VIP",
+  'vip.tabRewards': "Jutalmak",
+  'vip.tabBenefits': "VIP előnyök",
+  'vip.offlineLeft': "Mai hátralévő offline fejlődési idő",
+  'vip.offlineResets': "Éjfélkor újraindul (szerveridő).",
 } satisfies Partial<Record<keyof typeof en, string>>;

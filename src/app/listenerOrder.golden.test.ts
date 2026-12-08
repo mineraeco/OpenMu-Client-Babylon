@@ -11,7 +11,7 @@ import '@/app/logic';
 // Pins every packet's listeners and their order once the app has loaded (the order modules
 // install in is the order listeners run for a packet several modules handle). Whitespace and
 // vitest's numbered import aliases are ignored, so moving an import does not change the hash.
-const LISTENERS_HASH = '395cd94d272fa299eddcb3c0f7eb53b0edc8ac47';
+const LISTENERS_HASH = '4430516a5b0a8ea2fc5d6bf6de83d96759103ad9';
 
 const source = (handler: unknown) =>
   String(handler)

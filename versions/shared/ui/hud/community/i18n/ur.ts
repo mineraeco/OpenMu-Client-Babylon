@@ -66,4 +66,9 @@ export default {
   'vip.lowerHelp': "Available when your current plan ends.",
   'vip.offline': "Offline leveling {hours}h a day",
   'vip.noOffline': "No offline leveling",
+  'vip.tabPlans': "VIP",
+  'vip.tabRewards': "انعامات",
+  'vip.tabBenefits': "VIP فوائد",
+  'vip.offlineLeft': "آج آف لائن لیولنگ کا باقی وقت",
+  'vip.offlineResets': "آدھی رات کو دوبارہ شروع ہوتا ہے (سرور کا وقت)۔",
 } satisfies Partial<Record<keyof typeof en, string>>;

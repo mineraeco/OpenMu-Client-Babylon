@@ -279,7 +279,9 @@ export type VipPlan = { coinsPerReset: number; dailyCoinLimit: number; tier: num
   /** Hours of /offlevel a day; null when the server sets no limit. */
   offlineHours?: number | null };
 /** `paidTier` / `until`: the running paid pass and when it ends (0 / null without one; the trial is not a paid pass). */
-export type VipStatus = { tier: number; plans: VipPlan[]; checkout: boolean; paidTier?: number; until?: string | null };
+export type VipStatus = { tier: number; plans: VipPlan[]; checkout: boolean; paidTier?: number; until?: string | null;
+  /** Seconds of /offlevel the account has left today; null when its plan sets no limit. */
+  offlineSecondsLeft?: number | null };
 
 export const vipStatus = () => post<VipStatus>('/vip', {});
 export const vipCheckout = (tier: number, attempt: string) => post<{ url: string }>('/vip/checkout', { tier, attempt });

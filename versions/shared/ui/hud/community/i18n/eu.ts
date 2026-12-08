@@ -66,4 +66,9 @@ export default {
   'vip.lowerHelp': "Available when your current plan ends.",
   'vip.offline': "Offline leveling {hours}h a day",
   'vip.noOffline': "No offline leveling",
+  'vip.tabPlans': "VIP",
+  'vip.tabRewards': "Sariak",
+  'vip.tabBenefits': "VIP abantailak",
+  'vip.offlineLeft': "Gaur geratzen den lineaz kanpoko igoera",
+  'vip.offlineResets': "Gauerdian hasten da berriro (zerbitzariaren ordua).",
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import Stripe from 'stripe';
 import postgres from 'postgres';
 import { paidPass, paidUpgrade, upgradeCents, vipService } from './vip';
+import * as vip from './vip';
 
 const account = '12345678-1234-1234-1234-123456789abc';
 type Confirmation = Parameters<typeof paidPass>[0];
@@ -84,4 +85,17 @@ test('accepts an upgrade only with the amount and tiers our checkout set', () =>
     { metadata: { ...upgrade.metadata, until: 'soon' } }] satisfies Partial<Confirmation>[]) {
     expect(paidUpgrade({ ...upgrade, ...change })).toBeNull();
   }
+});
+
+test('counts the /offlevel time left today in the reward time zone', () => {
+  const { localDayNumber, offlineSecondsLeft } = vip;
+  // 02:30 UTC on 8 December is still 7 December in São Paulo.
+  const now = new Date('2026-12-08T02:30:00Z');
+  const today = localDayNumber('America/Sao_Paulo', now);
+  expect(today - localDayNumber('UTC', now)).toBe(-1);
+  expect(offlineSecondsLeft(5, { day: today, seconds: 3600 }, 'America/Sao_Paulo', now)).toBe(4 * 3600);
+  expect(offlineSecondsLeft(2, { day: today - 1, seconds: 7000 }, 'America/Sao_Paulo', now)).toBe(7200);
+  expect(offlineSecondsLeft(2, { day: today, seconds: 9000 }, 'America/Sao_Paulo', now)).toBe(0);
+  expect(offlineSecondsLeft(0, { day: null, seconds: null }, 'America/Sao_Paulo', now)).toBe(0);
+  expect(offlineSecondsLeft(null, { day: null, seconds: null }, 'America/Sao_Paulo', now)).toBeNull();
 });

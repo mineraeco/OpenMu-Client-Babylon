@@ -66,4 +66,9 @@ export default {
   'vip.lowerHelp': "Available when your current plan ends.",
   'vip.offline': "Offline leveling {hours}h a day",
   'vip.noOffline': "No offline leveling",
+  'vip.tabPlans': "VIP",
+  'vip.tabRewards': "Mga gantimpala",
+  'vip.tabBenefits': "Mga benepisyo ng VIP",
+  'vip.offlineLeft': "Natitirang offline leveling ngayon",
+  'vip.offlineResets': "Magsisimula muli sa hatinggabi (oras ng server).",
 } satisfies Partial<Record<keyof typeof en, string>>;

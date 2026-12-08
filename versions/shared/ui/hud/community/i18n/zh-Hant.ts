@@ -66,4 +66,9 @@ export default {
   'vip.lowerHelp': "Available when your current plan ends.",
   'vip.offline': "Offline leveling {hours}h a day",
   'vip.noOffline': "No offline leveling",
+  'vip.tabPlans': "VIP",
+  'vip.tabRewards': "獎勵",
+  'vip.tabBenefits': "VIP 特權",
+  'vip.offlineLeft': "今日剩餘離線掛機時間",
+  'vip.offlineResets': "午夜重置（伺服器時間）。",
 } satisfies Partial<Record<keyof typeof en, string>>;
