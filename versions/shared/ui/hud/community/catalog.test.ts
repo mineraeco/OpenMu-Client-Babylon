@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { loadShopMetadata, catalogEntries } from './catalog';
+import { loadShopMetadata, catalogEntries, type PackageMetadata } from './catalog';
 import type { ShopPackage } from '@/modules/item_shop';
 
 const product = { id: 44, product: 8, group: 14, number: 70, name: 'Elite Healing Potion', level: 0, minutes: 0, quantity: 20, price: 20 };
@@ -49,4 +49,13 @@ it('keeps only WCoin C offers when the world uses WCoin alone', () => {
   const packages = [pack, { ...pack, id: 97, currency: 1 }, { ...pack, id: 98, currency: 2 }];
   expect(catalogEntries(packages, new Map(), true).map(entry => entry.pack.id)).toEqual([96]);
   expect(catalogEntries(packages, new Map()).map(entry => entry.pack.id)).toEqual([96, 97, 98]);
+});
+
+it('shows every talisman in the same section, whatever the script says', () => {
+  const talisman = (id: number, group: number, number: number) =>
+    ({ ...pack, id, name: `Talisman ${id}`, products: [{ ...product, group, number }] });
+  const packages = [talisman(98, 14, 53), talisman(262, 14, 96), talisman(68, 13, 70), talisman(70, 13, 69)];
+  const metadata = new Map<number, PackageMetadata>([[98, { section: 'Special', description: '' }],
+    [68, { section: 'Accessory', description: '' }], [70, { section: 'Accessory', description: '' }]]);
+  expect(new Set(catalogEntries(packages, metadata).map(entry => entry.section))).toEqual(new Set(['Special']));
 });

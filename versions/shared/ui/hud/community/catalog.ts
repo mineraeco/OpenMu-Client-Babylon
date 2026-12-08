@@ -46,6 +46,17 @@ export async function loadShopMetadata(script: string, language: string): Promis
   return result;
 }
 
+/**
+ * MekkaMU: every talisman goes in one section. The script files Luck under Special and Mobility and
+ * Resurrection under Accessory, and Chaos Assembly, which the script lacks, fell back to another one.
+ */
+const TALISMANS = new Set(['14/53', '14/96', '13/69', '13/70']);
+const TALISMAN_SECTION: ShopSection = 'Special';
+
+function isTalisman(product?: Product): boolean {
+  return !!product && TALISMANS.has(`${product.group}/${product.number}`);
+}
+
 function fallbackSection(product?: Product): ShopSection {
   if (!product || product.group === null || product.number === null) return 'Special';
   switch (categoryOf({ group: product.group, num: product.number })) {
@@ -69,7 +80,8 @@ export function catalogEntries(packages: ShopPackage[], metadata: ReadonlyMap<nu
     const offers = pack.bundle
       ? [{ description, pack, id: 0, price: pack.price, products: pack.products }]
       : pack.products.map(product => ({ description, pack, id: product.id, price: product.price, products: [product] }));
-    entries.push({ pack, section: info?.section ?? fallbackSection(pack.products[0]), offers });
+    const section = isTalisman(pack.products[0]) ? TALISMAN_SECTION : info?.section ?? fallbackSection(pack.products[0]);
+    entries.push({ pack, section, offers });
   }
   return entries;
 }
