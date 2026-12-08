@@ -1,5 +1,31 @@
 [
   {
+    "version": "alpha-1.3.1",
+    "notes": {
+      "pt": [
+        "MU Helper: quando um monstro bate no personagem de longe e a caminhada até ele não avança, o helper ataca dali mesmo em vez de ficar parado.",
+        "Fire Scream do Dark Lord: o master skill não deixa mais a habilidade com espera de 10 segundos.",
+        "Pets, mascotes, equipamentos e acessórios da loja WCoin não podem mais ser vendidos no Mercado. Joias, talismãs e os outros itens continuam liberados.",
+        "Os talismãs da loja WCoin agora ficam todos na mesma categoria.",
+        "A janela VIP foi dividida nas abas VIP, Recompensas e Benefícios VIP. Benefícios VIP traz os resets de atributos e de master e o tempo de upar offline que ainda resta hoje."
+      ],
+      "en": [
+        "MU Helper: when a monster hits the character from a distance and the walk toward it gets no closer, the helper attacks from where it stands instead of standing still.",
+        "Dark Lord's Fire Scream: the master skill no longer gives the skill a 10-second wait.",
+        "Pets, companions, equipment and accessories from the WCoin shop can no longer be sold on the Market. Jewels, talismans and other items are still allowed.",
+        "The WCoin shop talismans are now all in the same category.",
+        "The VIP window is split into the VIP, Rewards and VIP Benefits tabs. VIP Benefits holds the stat and master resets and the offline leveling time left today."
+      ],
+      "es": [
+        "MU Helper: cuando un monstruo golpea al personaje de lejos y la caminata hacia él no avanza, el helper ataca desde donde está en lugar de quedarse quieto.",
+        "Fire Scream del Dark Lord: la master skill ya no deja la habilidad con una espera de 10 segundos.",
+        "Las mascotas, compañeros, equipos y accesorios de la tienda WCoin ya no se pueden vender en el Mercado. Las joyas, los talismanes y los demás objetos siguen permitidos.",
+        "Los talismanes de la tienda WCoin ahora están todos en la misma categoría.",
+        "La ventana VIP se dividió en las pestañas VIP, Recompensas y Beneficios VIP. Beneficios VIP tiene los reinicios de atributos y de master y el tiempo de subir offline que queda hoy."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.3.0",
     "notes": {
       "pt": [
