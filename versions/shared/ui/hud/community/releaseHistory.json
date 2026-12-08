@@ -1,5 +1,43 @@
 [
   {
+    "version": "alpha-1.3.3",
+    "notes": {
+      "pt": [
+        "Castle Siege: uma guild agora se inscreve com 10 membros (antes eram 20).",
+        "Novo /move loren: leva à entrada de Valley of Loren vinda de Lorencia (nível 10, 5.000 zen).",
+        "Valley of Loren ganhou minimapa com os portais, os NPCs do castelo e a saída do castelo.",
+        "Gestão do castelo (Senior) em abas, Política e Castelo, agora mostrando a taxa da Land of Trials. O portão de saída do castelo brilha no chão.",
+        "Ranking de guilds: o CP da guild é a soma do CP dos membros, e a dona do castelo aparece em destaque, no jogo e no site.",
+        "Mercado: o anúncio usa o mesmo nome do item no detalhe (Seed Sphere sem \"+N\", Orb of Summoning com o nome do monstro).",
+        "Correções de itens: pegar do chão uma pilha parcial não duplica mais itens, e itens recém-criados, comprados ou do Blood Castle e do Illusion Temple são salvos corretamente no chão e no trade.",
+        "Trade: com o trade aberto não dá para largar ou pegar itens nem mexer na loja pessoal, e cancelar devolve só o zen da janela.",
+        "Um mix que falha não deixa mais restos da opção do item, e o helper offline não trava quando para por falta de zen."
+      ],
+      "en": [
+        "Castle Siege: a guild now registers with 10 members (it was 20).",
+        "New /move loren: takes you to the Valley of Loren entrance coming from Lorencia (level 10, 5,000 zen).",
+        "Valley of Loren has a minimap with the portals, the castle NPCs and the castle exit.",
+        "Castle management (Senior) in tabs, Policy and Castle, now showing the Land of Trials fee. The castle exit gate glows on the ground.",
+        "Guild ranking: a guild's CP is the sum of its members' CP, and the castle owner is highlighted, in the game and on the site.",
+        "Market: a listing uses the same item name as the item details (Seed Sphere without \"+N\", Orb of Summoning with the monster's name).",
+        "Item fixes: picking up part of a stack no longer duplicates items, and freshly crafted or bought items and Blood Castle and Illusion Temple items are saved correctly on the ground and in trades.",
+        "Trade: while a trade is open you can't drop or pick up items or use your personal store, and cancelling returns only the zen of the trade window.",
+        "A failed mix no longer leaves leftovers of the item option, and the offline helper no longer hangs when it stops for lack of zen."
+      ],
+      "es": [
+        "Castle Siege: un gremio ahora se inscribe con 10 miembros (antes eran 20).",
+        "Nuevo /move loren: lleva a la entrada de Valley of Loren viniendo de Lorencia (nivel 10, 5.000 zen).",
+        "Valley of Loren tiene minimapa con los portales, los NPC del castillo y la salida del castillo.",
+        "Gestión del castillo (Senior) en pestañas, Política y Castillo, ahora con la tasa de la Land of Trials. La puerta de salida del castillo brilla en el suelo.",
+        "Ranking de gremios: el CP del gremio es la suma del CP de sus miembros, y el dueño del castillo aparece destacado, en el juego y en el sitio.",
+        "Mercado: el anuncio usa el mismo nombre del detalle del objeto (Seed Sphere sin \"+N\", Orb of Summoning con el nombre del monstruo).",
+        "Correcciones de objetos: recoger parte de una pila ya no duplica objetos, y los objetos recién creados o comprados y los de Blood Castle e Illusion Temple se guardan bien en el suelo y en el comercio.",
+        "Comercio: con el comercio abierto no se pueden soltar ni recoger objetos ni usar la tienda personal, y cancelar devuelve solo el zen de la ventana.",
+        "Un mix que falla ya no deja restos de la opción del objeto, y el helper offline ya no se traba cuando se detiene por falta de zen."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.3.2",
     "notes": {
       "pt": [
