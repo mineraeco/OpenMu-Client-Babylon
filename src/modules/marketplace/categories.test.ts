@@ -21,3 +21,8 @@ describe('market display name', () => {
     expect(displayName(boots)).toBe(t('item.ancientPrefix', { name: itemName(boots) }));
   });
 });
+
+it('names a Seed Sphere and an Orb of Summoning as the tooltip does, without "+N"', () => {
+  expect(displayName({ group: 12, num: 103, lvl: 5, durability: 0 } as Item)).toBe(itemName({ group: 12, num: 103 } as Item));
+  expect(displayName({ group: 12, num: 11, lvl: 5, durability: 0 } as Item)).toBe('Orb of Bali');
+});

@@ -526,36 +526,36 @@ end
 72	-1	0	1	1	1	1	1	"Sphere (Tri)"		132	0	0	0	0	0	0	0	100000	1	1	1	1	1	1
 73	-1	0	1	1	1	1	1	"Sphere (Tetra)"		0	0	0	0	0	0	0	0	100000	1	1	1	1	1	1
 74	-1	0	1	1	1	1	1	"Sphere (Penta)"		0	0	0	0	0	0	0	0	100000	1	1	1	1	1	1
-100	-1	0	1	1	1	1	1	"Seed Sphere (Fire) (Mono)"		1	0	0	0	0	0	0	0	1050000	1	1	1	1	1	1
-101	-1	0	1	1	1	1	1	"Seed Sphere (Water) (Mono)"		1	0	0	0	0	0	0	0	1050000	1	1	1	1	1	1
-102	-1	0	1	1	1	1	1	"Seed Sphere (Ice) (Mono)"		1	0	0	0	0	0	0	0	1050000	1	1	1	1	1	1
-103	-1	0	1	1	1	1	1	"Seed Sphere (Wind) (Mono)"		1	0	0	0	0	0	0	0	1050000	1	1	1	1	1	1
-104	-1	0	1	1	1	1	1	"Seed Sphere (Lightning) (Mono)"	1	0	0	0	0	0	0	0	1050000	1	1	1	1	1	1
-105	-1	0	1	1	1	1	1	"Seed Sphere (Ground) (Mono)"		1	0	0	0	0	0	0	0	1050000	1	1	1	1	1	1
-106	-1	0	1	1	1	1	1	"Seed Sphere (Fire) (Di)"		2	0	0	0	0	0	0	0	1125000	1	1	1	1	1	1
-107	-1	0	1	1	1	1	1	"Seed Sphere (Water) (Di)"		2	0	0	0	0	0	0	0	1125000	1	1	1	1	1	1
-108	-1	0	1	1	1	1	1	"Seed Sphere (Ice) (Di)"		2	0	0	0	0	0	0	0	1125000	1	1	1	1	1	1
-109	-1	0	1	1	1	1	1	"Seed Sphere (Wind) (Di)"		2	0	0	0	0	0	0	0	1125000	1	1	1	1	1	1
-110	-1	0	1	1	1	1	1	"Seed Sphere (Lightning) (Di)"	2	0	0	0	0	0	0	0	1125000	1	1	1	1	1	1
-111	-1	0	1	1	1	1	1	"Seed Sphere (Ground) (Di)"		2	0	0	0	0	0	0	0	1125000	1	1	1	1	1	1
-112	-1	0	1	1	1	1	1	"Seed Sphere (Fire) (Tri)"		3	0	0	0	0	0	0	0	1200000	1	1	1	1	1	1
-113	-1	0	1	1	1	1	1	"Seed Sphere (Water) (Tri)"		3	0	0	0	0	0	0	0	1200000	1	1	1	1	1	1
-114	-1	0	1	1	1	1	1	"Seed Sphere (Ice) (Tri)"		3	0	0	0	0	0	0	0	1200000	1	1	1	1	1	1
-115	-1	0	1	1	1	1	1	"Seed Sphere (Wind) (Tri)"		3	0	0	0	0	0	0	0	1200000	1	1	1	1	1	1
-116	-1	0	1	1	1	1	1	"Seed Sphere (Lightning) (Tri)"	3	0	0	0	0	0	0	0	1200000	1	1	1	1	1	1
-117	-1	0	1	1	1	1	1	"Seed Sphere (Ground) (Tri)"		3	0	0	0	0	0	0	0	1200000	1	1	1	1	1	1
-118	-1	0	1	1	1	1	1	"Seed Sphere (Fire) (Tetra)"		4	0	0	0	0	0	0	0	1275000	1	1	1	1	1	1
-119	-1	0	1	1	1	1	1	"Seed Sphere (Water) (Tetra)"		4	0	0	0	0	0	0	0	1275000	1	1	1	1	1	1
-120	-1	0	1	1	1	1	1	"Seed Sphere (Ice) (Tetra)"		4	0	0	0	0	0	0	0	1275000	1	1	1	1	1	1
-121	-1	0	1	1	1	1	1	"Seed Sphere (Wind) (Tetra)"		4	0	0	0	0	0	0	0	1275000	1	1	1	1	1	1
-122	-1	0	1	1	1	1	1	"Seed Sphere (Lightning) (Tetra)"	4	0	0	0	0	0	0	0	1275000	1	1	1	1	1	1
-123	-1	0	1	1	1	1	1	"Seed Sphere (Ground) (Tetra)"		4	0	0	0	0	0	0	0	1275000	1	1	1	1	1	1
-124	-1	0	1	1	1	1	1	"Seed Sphere (Fire) (Penta)"		5	0	0	0	0	0	0	0	1350000	1	1	1	1	1	1
-125	-1	0	1	1	1	1	1	"Seed Sphere (Water) (Penta)"		5	0	0	0	0	0	0	0	1350000	1	1	1	1	1	1
-126	-1	0	1	1	1	1	1	"Seed Sphere (Ice) (Penta)"		5	0	0	0	0	0	0	0	1350000	1	1	1	1	1	1
-127	-1	0	1	1	1	1	1	"Seed Sphere (Wind) (Penta)"		5	0	0	0	0	0	0	0	1350000	1	1	1	1	1	1
-128	-1	0	1	1	1	1	1	"Seed Sphere (Lightning) (Penta)"	5	0	0	0	0	0	0	0	1350000	1	1	1	1	1	1
-129	-1	0	1	1	1	1	1	"Seed Sphere (Ground) (Penta)"		5	0	0	0	0	0	0	0	1350000	1	1	1	1	1	1
+100	-1	0	1	1	1	1	1	"Seed Sphere (Fire) (1)"		1	0	0	0	0	0	0	0	1050000	1	1	1	1	1	1
+101	-1	0	1	1	1	1	1	"Seed Sphere (Water) (1)"		1	0	0	0	0	0	0	0	1050000	1	1	1	1	1	1
+102	-1	0	1	1	1	1	1	"Seed Sphere (Ice) (1)"		1	0	0	0	0	0	0	0	1050000	1	1	1	1	1	1
+103	-1	0	1	1	1	1	1	"Seed Sphere (Wind) (1)"		1	0	0	0	0	0	0	0	1050000	1	1	1	1	1	1
+104	-1	0	1	1	1	1	1	"Seed Sphere (Lightning) (1)"	1	0	0	0	0	0	0	0	1050000	1	1	1	1	1	1
+105	-1	0	1	1	1	1	1	"Seed Sphere (Ground) (1)"		1	0	0	0	0	0	0	0	1050000	1	1	1	1	1	1
+106	-1	0	1	1	1	1	1	"Seed Sphere (Fire) (2)"		2	0	0	0	0	0	0	0	1125000	1	1	1	1	1	1
+107	-1	0	1	1	1	1	1	"Seed Sphere (Water) (2)"		2	0	0	0	0	0	0	0	1125000	1	1	1	1	1	1
+108	-1	0	1	1	1	1	1	"Seed Sphere (Ice) (2)"		2	0	0	0	0	0	0	0	1125000	1	1	1	1	1	1
+109	-1	0	1	1	1	1	1	"Seed Sphere (Wind) (2)"		2	0	0	0	0	0	0	0	1125000	1	1	1	1	1	1
+110	-1	0	1	1	1	1	1	"Seed Sphere (Lightning) (2)"	2	0	0	0	0	0	0	0	1125000	1	1	1	1	1	1
+111	-1	0	1	1	1	1	1	"Seed Sphere (Ground) (2)"		2	0	0	0	0	0	0	0	1125000	1	1	1	1	1	1
+112	-1	0	1	1	1	1	1	"Seed Sphere (Fire) (3)"		3	0	0	0	0	0	0	0	1200000	1	1	1	1	1	1
+113	-1	0	1	1	1	1	1	"Seed Sphere (Water) (3)"		3	0	0	0	0	0	0	0	1200000	1	1	1	1	1	1
+114	-1	0	1	1	1	1	1	"Seed Sphere (Ice) (3)"		3	0	0	0	0	0	0	0	1200000	1	1	1	1	1	1
+115	-1	0	1	1	1	1	1	"Seed Sphere (Wind) (3)"		3	0	0	0	0	0	0	0	1200000	1	1	1	1	1	1
+116	-1	0	1	1	1	1	1	"Seed Sphere (Lightning) (3)"	3	0	0	0	0	0	0	0	1200000	1	1	1	1	1	1
+117	-1	0	1	1	1	1	1	"Seed Sphere (Ground) (3)"		3	0	0	0	0	0	0	0	1200000	1	1	1	1	1	1
+118	-1	0	1	1	1	1	1	"Seed Sphere (Fire) (4)"		4	0	0	0	0	0	0	0	1275000	1	1	1	1	1	1
+119	-1	0	1	1	1	1	1	"Seed Sphere (Water) (4)"		4	0	0	0	0	0	0	0	1275000	1	1	1	1	1	1
+120	-1	0	1	1	1	1	1	"Seed Sphere (Ice) (4)"		4	0	0	0	0	0	0	0	1275000	1	1	1	1	1	1
+121	-1	0	1	1	1	1	1	"Seed Sphere (Wind) (4)"		4	0	0	0	0	0	0	0	1275000	1	1	1	1	1	1
+122	-1	0	1	1	1	1	1	"Seed Sphere (Lightning) (4)"	4	0	0	0	0	0	0	0	1275000	1	1	1	1	1	1
+123	-1	0	1	1	1	1	1	"Seed Sphere (Ground) (4)"		4	0	0	0	0	0	0	0	1275000	1	1	1	1	1	1
+124	-1	0	1	1	1	1	1	"Seed Sphere (Fire) (5)"		5	0	0	0	0	0	0	0	1350000	1	1	1	1	1	1
+125	-1	0	1	1	1	1	1	"Seed Sphere (Water) (5)"		5	0	0	0	0	0	0	0	1350000	1	1	1	1	1	1
+126	-1	0	1	1	1	1	1	"Seed Sphere (Ice) (5)"		5	0	0	0	0	0	0	0	1350000	1	1	1	1	1	1
+127	-1	0	1	1	1	1	1	"Seed Sphere (Wind) (5)"		5	0	0	0	0	0	0	0	1350000	1	1	1	1	1	1
+128	-1	0	1	1	1	1	1	"Seed Sphere (Lightning) (5)"	5	0	0	0	0	0	0	0	1350000	1	1	1	1	1	1
+129	-1	0	1	1	1	1	1	"Seed Sphere (Ground) (5)"		5	0	0	0	0	0	0	0	1350000	1	1	1	1	1	1
 end
 
 //Guardianes, Rings, Pendants y Mis.

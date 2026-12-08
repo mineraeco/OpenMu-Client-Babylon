@@ -198,9 +198,9 @@ describe.skipIf(NO_OPTIONS)('the extra options in the tooltip', () => {
   });
 
   it("names a Seed Sphere's bonus, its level picking the option and its number the sphere", () => {
-    // Seed Sphere (Fire) (Di) +3 is the same bonus as the socket byte 50 + 3 above.
+    // Seed Sphere (Fire) (2) +3 is the same bonus as the socket byte 50 + 3 above.
     const text = lines({ group: 12, num: 106, lvl: 3, durability: 1 });
-    expect(text[0].text).toBe('Seed Sphere (Fire) (Di)');
+    expect(text[0].text).toBe('Seed Sphere (Fire) (2)');
     expect(text.some(l => l.text === 'Fire(Minimum attack/Wizardry increase +22)' && l.color === 'blue')).toBe(true);
   });
 

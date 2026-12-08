@@ -10,7 +10,7 @@ export default defineItem({
   Serial: 1,
   Opt: 1,
   Drop: 1,
-  ItemName: 'Seed Sphere (Ground) (Di)',
+  ItemName: 'Seed Sphere (Ground) (2)',
   Lvl: 2,
   Def: 0,
   Dur: 0,

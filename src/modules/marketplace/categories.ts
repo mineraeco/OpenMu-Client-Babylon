@@ -3,6 +3,7 @@ import type { Item } from '../../ecs/world';
 import { itemBaseName } from '@versions/shared/items/itemsDatabase';
 import { t, type TextKey } from '../../i18n';
 import { ancientSetOf } from '../../controllers/item_rules/ancientSets';
+import { itemLevelName } from '../../controllers/item_rules/itemLevelLook';
 
 /**
  * Categories are derived from the item database rather than hand listed, so a
@@ -93,13 +94,16 @@ function formatLot(item: Item): string {
  */
 export function displayName(item: Item): string {
   const base = itemName(item);
-  const level = item.lvl ? ` +${item.lvl}` : '';
+  if (item.group === -1) return base;
+  let name = base;
   if (item.isAncient) {
     const set = ancientSetOf(item);
-    return `${set ? `${set.name} ${base}` : t('item.ancientPrefix', { name: base })}${level}`;
+    name = set ? `${set.name} ${base}` : t('item.ancientPrefix', { name: base });
+  } else if (item.isExcellent) {
+    name = t('item.excellentPrefix', { name: base });
   }
-  if (item.isExcellent) return `${t('item.excellentPrefix', { name: base })}${level}`;
-  return `${base}${level}`;
+  // The level as the tooltip names it: "+9", or the item's own name for a Seed Sphere, an orb or a box.
+  return itemLevelName(item.group, item.num, item.lvl, name);
 }
 
 export function currencyName(currency: MarketCurrency = 'zen'): string {

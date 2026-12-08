@@ -959,7 +959,7 @@ const SEED_SPHERE_FIRST = 100;
 
 /**
  * MekkaMU: the bonus a Seed Sphere gives once mounted. Its number orders the spheres by element, then
- * by sphere (Mono .. Penta); its level is the option within that element.
+ * by sphere level (1 to 5, from Sphere (Mono) .. (Penta)); its level is the option within that element.
  */
 function seedSphereLine(out: Lines, def: ItemDef, level: number, hero: HeroStats, extras?: SocketMaxima) {
   if (!isSeedSphere(def.group, def.index)) return;

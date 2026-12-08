@@ -81,7 +81,7 @@ const ORB_OF_SUMMONING: readonly TextKey[] = [
 const SEED_SPHERE_FIRST = 100;
 const SEED_SPHERE_LAST = 129;
 
-/** Seed Sphere (Fire) (Mono) .. Seed Sphere (Ground) (Penta). */
+/** Seed Sphere (Fire) (1) .. Seed Sphere (Ground) (5), made with Sphere (Mono) .. (Penta). */
 export function isSeedSphere(group: number, num: number): boolean {
   return group === 12 && num >= SEED_SPHERE_FIRST && num <= SEED_SPHERE_LAST;
 }
