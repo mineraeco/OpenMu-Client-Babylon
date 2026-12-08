@@ -51,3 +51,10 @@ it("shows the Crest of Monarch's name and icon only at feather level one", () =>
   expect(itemLevelName(13, 14, 0, "Loch's Feather")).toBe("Loch's Feather");
   expect(itemLevelName(13, 14, 1)).toBe('Crest of Monarch');
 });
+
+it('names each Orb of Summoning by the creature it calls', () => {
+  expect(itemLevelName(12, 11, 0, 'Orb of Summoning')).toBe('Orb of Goblin');
+  expect(itemLevelName(12, 11, 1, 'Orb of Summoning')).toBe('Orb of Stone Golem');
+  expect(itemLevelName(12, 11, 5, 'Orb of Summoning')).toBe('Orb of Bali');
+  expect(itemLevelName(12, 11, 6, 'Orb of Summoning')).toBe('Orb of Soldier');
+});

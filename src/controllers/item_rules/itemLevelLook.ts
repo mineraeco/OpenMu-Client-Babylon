@@ -69,6 +69,15 @@ WEAPON_OF_ARCHANGEL.forEach((look, lvl) => {
   LEVEL_LOOKS[`13_19_${lvl}`] = look;
 });
 
+/**
+ * MekkaMU: the Orb of Summoning is one orb per creature by level (+0 Goblin to +6 Soldier, the
+ * server's `SummonGoblin`..`SummonSoldier`), so each level takes the creature's name.
+ */
+const ORB_OF_SUMMONING: readonly TextKey[] = [
+  'item.orbOfGoblin', 'item.orbOfStoneGolem', 'item.orbOfAssassin', 'item.orbOfEliteYeti',
+  'item.orbOfDarkKnight', 'item.orbOfBali', 'item.orbOfSoldier',
+];
+
 export function itemLevelLook(
   group: number,
   num: number,
@@ -93,6 +102,8 @@ export function itemLevelName(
     if (lvl === 1) return text('item.darkRavenSpirit');
   }
   if (group === 14 && num === 21 && lvl === 3) return text('item.signOfLord');
+  const orb = group === 12 && num === 11 ? ORB_OF_SUMMONING[lvl ?? 0] : undefined;
+  if (orb) return text(orb);
   const look = itemLevelLook(group, num, lvl);
   if (look?.nameKey) {
     const name = text(look.nameKey);

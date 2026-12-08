@@ -10,7 +10,7 @@ export default defineItem({
   Serial: 1,
   Opt: 1,
   Drop: 1,
-  ItemName: 'Seed Spear (Empty)',
+  ItemName: 'Sphere (Mono)',
   Lvl: 102,
   Def: 0,
   Dur: 0,

@@ -25,4 +25,11 @@ export default {
   'item.absoluteStaffOfArchangel': '大天使の絶対の杖',
   'item.absoluteSwordOfArchangel': '大天使の絶対の剣',
   'item.absoluteCrossbowOfArchangel': '大天使の絶対のクロスボウ',
+  'item.orbOfGoblin': 'Orb of Goblin',
+  'item.orbOfStoneGolem': 'Orb of Stone Golem',
+  'item.orbOfAssassin': 'Orb of Assassin',
+  'item.orbOfEliteYeti': 'Orb of Elite Yeti',
+  'item.orbOfDarkKnight': 'Orb of Dark Knight',
+  'item.orbOfBali': 'Orb of Bali',
+  'item.orbOfSoldier': 'Orb of Soldier',
 } satisfies Partial<Record<keyof typeof en, string>>;

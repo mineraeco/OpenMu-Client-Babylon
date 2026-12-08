@@ -10,7 +10,7 @@ export default defineItem({
   Serial: 1,
   Opt: 0,
   Drop: 0,
-  ItemName: 'Level of marker',
+  ItemName: 'Sign of Dimensions',
   Valor: 0,
   ItemLvl: 0,
   szModelFolder: 'Item/',

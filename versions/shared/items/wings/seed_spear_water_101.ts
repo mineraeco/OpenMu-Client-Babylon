@@ -10,7 +10,7 @@ export default defineItem({
   Serial: 1,
   Opt: 1,
   Drop: 1,
-  ItemName: 'Seed Spear (Water)',
+  ItemName: 'Seed Sphere (Water) (1)',
   Lvl: 1,
   Def: 0,
   Dur: 0,

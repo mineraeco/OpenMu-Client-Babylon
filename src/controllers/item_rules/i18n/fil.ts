@@ -25,4 +25,11 @@ export default {
   'item.absoluteStaffOfArchangel': 'Ganap na Tungkod ng Arkanghel',
   'item.absoluteSwordOfArchangel': 'Ganap na Espada ng Arkanghel',
   'item.absoluteCrossbowOfArchangel': 'Ganap na Balais ng Arkanghel',
+  'item.orbOfGoblin': 'Orb of Goblin',
+  'item.orbOfStoneGolem': 'Orb of Stone Golem',
+  'item.orbOfAssassin': 'Orb of Assassin',
+  'item.orbOfEliteYeti': 'Orb of Elite Yeti',
+  'item.orbOfDarkKnight': 'Orb of Dark Knight',
+  'item.orbOfBali': 'Orb of Bali',
+  'item.orbOfSoldier': 'Orb of Soldier',
 } satisfies Partial<Record<keyof typeof en, string>>;
