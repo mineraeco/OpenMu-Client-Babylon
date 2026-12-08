@@ -834,6 +834,9 @@ export class MarketplaceStore {
         this.setTab('mine');
       } else {
         this.setFlash(escrowStatusText(result.status));
+        // The item stayed in the bag: drop the pending row now instead of showing it as waiting
+        // until the service's sweep cancels it.
+        if (result.status === 'notTradable') await this.deps.api.cancel(listing.id, this.characterName).catch(() => undefined);
       }
     } catch (error) {
       this.setFlash(MarketplaceStore.errorText(error, 'marketplace.listRefused'));

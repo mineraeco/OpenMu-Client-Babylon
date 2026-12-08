@@ -209,6 +209,7 @@ describe('listing an item', () => {
     await store.listForSale();
 
     expect(api.settle).toHaveBeenCalledWith(ID, undefined);
+    expect(api.cancel).toHaveBeenCalledWith(ID, expect.any(String));
     expect(store.tab).toBe('browse');
     expect(store.flash).toBe(escrowStatusText('notTradable'));
   });

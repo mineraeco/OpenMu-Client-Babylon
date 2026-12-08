@@ -292,6 +292,7 @@ public class MarketplaceEscrowAction
         }
 
         if (item.Definition is null || item.Definition.IsBoundToCharacter
+            || IsWCoinShopGear(player.GameContext.Configuration, item.Definition)
             || (token.Currency.Jewel() is { } jewel && MarketPayment.Units(item, jewel, MarketPayment.Mix(player.GameContext.Configuration, jewel)) > 0))
         {
             return new EscrowResult(token.Operation, EscrowStatus.NotTradable, token.ListingId, token.BoxId, null, 0);
@@ -335,6 +336,26 @@ public class MarketplaceEscrowAction
         context.Detach(item);
         context.Detach(box);
         return new EscrowResult(token.Operation, EscrowStatus.Ok, token.ListingId, token.BoxId, item, fee);
+    }
+
+    /// <summary>
+    /// MekkaMU: the pets, equipment, accessories and mascots of the WCoin shop stay with the account
+    /// that bought them, so they can't be listed. What can be equipped is what the rule covers; the
+    /// shop's jewel bundles, talismans and certificates are sold on the marketplace like any item.
+    /// </summary>
+    /// <remarks>
+    /// An item doesn't remember where it came from, so the rule goes by its definition: an equippable
+    /// definition which any package of the shop delivers, whether it's on sale right now or not.
+    /// </remarks>
+    internal static bool IsWCoinShopGear(GameConfiguration configuration, ItemDefinition definition)
+    {
+        if (definition.ItemSlot is null || configuration.CashShopConfiguration is not { } shop)
+        {
+            return false;
+        }
+
+        return shop.Packages.Any(package => package.Products.Any(product =>
+            product.ItemDefinition is { } sold && sold.Group == definition.Group && sold.Number == definition.Number));
     }
 
     /// <summary>
