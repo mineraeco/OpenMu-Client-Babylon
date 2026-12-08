@@ -61,7 +61,7 @@ describe('the minimap of a world', () => {
       const minimap = await loadWorldMinimap(ENUM_WORLD.WD_30BATTLECASTLE);
       expect(minimap?.image.url).toContain('minimap.webp');
       expect(minimap?.markers).toContainEqual(expect.objectContaining({ x: 139, y: 101, name: 'Guard (Land of Trials)' }));
-      expect(minimap?.markers.filter(m => m.kind === 2).map(m => m.name)).toEqual(['Lorencia', 'Crywolf']);
+      expect(minimap?.markers.filter(m => m.kind === 2).map(m => m.name)).toEqual(['Lorencia', 'Crywolf', 'Castle exit', 'Senior hall']);
     } finally {
       unregister();
     }

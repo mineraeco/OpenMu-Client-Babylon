@@ -3,6 +3,8 @@ import { prefetchSignPlates } from '../../objects/signs/signPlates';
 import { SignObject } from '../../objects/signs/signObject';
 import { signTypes } from '../../objects/signs/signLabels';
 import { DrawnOperateObject, ShadowedOperateObject } from './operateObject';
+import { CastleExitGateObject } from './exitGateObject';
+import { CASTLE_EXIT_GATE_TYPE } from './spec';
 import type { World } from '@/ecs/world';
 import { ShadowCasterObject, bindAbsentModels } from '../shared/objectVariants';
 
@@ -42,6 +44,9 @@ export async function createValleyOfLoren(world: World) {
   // The notice boards. What each one says is versions/shared/objects/signs/signLabels.ts.
   prefetchSignPlates(`Object${assetWorldNum(world.mapIndex)}/`);
   for (const type of signTypes(world.mapIndex)) tiles[type] = SignObject;
+
+  // MekkaMU: the exit of the Senior's hall, marked so it can be found.
+  tiles[CASTLE_EXIT_GATE_TYPE] = CastleExitGateObject;
 
   // The map's only Classic shadows with 84, drawn outside a siege (GMBattleCastle.cpp:1219-1228).
   for (const type of [50, 83, 85]) tiles[type] = ShadowCasterObject;

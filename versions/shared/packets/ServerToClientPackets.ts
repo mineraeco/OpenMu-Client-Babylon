@@ -20351,6 +20351,91 @@ export class CastleSiegeTaxInfoResponsePacket {
     this.buffer.setBigUint64(7, value, false);
   }
 }
+export class CastleSiegeTaxInfoExtendedResponsePacket {
+  buffer!: DataView;
+  static readonly Name = `CastleSiegeTaxInfoExtendedResponse`;
+  static readonly HeaderType = `C1HeaderWithSubCode`;
+  static readonly HeaderCode = 0xC1;
+  static readonly Direction = 'ServerToClient';
+  static readonly SentWhen = `After the guild master opened the castle npc to manage the castle taxes.`;
+  static readonly CausedReaction = `The client shows the current tax configuration, the treasury amount, the Land of Trials entrance fee and whether the Land of Trials is open to everyone.`;
+  static readonly Length = 20;
+  static readonly LengthSize = 1;
+  static readonly DataOffset = 2;
+  static readonly Code = 0xB2;
+  static readonly SubCode = 0x08;
+
+  static getRequiredSize(dataSize:number){
+    return CastleSiegeTaxInfoExtendedResponsePacket.DataOffset + 1 + 1 + dataSize;
+  }
+
+  constructor(buffer?: DataView){
+    buffer && (this.buffer = buffer);
+  }
+
+  writeHeader(){
+    const b = this.buffer;
+    b.setUint8(0, CastleSiegeTaxInfoExtendedResponsePacket.HeaderCode);
+    b.setUint8(CastleSiegeTaxInfoExtendedResponsePacket.DataOffset, CastleSiegeTaxInfoExtendedResponsePacket.Code);
+  b.setUint8(CastleSiegeTaxInfoExtendedResponsePacket.DataOffset + 1, CastleSiegeTaxInfoExtendedResponsePacket.SubCode);
+    return this;
+  }
+
+  writeLength(l: number|undefined = CastleSiegeTaxInfoExtendedResponsePacket.Length){
+    const b = this.buffer;
+    l = l ?? b.byteLength;
+    b.setUint8(1, l);
+    return this;
+  }
+
+  static createPacket(requiredSize: number = 20): CastleSiegeTaxInfoExtendedResponsePacket {
+    const p = new CastleSiegeTaxInfoExtendedResponsePacket();
+    p.buffer = new DataView(new ArrayBuffer(requiredSize));
+    p.writeHeader();
+    p.writeLength();
+    return p;
+  }
+  get Result() {
+    return GetByteValue(this.buffer.getUint8(4), 8, 0);
+  }
+  set Result(value: number) {
+    const oldByte = this.buffer.getUint8(4);
+    this.buffer.setUint8(4, SetByteValue(oldByte, value, 8, 0));
+  }
+  get TaxRateChaosMachine() {
+    return GetByteValue(this.buffer.getUint8(5), 8, 0);
+  }
+  set TaxRateChaosMachine(value: number) {
+    const oldByte = this.buffer.getUint8(5);
+    this.buffer.setUint8(5, SetByteValue(oldByte, value, 8, 0));
+  }
+  get TaxRateNormal() {
+    return GetByteValue(this.buffer.getUint8(6), 8, 0);
+  }
+  set TaxRateNormal(value: number) {
+    const oldByte = this.buffer.getUint8(6);
+    this.buffer.setUint8(6, SetByteValue(oldByte, value, 8, 0));
+  }
+  get Treasury(){
+    return this.buffer.getBigUint64(7, false);
+  }
+  set Treasury(value: bigint){
+    this.buffer.setBigUint64(7, value, false);
+  }
+  get HuntingZoneEntranceFee(){
+    return this.buffer.getUint32(15, false);
+  }
+  set HuntingZoneEntranceFee(value: number){
+    this.buffer.setUint32(15, value, false);
+  }
+  get IsHuntingZonePublic(){
+    return GetBoolean(this.buffer.getUint8(19), 0);
+  }
+  set IsHuntingZonePublic(value: boolean){
+    const oldByte = this.buffer.getUint8(19);
+    this.buffer.setUint8(19, SetBoolean(oldByte, value, 0));
+  }
+}
 export class CastleSiegeTaxChangeResponsePacket {
   buffer!: DataView;
   static readonly Name = `CastleSiegeTaxChangeResponse`;
@@ -24699,6 +24784,7 @@ export const ServerToClientPackets = [
   CastleSiegeDefenseRepairResponsePacket,
   CastleSiegeDefenseUpgradeResponsePacket,
   CastleSiegeTaxInfoResponsePacket,
+  CastleSiegeTaxInfoExtendedResponsePacket,
   CastleSiegeTaxChangeResponsePacket,
   CastleSiegeTributeWithdrawResponsePacket,
   CastleSiegeGateInterfaceResponsePacket,

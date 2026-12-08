@@ -390,6 +390,15 @@
   padding-bottom: 4px;
   button.is-active { color: var(--panel-gold); border-color: var(--panel-gold); }
 }
+// The Land of Trials entrance in force, like the selected tab.
+// Above `.player-window button[aria-pressed]`, which would draw it as a hovered button.
+.mu-item-window.player-window .castle-siege-actions button.is-active,
+.mu-item-window.player-window .castle-siege-actions button.is-active:hover:not(:disabled) {
+  color: #1d1608;
+  background: var(--panel-gold, #e0b65e);
+  border-color: var(--panel-gold, #e0b65e);
+  font-weight: bold;
+}
 .castle-senior-row {
   display: grid;
   grid-template-columns: 1fr 7rem auto;

@@ -25,6 +25,11 @@ describe('the castle Senior', () => {
     expect(parseTaxInfo(view([0xc1, 7, 0xb2, 0x08, 0, 2, 3]))).toBeNull();
   });
 
+  it('reads the Land of Trials fee and entrance from the extended answer', () => {
+    const taxes = parseTaxInfo(view([0xc1, 20, 0xb2, 0x08, 1, 2, 3, 0, 0, 0, 0, 0, 0x0f, 0x42, 0x40, 0, 0x03, 0xd0, 0x90, 1]));
+    expect(taxes).toEqual({ chaos: 2, store: 3, treasury: 1_000_000, huntFee: 250_000, huntPublic: true });
+  });
+
   it('reads the gates and statues in their index order', () => {
     const entry = (number: number, index: number, defense: number, maxHp: number) => [
       ...u32(number), ...u32(index), ...u32(defense), ...u32(0), ...u32(maxHp), ...u32(maxHp), 80, 90, 1, 0,

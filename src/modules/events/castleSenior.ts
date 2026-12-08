@@ -89,7 +89,8 @@ export type DefenseNpc = {
   alive: boolean;
 };
 
-export type SeniorTaxes = { chaos: number; store: number; treasury: number };
+/** `huntFee` and `huntPublic` come only with the extended answer (client >= 106.3). */
+export type SeniorTaxes = { chaos: number; store: number; treasury: number; huntFee?: number; huntPublic?: boolean };
 
 /** `CastleSiegeHuntZoneAccessType`. */
 export const HUNT_ACCESS = ['failed', 'guest', 'alliance', 'master'] as const;
@@ -101,7 +102,7 @@ const state = observable(
   {
     seniorOpen: false,
     taxes: null as SeniorTaxes | null,
-    /** The Land of Trials entrance as last set here; the server does not send it to the Senior. */
+    /** The Land of Trials entrance, from the extended tax answer or as last set here. */
     huntPublic: null as boolean | null,
     gates: [] as readonly DefenseNpc[],
     statues: [] as readonly DefenseNpc[],
@@ -254,10 +255,15 @@ function readLongBE(view: DataView, offset: number): number {
   return Number(view.getBigUint64(offset, false));
 }
 
-/** `C1 B2 08 CastleSiegeTaxInfoResponse`. */
+/** `C1 B2 08 CastleSiegeTaxInfoResponse`, and its 20-byte `...ExtendedResponse` with the Land of Trials fee and entrance. */
 export function parseTaxInfo(view: DataView): SeniorTaxes | null {
   if (view.byteLength < 7 || view.getUint8(4) !== 1) return null;
-  return { chaos: view.getUint8(5), store: view.getUint8(6), treasury: readLongBE(view, 7) };
+  const taxes: SeniorTaxes = { chaos: view.getUint8(5), store: view.getUint8(6), treasury: readLongBE(view, 7) };
+  if (view.byteLength >= 20) {
+    taxes.huntFee = view.getUint32(15, false);
+    taxes.huntPublic = view.getUint8(19) !== 0;
+  }
+  return taxes;
 }
 
 /** `C2 B3 CastleSiegeNpcList`: entries of 28 bytes from offset 12. */
@@ -305,11 +311,17 @@ function operationKey(result: number): string {
 
 /** Registers the Senior's and the Land of Trials guard's listeners; the events module installs it. */
 export function installCastleSenior(): void {
-  EventBus.on('CastleSiegeTaxInfoResponse', packet => {
-    if (!state.seniorOpen) return;
-    const taxes = parseTaxInfo(packet);
-    runInAction(() => (state.taxes = taxes));
-  });
+  // The 20-byte extended answer dispatches under its own name (createSocket matches the length).
+  for (const name of ['CastleSiegeTaxInfoResponse', 'CastleSiegeTaxInfoExtendedResponse'] as const) {
+    EventBus.on(name, packet => {
+      if (!state.seniorOpen) return;
+      const taxes = parseTaxInfo(packet);
+      runInAction(() => {
+        state.taxes = taxes;
+        if (taxes?.huntPublic !== undefined) state.huntPublic = taxes.huntPublic;
+      });
+    });
+  }
 
   EventBus.on('CastleSiegeNpcList', packet => {
     if (!state.seniorOpen) return;

@@ -41,6 +41,8 @@ const PORTAL: typeof MinimapMarkerKind.Portal = 2;
 const MINIMAP_MARKERS: readonly MinimapMarker[] = [
   { kind: PORTAL, x: 28, y: 40, rotation: 0, name: 'Lorencia' },
   { kind: PORTAL, x: 163, y: 41, rotation: 0, name: 'Crywolf' },
+  { kind: PORTAL, x: 160, y: 204, rotation: 0, name: 'Castle exit' },
+  { kind: PORTAL, x: 94, y: 242, rotation: 0, name: 'Senior hall' },
   { kind: NPC, x: 139, y: 101, rotation: 0, name: 'Guard (Land of Trials)' },
   { kind: NPC, x: 179, y: 214, rotation: 0, name: 'Senior' },
   { kind: NPC, x: 86, y: 61, rotation: 0, name: 'Guardsman (Castle Siege)' },

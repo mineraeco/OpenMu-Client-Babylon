@@ -91,7 +91,7 @@ export const CastleSeniorWindow = observer(() => {
       <h3>{t('castleSenior.taxes')}</h3>
       <TaxRow kind="chaos" current={taxes?.chaos ?? null} />
       <TaxRow kind="store" current={taxes?.store ?? null} />
-      <TaxRow kind="hunt" current={null} />
+      <TaxRow kind="hunt" current={taxes?.huntFee ?? null} />
 
       <h3>{t('castleSenior.treasury')}</h3>
       <div className="castle-senior-row">
@@ -105,15 +105,17 @@ export const CastleSeniorWindow = observer(() => {
       <h3>{t('castleSenior.landOfTrials')}</h3>
       <p>{w.huntPublic === null ? t('castleSenior.huntHelp') : t(w.huntPublic ? 'castleSenior.huntIsOpen' : 'castleSenior.huntIsClosed')}</p>
       <div className="castle-siege-actions">
-        <button type="button" onClick={() => setLandOfTrialsPublic(false)}>{t('castleSenior.huntGuild')}</button>
-        <button type="button" onClick={() => setLandOfTrialsPublic(true)}>{t('castleSenior.huntAll')}</button>
+        <button type="button" className={w.huntPublic === false ? 'is-active' : undefined} aria-pressed={w.huntPublic === false}
+          onClick={() => setLandOfTrialsPublic(false)}>{t('castleSenior.huntGuild')}</button>
+        <button type="button" className={w.huntPublic === true ? 'is-active' : undefined} aria-pressed={w.huntPublic === true}
+          onClick={() => setLandOfTrialsPublic(true)}>{t('castleSenior.huntAll')}</button>
       </div>
 
       <div className="castle-siege-actions">
         <button type="button" onClick={() => { closeCastleSenior(false); Economy.openMix(); }}>{t('castleSenior.lordsMix')}</button>
         {refresh}
       </div>
-      <p className="castle-senior-note">{t('castleSenior.refreshHelp')}</p>
+      <p className="castle-senior-note"><strong>{t('castleSiege.refresh')}:</strong> {t('castleSenior.refreshHelp')}</p>
     </> : <>
       <h3>{t('castleSenior.gates')}</h3>
       {w.gates.length === 0 ? <p>{t('castleSenior.noDefense')}</p>

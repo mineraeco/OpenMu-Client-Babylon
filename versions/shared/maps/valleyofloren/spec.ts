@@ -44,6 +44,16 @@ export const VALLEY_OF_LOREN_EMISSIONS: Partial<
 > = {};
 
 /**
+ * MekkaMU: 79 is the gate out of the Senior's hall (gate 160-161/203-205, one record at
+ * 161/204.5). Its `MODEL_TOWER_GATE_PLANE` energy sheet is not drawn here, which left the exit
+ * invisible, so it rises blue sparks like the Doppelganger portals instead (`exitGateObject.ts`).
+ */
+export const CASTLE_EXIT_GATE_TYPE = 79;
+export const CASTLE_EXIT_GATE_SPARKS: readonly Emission[] = [
+  { kinds: ['light15'], every: 2, scale: 3, light: [0.6, 0.8, 1] },
+];
+
+/**
  * Valley of Loren (GMBattleCastle.cpp:930-940): 81/83 force `BlendMesh = 1`
  * and scroll V unbounded (`WorldTime * 0.0002`, `-WorldTime * 0.0004`).
  */
