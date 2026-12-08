@@ -5,6 +5,7 @@ import type { MapSound } from '../sound';
 import type { MapLighting } from '../lighting';
 import type { MapWeather } from '../weather';
 import type { MuSprite } from '../assets/mu';
+import type { MinimapMarker } from '../terrain/minimapData';
 import type { MapTerrain } from '../terrain';
 import type { MapRender } from '../render';
 import type { MapFx } from '../fx';
@@ -48,6 +49,9 @@ export interface MapLayer {
 
   /** Map-provided minimap artwork for worlds shipped without a mini_map.OZT. */
   readonly minimapImage?: MuSprite;
+
+  /** Map-provided minimap markers, used when the world ships no marker table. */
+  readonly minimapMarkers?: readonly MinimapMarker[];
 
   /**
    * Tile textures by slot - 0 Grass01, 1 Grass02, 2 Ground01, 3 Ground02,

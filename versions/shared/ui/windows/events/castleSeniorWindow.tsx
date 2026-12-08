@@ -69,47 +69,60 @@ const DefenseRow = observer(({ npc }: { npc: DefenseNpc }) => {
   </li>;
 });
 
+type SeniorTab = 'policy' | 'castle';
+
 export const CastleSeniorWindow = observer(() => {
   const w = castleSenior();
   const [amount, setAmount] = useState('');
+  const [tab, setTab] = useState<SeniorTab>('policy');
   if (!w.open) return null;
   const { taxes } = w;
 
+  const refresh = <button type="button" title={t('castleSenior.refreshHelp')} onClick={refreshCastleSenior}>{t('castleSiege.refresh')}</button>;
+
   return <NpcPanel id="castle-senior" width={420} height={560} title={t('castleSenior.title')} onClose={() => closeCastleSenior()}>
+    <div className="castle-senior-tabs" role="tablist">
+      {(['policy', 'castle'] as const).map(id => <button type="button" role="tab" key={id} aria-selected={tab === id}
+        className={tab === id ? 'is-active' : undefined} onClick={() => setTab(id)}>{t(`castleSenior.tab.${id}` as TextKey)}</button>)}
+    </div>
     <p className="castle-senior-note">{t('castleSenior.ownerOnly')}</p>
 
-    <h3>{t('castleSenior.taxes')}</h3>
-    <TaxRow kind="chaos" current={taxes?.chaos ?? null} />
-    <TaxRow kind="store" current={taxes?.store ?? null} />
-    <TaxRow kind="hunt" current={null} />
+    {tab === 'policy' ? <>
+      <h3>{t('castleSenior.taxes')}</h3>
+      <TaxRow kind="chaos" current={taxes?.chaos ?? null} />
+      <TaxRow kind="store" current={taxes?.store ?? null} />
+      <TaxRow kind="hunt" current={null} />
 
-    <h3>{t('castleSenior.treasury')}</h3>
-    <div className="castle-senior-row">
-      <span>{taxes ? `${zen(taxes.treasury)} zen` : '-'}</span>
-      <input type="number" min={1} value={amount} placeholder={t('castleSenior.amount')} onChange={e => setAmount(e.target.value)} />
-      <button type="button" disabled={!(Number(amount) > 0)} onClick={() => { withdrawTribute(Number(amount)); setAmount(''); }}>
-        {t('castleSenior.withdraw')}
-      </button>
-    </div>
+      <h3>{t('castleSenior.treasury')}</h3>
+      <div className="castle-senior-row">
+        <span>{taxes ? `${zen(taxes.treasury)} zen` : '-'}</span>
+        <input type="number" min={1} value={amount} placeholder={t('castleSenior.amount')} onChange={e => setAmount(e.target.value)} />
+        <button type="button" disabled={!(Number(amount) > 0)} onClick={() => { withdrawTribute(Number(amount)); setAmount(''); }}>
+          {t('castleSenior.withdraw')}
+        </button>
+      </div>
 
-    <h3>{t('castleSenior.landOfTrials')}</h3>
-    <p>{w.huntPublic === null ? t('castleSenior.huntHelp') : t(w.huntPublic ? 'castleSenior.huntIsOpen' : 'castleSenior.huntIsClosed')}</p>
-    <div className="castle-siege-actions">
-      <button type="button" onClick={() => setLandOfTrialsPublic(false)}>{t('castleSenior.huntGuild')}</button>
-      <button type="button" onClick={() => setLandOfTrialsPublic(true)}>{t('castleSenior.huntAll')}</button>
-    </div>
+      <h3>{t('castleSenior.landOfTrials')}</h3>
+      <p>{w.huntPublic === null ? t('castleSenior.huntHelp') : t(w.huntPublic ? 'castleSenior.huntIsOpen' : 'castleSenior.huntIsClosed')}</p>
+      <div className="castle-siege-actions">
+        <button type="button" onClick={() => setLandOfTrialsPublic(false)}>{t('castleSenior.huntGuild')}</button>
+        <button type="button" onClick={() => setLandOfTrialsPublic(true)}>{t('castleSenior.huntAll')}</button>
+      </div>
 
-    <h3>{t('castleSenior.gates')}</h3>
-    {w.gates.length === 0 ? <p>{t('castleSenior.noDefense')}</p>
-      : <ul className="castle-senior-defense">{w.gates.map(npc => <DefenseRow key={npc.index} npc={npc} />)}</ul>}
-    <h3>{t('castleSenior.statues')}</h3>
-    {w.statues.length === 0 ? <p>{t('castleSenior.noDefense')}</p>
-      : <ul className="castle-senior-defense">{w.statues.map(npc => <DefenseRow key={npc.index} npc={npc} />)}</ul>}
-
-    <div className="castle-siege-actions">
-      <button type="button" onClick={() => { closeCastleSenior(false); Economy.openMix(); }}>{t('castleSenior.lordsMix')}</button>
-      <button type="button" onClick={refreshCastleSenior}>{t('castleSiege.refresh')}</button>
-    </div>
+      <div className="castle-siege-actions">
+        <button type="button" onClick={() => { closeCastleSenior(false); Economy.openMix(); }}>{t('castleSenior.lordsMix')}</button>
+        {refresh}
+      </div>
+      <p className="castle-senior-note">{t('castleSenior.refreshHelp')}</p>
+    </> : <>
+      <h3>{t('castleSenior.gates')}</h3>
+      {w.gates.length === 0 ? <p>{t('castleSenior.noDefense')}</p>
+        : <ul className="castle-senior-defense">{w.gates.map(npc => <DefenseRow key={npc.index} npc={npc} />)}</ul>}
+      <h3>{t('castleSenior.statues')}</h3>
+      {w.statues.length === 0 ? <p>{t('castleSenior.noDefense')}</p>
+        : <ul className="castle-senior-defense">{w.statues.map(npc => <DefenseRow key={npc.index} npc={npc} />)}</ul>}
+      <div className="castle-siege-actions">{refresh}</div>
+    </>}
   </NpcPanel>;
 });
 

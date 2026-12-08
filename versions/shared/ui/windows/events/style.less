@@ -382,6 +382,14 @@
 
 // MekkaMU: the Senior's castle management.
 .castle-senior-note { color: #c7bca5; font-size: .8rem; }
+.castle-senior-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  border-bottom: 1px solid #3a3326;
+  padding-bottom: 4px;
+  button.is-active { color: var(--panel-gold); border-color: var(--panel-gold); }
+}
 .castle-senior-row {
   display: grid;
   grid-template-columns: 1fr 7rem auto;

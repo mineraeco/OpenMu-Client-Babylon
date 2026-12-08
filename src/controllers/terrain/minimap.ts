@@ -116,7 +116,8 @@ async function fetchDataBytes(path: string): Promise<Uint8Array | null> {
 
 async function readWorldMinimap(map: ENUM_WORLD): Promise<WorldMinimap | null> {
   const worldNum = assetWorldNum(map);
-  let image = maps.layerFor(map)?.minimapImage;
+  const layer = maps.layerFor(map);
+  let image = layer?.minimapImage;
   if (!image) {
     const path = minimapImagePath(map);
     if (!hasDataFile(path)) return null;
@@ -127,7 +128,8 @@ async function readWorldMinimap(map: ENUM_WORLD): Promise<WorldMinimap | null> {
     }
   }
 
-  return { image, markers: await readMarkers(worldNum) };
+  const markers = await readMarkers(worldNum);
+  return { image, markers: markers.length ? markers : [...(layer?.minimapMarkers ?? [])] };
 }
 
 /**

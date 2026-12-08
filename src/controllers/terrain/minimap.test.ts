@@ -53,6 +53,20 @@ describe('the minimap of a world', () => {
     }
   });
 
+  it("draws the Valley of Loren from its terrain picture, with the guard and the gates marked", async () => {
+    const { maps } = await import('../maps');
+    const { valleyoflorenLayer } = await import('../../../versions/shared/maps/valleyofloren');
+    const unregister = maps.register(valleyoflorenLayer);
+    try {
+      const minimap = await loadWorldMinimap(ENUM_WORLD.WD_30BATTLECASTLE);
+      expect(minimap?.image.url).toContain('minimap.webp');
+      expect(minimap?.markers).toContainEqual(expect.objectContaining({ x: 139, y: 101, name: 'Guard (Land of Trials)' }));
+      expect(minimap?.markers.filter(m => m.kind === 2).map(m => m.name)).toEqual(['Lorencia', 'Crywolf']);
+    } finally {
+      unregister();
+    }
+  });
+
   it('asks only for the files the version has', async () => {
     asked.length = 0;
     const minimap = await loadWorldMinimap(ENUM_WORLD.WD_0LORENCIA);
