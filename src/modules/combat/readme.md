@@ -4,7 +4,10 @@ Combat packets from the game server: other objects' attack and skill animations,
 the Rage Fighter's Dark Side blows. This folder has only the handlers; it keeps no store.
 
 ## Public API
-- none. `installNet()` in `net.ts` registers its handlers (`module.ts`, installed by `src/app/logic.ts`).
+- `installNet()` in `net.ts` registers its handlers (`module.ts`, installed by `src/app/logic.ts`).
+- `heroAttackers.ts`: `heroAttackedAt(monster)`, when a monster last swung at the hero (the target of its
+  0x18 attack or 0x69 skill animation). The MU Helper uses it to strike such a monster in place when the
+  client draws it out of reach and the walk to it gets no closer.
 - `clips.ts`: the attack and cast clips of objects in view and their sounds (`playCastAnimation`,
   `attackPoseOf`, `attackInputOf`, `setMonsterClip`, `playTrapSounds`), and `resumeHeroCastClip` for the
   echo of the hero's own Dark Side; `skills/net.ts` uses it too.

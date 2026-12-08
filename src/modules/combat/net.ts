@@ -31,6 +31,7 @@ import { runInAction } from 'mobx';
 import { heldWeapons } from '@/controllers/actors';
 import { serverSetting } from '../servers/serverManifest';
 import { isPartyKillHit } from './partyHit';
+import { markHeroAttacker } from './heroAttackers';
 
 /** `SetAction_Fenrir_Damage` (ZzzAI.cpp:283-311): the rider's flinch, by what is in hand. */
 function fenrirDamageAction(obj: Entity): PlayerAction {
@@ -184,6 +185,10 @@ function sendTargetedSkill(skill: number, targetId: number): void {
   Session.sendToGS(packet.buffer);
 }
 
+function isHeroId(world: World, id: number): boolean {
+  return !!world.playerEntity && world.getByNetId(id & 0x7fff) === world.playerEntity;
+}
+
 /** The original's `AttackPlayer`: who last sent an attack or skill animation, for Soul Barrier's hit shell. */
 let lastAttacker: Entity | null = null;
 
@@ -325,7 +330,10 @@ export function installNet(): void {
 
     // AttackPlayer: the last object whose attack animation arrived (ReceiveAction AT_ATTACK1/2, WSclient.cpp:3596-3608).
     const attackAction = obj.monsterAnimation ? MonsterActionType.Attack1 : ServerPlayerActionType.Attack1;
-    if (clientActionToPlay === attackAction || clientActionToPlay === attackAction + 1) lastAttacker = obj;
+    if (clientActionToPlay === attackAction || clientActionToPlay === attackAction + 1) {
+      lastAttacker = obj;
+      if (obj.monsterAnimation && isHeroId(world, p.TargetId)) markHeroAttacker(obj);
+    }
 
     if (obj.monsterAnimation) {
       if (isDeadMonster(obj)) return;
@@ -409,6 +417,7 @@ export function installNet(): void {
     const target = world?.getByNetId(p.TargetId);
     if (!world || !caster || !target) return;
     lastAttacker = caster;
+    if (caster.monsterAnimation && target.localPlayer) markHeroAttacker(caster);
     if (!caster.monsterAnimation || isDeadMonster(caster)) return;
     const clip = monsterSkillSwing(monsterAttackState(caster), p.SkillNumber, attackInputOf(caster));
     if (clip === undefined) return;

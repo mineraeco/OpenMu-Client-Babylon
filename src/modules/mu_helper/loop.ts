@@ -14,6 +14,7 @@ import { calcMaxDurability, isJewel, itemDef, itemLevelLook, itemLevelName } fro
 import { InventoryConstants } from '@/core/inventoryConstants';
 import { PetCommandModeEnum } from '@versions/shared/packets/ClientToServerPackets';
 import { isAttackableEntity } from '../../ecs/systems/attackSystem';
+import { heroAttackedAt } from '../combat/heroAttackers';
 import type { Entity, World } from '../../ecs/world';
 import { ensureMuHelperWatching, MuHelperState, MuHelper } from './state';
 import type { MuHelperConfig } from './config';
@@ -97,6 +98,16 @@ let stalledTicks = 0;
 // Allow a detour, then briefly skip a blocked approach (CMuHelper::ForgetTarget).
 const STALLED_TICKS = 3 / TICK_SECONDS;
 const TARGET_RETRY_MS = 2000;
+/**
+ * MekkaMU: a monster that swung at the hero this recently stands within its own attack range of the
+ * hero's server position. When the client draws it out of reach and walking does not bring it closer,
+ * the two positions have drifted apart (the server tolerates up to 5 tiles without a correction), so
+ * the helper strikes it from where the hero stands and lets the server judge the range, instead of
+ * skipping every monster of the pack and standing there taking hits.
+ */
+const ATTACKER_MEMORY_MS = 2500;
+const ATTACKER_STALLED_TICKS = 1 / TICK_SECONDS;
+let strikeInPlace: Entity | null = null;
 let retryAfter = new WeakMap<Entity, number>();
 let petActivated = false;
 let timerBuffOngoing = false;
@@ -119,6 +130,7 @@ function resetRuntime(): void {
   huntCast = null;
   approachDistance = Infinity;
   stalledTicks = 0;
+  strikeInPlace = null;
   retryAfter = new WeakMap();
   petActivated = false;
   timerBuffOngoing = false;
@@ -166,8 +178,11 @@ function heroHpPercent(): number {
   return Math.trunc((currentHP * 100 + maxHP - 1) / maxHP);
 }
 
-/** Issue a cast through the same seam a right-click uses. Returns busy. */
-function castSkill(world: World, num: number, target: Entity): boolean {
+/**
+ * Issue a cast through the same seam a right-click uses. Returns busy. `forced` is the Ctrl cast:
+ * it goes out from where the hero stands instead of walking him into the skill's reach first.
+ */
+function castSkill(world: World, num: number, target: Entity, forced = false): boolean {
   if (world.castRequest) {
     if (world.castRequest !== huntCast || !world.playerEntity) return true;
     // A queued approach may yield to healing or buffing before it gets into reach.
@@ -176,7 +191,7 @@ function castSkill(world: World, num: number, target: Entity): boolean {
   if (HeroSkills.currentSkill !== num) HeroSkills.selectSkill(num);
   if (HeroSkills.currentSkill !== num) return false;
   const pos = target.transform!.pos;
-  world.castRequest = { target, point: { x: pos.x, y: pos.z } };
+  world.castRequest = { target, point: { x: pos.x, y: pos.z }, ...(forced && { forced }) };
   return true;
 }
 
@@ -495,15 +510,26 @@ function selectHuntTarget(world: World, hero: Hunter, huntDistance: number, skil
         stalledTicks = 0;
       }
     } else {
-      if ((retryAfter.get(mob) ?? 0) > now) continue;
-      if (mob === currentTarget) {
+      const attacking = now - (heroAttackedAt(mob) ?? -Infinity) <= ATTACKER_MEMORY_MS;
+      if (!attacking && (retryAfter.get(mob) ?? 0) > now) continue;
+      if (mob === currentTarget && mob !== strikeInPlace) {
         if (distance < approachDistance) {
           approachDistance = distance;
           stalledTicks = 0;
-        } else if (++stalledTicks >= STALLED_TICKS) {
-          retryAfter.set(mob, now + TARGET_RETRY_MS);
-          continue;
+        } else if (++stalledTicks >= (attacking ? ATTACKER_STALLED_TICKS : STALLED_TICKS)) {
+          if (attacking) {
+            strikeInPlace = mob;
+          } else {
+            // Out of reach and the walk gets no closer: try the next monster for a while.
+            retryAfter.set(mob, now + TARGET_RETRY_MS);
+            continue;
+          }
         }
+      } else if (mob === strikeInPlace && !attacking) {
+        // It stopped hitting the hero: walk to it again, or move on if that still fails.
+        strikeInPlace = null;
+        retryAfter.set(mob, now + TARGET_RETRY_MS);
+        continue;
       }
     }
     if (distance < nearestDistance || (distance === nearestDistance && mob === currentTarget)) {
@@ -537,6 +563,7 @@ function releaseHuntTarget(world: World, hero: Hunter): void {
   if (swingOwned) world.attackTarget = null;
   currentTarget = null;
   huntCast = null;
+  strikeInPlace = null;
   stalledTicks = 0;
   approachDistance = Infinity;
 }
@@ -565,7 +592,7 @@ function attack(world: World, hero: Hunter, config: MuHelperConfig, recoverySkil
     if (config.fallbackBasicAttack) world.attackTarget = target;
     return config.fallbackBasicAttack;
   }
-  if (!castSkill(world, skillNum, target)) return false;
+  if (!castSkill(world, skillNum, target, target === strikeInPlace)) return false;
   huntCast = world.castRequest;
   if (combo && !queued) comboState = (comboState + 1) % 3;
   return true;

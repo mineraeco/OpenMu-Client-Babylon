@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import type { MuHelperConfig } from './config';
 import type { Item } from '../../ecs/world';
-import type { World } from '../../ecs/world';
+import type { Entity, World } from '../../ecs/world';
 
 const watched: string[] = [];
 const on = vi.hoisted(() => ({ module: false, helper: { active: false }, state: {} as Record<string, unknown> }));
@@ -31,6 +31,7 @@ const { updateMuHelperLoop } = await import('./loop');
 const { defaultMuHelperConfig } = await import('./config');
 const { HeroSkills } = await import('../skills');
 const { GameOptions } = await import('@/controllers/settings');
+const { markHeroAttacker, resetHeroAttackers } = await import('../combat/heroAttackers');
 const { SKILL_DEFINITIONS, skillDefinition } = await import('@versions/shared/skills/skillsDatabase');
 const { RageAttackRangeRequestPacket, RageAttackRequestPacket, AreaSkillPacket, TargetedSkillPacket } =
   await import('@versions/shared/packets/ClientToServerPackets');
@@ -267,6 +268,28 @@ describe('updateMuHelperLoop', () => {
       h.tick();
       expect(h.target()).toBe(h.first);
     } finally { h.stop(); }
+  });
+
+  it('strikes a monster that hits the hero from where he stands when the walk gets no closer', () => {
+    const h = hunt(263);
+    try {
+      h.first.transform.pos.x = 16;
+      h.tick();
+      expect(h.world.castRequest).toMatchObject({ target: h.first });
+      expect(h.world.castRequest?.forced).toBeUndefined();
+      // Its swings name the hero, but the client still draws it 6 tiles away and the approach is stuck.
+      for (let i = 0; i < 6; i++) {
+        markHeroAttacker(h.first as unknown as Entity);
+        h.world.castRequest = null;
+        h.tick();
+      }
+      expect(h.world.castRequest).toMatchObject({ target: h.first, forced: true });
+      // Once it stops hitting, it is skipped like any monster the hero can't get to.
+      resetHeroAttackers();
+      h.world.castRequest = null;
+      h.tick();
+      expect(h.world.castRequest).toBeNull();
+    } finally { resetHeroAttackers(); h.stop(); }
   });
 
   it('checks a buff by skill number, as BuffTarget does (MuHelper.cpp:490)', () => {
