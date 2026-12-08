@@ -6576,7 +6576,7 @@ exports[`skill tables golden > skill 518 1`] = `
     82,
     92,
   ],
-  "delay": 10000,
+  "delay": null,
   "heroSound": null,
   "light": "0/0 12438107cd988e1a",
   "sound": "Sound/Darklord_firescream",
