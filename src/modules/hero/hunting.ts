@@ -24,8 +24,8 @@ export type RankedCharacter = { name: string; classNumber: CharacterClassNumber;
 export type CharacterLeaderboard = { ranking: RankedCharacter[]; own?: { overall: number; family: number; cp?: number } | null };
 export type RankedGuild = { name: string; cp: number; members: number; master?: string | null; position: number };
 export type GuildLeaderboard = { ranking: RankedGuild[]; castleOwner: RankedGuild | null };
-// One channel for both boards, so their request ids never collide.
-const ranking = moduleRequest<(CharacterLeaderboard | GuildLeaderboard) & { id: number }>('Ranking', r => Array.isArray(r.ranking));
+// One channel for all boards, so their request ids never collide.
+const ranking = moduleRequest<(CharacterLeaderboard | GuildLeaderboard | KillLeaderboard) & { id: number }>('Ranking', r => Array.isArray(r.ranking));
 export function characterRanking(classes: readonly CharacterClassNumber[] = [], mode: RankingMode = 'resets'): Promise<CharacterLeaderboard> {
   return ranking.request({ op: mode === 'cp' ? 'combatRanking' : 'ranking', classes: classes.length ? classes : undefined }) as Promise<CharacterLeaderboard>;
 }
@@ -33,6 +33,14 @@ export function characterRanking(classes: readonly CharacterClassNumber[] = [], 
 export async function guildRanking(): Promise<GuildLeaderboard> {
   const board = await ranking.request({ op: 'guildRanking' }) as GuildLeaderboard;
   return { ranking: board.ranking, castleOwner: board.castleOwner ?? null };
+}
+export type KillBoard = 'pk' | 'boss';
+export type RankedKiller = { name: string; classNumber: CharacterClassNumber; score: number; kills: number; position: number };
+export type KillLeaderboard = { ranking: RankedKiller[]; own: { overall: number; score: number; kills: number } | null };
+/** PK kills that raised the PK level, or boss points of the top damage dealer (`mu_plugins.pk_leaderboard` / `boss_leaderboard`), all time or this week (from Monday). */
+export async function killRanking(board: KillBoard, weekly = false): Promise<KillLeaderboard> {
+  const result = await ranking.request({ op: board === 'pk' ? 'pkRanking' : 'bossRanking', weekly }) as unknown as KillLeaderboard;
+  return { ranking: result.ranking, own: result.own ?? null };
 }
 const monsters = moduleRequest<{ id: number; target: MonsterHealth | null }>('Monster health', r => 'target' in r);
 const power = moduleRequest<{ id: number; cp: number | null }>('Combat power', r => r.cp === null || Number.isFinite(r.cp));

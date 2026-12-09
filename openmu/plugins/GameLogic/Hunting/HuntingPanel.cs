@@ -73,6 +73,19 @@ internal static class HuntingPanel
             board["id"] = req.Id;
             response = board;
         }
+        else if (req.Op is "pkRanking" or "bossRanking")
+        {
+            await using var db = new NpgsqlConnection(PlaytimeRewardsPlugIn.ConnectionString.Value);
+            await db.OpenAsync().ConfigureAwait(false);
+            await using var cmd = new NpgsqlCommand(req.Op == "pkRanking"
+                ? "SELECT mu_plugins.pk_leaderboard(@actor,@weekly)::text"
+                : "SELECT mu_plugins.boss_leaderboard(@actor,@weekly)::text", db);
+            cmd.Parameters.AddWithValue("actor", actor.Id);
+            cmd.Parameters.AddWithValue("weekly", req.Weekly);
+            var board = JsonNode.Parse((string)(await cmd.ExecuteScalarAsync().ConfigureAwait(false))!)!.AsObject();
+            board["id"] = req.Id;
+            response = board;
+        }
         else if (req.Op == "guildRanking")
         {
             await using var db = new NpgsqlConnection(PlaytimeRewardsPlugIn.ConnectionString.Value);
@@ -147,5 +160,5 @@ internal static class HuntingPanel
         await player.InvokeViewPlugInAsync<IModulePacketViewPlugIn>(view => view.SendModulePacketAsync("hero", reply)).ConfigureAwait(false);
     }
 
-    private sealed record Request(int Id, string Op, int Milestone, string? Gem, ushort Target, List<byte>? Classes);
+    private sealed record Request(int Id, string Op, int Milestone, string? Gem, ushort Target, List<byte>? Classes, bool Weekly);
 }

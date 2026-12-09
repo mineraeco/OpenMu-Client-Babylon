@@ -1,7 +1,7 @@
 import { afterEach, expect, it } from 'vitest';
 import { CharacterClassNumber } from '@/core/types';
 import type { InProcessApi } from '../_api/host';
-import { characterRanking, guildRanking, installHunting } from './hunting';
+import { characterRanking, guildRanking, installHunting, killRanking } from './hunting';
 
 afterEach(() => installHunting());
 
@@ -50,6 +50,25 @@ it('asks for the guild board and reads the castle owner, or none', async () => {
   expect(board.ranking[0]).toMatchObject({ name: 'OVO', cp: 1200, members: 3 });
   expect(board.castleOwner?.name).toBe('Mekka');
   expect((await guildRanking()).castleOwner).toBeNull();
+});
+
+it('asks for the PK and boss boards, all time or this week', async () => {
+  let receive: (packet: Uint8Array) => void;
+  const asked: { op: string; weekly: boolean }[] = [];
+  installHunting({
+    onPacket(callback) { receive = callback; return () => {}; },
+    sendPacket(packet) {
+      const command = JSON.parse(new TextDecoder().decode(packet));
+      asked.push({ op: command.op, weekly: command.weekly });
+      const own = command.op === 'pkRanking' ? { overall: 3, score: 4, kills: 4 } : undefined;
+      receive(new TextEncoder().encode(JSON.stringify({ id: command.id, ranking: [{ name: 'Killer', classNumber: 0, score: 9, kills: 9, position: 1 }], own })));
+    },
+  } as InProcessApi);
+  expect((await killRanking('pk')).own).toEqual({ overall: 3, score: 4, kills: 4 });
+  const bosses = await killRanking('boss', true);
+  expect(bosses.ranking[0]).toMatchObject({ name: 'Killer', score: 9 });
+  expect(bosses.own).toBeNull();
+  expect(asked).toEqual([{ op: 'pkRanking', weekly: false }, { op: 'bossRanking', weekly: true }]);
 });
 
 it('shows the integer part of CP in the selected language, including values just below a whole point', async () => {
