@@ -6,6 +6,7 @@ import { chaosCastleLayer } from './chaosCastle';
 import { devilSquareLayer } from './devilSquare';
 import { duelLayer } from './duel';
 import { doppelgangerLayer } from './doppelganger';
+import { imperialGuardianLayer } from './imperialGuardian';
 import { crywolfLayer } from './crywolf';
 import { goldenArcherLayer } from './goldenArcher';
 import { kanturuLayer } from './kanturu';
@@ -29,6 +30,7 @@ export const EVENT_LAYERS: readonly EventLayer[] = [
   chaosCastleLayer,
   duelLayer,
   doppelgangerLayer,
+  imperialGuardianLayer, // Jerint's card and the fortress clock
   crywolfLayer,
   goldenArcherLayer, // Rena registration dialog, no match of its own
   kanturuLayer, // the Refinery Tower gateway and the in-event figure

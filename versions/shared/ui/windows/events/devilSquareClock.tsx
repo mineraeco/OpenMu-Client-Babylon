@@ -24,16 +24,18 @@ export const DevilSquareClock = observer(() => {
   const label = waiting ? t('event.dsStartsIn') : endsIn > 0 ? t('event.dsEndsIn') : t('event.dsEnding');
   const seconds = waiting ? startsIn : endsIn;
 
-  return <aside className="kanturu-phase-clock devil-square-clock">
+  // One line for the wave and the round's own score keeps the clock small (MekkaMU asked for less text).
+  const progress = [
+    !waiting && status.waves > 0 ? t('event.dsWave', { wave: Math.max(1, status.wave), total: status.waves }) : null,
+    status.score !== null ? t('event.dsScore', { score: status.score }) : null,
+  ].filter(part => part !== null);
+
+  return <aside className="kanturu-phase-clock devil-square-clock" aria-label={EVENT_TEXT.devilSquare}>
     <header>
-      <strong>{EVENT_TEXT.devilSquare}</strong>
-    </header>
-    <div className="devil-square-clock-time">
-      <span>{label}</span>
+      <strong>{label}</strong>
       {seconds > 0 && <time>{clock(seconds)}</time>}
-    </div>
-    {!waiting && status.waves > 0 && <div>{t('event.dsWave', { wave: Math.max(1, status.wave), total: status.waves })}</div>}
-    {status.score !== null && <div>{t('event.dsScore', { score: status.score })}</div>}
+    </header>
+    {progress.length > 0 && <div>{progress.join(' · ')}</div>}
     {status.scores && status.scores.length > 0 && <ol className="devil-square-clock-scores">
       {status.scores.slice(0, SHOWN_SCORES).map(s => <li key={`${s.rank}-${s.name}`}>
         <span>{s.rank}. {s.name}</span>

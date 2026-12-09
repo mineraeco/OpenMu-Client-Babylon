@@ -416,13 +416,35 @@
   .castle-senior-upgrades { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .3rem; }
 }
 
-// MekkaMU: the Devil Square clock.
-.devil-square-clock {
-  .devil-square-clock-time { display: flex; justify-content: space-between; gap: .7rem; }
+// MekkaMU: the Devil Square clock, in smaller text than the other clocks so it covers less of the arena.
+.kanturu-phase-clock.devil-square-clock {
+  width: min(12.5rem, 70vw);
+  padding: .4rem .55rem;
+  font-size: .72rem;
+  line-height: 1.25;
+  div, small { margin-top: .1rem; }
+  small { font-size: .66rem; }
   .devil-square-clock-scores {
-    margin: .3rem 0 0;
+    margin: .2rem 0 0;
     padding: 0;
     list-style: none;
     li { display: flex; justify-content: space-between; gap: .5rem; font-variant-numeric: tabular-nums; }
   }
 }
+
+// MekkaMU: Jerint's Imperial Guardian card and the fortress clock.
+.imperial-guardian-tickets {
+  display: grid;
+  gap: .35rem;
+  margin: .4rem 0;
+  > div { display: flex; align-items: center; gap: .6rem; }
+}
+.imperial-guardian-ticket-icon {
+  position: relative;
+  display: inline-block;
+  width: 2.6rem;
+  height: 2.6rem;
+  flex: none;
+}
+.imperial-guardian-ticket-day { display: block; color: #c7bca5; font-size: .8rem; }
+.imperial-guardian-clock .imperial-guardian-monsters { color: #ffcf8a; }

@@ -13,6 +13,7 @@ import { installCastleSiege } from './castleSiege';
 import { installDoppelganger } from './doppelganger';
 import { installCastleSenior } from './castleSenior';
 import { installRaklion } from './raklion';
+import { installImperialGuardian } from './imperialGuardian';
 
 // Optional: a server may run without events (readme.md "When it is off"). A packet several entries
 // handle runs them in this order (`MiniGameOpeningState`: Blood Castle, Chaos Castle, Devil Square).
@@ -33,5 +34,6 @@ export default defineModule({
     installDoppelganger();
     installCastleSenior();
     installRaklion();
+    installImperialGuardian();
   },
 });

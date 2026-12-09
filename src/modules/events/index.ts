@@ -37,6 +37,12 @@ import {
   enterDoppelganger,
   openDoppelganger,
 } from './doppelganger';
+import {
+  closeImperialGuardian,
+  enterImperialGuardian,
+  imperialGuardianWindow,
+  openImperialGuardian,
+} from './imperialGuardian';
 import { closeGoldenArcher } from './goldenArcher';
 import { closeKanturu, kanturuDialog } from './kanturu';
 import { castleSiegeWindow, closeCastleSiege, openCastleSiege } from './castleSiege';
@@ -200,6 +206,15 @@ class Events {
     enterDoppelganger();
   }
 
+  /** `NpcWindowResponse` JerintGaionEvententry: Jerint's Imperial Guardian card. */
+  openImperialGuardian(): void {
+    openImperialGuardian();
+  }
+
+  enterImperialGuardian(): void {
+    enterImperialGuardian();
+  }
+
   /**
    * `HideAll` for this layer: every entry window and prompt. The NPC entry
    * windows (`NpcWindowResponse` from Charon, the Archangel messenger or
@@ -226,7 +241,7 @@ class Events {
   }
 
   /**
-   * The four NPC entry windows, which a walk closes too (`UpdateSendMoveInterface`,
+   * The NPC entry windows (and Jerint's card), which a walk closes too (`UpdateSendMoveInterface`,
    * NewUISystem.cpp:2025); the Kanturu gateway and the Golden Archer stay. True when one was open.
    */
   closeEntryWindows(): boolean {
@@ -237,11 +252,13 @@ class Events {
       bloodCastleWindow().open ||
       devilSquareWindow().open ||
       duelWatchWindow().open ||
-      doppelgangerWindow().open;
+      doppelgangerWindow().open ||
+      imperialGuardianWindow().open;
     closeBloodCastle();
     closeDevilSquare();
     closeDuelWatch();
     closeDoppelganger();
+    closeImperialGuardian();
     if (open) this.closeNpcTalk();
     return open;
   }

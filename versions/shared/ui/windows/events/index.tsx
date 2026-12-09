@@ -3,6 +3,7 @@ import { NpcPanel, NpcPrompt } from '../_shared/npcPanel';
 import { CastleSiegeWindow } from './castleSiegeWindow';
 import { DoppelgangerCard, DoppelgangerClock } from './doppelgangerWindow';
 import { DevilSquareClock } from './devilSquareClock';
+import { ImperialGuardianCard, ImperialGuardianClock } from './imperialGuardianWindow';
 import { CastleSeniorWindow, LandOfTrialsGuardWindow } from './castleSeniorWindow';
 import './style.less';
 import { observer } from 'mobx-react-lite';
@@ -903,6 +904,8 @@ export const EventWindows = observer(() => (
     <DoppelgangerWindow />
     <DoppelgangerClock />
     <DevilSquareClock />
+    <ImperialGuardianCard />
+    <ImperialGuardianClock />
     <GoldenArcherWindow />
     <CastleSiegeWindow />
     <CastleSeniorWindow />

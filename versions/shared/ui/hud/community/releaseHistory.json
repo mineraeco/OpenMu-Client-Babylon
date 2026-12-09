@@ -1,5 +1,32 @@
 [
   {
+    "version": "alpha-1.3.7",
+    "publishedAt": "2026-12-09T10:40:00-03:00",
+    "notes": {
+      "pt": [
+        "Imperial Guardian: Jerint, o Assistente (Devias) agora abre uma janela no layout novo e deixa o grupo entrar com a Gaion's Order (Complete Secromicon no domingo). Dentro do evento, um relógio mostra a zona, o tempo e os monstros restantes.",
+        "Imperial Guardian: os chefes deixam 3 drops (4 do Gaion no domingo): sempre uma joia, e cada outro drop pode ser joia, pacote de 10 ou 20 joias, ring ou pendant Excellent ou Talisman of Luck.",
+        "A Gaion's Order e os Secromicon aparecem com o nome certo.",
+        "Rings e pendants mostram o nível necessário para usar.",
+        "Devil Square: a barra de informações ficou menor, com textos mais curtos."
+      ],
+      "en": [
+        "Imperial Guardian: Jerint the Assistant (Devias) now opens a window in the new layout and lets the party in with a Gaion's Order (a Complete Secromicon on Sunday). Inside the event, a clock shows the zone, the time and the monsters left.",
+        "Imperial Guardian: the bosses drop 3 items (Gaion 4 on Sunday): always a jewel, and each other drop can be a jewel, a pack of 10 or 20 jewels, an Excellent ring or pendant, or a Talisman of Luck.",
+        "Gaion's Order and the Secromicon items show the right names.",
+        "Rings and pendants show the level needed to wear them.",
+        "Devil Square: the info bar is smaller, with shorter texts."
+      ],
+      "es": [
+        "Imperial Guardian: Jerint el Asistente (Devias) ahora abre una ventana con el diseño nuevo y deja entrar al grupo con la Gaion's Order (un Complete Secromicon el domingo). Dentro del evento, un reloj muestra la zona, el tiempo y los monstruos restantes.",
+        "Imperial Guardian: los jefes sueltan 3 objetos (Gaion 4 el domingo): siempre una joya, y cada otro objeto puede ser una joya, un paquete de 10 o 20 joyas, un anillo o colgante Excellent o un Talisman of Luck.",
+        "La Gaion's Order y los objetos Secromicon aparecen con el nombre correcto.",
+        "Los anillos y colgantes muestran el nivel necesario para usarlos.",
+        "Devil Square: la barra de información es más pequeña, con textos más cortos."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.3.6",
     "publishedAt": "2026-12-09T04:20:00-03:00",
     "notes": {

@@ -24,12 +24,14 @@ import { PingRelayPacket } from './pingRelay';
 import { ModulePacket } from './modulePacket';
 import { DOPPELGANGER_PACKETS } from './doppelganger';
 import { CASTLE_SENIOR_PACKETS } from './castleSenior';
+import { IMPERIAL_GUARDIAN_PACKETS } from './imperialGuardian';
 
 /**
  * The generated set plus the hand-written map-server move (C1 B1 00), the proxy's relays (C1 FA band,
- * C1 FB ping), the module packet (E8) and the Doppelganger answers (C1 BF 0E..14).
+ * C1 FB ping), the module packet (E8), the Doppelganger answers (C1 BF 0E..14) and the Imperial
+ * Guardian answers (C1 F7 02..06).
  */
-export const ServerToClientPackets = [...generated, ChangeMapServerInfoPacket, BandRelayPacket, PingRelayPacket, ModulePacket, ...DOPPELGANGER_PACKETS, ...CASTLE_SENIOR_PACKETS];
+export const ServerToClientPackets = [...generated, ChangeMapServerInfoPacket, BandRelayPacket, PingRelayPacket, ModulePacket, ...DOPPELGANGER_PACKETS, ...CASTLE_SENIOR_PACKETS, ...IMPERIAL_GUARDIAN_PACKETS];
 export { ChangeMapServerInfoPacket, BandRelayPacket, PingRelayPacket, ModulePacket };
 export { ConnectServerPackets } from '../../shared/packets/ConnectServerPackets';
 export { ClientToServerPackets } from '../../shared/packets/ClientToServerPackets';

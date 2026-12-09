@@ -84,6 +84,10 @@ export function installNet(): void {
         Merchant.dropNpcTalk();
         events.openDoppelganger();
         break;
+      case NpcWindowResponseNpcWindowEnum.JerintGaionEvententry:
+        Merchant.dropNpcTalk();
+        events.openImperialGuardian();
+        break;
       case NpcWindowResponseNpcWindowEnum.SeedMaster:
         // CSeedMasterMenuMsgBox / CSeedInvestigatorMenuMsgBox (WSclient.cpp:6503-6511).
         Merchant.dropNpcTalk();

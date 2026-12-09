@@ -274,6 +274,9 @@ export function isJewel(def: ItemDef): boolean {
 
 const idiv = (a: number, b: number) => Math.trunc(a / b);
 
+/** The Moonstone Pendant (13/38), worn in the ring slot for Kanturu. */
+const MOONSTONE_PENDANT = 38;
+
 export type ItemStats = {
   def: ItemDef;
   level: number;
@@ -459,6 +462,12 @@ function calcRequirements(
   // five stats (`ItemExtensions.GetRequirement`), so a +9 wing or pet asks
   // what a +0 one does - not the original's four or five more per +1.
   let reqLvl = def.reqLvl;
+
+  // Rings and pendants (and the Moonstone Pendant) have no level column in Item.txt: OpenMU asks
+  // for their drop level (`CreateJewelery`, Version075/Items/Jewelery.cs).
+  if (!reqLvl && (isRing(def) || isPendant(def) || (def.group === ItemGroup.Helper && def.index === MOONSTONE_PENDANT))) {
+    reqLvl = def.level;
+  }
 
   const scaled = (req: number, mul: number) =>
     req ? 20 + idiv(req * (itemLevel + level * 3) * mul, 100) : 0;

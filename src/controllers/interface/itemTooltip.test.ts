@@ -36,6 +36,16 @@ it('shows remaining days for a rental Panda and durability for a regular Angel',
   expect(lines({ group: 13, num: 0, durability: 30 }).some(line => /durability/i.test(line.text))).toBe(true);
 });
 
+it('shows the required level of rings and pendants, which OpenMU takes from the drop level', () => {
+  const level = (item: Item) => lines({ durability: 50, ...item }).find(l => l.text.startsWith('Required Level'))?.text;
+  expect(level({ group: 13, num: 8 })).toBe('Required Level: 20');
+  expect(level({ group: 13, num: 28 })).toBe('Required Level: 50');
+  expect(level({ group: 13, num: 38 })).toBe('Required Level: 21');
+  expect(level({ group: 13, num: 20 })).toBeUndefined();
+  const low = buildItemTooltip({ group: 13, num: 24, durability: 50 }, { ...KNIGHT, level: 30 });
+  expect(low?.usable).toBe(false);
+});
+
 const TYPES = 'Data/Local/itemsettype.bmd';
 const OPTIONS = 'Data/Local/Eng/itemsetoption_eng.bmd';
 // Data/ is not checked out everywhere (CI without assets).

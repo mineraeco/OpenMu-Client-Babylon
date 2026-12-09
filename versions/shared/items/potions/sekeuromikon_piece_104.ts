@@ -10,7 +10,7 @@ export default defineItem({
   Serial: 1,
   Opt: 0,
   Drop: 0,
-  ItemName: 'Sekeuromikon piece',
+  ItemName: 'Second Secromicon Fragment',
   Valor: 0,
   ItemLvl: 0,
   szModelFolder: 'Item/',
