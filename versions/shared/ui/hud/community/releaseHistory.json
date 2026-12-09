@@ -1,5 +1,46 @@
 [
   {
+    "version": "alpha-1.3.4",
+    "notes": {
+      "pt": [
+        "Erohim agora dropa os mesmos itens do Kundun de Kalima 7, em vez de zen, e renasce 2 horas depois de morrer. A janela de Eventos mostra se ele está vivo ou quanto falta para voltar.",
+        "Novo ranking de PK: conta os abates que sobem o nível de PK. Duelo, eventos, guerra de guild, legítima defesa e matar quem já é PK não contam.",
+        "Novo ranking de Bosses: cada boss vale pontos e eles vão para quem causou mais dano, sem dividir com a party. Mini-chefes de mapa não contam.",
+        "Os rankings de PK e Bosses têm a lista geral e a da semana, que recomeça toda segunda às 00h (horário de Brasília), no jogo e no site.",
+        "O drop dos bosses agora vai para quem causou mais dano, com a party dele, e não mais para quem deu o último golpe.",
+        "Todos os bosses ficaram duas vezes mais fortes, como os de Kalima: invasão dourada, Red Dragon, White Wizard, Erohim, Balgass, Maya, Nightmare, Selupan e os bosses do Imperial Guardian.",
+        "Box of Kundun +1 a +5: 40% zen, 35% item Excellent, 15% joia, 4% anel ou pendant Excellent, 5% item Excellent com 2 atributos e 1% anel ou pendant Excellent com 2 atributos. Os itens têm 50% de chance de Luck.",
+        "Heart of Love e Medals dropam joia com o dobro da chance (30%).",
+        "Symbol of Kundun cai com metade da chance de antes.",
+        "MU Helper: os buffs ficam abaixo da linha de estatísticas."
+      ],
+      "en": [
+        "Erohim now drops the same items as the Kalima 7 Kundun instead of zen, and respawns 2 hours after dying. The Events window shows whether he is alive or how long until he returns.",
+        "New PK ranking: counts kills that raise the PK level. Duels, events, guild wars, self-defense and killing someone who is already a PK don't count.",
+        "New Boss ranking: each boss is worth points, and they go to whoever dealt the most damage, without sharing with the party. Map mini-bosses don't count.",
+        "The PK and Boss rankings have an all-time list and a weekly one that restarts every Monday at 00:00 (Brasília time), in the game and on the site.",
+        "Boss drops now go to whoever dealt the most damage, with their party, instead of the player who landed the last hit.",
+        "All bosses are twice as strong, like the Kalima ones: golden invasion, Red Dragon, White Wizard, Erohim, Balgass, Maya, Nightmare, Selupan and the Imperial Guardian bosses.",
+        "Box of Kundun +1 to +5: 40% zen, 35% Excellent item, 15% jewel, 4% Excellent ring or pendant, 5% Excellent item with 2 options and 1% Excellent ring or pendant with 2 options. Items have a 50% chance of Luck.",
+        "Heart of Love and Medals drop jewels twice as often (30%).",
+        "Symbol of Kundun drops half as often as before.",
+        "MU Helper: buffs now sit below the stats line."
+      ],
+      "es": [
+        "Erohim ahora suelta los mismos objetos que el Kundun de Kalima 7, en lugar de zen, y reaparece 2 horas después de morir. La ventana de Eventos muestra si está vivo o cuánto falta para que vuelva.",
+        "Nuevo ranking de PK: cuenta las muertes que suben el nivel de PK. Duelos, eventos, guerra de guild, defensa propia y matar a quien ya es PK no cuentan.",
+        "Nuevo ranking de Bosses: cada boss vale puntos y van para quien hizo más daño, sin repartir con la party. Los mini-jefes de mapa no cuentan.",
+        "Los rankings de PK y Bosses tienen la lista general y la semanal, que se reinicia cada lunes a las 00:00 (hora de Brasilia), en el juego y en el sitio.",
+        "El drop de los bosses ahora va para quien hizo más daño, con su party, y no para quien dio el último golpe.",
+        "Todos los bosses son el doble de fuertes, como los de Kalima: invasión dorada, Red Dragon, White Wizard, Erohim, Balgass, Maya, Nightmare, Selupan y los bosses del Imperial Guardian.",
+        "Box of Kundun +1 a +5: 40% zen, 35% objeto Excellent, 15% joya, 4% anillo o colgante Excellent, 5% objeto Excellent con 2 atributos y 1% anillo o colgante Excellent con 2 atributos. Los objetos tienen 50% de probabilidad de Luck.",
+        "Heart of Love y Medals sueltan joyas con el doble de probabilidad (30%).",
+        "Symbol of Kundun cae con la mitad de probabilidad que antes.",
+        "MU Helper: los buffs quedan debajo de la línea de estadísticas."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.3.3",
     "notes": {
       "pt": [
