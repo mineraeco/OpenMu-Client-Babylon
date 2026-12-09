@@ -47,4 +47,5 @@ export default {
   'warn.inventoryFull': '所持品がいっぱいです',
   'warn.noPotions': '回復ポーションがありません',
   'warn.buffEnding': '{name} がまもなく切れます',
+  'spots.cannotReach': "{name} に到達できません。",
 } satisfies Partial<Record<keyof typeof en, string>>;

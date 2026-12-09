@@ -56,9 +56,22 @@ export type MiniGameStatus = {
   score: number | null;
   scores: { name: string; score: number; rank: number }[] | null;
 };
+/** One of the server's own hunting spots (`HuntingSpots`): the center of its area and the monster's level. */
+export type HuntingSpot = { map: number; x: number; y: number; monster: number; name: string; level: number };
+export type HuntingSpotList = { maps: Record<string, string>; spots: HuntingSpot[] };
+const spots = moduleRequest<{ id: number; spots: HuntingSpotList }>('Hunting spots', r => Array.isArray(r.spots?.spots));
+const spotRoutes = moduleRequest<{ id: number; ok: boolean; warp: number | null }>('Hunting spot route', r => typeof r.ok === 'boolean');
+export async function huntingSpots(): Promise<HuntingSpotList> {
+  return (await spots.request({ op: 'spots' })).spots;
+}
+/** The Move entry to the spot's map (null when the hero is on it already), or null when nothing reaches it. */
+export async function huntingSpotRoute(spot: HuntingSpot): Promise<{ warp: number | null } | null> {
+  const reply = await spotRoutes.request({ op: 'spotRoute', map: spot.map, x: spot.x, y: spot.y });
+  return reply.ok ? { warp: reply.warp } : null;
+}
 const miniGame = moduleRequest<{ id: number; game: MiniGameStatus | null }>('Mini game', r => 'game' in r);
 
-export function installHunting(api?: InProcessApi) { rewards.install(api); monsters.install(api); ranking.install(api); power.install(api); miniGame.install(api); }
+export function installHunting(api?: InProcessApi) { rewards.install(api); monsters.install(api); ranking.install(api); power.install(api); miniGame.install(api); spots.install(api); spotRoutes.install(api); }
 export async function miniGameStatus(): Promise<MiniGameStatus | null> {
   return (await miniGame.request({ op: 'miniGame' })).game;
 }

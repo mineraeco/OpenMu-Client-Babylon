@@ -46,4 +46,5 @@ export default {
   'warn.buffEnding': 'Λήγει σύντομα: {name}',
   'notify.expGained': 'Αποκτήσατε εμπειρία: {amount}',
   'notify.masterExpGained': 'Εμπειρία Master: {amount}',
+  'spots.cannotReach': "Δεν ήταν δυνατή η μετάβαση στο {name}.",
 } satisfies Partial<Record<keyof typeof en, string>>;

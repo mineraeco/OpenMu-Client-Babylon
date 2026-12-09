@@ -10,4 +10,8 @@ export default {
   'goldenArcher.renaLabel': '가방 속 레나',
   'goldenArcher.registeredLabel': '등록된 레나',
   'goldenArcher.register': '등록',
+  'entryStatus.open': "지금 열림",
+  'entryStatus.busy': "파티가 안에 있습니다",
+  'entryStatus.running': "진행 중",
+  'entryStatus.opensIn': "{time} 후 열림",
 } satisfies Partial<Record<keyof typeof en, string>>;

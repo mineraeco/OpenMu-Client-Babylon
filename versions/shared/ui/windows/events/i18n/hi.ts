@@ -10,4 +10,8 @@ export default {
   'goldenArcher.renaLabel': 'इन्वेंटरी में रेना',
   'goldenArcher.registeredLabel': 'दर्ज की गई रेना',
   'goldenArcher.register': 'दर्ज करें',
+  'entryStatus.open': "अभी खुला",
+  'entryStatus.busy': "एक पार्टी अंदर है",
+  'entryStatus.running': "जारी है",
+  'entryStatus.opensIn': "{time} में खुलेगा",
 } satisfies Partial<Record<keyof typeof en, string>>;

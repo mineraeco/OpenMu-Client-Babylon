@@ -10,4 +10,8 @@ export default {
   'goldenArcher.renaLabel': 'Rena в инвентаре',
   'goldenArcher.registeredLabel': 'Зарегистрированные Rena',
   'goldenArcher.register': 'Зарегистрировать',
+  'entryStatus.open': "Открыто",
+  'entryStatus.busy': "Внутри группа",
+  'entryStatus.running': "Идёт",
+  'entryStatus.opensIn': "Откроется через {time}",
 } satisfies Partial<Record<keyof typeof en, string>>;

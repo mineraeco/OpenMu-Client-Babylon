@@ -46,4 +46,5 @@ export default {
   'warn.buffEnding': 'التعزيز {name} على وشك الانتهاء',
   'notify.expGained': 'حصلت على {amount} من الخبرة',
   'notify.masterExpGained': 'خبرة الإتقان المكتسبة {amount}',
+  'spots.cannotReach': "تعذر الوصول إلى {name}.",
 } satisfies Partial<Record<keyof typeof en, string>>;

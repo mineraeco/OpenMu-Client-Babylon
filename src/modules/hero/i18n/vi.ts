@@ -46,4 +46,5 @@ export default {
   'warn.inventoryFull': 'Hành trang đã đầy',
   'warn.noPotions': 'Đã hết bình máu',
   'warn.buffEnding': '{name} sắp hết hiệu lực',
+  'spots.cannotReach': "Không thể đến {name}.",
 } satisfies Partial<Record<keyof typeof en, string>>;

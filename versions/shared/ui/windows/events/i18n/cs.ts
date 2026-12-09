@@ -10,4 +10,8 @@ export default {
   'goldenArcher.renaLabel': 'Reny v inventáři',
   'goldenArcher.registeredLabel': 'Registrované Reny',
   'goldenArcher.register': 'Registrovat',
+  'entryStatus.open': "Otevřeno",
+  'entryStatus.busy': "Uvnitř je skupina",
+  'entryStatus.running': "Probíhá",
+  'entryStatus.opensIn': "Otevře se za {time}",
 } satisfies Partial<Record<keyof typeof en, string>>;

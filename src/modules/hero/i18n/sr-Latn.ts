@@ -46,4 +46,5 @@ export default {
   'warn.buffEnding': 'Uskoro ističe: {name}',
   'notify.expGained': 'Dobijeno iskustva: {amount}',
   'notify.masterExpGained': 'Dobijeno Master iskustva: {amount}',
+  'spots.cannotReach': "Nije moguće stići do {name}.",
 } satisfies Partial<Record<keyof typeof en, string>>;

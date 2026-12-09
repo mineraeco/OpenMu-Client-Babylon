@@ -46,4 +46,5 @@ export default {
   'warn.buffEnding': 'Amaitzear dago: {name}',
   'notify.expGained': 'EXP lortua: {amount}',
   'notify.masterExpGained': 'Maisu-EXP lortua: {amount}',
+  'spots.cannotReach': "Ezin izan da {name} lekura iritsi.",
 } satisfies Partial<Record<keyof typeof en, string>>;

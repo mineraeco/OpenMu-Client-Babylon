@@ -10,4 +10,8 @@ export default {
   'goldenArcher.renaLabel': 'เรนาในกระเป๋า',
   'goldenArcher.registeredLabel': 'เรนาที่ลงทะเบียนแล้ว',
   'goldenArcher.register': 'ลงทะเบียน',
+  'entryStatus.open': "เปิดอยู่",
+  'entryStatus.busy': "มีปาร์ตี้อยู่ข้างใน",
+  'entryStatus.running': "กำลังดำเนินอยู่",
+  'entryStatus.opensIn': "เปิดในอีก {time}",
 } satisfies Partial<Record<keyof typeof en, string>>;

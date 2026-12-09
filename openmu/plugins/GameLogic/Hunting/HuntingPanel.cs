@@ -87,6 +87,15 @@ internal static class HuntingPanel
             board["id"] = req.Id;
             response = board;
         }
+        else if (req.Op == "spots")
+        {
+            response = new { req.Id, spots = HuntingSpots.List(player) };
+        }
+        else if (req.Op == "spotRoute")
+        {
+            var (ok, warp) = await HuntingSpots.RouteAsync(player, req.Map, req.X, req.Y).ConfigureAwait(false);
+            response = new { req.Id, ok, warp };
+        }
         else if (req.Op == "miniGame")
         {
             response = new { req.Id, game = MiniGameStatus(player) };
@@ -199,5 +208,5 @@ internal static class HuntingPanel
         };
     }
 
-    private sealed record Request(int Id, string Op, int Milestone, string? Gem, ushort Target, List<byte>? Classes, bool Weekly);
+    private sealed record Request(int Id, string Op, int Milestone, string? Gem, ushort Target, List<byte>? Classes, bool Weekly, short Map, byte X, byte Y);
 }

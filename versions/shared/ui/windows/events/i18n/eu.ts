@@ -10,4 +10,8 @@ export default {
   'goldenArcher.renaLabel': 'Rena inbentarioan',
   'goldenArcher.registeredLabel': 'Erregistratutako Rena',
   'goldenArcher.register': 'Erregistratu',
+  'entryStatus.open': "Irekita orain",
+  'entryStatus.busy': "Talde bat barruan dago",
+  'entryStatus.running': "Martxan",
+  'entryStatus.opensIn': "{time} barru irekiko da",
 } satisfies Partial<Record<keyof typeof en, string>>;

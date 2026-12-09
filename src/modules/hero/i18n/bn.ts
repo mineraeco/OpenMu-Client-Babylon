@@ -46,4 +46,5 @@ export default {
   'warn.buffEnding': 'শীঘ্রই শেষ হবে: {name}',
   'notify.expGained': 'Exp পাওয়া গেছে: {amount}',
   'notify.masterExpGained': 'Master EXP অর্জন: {amount}',
+  'spots.cannotReach': "{name} পর্যন্ত পৌঁছানো যায়নি।",
 } satisfies Partial<Record<keyof typeof en, string>>;

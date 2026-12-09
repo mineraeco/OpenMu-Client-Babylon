@@ -240,3 +240,26 @@
 }
 .minimap-corner-panel > .minimap-location { font-size: 14px; }
 .minimap-stage > .minimap-location { top: 12px; left: 14px; }
+
+// MekkaMU: the fold button on the panel, and the folded panel: map name, coordinates and the unfold button.
+.minimap-corner-panel > .minimap-collapse {
+  position: absolute; top: 6px; right: 7px; width: 22px; height: 22px; padding: 0;
+  font: bold 16px/1 'Trebuchet MS', sans-serif; color: #ffe1a1; cursor: pointer;
+  background: #171717d9; border: 1px solid #5d4d31; border-radius: 3px;
+}
+.minimap-corner-panel > .minimap-collapse:hover { background: #403827; }
+.minimap-corner-panel > .minimap-location { max-width: calc(100% - 44px); }
+.minimap-corner-collapsed {
+  position: absolute; top: 10px; right: 10px; z-index: 10; transform-origin: 100% 0;
+  box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 4px 0 9px;
+  pointer-events: auto; user-select: none; white-space: nowrap;
+  font: bold 12px/1 'Trebuchet MS', sans-serif; color: #ffe1a1; text-shadow: 0 1px 2px #000;
+  background: #171717e6; border: 1px solid #5d4d31; border-radius: 4px; box-shadow: 0 2px 9px #0007;
+  .minimap-collapsed-coords { color: #fff; font-weight: normal; font-variant-numeric: tabular-nums; }
+  button {
+    width: 20px; height: 20px; padding: 0; font: 13px/1 sans-serif; color: #ffe1a1; cursor: pointer;
+    background: #27272a; border: 1px solid #5d4d31; border-radius: 3px;
+  }
+  button:hover { background: #403827; }
+}
+.mu-mobile .minimap-corner-collapsed { display: none; }

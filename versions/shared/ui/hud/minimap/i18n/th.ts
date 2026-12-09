@@ -4,4 +4,6 @@ import type en from './en';
 
 export default {
   'minimap.center': 'กลับไปตรงกลาง',
+  'minimap.collapse': "ย่อแผนที่",
+  'minimap.expand': "ขยายแผนที่",
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -10,4 +10,8 @@ export default {
   'goldenArcher.renaLabel': 'Rena dans l’inventaire',
   'goldenArcher.registeredLabel': 'Rena enregistrées',
   'goldenArcher.register': 'Enregistrer',
+  'entryStatus.open': "Ouvert",
+  'entryStatus.busy': "Un groupe est à l'intérieur",
+  'entryStatus.running': "En cours",
+  'entryStatus.opensIn': "Ouvre dans {time}",
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -45,6 +45,7 @@ const en = {
   'warn.inventoryFull': 'The inventory is full',
   'warn.noPotions': 'No healing potions left',
   'warn.buffEnding': '{name} is about to end',
+  'spots.cannotReach': "Could not reach {name}.",
 };
 
 export default en;

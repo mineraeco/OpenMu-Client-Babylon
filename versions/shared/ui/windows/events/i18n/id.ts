@@ -10,4 +10,8 @@ export default {
   'goldenArcher.renaLabel': 'Rena di inventaris',
   'goldenArcher.registeredLabel': 'Rena terdaftar',
   'goldenArcher.register': 'Daftarkan',
+  'entryStatus.open': "Buka sekarang",
+  'entryStatus.busy': "Ada party di dalam",
+  'entryStatus.running': "Berlangsung",
+  'entryStatus.opensIn': "Buka dalam {time}",
 } satisfies Partial<Record<keyof typeof en, string>>;

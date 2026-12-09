@@ -10,4 +10,8 @@ export default {
   'goldenArcher.renaLabel': 'Rena a leltárban',
   'goldenArcher.registeredLabel': 'Bejegyzett Rena',
   'goldenArcher.register': 'Bejegyzés',
+  'entryStatus.open': "Most nyitva",
+  'entryStatus.busy': "Egy csapat bent van",
+  'entryStatus.running': "Folyamatban",
+  'entryStatus.opensIn': "{time} múlva nyit",
 } satisfies Partial<Record<keyof typeof en, string>>;

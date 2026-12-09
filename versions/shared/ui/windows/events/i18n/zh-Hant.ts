@@ -10,4 +10,8 @@ export default {
   'goldenArcher.renaLabel': '背包中的蕾娜',
   'goldenArcher.registeredLabel': '已登記的蕾娜',
   'goldenArcher.register': '登記',
+  'entryStatus.open': "現在開放",
+  'entryStatus.busy': "有隊伍在裡面",
+  'entryStatus.running': "進行中",
+  'entryStatus.opensIn': "{time} 後開放",
 } satisfies Partial<Record<keyof typeof en, string>>;

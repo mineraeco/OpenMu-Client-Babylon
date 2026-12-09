@@ -46,4 +46,5 @@ export default {
   'warn.inventoryFull': 'کوله‌پشتی پر است',
   'warn.noPotions': 'معجون درمان نمانده است',
   'warn.buffEnding': 'اثر {name} رو به پایان است',
+  'spots.cannotReach': "رسیدن به {name} ممکن نشد.",
 } satisfies Partial<Record<keyof typeof en, string>>;

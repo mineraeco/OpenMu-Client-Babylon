@@ -46,4 +46,5 @@ export default {
   'warn.buffEnding': 'Bitmek üzere: {name}',
   'notify.expGained': 'Kazanılan Exp: {amount}',
   'notify.masterExpGained': 'Kazanılan Master EXP: {amount}',
+  'spots.cannotReach': "{name} noktasına ulaşılamadı.",
 } satisfies Partial<Record<keyof typeof en, string>>;

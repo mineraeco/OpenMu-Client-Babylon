@@ -46,4 +46,5 @@ export default {
   'warn.inventoryFull': 'Puno na ang imbentaryo',
   'warn.noPotions': 'Ubos na ang mga Potion ng Lunas',
   'warn.buffEnding': 'Malapit nang matapos ang {name}',
+  'spots.cannotReach': "Hindi marating ang {name}.",
 } satisfies Partial<Record<keyof typeof en, string>>;

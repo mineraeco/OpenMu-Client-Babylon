@@ -10,4 +10,8 @@ export default {
   'goldenArcher.renaLabel': 'Rena في الحقيبة',
   'goldenArcher.registeredLabel': 'Rena المسجلة',
   'goldenArcher.register': 'تسجيل',
+  'entryStatus.open': "مفتوح الآن",
+  'entryStatus.busy': "يوجد فريق في الداخل",
+  'entryStatus.running': "جارٍ",
+  'entryStatus.opensIn': "يفتح بعد {time}",
 } satisfies Partial<Record<keyof typeof en, string>>;

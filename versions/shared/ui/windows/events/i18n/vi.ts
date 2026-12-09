@@ -10,4 +10,8 @@ export default {
   'goldenArcher.renaLabel': 'Rena trong hành trang',
   'goldenArcher.registeredLabel': 'Rena đã đăng ký',
   'goldenArcher.register': 'Đăng ký',
+  'entryStatus.open': "Đang mở",
+  'entryStatus.busy': "Có một nhóm bên trong",
+  'entryStatus.running': "Đang diễn ra",
+  'entryStatus.opensIn': "Mở sau {time}",
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -4,12 +4,12 @@ import { MuResizeGrip, useWindowChrome } from '@/controllers/interface/component
 import { t } from '@/i18n';
 
 export const RailWindow = observer(function RailWindow({ id, title, caption, onClose, children, extraWidth = 0 }: {
-  id: 'community-ranking' | 'community-events'; title: string; caption?: ReactNode; onClose: () => void; children: ReactNode;
+  id: 'community-ranking' | 'community-events' | 'community-spots'; title: string; caption?: ReactNode; onClose: () => void; children: ReactNode;
   /** MekkaMU: the width of a side pane open next to the content, like the events' details. */
   extraWidth?: number;
 }) {
-  const width = (id === 'community-ranking' ? 495 : 350) + extraWidth;
-  const height = id === 'community-ranking' ? 432 : 390;
+  const width = (id === 'community-ranking' ? 495 : id === 'community-spots' ? 380 : 350) + extraWidth;
+  const height = id === 'community-ranking' ? 432 : id === 'community-spots' ? 440 : 390;
   const chrome = useWindowChrome(id, { width, height, onClose });
   const centered = chrome.anchored ? {
     left: `calc(50% - ${width * chrome.scale / 2}px)`,

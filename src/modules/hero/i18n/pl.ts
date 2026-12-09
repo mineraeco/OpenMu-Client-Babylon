@@ -46,4 +46,5 @@ export default {
   'warn.inventoryFull': 'Ekwipunek jest pełny',
   'warn.noPotions': 'Brak mikstur leczących',
   'warn.buffEnding': 'Zaraz wygasa: {name}',
+  'spots.cannotReach': "Nie można dotrzeć do {name}.",
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -8,6 +8,10 @@ const en = {
   'goldenArcher.renaLabel': 'Rena in inventory',
   'goldenArcher.registeredLabel': 'Registered Rena',
   'goldenArcher.register': 'Register',
+  'entryStatus.open': "Open now",
+  'entryStatus.busy': "A party is inside",
+  'entryStatus.running': "In progress",
+  'entryStatus.opensIn': "Opens in {time}",
 };
 
 export default en;

@@ -10,6 +10,7 @@ import {
 import { EVENT_TEXT, formatText } from '@/modules/events/recipes';
 import { ItemIcon } from '@/controllers/interface/components/item_icon';
 import { NpcPanel } from '../_shared/npcPanel';
+import { EntryStatus } from './entryStatus';
 
 /**
  * MekkaMU: Lugard's gate window in the community panel, and the clock shown inside the Doppelganger:
@@ -37,7 +38,7 @@ export const DoppelgangerCard = observer(() => {
     </div>
     <p>{t('event.dgRules', { minutes: EVENT_MINUTES, max: MAXIMUM_GOAL })}</p>
     <h3>{EVENT_TEXT.dgEntryTime}</h3>
-    <p>{locked ? formatText(EVENT_TEXT.dgEnterAfter, w.remainMinutes) : EVENT_TEXT.dgEnterNow}</p>
+    {locked ? <p>{formatText(EVENT_TEXT.dgEnterAfter, w.remainMinutes)}</p> : <EntryStatus id="Doppelganger" />}
     <button type="button" disabled={locked} onClick={() => events.enterDoppelganger()}>{EVENT_TEXT.enter}</button>
   </NpcPanel>;
 });

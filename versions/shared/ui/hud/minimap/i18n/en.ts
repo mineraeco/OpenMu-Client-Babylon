@@ -2,6 +2,8 @@
 
 const en = {
   'minimap.center': 'Center',
+  'minimap.collapse': "Minimize map",
+  'minimap.expand': "Maximize map",
 };
 
 export default en;

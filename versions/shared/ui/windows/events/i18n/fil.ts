@@ -10,4 +10,8 @@ export default {
   'goldenArcher.renaLabel': 'Rena sa imbentaryo',
   'goldenArcher.registeredLabel': 'Nairehistrong Rena',
   'goldenArcher.register': 'Irehistro',
+  'entryStatus.open': "Bukas na",
+  'entryStatus.busy': "May party sa loob",
+  'entryStatus.running': "Nagaganap",
+  'entryStatus.opensIn': "Magbubukas sa loob ng {time}",
 } satisfies Partial<Record<keyof typeof en, string>>;

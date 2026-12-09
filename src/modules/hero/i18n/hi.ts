@@ -46,4 +46,5 @@ export default {
   'warn.buffEnding': 'बफ़ {name} जल्द खत्म होने वाला है',
   'notify.expGained': '{amount} EXP मिला',
   'notify.masterExpGained': 'मास्टर EXP मिला: {amount}',
+  'spots.cannotReach': "{name} तक नहीं पहुँच सके।",
 } satisfies Partial<Record<keyof typeof en, string>>;

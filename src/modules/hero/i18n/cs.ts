@@ -46,4 +46,5 @@ export default {
   'warn.buffEnding': 'Brzy skončí: {name}',
   'notify.expGained': 'Získáno EXP: {amount}',
   'notify.masterExpGained': 'Získáno mistrovské EXP: {amount}',
+  'spots.cannotReach': "Nelze dojít k {name}.",
 } satisfies Partial<Record<keyof typeof en, string>>;

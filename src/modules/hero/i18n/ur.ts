@@ -46,4 +46,5 @@ export default {
   'warn.inventoryFull': 'سامان بھرا ہوا ہے',
   'warn.noPotions': 'شفائی دوائیں ختم ہو گئیں',
   'warn.buffEnding': 'بف ختم ہونے کو ہے: {name}',
+  'spots.cannotReach': "{name} تک نہیں پہنچ سکے۔",
 } satisfies Partial<Record<keyof typeof en, string>>;

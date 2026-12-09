@@ -46,4 +46,5 @@ export default {
   'warn.buffEnding': '{name} akan segera berakhir',
   'notify.expGained': 'Mendapat {amount} EXP',
   'notify.masterExpGained': 'Mendapat EXP Master {amount}',
+  'spots.cannotReach': "Tidak bisa mencapai {name}.",
 } satisfies Partial<Record<keyof typeof en, string>>;

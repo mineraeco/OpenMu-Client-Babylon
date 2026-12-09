@@ -10,4 +10,8 @@ export default {
   'goldenArcher.renaLabel': 'سامان میں Rena',
   'goldenArcher.registeredLabel': 'درج شدہ Rena',
   'goldenArcher.register': 'درج کریں',
+  'entryStatus.open': "ابھی کھلا ہے",
+  'entryStatus.busy': "ایک پارٹی اندر ہے",
+  'entryStatus.running': "جاری ہے",
+  'entryStatus.opensIn': "{time} میں کھلے گا",
 } satisfies Partial<Record<keyof typeof en, string>>;

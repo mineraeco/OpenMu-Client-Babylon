@@ -55,6 +55,7 @@ import { MuItemWindow } from '@/controllers/interface/components/mu_window';
 import { DEFAULT_SCALE } from '@/controllers/interface/windowManager';
 import { MuText, TEXT_COLOR } from '@/controllers/interface/components/mu_text';
 import { useUiStageScale, UI_STAGE_HEIGHT, UI_STAGE_WIDTH } from '@/controllers/interface/components/ui_stage';
+import { EntryStatus } from './entryStatus';
 import {
   BACK_SPRITE as MSG_BACK_SPRITE,
   BTN_BOTH_CANCEL_X,
@@ -226,6 +227,8 @@ type EntryWindowProps = {
   buttons: { label: string; enabled: boolean }[];
   onEnter: (grade: number) => void;
   onClose: () => void;
+  /** MekkaMU: the world schedule's id, for the line that says when it opens. */
+  eventId: string;
 };
 
 /** `CNewUIEnterBloodCastle::Render` / `CNewUIEnterDevilSquare::Render`. */
@@ -239,10 +242,12 @@ const EntryWindow = ({
   buttons,
   onEnter,
   onClose,
+  eventId,
 }: EntryWindowProps) => {
   if (serverSetting('communityHud')) {
     return <NpcPanel title={title} id={id} onClose={onClose}>
       <p>{intro.join(' ')}</p>
+      {serverSetting('worldEventSchedule') && <EntryStatus id={eventId} />}
       {buttons.map(({ label, enabled }, i) => <button type="button" key={i} disabled={!enabled}
         onClick={() => onEnter(i)}>{label}</button>)}
     </NpcPanel>;
@@ -322,6 +327,7 @@ const BloodCastleWindow = observer(() => {
   return (
     <EntryWindow
       id="blood-castle-enter"
+      eventId="BloodCastle"
       title={EVENT_TEXT.archangelMessenger}
       intro={wrapLines(EVENT_TEXT.bloodCastleIntro, BLOOD_INTRO_CHARS)}
       introY={BLOOD_INTRO_Y}
@@ -340,6 +346,7 @@ const DevilSquareWindow = observer(() => {
   return (
     <EntryWindow
       id="devil-square-enter"
+      eventId="DevilSquare"
       title={EVENT_TEXT.devilSquare}
       intro={DEVIL_SQUARE_INTRO_KEYS.map(key => text(key))}
       introY={DEVIL_INTRO_Y}

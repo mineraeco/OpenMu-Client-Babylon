@@ -419,6 +419,10 @@ export type GameOptions = {
    * (ours). TAB opens the original's full-screen sheet either way.
    */
   minimapCorner: boolean;
+  /** MekkaMU: the corner minimap folded to its map name and coordinates. */
+  minimapCollapsed: boolean;
+  /** MekkaMU: the community HUD's right menu (market, shop, ranking...) folded to its arrow. */
+  communityRailCollapsed: boolean;
   /**
    * Ctrl-click moves an item to whichever window is open - vault, trade, mix
    * tray, or the merchant - and back again, and Ctrl-click on a shop entry
@@ -716,6 +720,8 @@ const DEFAULTS: GameOptions = {
   lowManaPercent: LOW_VITAL.default,
   blockBrowserKeys: true,
   minimapCorner: true,
+  minimapCollapsed: false,
+  communityRailCollapsed: false,
   quickItemActions: true,
   confirmValuableItems: true,
   autoManaPotion: false,

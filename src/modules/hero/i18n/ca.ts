@@ -46,4 +46,5 @@ export default {
   'warn.buffEnding': '{name} s\'acaba aviat',
   'notify.expGained': 'Experiència obtinguda: {amount}',
   'notify.masterExpGained': 'Experiència de mestre obtinguda: {amount}',
+  'spots.cannotReach': "No s'ha pogut arribar a {name}.",
 } satisfies Partial<Record<keyof typeof en, string>>;

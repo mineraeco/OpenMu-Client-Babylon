@@ -48,4 +48,5 @@ export default {
   'warn.inventoryFull': 'O inventário está cheio',
   'warn.noPotions': 'Sem poções de vida',
   'warn.buffEnding': '{name} está prestes a acabar',
+  'spots.cannotReach': "Não foi possível chegar em {name}.",
 } satisfies Partial<Record<keyof typeof en, string>>;

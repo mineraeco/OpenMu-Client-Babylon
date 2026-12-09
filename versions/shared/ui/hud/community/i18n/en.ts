@@ -105,6 +105,16 @@ const en = {
   'vip.tabBenefits': "VIP benefits",
   'vip.offlineLeft': "Offline leveling left today",
   'vip.offlineResets': "Starts over at midnight, server time.",
+  'spots.title': "Spots",
+  'spots.map': "Map",
+  'spots.monster': "Monster",
+  'spots.level': "Level",
+  'spots.place': "Coordinates",
+  'spots.go': "Go",
+  'spots.stop': "Stop",
+  'spots.unavailable': "The spot list is unavailable right now.",
+  'spots.railOpen': "Show menu",
+  'spots.railClose': "Hide menu",
 };
 
 export default en;

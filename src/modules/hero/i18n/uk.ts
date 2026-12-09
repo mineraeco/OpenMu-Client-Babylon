@@ -46,4 +46,5 @@ export default {
   'warn.buffEnding': 'Посилення «{name}» скоро закінчиться',
   'notify.expGained': 'Отримано досвіду: {amount}',
   'notify.masterExpGained': 'Отримано досвіду майстра: {amount}',
+  'spots.cannotReach': "Не вдалося дістатися до {name}.",
 } satisfies Partial<Record<keyof typeof en, string>>;

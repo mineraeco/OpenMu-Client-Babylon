@@ -10,4 +10,8 @@ export default {
   'goldenArcher.renaLabel': 'Rena στο σακίδιο',
   'goldenArcher.registeredLabel': 'Καταχωρισμένα Rena',
   'goldenArcher.register': 'Καταχώριση',
+  'entryStatus.open': "Ανοιχτό τώρα",
+  'entryStatus.busy': "Μια ομάδα είναι μέσα",
+  'entryStatus.running': "Σε εξέλιξη",
+  'entryStatus.opensIn': "Ανοίγει σε {time}",
 } satisfies Partial<Record<keyof typeof en, string>>;

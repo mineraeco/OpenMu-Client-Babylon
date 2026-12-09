@@ -46,4 +46,5 @@ export default {
   'warn.buffEnding': 'Hamarosan lejár: {name}',
   'notify.expGained': 'Szerzett EXP: {amount}',
   'notify.masterExpGained': 'Szerzett mester-EXP: {amount}',
+  'spots.cannotReach': "Nem sikerült elérni: {name}.",
 } satisfies Partial<Record<keyof typeof en, string>>;

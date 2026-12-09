@@ -1,5 +1,32 @@
 [
   {
+    "version": "alpha-1.4.0",
+    "publishedAt": "2026-12-09T16:00:00-03:00",
+    "notes": {
+      "pt": [
+        "Lugard, Jerint, Charon e o Mensageiro do Arcanjo mostram se o Doppelganger, o Imperial Guardian, o Devil Square e o Blood Castle estão abertos, em andamento ou quanto falta para abrir.",
+        "Devil Square: a rodada dura 10 minutos em vez de 20, com as quatro etapas (a dos chefes nos últimos 5 minutos).",
+        "Novo menu Spots abaixo da Loja WCoin: escolha o mapa, veja os spots do servidor com o nome e o nível do monstro e use Ir para mover até o mapa, andar até o spot e ligar o MU Helper.",
+        "O minimapa pode ser minimizado: fica só o nome do mapa, a coordenada e o botão para abrir de novo.",
+        "O menu da direita (Mercado, Loja, Spots, Ranking, Eventos) pode ser recolhido pela seta."
+      ],
+      "en": [
+        "Lugard, Jerint, Charon and the Archangel's Messenger show whether the Doppelganger, the Imperial Guardian, the Devil Square and the Blood Castle are open, in progress or how long until they open.",
+        "Devil Square: a round lasts 10 minutes instead of 20, with all four waves (the bosses in the last 5 minutes).",
+        "New Spots menu below the WCoin Shop: pick a map, see the server's spots with the monster's name and level, and use Go to move to the map, walk to the spot and start the MU Helper.",
+        "The minimap can be minimized to the map name, the coordinates and a button to open it again.",
+        "The right menu (Market, Shop, Spots, Ranking, Events) can be folded with its arrow."
+      ],
+      "es": [
+        "Lugard, Jerint, Charon y el Mensajero del Arcángel muestran si el Doppelganger, el Imperial Guardian, el Devil Square y el Blood Castle están abiertos, en curso o cuánto falta para abrir.",
+        "Devil Square: la ronda dura 10 minutos en vez de 20, con las cuatro etapas (la de los jefes en los últimos 5 minutos).",
+        "Nuevo menú Spots debajo de la Tienda WCoin: elige el mapa, mira los spots del servidor con el nombre y el nivel del monstruo y usa Ir para moverte al mapa, caminar hasta el spot y encender el MU Helper.",
+        "El minimapa se puede minimizar: queda solo el nombre del mapa, la coordenada y el botón para abrirlo de nuevo.",
+        "El menú de la derecha (Mercado, Tienda, Spots, Ranking, Eventos) se puede plegar con la flecha."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.3.9",
     "publishedAt": "2026-12-09T14:00:00-03:00",
     "notes": {

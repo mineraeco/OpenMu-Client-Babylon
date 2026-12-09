@@ -46,4 +46,5 @@ export default {
   'warn.inventoryFull': '背包已滿',
   'warn.noPotions': '治療藥水已用完',
   'warn.buffEnding': '{name}即將結束',
+  'spots.cannotReach': "無法到達 {name}。",
 } satisfies Partial<Record<keyof typeof en, string>>;

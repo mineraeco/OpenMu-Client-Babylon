@@ -5,6 +5,7 @@ import { imperialGuardianHud, imperialGuardianWindow } from '@/modules/events/im
 import { EVENT_TEXT } from '@/modules/events/recipes';
 import { ItemIcon } from '@/controllers/interface/components/item_icon';
 import { NpcPanel } from '../_shared/npcPanel';
+import { EntryStatus } from './entryStatus';
 
 /**
  * MekkaMU: Jerint the Assistant's card in the community panel, which lets the party into the Imperial
@@ -21,7 +22,7 @@ export const ImperialGuardianCard = observer(() => {
   const w = imperialGuardianWindow();
   if (!w.open) return null;
 
-  return <NpcPanel id="imperial-guardian-enter" width={320} height={360} title={t('event.igJerint')} onClose={() => events.closeAll()}>
+  return <NpcPanel id="imperial-guardian-enter" width={320} height={420} title={t('event.igJerint')} onClose={() => events.closeAll()}>
     <p>{t('event.igIntro')}</p>
     <div className="imperial-guardian-tickets">
       <div>
@@ -34,6 +35,8 @@ export const ImperialGuardianCard = observer(() => {
       </div>
     </div>
     <p>{t('event.igRules')}</p>
+    <h3>{EVENT_TEXT.dgEntryTime}</h3>
+    <EntryStatus id="ImperialGuardian" />
     <button type="button" onClick={() => events.enterImperialGuardian()}>{EVENT_TEXT.enter}</button>
   </NpcPanel>;
 });

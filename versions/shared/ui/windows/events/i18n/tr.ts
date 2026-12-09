@@ -10,4 +10,8 @@ export default {
   'goldenArcher.renaLabel': 'Envanterdeki Rena',
   'goldenArcher.registeredLabel': 'Kayıtlı Rena',
   'goldenArcher.register': 'Kaydet',
+  'entryStatus.open': "Şimdi açık",
+  'entryStatus.busy': "İçeride bir grup var",
+  'entryStatus.running': "Devam ediyor",
+  'entryStatus.opensIn': "{time} sonra açılır",
 } satisfies Partial<Record<keyof typeof en, string>>;

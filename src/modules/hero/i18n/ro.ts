@@ -48,4 +48,5 @@ export default {
   'warn.inventoryFull': 'Inventarul este plin',
   'warn.noPotions': 'Nu mai sunt poțiuni de viață',
   'warn.buffEnding': '{name} este pe cale să se termine',
+  'spots.cannotReach': "Nu s-a putut ajunge la {name}.",
 } satisfies Partial<Record<keyof typeof en, string>>;

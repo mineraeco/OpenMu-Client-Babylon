@@ -4,7 +4,8 @@ import './style.less';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import { Ecs } from '@/ecs/current';
-import { GameOptions, uiScaleFactor } from '@/controllers/settings';
+import { GameOptions, setGameOption, uiScaleFactor } from '@/controllers/settings';
+import { t } from '@/i18n';
 import type { MinimapMarker } from '@/controllers/terrain/minimapData';
 import { MuTipText } from '@/controllers/interface/components/mu_text';
 import {
@@ -54,6 +55,9 @@ const PANEL_SCALE = 0.75;
 
 /** The panel's on-screen width with its 10 px margin, for the HUD pieces left of it (party list). */
 export const cornerPanelSpan = (): number => 10 + PANEL * PANEL_SCALE * uiScaleFactor(GameOptions.uiScale);
+
+/** MekkaMU: the folded panel's height in interface units (the map name, the coordinates and the unfold button). */
+export const MINIMAP_COLLAPSED_HEIGHT = 28;
 
 /** Map edge length per zoom step, in art units; the sheet draws 800. */
 const ZOOM_LEVELS = [512, 640, 768, 1024, 1280];
@@ -107,6 +111,7 @@ export const MinimapCorner = observer(() => {
   const world = Ecs.world;
   // Under the sheet it would only be a dimmed ghost of the same map.
   const shown = !!world && !MuWindows.isOpen('minimap');
+  const collapsed = GameOptions.minimapCollapsed;
   // `mapIndex` is a plain field: the frame loop below carries a warp over.
   const [map, setMap] = useState<number | undefined>(undefined);
   const minimap = useWorldMinimap(shown ? map : undefined);
@@ -143,10 +148,14 @@ export const MinimapCorner = observer(() => {
       }
 
       const pos = current.playerEntity?.transform?.pos;
-      const picture = pictureRef.current;
-      if (!pos || !picture || (pos.x === lastX && pos.z === lastY)) return;
+      if (!pos || (pos.x === lastX && pos.z === lastY)) return;
       lastX = pos.x;
       lastY = pos.z;
+      if (coordsRef.current) {
+        coordsRef.current.textContent = `${Math.floor(pos.x)}, ${Math.floor(pos.z)}`;
+      }
+      const picture = pictureRef.current;
+      if (!picture) return;
 
       const heroTx = (pos.z / TERRAIN_SIZE) * mapSize;
       const heroTy = (pos.x / TERRAIN_SIZE) * mapSize;
@@ -158,14 +167,23 @@ export const MinimapCorner = observer(() => {
         hero.style.left = `${heroTx - HERO_SIZE / 2}px`;
         hero.style.top = `${heroTy - HERO_SIZE / 2}px`;
       }
-      if (coordsRef.current) {
-        coordsRef.current.textContent = `${Math.floor(pos.x)}, ${Math.floor(pos.z)}`;
-      }
     };
 
     tick();
     return () => cancelAnimationFrame(frame);
-  }, [shown, map, mapSize, minimap, pan]);
+  }, [shown, map, mapSize, minimap, pan, collapsed]);
+
+  if (shown && collapsed) {
+    return (
+      <div className="minimap-corner-collapsed" style={{ height: MINIMAP_COLLAPSED_HEIGHT, transform: `scale(${uiScaleFactor(GameOptions.uiScale)})` }}
+        onContextMenu={e => e.preventDefault()}>
+        {map !== undefined && <span className="minimap-collapsed-name">{mapName(map)}</span>}
+        <div ref={coordsRef} className="minimap-collapsed-coords" />
+        <button type="button" aria-label={t('minimap.expand')} title={t('minimap.expand')}
+          onClick={() => setGameOption('minimapCollapsed', false)}>▢</button>
+      </div>
+    );
+  }
 
   if (!shown || !minimap) return null;
 
@@ -217,6 +235,8 @@ export const MinimapCorner = observer(() => {
         </div>
       </div>
       <Frame width={PANEL} height={PANEL} />
+      <button type="button" className="minimap-collapse" aria-label={t('minimap.collapse')} title={t('minimap.collapse')}
+        onClick={() => setGameOption('minimapCollapsed', true)}>–</button>
       {map !== undefined && <span className="minimap-location">{mapName(map)}</span>}
       <div className="minimap-corner-bar" style={{ transform: `scale(${1 / PANEL_SCALE})` }}>
         {isPanned(pan) && <CenterButton onClick={() => setPan(NO_PAN)} />}

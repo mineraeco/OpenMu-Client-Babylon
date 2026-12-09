@@ -47,4 +47,5 @@ export default {
   'warn.inventoryFull': '인벤토리가 가득 찼습니다',
   'warn.noPotions': '회복 물약이 없습니다',
   'warn.buffEnding': '{name}이(가) 곧 끝납니다',
+  'spots.cannotReach': "{name}에 도달할 수 없습니다.",
 } satisfies Partial<Record<keyof typeof en, string>>;
