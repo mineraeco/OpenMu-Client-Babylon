@@ -13,11 +13,14 @@ using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.PlugIns;
 using Npgsql;
 
-/// <summary>Records the kills of the PK and boss boards (`mu_plugins.pk_kill`, `mu_plugins.boss_kill`).</summary>
+/// <summary>
+/// Records the kills of the PK and boss boards (`mu_plugins.pk_kill`, `mu_plugins.boss_kill`). A boss which gives
+/// points counts for, and drops to, the character which dealt it the most damage.
+/// </summary>
 [PlugIn]
 [Guid("9bf63036-fe8e-4641-9ab4-8c4edf9f2d37")]
-[Display(Name = "MekkaMU PK and boss rankings", Description = "Counts player kills which raise the PK level, and boss kills with configurable points for the character which dealt the most damage.")]
-public sealed class KillRankingPlugIn : IPlayerKillCountedPlugIn, IAttackableGotHitPlugIn, IAttackableGotKilledPlugIn, ISupportCustomConfiguration<KillRankingSettings>, ISupportDefaultCustomConfiguration
+[Display(Name = "MekkaMU PK and boss rankings", Description = "Counts player kills which raise the PK level, and boss kills with configurable points for the character which dealt the most damage. That character also owns the boss drop.")]
+public sealed class KillRankingPlugIn : IPlayerKillCountedPlugIn, IAttackableGotHitPlugIn, IMonsterDropOwnerPlugIn, IAttackableGotKilledPlugIn, ISupportCustomConfiguration<KillRankingSettings>, ISupportDefaultCustomConfiguration
 {
     public KillRankingSettings? Configuration { get; set; }
 
@@ -40,7 +43,7 @@ public sealed class KillRankingPlugIn : IPlayerKillCountedPlugIn, IAttackableGot
     // The damage of each player on each living boss which gives points. The boss board credits the
     // character with the most damage, without sharing it with the party. A boss loses its entry when it dies;
     // the weak table also lets go of event bosses which leave without dying.
-    private readonly ConditionalWeakTable<Monster, ConcurrentDictionary<Guid, long>> _damage = new();
+    private readonly ConditionalWeakTable<Monster, ConcurrentDictionary<Guid, Damage>> _damage = new();
 
     public void AttackableGotHit(IAttackable attackable, IAttacker attacker, HitInfo hitInfo)
     {
@@ -48,7 +51,23 @@ public sealed class KillRankingPlugIn : IPlayerKillCountedPlugIn, IAttackableGot
             && attacker.GetResponsiblePlayer() is { } player && IsRanked(player))
         {
             this._damage.GetValue((Monster)attackable, _ => new())
-                .AddOrUpdate(player.SelectedCharacter!.Id, hitInfo.TotalDamage, (_, total) => total + hitInfo.TotalDamage);
+                .AddOrUpdate(player.SelectedCharacter!.Id, new Damage(player, hitInfo.TotalDamage), (_, total) => total with { Amount = total.Amount + hitInfo.TotalDamage });
+        }
+    }
+
+    // The killer keeps the drop when the top damage dealer left the map or switched the character.
+    public void ChooseDropOwner(IAttackable killed, MonsterDropOwnerArgs args)
+    {
+        if (killed is not Monster monster || !this._damage.TryGetValue(monster, out var damage) || damage.IsEmpty)
+        {
+            return;
+        }
+
+        var (character, top) = damage.MaxBy(entry => entry.Value.Amount);
+        if (top.Player.SelectedCharacter?.Id == character && top.Player.CurrentMap == monster.CurrentMap
+            && top.Player.PlayerState.CurrentState == PlayerState.EnteredWorld)
+        {
+            args.Owner = top.Player;
         }
     }
 
@@ -61,7 +80,7 @@ public sealed class KillRankingPlugIn : IPlayerKillCountedPlugIn, IAttackableGot
         }
 
         var points = this.PointsFor(monster);
-        var top = damage.MaxBy(entry => entry.Value).Key;
+        var top = damage.MaxBy(entry => entry.Value.Amount).Key;
         Record(player, "SELECT mu_plugins.record_boss_kill(@killer,@monster,@map,@points)", cmd =>
         {
             cmd.Parameters.AddWithValue("killer", top);
@@ -98,4 +117,6 @@ public sealed class KillRankingPlugIn : IPlayerKillCountedPlugIn, IAttackableGot
             }
         });
     }
+
+    private sealed record Damage(Player Player, long Amount);
 }
