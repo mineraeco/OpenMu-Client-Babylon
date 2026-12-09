@@ -1,7 +1,6 @@
 import type { CameraLayer } from './layer';
 import { battleCastleLayer } from './battleCastle';
 import { pkFieldLayer } from './pkField';
-import { doppelgangerLayer } from './doppelganger';
 
 /**
  * THE LIST - every map with a camera override, one line each. Maps not
@@ -11,5 +10,4 @@ import { doppelgangerLayer } from './doppelganger';
 export const CAMERA_LAYERS: readonly CameraLayer[] = [
   battleCastleLayer,
   pkFieldLayer,
-  doppelgangerLayer,
 ];

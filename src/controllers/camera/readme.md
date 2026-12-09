@@ -39,8 +39,8 @@ per-map overrides and this client's extra zoom steps, drag and first-person mous
 - A map in `layers.ts` sets the distance it opens on and / or an absolute ground height. The
   original pinned these maps and ignored the wheel; here the nearest ladder step is only the
   opening frame and the wheel keeps working. Battle Castle: 1100 and ground 255
-  (CameraUtility.cpp:160-162, :255-259). PK Field and Doppelganger: 2000 (level 5,
-  CDirection.cpp:72).
+  (CameraUtility.cpp:160-162, :255-259). PK Field: 2000 (level 5, CDirection.cpp:72).
+  MekkaMU: the Doppelganger keeps the player's own view instead of the original's level 5.
 
 ### Notes: mouseLook.ts
 With `wsadMovement` on, first person (or any zoom with `thirdPersonMouseLook`) takes a pointer

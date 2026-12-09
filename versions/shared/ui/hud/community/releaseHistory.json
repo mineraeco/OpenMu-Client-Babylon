@@ -1,5 +1,23 @@
 [
   {
+    "version": "alpha-1.3.9",
+    "publishedAt": "2026-12-09T14:00:00-03:00",
+    "notes": {
+      "pt": [
+        "Doppelganger: entrar no evento não muda mais a distância da câmera; a visão continua como você deixou.",
+        "Doppelganger e Imperial Guardian: a espera para outro grupo começar (30 min e 1h) só conta quando o evento é concluído. Se o grupo perder, a entrada abre de novo em 5 minutos, para o evento anterior fechar."
+      ],
+      "en": [
+        "Doppelganger: entering the event no longer changes the camera distance; the view stays as you left it.",
+        "Doppelganger and Imperial Guardian: the wait before another party can start (30 min and 1 h) only counts when the event is completed. If the party loses, entry opens again in 5 minutes, so the previous event can close."
+      ],
+      "es": [
+        "Doppelganger: entrar al evento ya no cambia la distancia de la cámara; la vista queda como la dejaste.",
+        "Doppelganger e Imperial Guardian: la espera para que otro grupo empiece (30 min y 1 h) solo cuenta cuando el evento se completa. Si el grupo pierde, la entrada vuelve a abrir en 5 minutos, para que el evento anterior cierre."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.3.8",
     "publishedAt": "2026-12-09T12:15:00-03:00",
     "notes": {

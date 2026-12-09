@@ -54,8 +54,19 @@ describe('the camera view across a warp', () => {
     expect(camera.alpha).toBeCloseTo(DEFAULT_HEADING_DEG * RAD);
   });
 
-  it('goes back to the default frame when it leaves a map that pins its distance', () => {
+  it('keeps the view in the Doppelganger, which pins no distance on MekkaMU', () => {
+    EventBus.emit('warpCompleted', { map: ENUM_WORLD.WD_2DEVIAS });
+    frame(['Insert']);
+    for (let i = 0; i < 200; i++) frame();
+    const radius = camera.radius;
     EventBus.emit('warpCompleted', { map: ENUM_WORLD.WD_65DOPPLEGANGER1 });
+    for (let i = 0; i < 200; i++) frame();
+    expect(camera.alpha).toBeCloseTo(TURNED);
+    expect(camera.radius).toBeCloseTo(radius);
+  });
+
+  it('goes back to the default frame when it leaves a map that pins its distance', () => {
+    EventBus.emit('warpCompleted', { map: ENUM_WORLD.WD_63PK_FIELD });
     frame();
     const pinnedRadius = camera.radius;
     EventBus.emit('warpCompleted', { map: ENUM_WORLD.WD_3NORIA });
