@@ -1,5 +1,32 @@
 [
   {
+    "version": "alpha-1.3.8",
+    "publishedAt": "2026-12-09T12:15:00-03:00",
+    "notes": {
+      "pt": [
+        "Imperial Guardian: cada mini-boss das zonas (Quarter Master, Combat Instructor, Aticle's Head, Dark Ghost, Banshee e Head Mounter) sempre deixa uma joia.",
+        "Imperial Guardian: o Kato, chefe final de quarta e sábado, deixa também um item Excellent com sockets igual ao do Selupan, além das joias.",
+        "Doppelganger: o intervalo de 30 minutos para outro grupo começar agora conta a partir do fim do evento.",
+        "Imperial Guardian: depois que um grupo termina, o evento abre de novo para outro grupo após 1 hora.",
+        "Eventos: o Doppelganger e o Imperial Guardian mostram quanto falta para abrir de novo e podem ser favoritados (☆) para avisar antes de reabrir."
+      ],
+      "en": [
+        "Imperial Guardian: each zone mini-boss (Quarter Master, Combat Instructor, Aticle's Head, Dark Ghost, Banshee and Head Mounter) always drops a jewel.",
+        "Imperial Guardian: Kato, the final boss on Wednesday and Saturday, also drops an Excellent socket item like Selupan's, besides the jewels.",
+        "Doppelganger: the 30-minute wait before another party can start now counts from the end of the event.",
+        "Imperial Guardian: after a party finishes, the event opens again for another party after 1 hour.",
+        "Events: the Doppelganger and the Imperial Guardian show the time until they open again and can be favorited (☆) for a reminder before they reopen."
+      ],
+      "es": [
+        "Imperial Guardian: cada mini-jefe de las zonas (Quarter Master, Combat Instructor, Aticle's Head, Dark Ghost, Banshee y Head Mounter) siempre suelta una joya.",
+        "Imperial Guardian: Kato, el jefe final del miércoles y el sábado, también suelta un objeto Excellent con sockets como el de Selupan, además de las joyas.",
+        "Doppelganger: la espera de 30 minutos para que otro grupo empiece ahora cuenta desde el final del evento.",
+        "Imperial Guardian: después de que un grupo termina, el evento abre de nuevo para otro grupo tras 1 hora.",
+        "Eventos: el Doppelganger y el Imperial Guardian muestran cuánto falta para abrir de nuevo y se pueden marcar como favoritos (☆) para avisar antes de reabrir."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.3.7",
     "publishedAt": "2026-12-09T10:40:00-03:00",
     "notes": {

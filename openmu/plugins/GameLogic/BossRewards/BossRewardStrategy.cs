@@ -19,6 +19,8 @@ public abstract class BossRewardStrategy : IMonsterRewardStrategy, ISupportCusto
 
     public virtual ushort? MapNumber => null;
 
+    public virtual bool KeepsNormalDrops => false;
+
     protected virtual bool AlwaysLuck => false;
 
     protected virtual bool IncludeSetWeapons => false;

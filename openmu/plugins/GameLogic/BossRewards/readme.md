@@ -9,3 +9,5 @@ Kalima 6 drops lower-tier Ancient armor. Kalima 7 uses the configured mix of lev
 In the Refinery Tower, each Maya hand drops one random Ancient piece that supports Luck. Nightmare drops one piece from the upper-tier Ancient armor pool used for Kalima 7, with Luck and the third additional defense option (+12).
 
 Selupan drops one Excellent socket item. Weapons have three to five empty sockets. Armor and shields have one to three. Luck and a second distinct Excellent option each have an independent 50% chance.
+
+Kato (Dual Berserker), the last boss of the Imperial Guardian on Wednesday and Saturday, drops the same Excellent socket item as Selupan, with the same defaults. Unlike the other bosses, it keeps its normal drops as well, so the Imperial Guardian jewels still drop.

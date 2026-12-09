@@ -33,6 +33,8 @@ type Section = 'timed' | 'bosses' | 'entry';
 const SECTIONS: readonly Section[] = ['timed', 'bosses', 'entry'];
 const BOSSES = /^(Kundun[1-7]|Erohim|Raklion)$/;
 const ENTRY = new Set(['Doppelganger', 'ImperialGuardian', 'LuckyCoins', 'GoldenArcher']);
+/** MekkaMU: ticket events with a cooldown after each game; a favorite is reminded before they reopen. */
+const COOLDOWN = new Set(['Doppelganger', 'ImperialGuardian']);
 
 function sectionOf(row: WorldEventRow): Section {
   if (BOSSES.test(row.id)) return 'bosses';
@@ -157,7 +159,7 @@ export const WorldEventRows = observer(function WorldEventRows({ scope, open, on
           </>;
           return <li key={row.id} data-phase={row.phase} data-event={row.id} className={isOpen ? 'is-expanded' : undefined}>
             <div className="world-event-line">
-              {(['Ticket', 'Available', 'Registration'].includes(row.phase) && !Object.hasOwn(favorites, row.id)) ? <span className="favorite-space" /> :
+              {(['Ticket', 'Available', 'Registration'].includes(row.phase) && !COOLDOWN.has(row.id) && !Object.hasOwn(favorites, row.id)) ? <span className="favorite-space" /> :
                 <button className="event-favorite" type="button" aria-pressed={Object.hasOwn(favorites, row.id)}
                   aria-label={`${names[row.id] ?? row.name} · ${t('worldEvents.remind')}`} onClick={() => toggle(row.id)}>
                   {Object.hasOwn(favorites, row.id) ? '★' : '☆'}
