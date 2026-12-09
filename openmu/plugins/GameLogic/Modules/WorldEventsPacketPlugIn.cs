@@ -49,6 +49,7 @@ public sealed class WorldEventsPacketPlugIn : IModulePacketPlugIn
                 await AddKundunAsync(rows, player.GameContext, 28, 267, 5).ConfigureAwait(false);
                 await AddKundunAsync(rows, player.GameContext, 29, 338, 6).ConfigureAwait(false);
                 await AddKundunAsync(rows, player.GameContext, 36, 275, 7).ConfigureAwait(false);
+                await AddBossAsync(rows, player.GameContext, 31, 295, "Erohim", "Erohim · Land of Trials").ConfigureAwait(false);
                 cache.Body = JsonSerializer.SerializeToUtf8Bytes(rows.Select(row => new
                 {
                     id = row.Key,
@@ -84,13 +85,15 @@ public sealed class WorldEventsPacketPlugIn : IModulePacketPlugIn
         await player.InvokeViewPlugInAsync<IModulePacketViewPlugIn>(view => view.SendModulePacketAsync(this.Key, reply)).ConfigureAwait(false);
     }
 
-    private static async ValueTask AddKundunAsync(List<WorldEventEntry> rows, IGameContext context, ushort mapId, short monsterNumber, int floor)
+    private static ValueTask AddKundunAsync(List<WorldEventEntry> rows, IGameContext context, ushort mapId, short monsterNumber, int floor)
+        => AddBossAsync(rows, context, mapId, monsterNumber, $"Kundun{floor}", $"Kundun · Kalima {floor}");
+
+    private static async ValueTask AddBossAsync(List<WorldEventEntry> rows, IGameContext context, ushort mapId, short monsterNumber, string key, string name)
     {
         var map = await context.GetMapAsync(mapId).ConfigureAwait(false);
         if (map?.FindMonster(monsterNumber) is { } boss)
         {
-            rows.Add(new WorldEventEntry($"Kundun{floor}", $"Kundun · Kalima {floor}",
-                boss.IsAlive ? WorldEventPhase.Active : WorldEventPhase.Scheduled, boss.NextRespawnUtc));
+            rows.Add(new WorldEventEntry(key, name, boss.IsAlive ? WorldEventPhase.Active : WorldEventPhase.Scheduled, boss.NextRespawnUtc));
         }
     }
 

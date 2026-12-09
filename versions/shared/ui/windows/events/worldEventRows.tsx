@@ -32,7 +32,7 @@ function order(row: WorldEventRow) {
 
 function status(row: WorldEventRow, schedule: WorldSnapshot, now: number) {
   switch (row.phase) {
-    case 'Active': return t(/^Kundun[1-7]$/.test(row.id) ? 'worldEvents.alive' : 'worldEvents.active');
+    case 'Active': return t(/^(Kundun[1-7]|Erohim)$/.test(row.id) ? 'worldEvents.alive' : 'worldEvents.active');
     case 'Open': return `${t('worldEvents.active')} · ${t('event.timerOpen')}`;
     case 'Eggs': return row.eggs != null && row.eggs > 0 ? t('worldEvents.eggsReady', { count: row.eggs }) : t('worldEvents.eggs');
     case 'Ticket': return t('worldEvents.ticket');
