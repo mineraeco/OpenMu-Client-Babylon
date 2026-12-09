@@ -10,7 +10,7 @@ export default defineItem({
   Serial: 1,
   Opt: 1,
   Drop: 1,
-  ItemName: 'Scroll of Sword Power',
+  ItemName: 'Scroll of Berserker',
   Lvl: 83,
   ReqLvl: 0,
   Energy: 181,

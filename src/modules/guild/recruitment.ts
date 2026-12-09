@@ -6,8 +6,18 @@ export type GuildBoard = { id: number; success: boolean; accepting: boolean; not
 type Command = { op: 'list' | 'open' | 'close' | 'apply' | 'approve' | 'reject' | 'transfer' | 'notice'; notice?: string; target?: string; search?: string; page?: number };
 
 const channel = moduleRequest<GuildBoard>('Guild', reply => Array.isArray(reply.rows));
-export const installGuildDirectory = channel.install;
 export function guildDirectory(command: Command) { return channel.request(command); }
+
+/** How long ago each member of the hero's guild was last seen in the game, in seconds, by name (`op: 'seen'`). */
+type LastSeen = { id: number; seen: Record<string, number> };
+const seenChannel = moduleRequest<LastSeen>('Guild last seen', reply => typeof reply.seen === 'object' && reply.seen !== null);
+export async function guildLastSeen(): Promise<Record<string, number>> {
+  return (await seenChannel.request({ op: 'seen' })).seen;
+}
+export function installGuildDirectory(api?: Parameters<typeof channel.install>[0]) {
+  channel.install(api);
+  seenChannel.install(api);
+}
 
 /** Applications waiting for the master's answer, as the last list the guild master read showed them. */
 export const GuildApplications = observable({ pending: 0 });

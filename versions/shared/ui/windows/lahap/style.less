@@ -46,21 +46,175 @@
 }
 
 .community-lahap {
-  .npc-prompt { width: min(430px, calc(100vw - 18px)); max-height: min(88vh, 560px); display: flex; flex-direction: column; }
-  .npc-copy { min-height: 0; overflow: auto; scrollbar-color: #766348 #202125; }
-  .lahap-tabs, .lahap-sizes, .lahap-choices { display: grid; gap: 6px; }
-  .lahap-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 12px; }
-  .lahap-choices { grid-template-columns: repeat(auto-fit, minmax(min(100%, 158px), 1fr)); margin-top: 8px; }
-  .lahap-choices button { display: flex; align-items: center; gap: 6px; padding: 5px 7px; text-align: start; }
-  .lahap-choices small, .lahap-choices b { margin-inline-start: auto; color: #e9cc92; }
-  .npc-copy button { background: #242629; color: #eee7da; border-color: #585045; }
-  .npc-copy button[aria-pressed=true] { background: #40372a; border-color: #c49a54; color: #ffdaa0; }
-  .npc-copy button:focus-visible, .npc-copy button:hover:not(:disabled) { border-color: #e5bd73; }
-  .lahap-icon { flex: 0 0 26px; height: 26px; display: grid; place-items: center; overflow: hidden; }
-  .lahap-icon .item-icon { width: 100%; height: 100%; object-fit: contain; }
-  .lahap-sizes { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 12px; }
-  .lahap-sizes button { padding: 4px; }
-  .lahap-sizes span { display: block; font-size: 11px; }
-  .lahap-review { display: flex; align-items: center; gap: 10px; }
-  .lahap-cost { margin-top: 12px; color: #edce94; }
+  --gold: #edc980;
+  --line: #625439;
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible { outline: 2px solid #fbce74; outline-offset: -2px; }
+  .lahap-pack {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: min(300px, calc(100vw - 18px));
+    height: min(620px, 90vh);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #1b1d23;
+    color: #f4ebd6;
+    box-shadow: 0 8px 28px #0008;
+    font: 13px/1.35 'Trebuchet MS', sans-serif;
+    overflow: hidden;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(110deg, #393128, #252428);
+    h2 { margin: 0; color: var(--gold); font: bold 20px Georgia, serif; }
+  }
+  .lahap-pack-close {
+    width: 27px;
+    height: 27px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: #27272a;
+    font-size: 15px;
+    &:hover { background: #4b402d; color: #ffdf98; }
+  }
+  .lahap-pack-summary {
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-bottom: 1px solid #504733;
+    background: #23242a;
+    color: #d2c8b5;
+    font-size: 12px;
+    p { margin: 0; }
+    small { display: block; color: var(--gold); }
+  }
+  .lahap-pack-cluster {
+    position: relative;
+    flex: none;
+    width: 52px;
+    height: 44px;
+    .lahap-pack-icon { position: absolute; width: 28px; height: 28px; }
+    .lahap-pack-icon:nth-child(1) { left: 0; top: 14px; }
+    .lahap-pack-icon:nth-child(2) { left: 12px; top: 0; }
+    .lahap-pack-icon:nth-child(3) { left: 26px; top: 14px; }
+  }
+  .lahap-pack-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    padding: 9px;
+    border-bottom: 1px solid #504733;
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: #27272a;
+    }
+    button:hover, button[aria-pressed=true] { background: #4b402d; color: #ffdf98; }
+  }
+  .lahap-pack-count {
+    min-width: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #8f2a22;
+    color: #fff;
+    font-size: 11px;
+  }
+  .lahap-pack-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0 9px;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #786441 transparent;
+  }
+  .lahap-pack-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid #cbb58417;
+    &.is-empty { opacity: .5; }
+  }
+  .lahap-pack-icon {
+    // The 3D item render can be larger than its box: it must not cover the tabs or buttons.
+    pointer-events: none;
+    position: relative;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #4b4234;
+    border-radius: 4px;
+    background: #222227;
+    .item-icon { width: 80%; height: 80%; object-fit: contain; }
+    b {
+      position: absolute;
+      right: -4px;
+      bottom: -4px;
+      min-width: 14px;
+      padding: 0 3px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: #393128;
+      color: #ffdf98;
+      font-size: 10px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+  .lahap-pack-name {
+    flex: 1;
+    min-width: 0;
+    span { display: block; overflow-wrap: anywhere; }
+  }
+  .lahap-pack-sizes {
+    display: flex;
+    gap: 3px;
+    button {
+      width: 28px;
+      height: 24px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: #27272a;
+      font-size: 11px;
+      &:hover:not(:disabled) { background: #4b402d; color: #ffdf98; }
+      &:disabled { opacity: .45; cursor: default; }
+    }
+  }
+  .lahap-pack-undo {
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: #27272a;
+    color: #ffdf98;
+    &:hover:not(:disabled) { background: #4b402d; }
+    &:disabled { opacity: .45; cursor: default; }
+  }
+  .lahap-pack-empty { margin: 12px 4px; color: #d6c9af; text-align: center; }
+  footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    border-top: 1px solid var(--line);
+    background: #23242a;
+    span { color: #cdc4b1; font-size: 12px; }
+  }
 }

@@ -32,6 +32,7 @@ import {
   type EntryButton,
 } from './recipes';
 import { registerAmbientGate } from '@/controllers/sound';
+import { inDevilSquare } from './devilSquare';
 
 /**
  * Blood Castle: the Archangel's messenger window (`CNewUIEnterBloodCastle`,
@@ -493,6 +494,8 @@ export function installBloodCastle(): void {
 
   /** `ReceiveDevilSquareRank` with the 29-byte Blood Castle body. */
   EventBus.on('BloodCastleScore', packet => {
+    // On the square this length is a one-row rank table (devilSquare.ts).
+    if (inDevilSquare(Ecs.world?.mapIndex ?? ENUM_WORLD.WD_0LORENCIA)) return;
     const p = new BloodCastleScorePacket(packet);
     if (p.Success) weaponReturned = true;
     scoreLeft = RESULT_SECONDS;

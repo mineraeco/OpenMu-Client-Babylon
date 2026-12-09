@@ -740,7 +740,7 @@ end
 20	-1	0	1	2	1	1	1	"Scroll of Drain Life"		35	0	93	100000	1	0	0	0	0	1
 21	-1	0	1	2	1	1	1	"Scroll of Electric Surge"	93	0	216	315000	1	0	0	0	0	1
 22	-1	0	1	2	1	1	1	"Scroll of Reflex"		80	0	111	245000	1	0	0	0	0	1
-23	-1	0	1	2	1	1	1	"Scroll of Sword Power"		83	0	181	265000	1	0	0	0	0	1
+23	-1	0	1	2	1	1	1	"Scroll of Berserker"		83	0	181	265000	1	0	0	0	0	1
 24	-1	0	1	2	1	1	1	"Scroll of Sleep"		40	0	100	135000	1	0	0	0	0	1
 25	-1	0	1	2	1	1	1	"Scroll of Magic Speed Up"	40	0	185	3928	1	0	0	0	0	1
 26	-1	0	1	2	1	1	1	"Scroll of Magic Defense Up"	93	0	173	410000	2	0	0	0	0	2

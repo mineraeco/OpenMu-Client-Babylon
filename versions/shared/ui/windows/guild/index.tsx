@@ -1,5 +1,5 @@
 import { GuildNotice, GuildRecruitment } from './recruitment';
-import { GuildApplications, guildDirectory, noteGuildBoard } from '@/modules/guild/recruitment';
+import { GuildApplications, guildDirectory, guildLastSeen, noteGuildBoard } from '@/modules/guild/recruitment';
 import { serverSetting } from '@/modules/servers/serverManifest';
 import { PlayerWindow } from '../_shared/playerWindow';
 import { isKey } from '@/controllers/interface/keyBindings';
@@ -319,12 +319,43 @@ const InfoTab = observer(() => {
   );
 });
 
-/** `Render_Guild_Enum`: name / position / server, with the master's buttons. */
+/** MekkaMU: how often the members tab asks when the offline members were last seen, in milliseconds. */
+const LAST_SEEN_REFRESH_MS = 60_000;
+
+/** MekkaMU: "Online", or how long ago the member was last seen, rounded, without seconds: 5min, 3h, 2d. */
+function lastSeenLabel(online: boolean, seconds: number | undefined): string {
+  if (online) return t('guild.online');
+  if (seconds === undefined) return '-';
+  const minutes = Math.max(1, Math.round(seconds / 60));
+  if (minutes < 60) return t('guild.seenMinutes', { count: minutes });
+  const hours = Math.round(minutes / 60);
+  if (hours < 24) return t('guild.seenHours', { count: hours });
+  return t('guild.seenDays', { count: Math.round(hours / 24) });
+}
+
+/** MekkaMU: the last seen times of the guild's members, while the tab is open. Empty without the browser guild module. */
+function useLastSeen(): Record<string, number> {
+  const [seen, setSeen] = useState<Record<string, number>>({});
+  const members = Social.guildMembers.length;
+  useEffect(() => {
+    if (!serverSetting('guildRecruitment')) return;
+    let live = true;
+    const load = () => { guildLastSeen().then(result => { if (live) setSeen(result); }).catch(() => undefined); };
+    load();
+    const timer = setInterval(load, LAST_SEEN_REFRESH_MS);
+    return () => { live = false; clearInterval(timer); };
+  }, [members]);
+  return seen;
+}
+
+/** `Render_Guild_Enum`: name / position / server, with the master's buttons. MekkaMU: the server column says online or the last seen time. */
 const MembersTab = observer(() => {
   const master = Social.isGuildMaster;
   const memberBox = serverSetting('communityHud') ? { ...MEMBER_BOX, height: 210 } : MEMBER_BOX;
   const me = Hero.name;
   const [selected, setSelected] = useState('');
+  const seen = useLastSeen();
+  const lastSeen = serverSetting('guildRecruitment');
   const row = Social.guildMembers.find(m => m.name === selected);
   const canAct = master && !!row && row.name !== me;
 
@@ -337,7 +368,7 @@ const MembersTab = observer(() => {
         {t('guild.col.position')}
       </div>
       <div className="guild-col-head" style={{ left: 126, top: MEMBER_HEAD_Y }}>
-        {t('guild.col.server')}
+        {lastSeen ? t('guild.col.seen') : t('guild.col.server')}
       </div>
 
       {frameOf(memberBox)}
@@ -367,7 +398,11 @@ const MembersTab = observer(() => {
               <span className="guild-row-role">
                 {ROLE_LABEL_KEYS[m.role] ? t(ROLE_LABEL_KEYS[m.role]) : ''}
               </span>
-              <span className="guild-row-server">{online ? m.server : '-'}</span>
+              {lastSeen
+                ? <span className={`guild-row-seen${online ? ' online' : ''}`} title={online ? t('guild.col.server') + ' ' + m.server : undefined}>
+                  {lastSeenLabel(online, seen[m.name])}
+                </span>
+                : <span className="guild-row-server">{online ? m.server : '-'}</span>}
             </div>
           );
         })}

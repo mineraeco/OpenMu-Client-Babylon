@@ -2,7 +2,7 @@ import { observable, runInAction } from 'mobx';
 import { EventBus } from '../../core/eventBus';
 import { ENUM_WORLD } from '../../core/types';
 import { Session } from '../session';
-import { addNotification } from '../chat';
+import { addNotification, entryRefusalReason } from '../chat';
 import { t, type TextKey } from '../../i18n';
 import { DoppelgangerEnterRequestPacket } from '@versions/shared/packets/ClientToServerPackets';
 import type { EventLayer } from './layer';
@@ -81,6 +81,9 @@ const hud = observable(
   { deep: false }
 );
 
+/** When Enter was pressed: a server line after it is the reason of a refusal. */
+let requestedAt = 0;
+
 /** Lugard's window: whether it is up and the Entry Time it shows. */
 export function doppelgangerWindow(): { open: boolean; remainMinutes: number } {
   return { open: state.open, remainMinutes: state.remainMinutes };
@@ -133,6 +136,7 @@ export function closeDoppelganger(): void {
 /** `SendDoppelgangerEnterRequest(0xFF)`: the Enter button. */
 export function enterDoppelganger(): void {
   if (state.remainMinutes !== 0) return;
+  requestedAt = performance.now();
   const packet = DoppelgangerEnterRequestPacket.createPacket();
   packet.TicketItemSlot = NO_TICKET_SLOT;
   Session.sendToGS(packet.buffer);
@@ -186,7 +190,9 @@ export function installDoppelganger(): void {
       closeDoppelganger();
       return;
     }
-    if (result <= 3) addNotification(t(`event.dgEnter${result}` as TextKey), 'error', MESSAGE_MS);
+    // OpenMU's reason line when it sent one (a party already inside, the cooldown), else the original's text.
+    const reason = result === 1 ? entryRefusalReason(performance.now(), requestedAt) : null;
+    if (result <= 3) addNotification(reason ?? t(`event.dgEnter${result}` as TextKey), 'error', MESSAGE_MS);
   });
 
   EventBus.on('DoppelgangerStateUpdate', packet => {

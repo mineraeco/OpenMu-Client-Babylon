@@ -18,7 +18,8 @@ it('shows the active daily multiplier, the original quantity claimed and the nex
   const html = renderToStaticMarkup(<PlaytimeRewards rewards={sampleRewards()} />);
   expect(html).toMatch(/<h3 id="play-rewards-title">.*?4×.*?<\/h3>/);
   expect([...html.matchAll(/class="reward-name">(\d+) × /g)].map(m => m[1])).toEqual(['2','4','4','8']);
-  expect(html).toContain('200 WCoin');
+  // The weekly 200 WCoin, times the VIP multiplier like the daily rewards.
+  expect(html).toContain('800 WCoin');
   expect(html).toContain('max="1440"');
 });
 
@@ -27,7 +28,7 @@ it.each([[600, false, true], [1439, false, true], [1440, false, false], [1440, t
   (week, weeklyDone, disabled) => {
     const rewards = { ...sampleRewards(), week, weeklyDone };
     const html = renderToStaticMarkup(<PlaytimeRewards rewards={rewards} />);
-    const button = html.match(/200 WCoin<\/span><button([^>]*)>/);
+    const button = html.match(/800 WCoin<\/span><button([^>]*)>/);
     expect(button).not.toBeNull();
     expect(button![1].includes('disabled')).toBe(disabled);
   },

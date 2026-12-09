@@ -2,6 +2,7 @@ import { serverSetting } from '@/modules/servers/serverManifest';
 import { NpcPanel, NpcPrompt } from '../_shared/npcPanel';
 import { CastleSiegeWindow } from './castleSiegeWindow';
 import { DoppelgangerCard, DoppelgangerClock } from './doppelgangerWindow';
+import { DevilSquareClock } from './devilSquareClock';
 import { CastleSeniorWindow, LandOfTrialsGuardWindow } from './castleSeniorWindow';
 import './style.less';
 import { observer } from 'mobx-react-lite';
@@ -901,6 +902,7 @@ export const EventWindows = observer(() => (
     <DevilSquareWindow />
     <DoppelgangerWindow />
     <DoppelgangerClock />
+    <DevilSquareClock />
     <GoldenArcherWindow />
     <CastleSiegeWindow />
     <CastleSeniorWindow />

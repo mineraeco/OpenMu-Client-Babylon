@@ -9,6 +9,8 @@ import { playRewards, type Rewards } from '@/modules/hero/hunting';
 export const dailyMilestones = [30, 60, 120, 240] as const;
 // Stable identifier shared with older clients and existing weekly claims.
 const weeklyClaimKey = 600;
+// WCoin of the weekly prize at VIP Free; the server multiplies it like the daily rewards.
+const weeklyWcoin = 200;
 const timedItems = [[12, 15, 1], [14, 14, 1], [14, 16, 1], [14, 13, 2]];
 const loginItems = [[], [[12,15,2]], [[14,13,2]], [[13,14,1]], [[14,14,3]], [[14,16,3]], [[14,13,5],[14,11,2]]] as const;
 
@@ -115,7 +117,7 @@ export const PlaytimeRewards = observer(function PlaytimeRewards({ rewards }: { 
           {!next ? '✓ ' + t('hunt.claimed') : t('hunt.claim')}</button></div>
       <section className="reward-week"><div><h3>{t('hunt.week')}</h3><b>{duration(week)} / {duration(weeklyTarget)}</b></div>
         <progress value={Math.min(week, weeklyTarget)} max={weeklyTarget} aria-label={t('hunt.week')} />
-        <div><span>200 WCoin</span><button disabled={busy || weeklyDone || week < weeklyTarget} onClick={() => void load(weeklyClaimKey)}>
+        <div><span>{state?.claimedQuantities?.[weeklyClaimKey] ?? weeklyWcoin * (state?.dailyMultiplier ?? 1)} WCoin</span><button disabled={busy || weeklyDone || week < weeklyTarget} onClick={() => void load(weeklyClaimKey)}>
           {weeklyDone ? '✓ ' + t('hunt.claimed') : t('hunt.claim')}</button></div></section>
       <section className="login-rewards"><h3>{t('hunt.loginWeek')}</h3>
         <ol>{loginItems.map((items, index) => <li key={index}>

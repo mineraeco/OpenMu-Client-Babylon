@@ -8,6 +8,7 @@ import { Session } from '../session';
 import { addNotification, entryRefusalReason } from '../chat';
 import { Ecs } from '../../ecs/current';
 import { skills } from '../skills';
+import { miniGameStatus, type MiniGameStatus } from '../hero/hunting';
 import {
   DevilSquareEnterRequestPacket,
   MiniGameOpeningStateRequestPacket,
@@ -98,6 +99,39 @@ const state = observable(
 
 let resultLeft = 0;
 
+/** MekkaMU: how often the square's clock asks the server, in seconds. */
+const CLOCK_POLL_SECONDS = 2;
+
+/** MekkaMU: the square's clock, from the server's mini game status, counted down between replies. */
+const clockState = observable(
+  { status: null as MiniGameStatus | null, startsIn: 0, endsIn: 0 },
+  {},
+  { deep: false }
+);
+let pollLeft = 0;
+let polling = false;
+
+/** The square's clock: null outside a square or before the first reply. */
+export function devilSquareClock(): { status: MiniGameStatus; startsIn: number; endsIn: number } | null {
+  const status = clockState.status;
+  if (!status) return null;
+  return { status, startsIn: Math.ceil(clockState.startsIn), endsIn: Math.ceil(clockState.endsIn) };
+}
+
+function pollClock(): void {
+  if (polling) return;
+  polling = true;
+  miniGameStatus()
+    .then(status => runInAction(() => {
+      // The reply of a request sent before the hero left the square.
+      clockState.status = MAPS.has(Ecs.world?.mapIndex ?? ENUM_WORLD.WD_0LORENCIA) ? status : null;
+      clockState.startsIn = status?.startsIn ?? 0;
+      clockState.endsIn = status?.endsIn ?? 0;
+    }))
+    .catch(() => undefined)
+    .finally(() => { polling = false; });
+}
+
 /** Charon's window: whether it is up and its seven buttons. */
 export function devilSquareWindow(): {
   open: boolean;
@@ -165,7 +199,22 @@ function useTicket(_slot: number, item: Item): boolean {
   return true;
 }
 
-function update(_map: ENUM_WORLD, dt: number): void {
+function update(map: ENUM_WORLD, dt: number): void {
+  if (MAPS.has(map)) {
+    pollLeft -= dt;
+    if (pollLeft <= 0) {
+      pollLeft = CLOCK_POLL_SECONDS;
+      pollClock();
+    }
+    if (clockState.status) {
+      runInAction(() => {
+        clockState.startsIn = Math.max(0, clockState.startsIn - dt);
+        clockState.endsIn = Math.max(0, clockState.endsIn - dt);
+      });
+    }
+  } else if (clockState.status) {
+    runInAction(() => { clockState.status = null; });
+  }
   if (!state.result) return;
   resultLeft -= dt;
   if (resultLeft <= 0) {
@@ -179,7 +228,9 @@ function reset(): void {
   closeDevilSquare();
   runInAction(() => {
     state.result = null;
+    clockState.status = null;
   });
+  pollLeft = 0;
   resultLeft = 0;
 }
 
@@ -244,25 +295,32 @@ export function installDevilSquare(): void {
    * the socket tells them apart by length. Chaos Castle shares this table
    * (chaosCastle.ts), so it is taken only on the square.
    */
-  EventBus.on('MiniGameScoreTable', packet => {
-    if (!MAPS.has(Ecs.world?.mapIndex ?? ENUM_WORLD.WD_0LORENCIA)) return;
+  EventBus.on('MiniGameScoreTable', showScoreTable);
+  /**
+   * A table with one row is 5 + 24 = 29 bytes, the length of the Blood Castle
+   * score, so the socket names it `BloodCastleScore`. On the square it is the table.
+   */
+  EventBus.on('BloodCastleScore', showScoreTable);
+}
 
-    const p = new MiniGameScoreTablePacket(packet);
-    if (p.ResultCount >= MAX_RANK_ROWS) return;
+function showScoreTable(packet: DataView): void {
+  if (!MAPS.has(Ecs.world?.mapIndex ?? ENUM_WORLD.WD_0LORENCIA)) return;
 
-    resultLeft = RESULT_SECONDS;
-    runInAction(() => {
-      state.result = {
-        myRank: p.PlayerRank,
-        rows: p.getResults().map(r => ({
-          name: r.PlayerName,
-          // Signed on the wire, read as uint32 by the generated packet (B12).
-          score: r.TotalScore | 0,
-          exp: r.BonusExperience,
-          zen: r.BonusMoney,
-        })),
-      };
-    });
+  const p = new MiniGameScoreTablePacket(packet);
+  if (p.ResultCount >= MAX_RANK_ROWS) return;
+
+  resultLeft = RESULT_SECONDS;
+  runInAction(() => {
+    state.result = {
+      myRank: p.PlayerRank,
+      rows: p.getResults().map(r => ({
+        name: r.PlayerName,
+        // Signed on the wire, read as uint32 by the generated packet (B12).
+        score: r.TotalScore | 0,
+        exp: r.BonusExperience,
+        zen: r.BonusMoney,
+      })),
+    };
   });
 }
 

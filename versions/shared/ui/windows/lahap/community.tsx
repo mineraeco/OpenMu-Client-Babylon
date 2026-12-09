@@ -1,92 +1,125 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import { t, type TextKey } from '@/i18n';
 import { ItemIcon } from '@/controllers/interface/components/item_icon';
 import { Hero } from '@/modules/hero';
-import { JEWELS, JewelMix, STACK_SIZES, combineZen, singleCount } from '@/modules/chaos_mix/jewelMix';
-import { monsterDisplayName } from '@versions/shared/monsters/monstersDatabase';
-import { NpcPrompt } from '../_shared/npcPanel';
+import {
+  JEWELS,
+  JewelMix,
+  STACK_SIZES,
+  combineZen,
+  dismantleZen,
+  packedJewels,
+  singleCount,
+} from '@/modules/chaos_mix/jewelMix';
+
+/**
+ * MekkaMU: Lahap's jewel packs in the community HUD, one window with two tabs. Combine lists every jewel with
+ * how many loose ones the bag holds and the 10 / 20 / 30 buttons; Undo lists the packs in the bag. A button
+ * sends the request at once, with no OK box, and Lahap stays open. The server checks the jewels and the zen again.
+ */
+
+/** How long the buttons wait for the bag to change after a request, in milliseconds. */
+const REQUEST_PAUSE_MS = 700;
+/** One bar segment per 10 jewels, up to the biggest pack. */
+const SEGMENT = STACK_SIZES[0];
 
 const jewelName = (index: number) => t(`lahap.jewel.${index}` as TextKey);
+const zen = (amount: number) => amount.toLocaleString();
 
-function jewelIcon(index: number) {
-  const [group, num] = JEWELS[index].single;
-  return <span className="lahap-icon" aria-hidden="true"><ItemIcon item={{ group, num }} /></span>;
-}
+/** A jewel's icon; a pack (`level` set) shows its own size, as in the inventory. */
+const JewelIcon = observer(function JewelIcon({ jewel, badge, level }: { jewel: number; badge?: number; level?: number }) {
+  const [group, num] = level !== undefined ? [12, JEWELS[jewel].packed] : JEWELS[jewel].single;
+  return <span className="lahap-pack-icon" aria-hidden="true">
+    <ItemIcon item={{ group, num, lvl: level }} />
+    {badge ? <b>{badge}</b> : null}
+  </span>;
+});
 
 export const CommunityLahap = observer(function CommunityLahap() {
-  const { box, jewel, selected, packed } = JewelMix;
-  const combining = box === 'menu' || box === 'combine';
-  const checking = box === 'combineCheck' || box === 'dismantleCheck';
+  const [tab, setTab] = useState<'combine' | 'undo'>('combine');
+  const [paused, setPaused] = useState(false);
+  const items = Hero.items;
+  const money = Hero.money;
 
   useEffect(() => {
     const key = (event: KeyboardEvent) => {
-      if (event.isComposing || event.repeat) return;
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        if (checking) JewelMix.cancelCheck();
-        else JewelMix.exit();
-      } else if (checking && event.key === 'Enter' && !(event.target instanceof HTMLButtonElement)) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        JewelMix.confirm();
-      }
+      if (event.isComposing || event.repeat || event.key !== 'Escape') return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      JewelMix.exit();
     };
     window.addEventListener('keydown', key, true);
     return () => window.removeEventListener('keydown', key, true);
-  }, [checking]);
+  }, []);
 
-  const done = <button type="button" onClick={() => JewelMix.exit()}>{t('lahap.close')}</button>;
-  const confirm = <>
-    <button type="button" onClick={() => JewelMix.cancelCheck()}>{t('common.cancel')}</button>
-    <button type="button" onClick={() => JewelMix.confirm()}>{t('common.ok')}</button>
-  </>;
+  // The bag changed: the request was answered.
+  useEffect(() => setPaused(false), [items]);
+  useEffect(() => {
+    if (!paused) return;
+    const timer = setTimeout(() => setPaused(false), REQUEST_PAUSE_MS);
+    return () => clearTimeout(timer);
+  }, [paused]);
 
-  let content;
-  if (checking) {
-    const combine = box === 'combineCheck';
-    const count = combine ? JewelMix.size : ((packed[selected]?.level ?? 0) + 1) * 10;
-    content = <>
-      <div className="lahap-review">{jewelIcon(jewel)}<p>
-        {t(combine ? 'prompt.bundleAsk' : 'prompt.unbundleAsk', { name: jewelName(jewel), count })}
-      </p></div>
-      <p className="lahap-cost">{t(combine ? 'lahap.cost' : 'lahap.dismantleCost', { zen: JewelMix.zen.toLocaleString() })}</p>
-    </>;
-  } else {
-    content = <>
-      <nav className="lahap-tabs">
-        <button type="button" aria-pressed={combining} onClick={() => JewelMix.chooseCombine()}>{t('lahap.combineTitle')}</button>
-        <button type="button" aria-pressed={!combining} onClick={() => JewelMix.chooseDismantle(true)}>{t('lahap.dismantleTitle')}</button>
-      </nav>
-      <p>{t(combining ? 'lahap.selectCombine' : 'lahap.selectDismantle')}</p>
-      <div className="lahap-choices">
-        {combining ? JEWELS.map((_, i) =>
-          <button type="button" key={i} aria-pressed={jewel === i} onClick={() => {
-            if (box === 'menu') JewelMix.chooseCombine();
-            JewelMix.chooseJewel(i);
-          }}>
-            {jewelIcon(i)}<span>{jewelName(i)}</span><small>{singleCount(Hero.items, i, Infinity)}</small>
-          </button>
-        ) : packed.map((entry, i) =>
-          <button type="button" key={entry.slot} aria-pressed={selected === i} onClick={() => JewelMix.select(i)}>
-            {jewelIcon(entry.jewel)}<span>{jewelName(entry.jewel)}</span><b>×{(entry.level + 1) * 10}</b>
-          </button>
-        )}
+  const send = (sent: boolean) => { if (sent) setPaused(true); };
+
+  const loose = JEWELS.map((_, jewel) => ({ jewel, count: singleCount(items, jewel, Infinity) }));
+  const looseTotal = loose.reduce((sum, row) => sum + row.count, 0);
+  const rows = [...loose].sort((a, b) => b.count - a.count || a.jewel - b.jewel);
+  const packs = packedJewels(items);
+  const packedTotal = packs.reduce((sum, pack) => sum + (pack.level + 1) * SEGMENT, 0);
+  const combine = tab === 'combine';
+
+  return <div className="npc-prompt-layer community-lahap" data-no-drag>
+    <section role="dialog" aria-modal="true" aria-label={t('lahap.packTitle')} className="lahap-pack">
+      <header>
+        <h2>{t('lahap.packTitle')}</h2>
+        <button type="button" className="lahap-pack-close" aria-label={t('lahap.close')} onClick={() => JewelMix.exit()}>✕</button>
+      </header>
+
+      <div className="lahap-pack-summary">
+        <span className="lahap-pack-cluster" aria-hidden="true">
+          <JewelIcon jewel={0} /><JewelIcon jewel={1} /><JewelIcon jewel={2} />
+        </span>
+        {combine
+          ? <p>{t('lahap.packHint')}<small>{t('lahap.looseCount', { count: looseTotal })}</small></p>
+          : <p>{t('lahap.packSummary', { packs: packs.length, jewels: packedTotal })}</p>}
       </div>
-      {!combining && !packed.length && <p>{t('common.none')}</p>}
-      {combining && jewel >= 0 && <div className="lahap-sizes">
-        {STACK_SIZES.map((count, i) =>
-          <button type="button" key={count} disabled={singleCount(Hero.items, jewel, count) < count} onClick={() => JewelMix.chooseSize(i)}>
-            <b>×{count}</b><span>{combineZen(count).toLocaleString()} Zen</span>
-          </button>
-        )}
-      </div>}
-    </>;
-  }
 
-  return <div className="community-lahap"><NpcPrompt
-    title={checking ? t(box === 'combineCheck' ? 'lahap.combineTitle' : 'lahap.dismantleTitle') : monsterDisplayName(256, 'Lahap')}
-    actions={checking ? confirm : <>{done}{!combining && <button type="button" disabled={selected < 0} onClick={() => JewelMix.dismantle()}>{t('lahap.disband')}</button>}</>}
-  >{content}</NpcPrompt></div>;
+      <nav className="lahap-pack-tabs">
+        <button type="button" aria-pressed={combine} onClick={() => setTab('combine')}>{t('lahap.tabCombine')}</button>
+        <button type="button" aria-pressed={!combine} onClick={() => setTab('undo')}>
+          {t('lahap.tabUndo')}{packs.length > 0 && <b className="lahap-pack-count">{packs.length}</b>}
+        </button>
+      </nav>
+
+      <div className="lahap-pack-list">
+        {combine ? rows.map(({ jewel, count }) =>
+          <div key={jewel} className={`lahap-pack-row${count ? '' : ' is-empty'}`}>
+            <JewelIcon jewel={jewel} badge={count} />
+            <div className="lahap-pack-name"><span>{jewelName(jewel)}</span></div>
+            <div className="lahap-pack-sizes">
+              {STACK_SIZES.map(size =>
+                <button type="button" key={size} title={t('lahap.combineCount', { count: size, zen: zen(combineZen(size)) })}
+                  disabled={paused || count < size || money < combineZen(size)}
+                  onClick={() => send(JewelMix.combineNow(jewel, size))}>{size}</button>)}
+            </div>
+          </div>)
+          : packs.length ? packs.map(pack =>
+            <div key={pack.slot} className="lahap-pack-row">
+              <JewelIcon jewel={pack.jewel} level={pack.level} />
+              <div className="lahap-pack-name">
+                <span>{t('lahap.packOf', { name: jewelName(pack.jewel) })}</span>
+              </div>
+              <button type="button" className="lahap-pack-undo" disabled={paused || money < dismantleZen()}
+                onClick={() => send(JewelMix.dismantleNow(pack.slot))}>{t('lahap.undo')}</button>
+            </div>)
+            : <p className="lahap-pack-empty">{t('lahap.noPacks')}</p>}
+      </div>
+
+      <footer>
+        <span>{combine ? t('lahap.feeCombine', { zen: zen(combineZen(SEGMENT)) }) : t('lahap.feeUndo', { zen: zen(dismantleZen()) })}</span>
+      </footer>
+    </section>
+  </div>;
 });

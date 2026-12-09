@@ -30,6 +30,9 @@ export const STACK_SIZES = [10, 20, 30] as const;
 const COMBINE_ZEN_PER_JEWEL = 50_000;
 const DISMANTLE_ZEN = 1_000_000;
 
+/** The zen to dismantle one packed jewel. */
+export const dismantleZen = (): number => DISMANTLE_ZEN;
+
 /** The zen to combine `size` jewels, on the count buttons and in the check. */
 export const combineZen = (size: number): number => size * COMBINE_ZEN_PER_JEWEL;
 
@@ -264,6 +267,53 @@ export const JewelMix = new (class _JewelMix {
     packet.MixingStackSize = item.lvl ?? 0;
     packet.UnmixingSourceSlot = slot;
     if (!Session.isOffline) Session.sendToGS(packet.buffer);
+  }
+
+  /**
+   * MekkaMU (community window): a count button packs at once, with Lahap still open and no OK box.
+   * The server checks the jewels and the zen again; false when the bag or the purse is short here.
+   */
+  combineNow(jewel: number, size: number): boolean {
+    if (!STACK_SIZES.includes(size as (typeof STACK_SIZES)[number]) || singleCount(Hero.items, jewel, size) < size) {
+      Social.errorMessage(t('jewelMix.lacking'));
+      return false;
+    }
+    if (Hero.money < combineZen(size)) {
+      Social.errorMessage(t('serverMessage.notEnoughMoney'));
+      return false;
+    }
+    const packet = LahapJewelMixRequestPacket.createPacket();
+    packet.Operation = LahapJewelMixRequestMixTypeEnum.Mix;
+    packet.Item = jewel;
+    packet.MixingStackSize = size / 10 - 1;
+    if (!Session.isOffline) Session.sendToGS(packet.buffer);
+    return true;
+  }
+
+  /** MekkaMU (community window): Undo on a pack unpacks it at once, with Lahap still open. */
+  dismantleNow(slot: number): boolean {
+    const item = Hero.items[slot];
+    const jewel = item ? packedJewel(item) : -1;
+    if (!item || jewel < 0) {
+      Social.errorMessage(t('jewelMix.cannotDismantle'));
+      return false;
+    }
+    const size = STACK_SIZES[Math.min(item.lvl ?? 0, STACK_SIZES.length - 1)];
+    if (!hasRoomFor(Hero.items, size)) {
+      Social.errorMessage(t('serverMessage.inventoryFull'));
+      return false;
+    }
+    if (Hero.money < DISMANTLE_ZEN) {
+      Social.errorMessage(t('serverMessage.notEnoughMoney'));
+      return false;
+    }
+    const packet = LahapJewelMixRequestPacket.createPacket();
+    packet.Operation = LahapJewelMixRequestMixTypeEnum.Unmix;
+    packet.Item = jewel;
+    packet.MixingStackSize = item.lvl ?? 0;
+    packet.UnmixingSourceSlot = slot;
+    if (!Session.isOffline) Session.sendToGS(packet.buffer);
+    return true;
   }
 
   /** `COMGEM::Exit`: every Close, and after a request. */

@@ -14,6 +14,7 @@ using MUnique.OpenMU.Persistence;
 using Npgsql;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic.CashShop;
+using MUnique.OpenMU.GameLogic.MiniGames;
 
 /// <summary>Account-bound playtime actions and the monster levels from this channel's configuration.</summary>
 internal static class HuntingPanel
@@ -85,6 +86,10 @@ internal static class HuntingPanel
             var board = JsonNode.Parse((string)(await cmd.ExecuteScalarAsync().ConfigureAwait(false))!)!.AsObject();
             board["id"] = req.Id;
             response = board;
+        }
+        else if (req.Op == "miniGame")
+        {
+            response = new { req.Id, game = MiniGameStatus(player) };
         }
         else if (req.Op == "guildRanking")
         {
@@ -158,6 +163,40 @@ internal static class HuntingPanel
         else return;
         var reply = JsonSerializer.SerializeToUtf8Bytes(response, Json);
         await player.InvokeViewPlugInAsync<IModulePacketViewPlugIn>(view => view.SendModulePacketAsync("hero", reply)).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// The clock of the mini game the character is in: the time until the start or the end, the wave and,
+    /// in the Devil Square, the scores of this round.
+    /// </summary>
+    private static object? MiniGameStatus(Player player)
+    {
+        if (player.CurrentMiniGame is not { } game || player.CurrentMap != game.Map)
+        {
+            return null;
+        }
+
+        var now = DateTime.UtcNow;
+        var started = game.StartedUtc;
+        var waves = game.Definition.SpawnWaves.Select(w => w.StartTime).Distinct().Order().ToList();
+        var elapsed = started is { } at ? now - at : (TimeSpan?)null;
+        var wave = elapsed is { } e ? waves.Count(start => start <= e) : 0;
+        int? startsIn = game.PlannedStartUtc is { } planned ? (int)Math.Max(0, Math.Ceiling((planned - now).TotalSeconds)) : null;
+        int? endsIn = started is { } begin ? (int)Math.Max(0, Math.Ceiling((begin + game.Definition.GameDuration - now).TotalSeconds)) : null;
+        var scores = game is DevilSquareContext square
+            ? square.GetScores().Take(10).Select((entry, index) => new { name = entry.Name, score = entry.Score, rank = index + 1 }).ToList()
+            : null;
+        return new
+        {
+            type = (int)game.Definition.Type,
+            state = game.State.ToString(),
+            startsIn,
+            endsIn,
+            wave,
+            waves = waves.Count,
+            score = (game as DevilSquareContext)?.GetScore(player),
+            scores,
+        };
     }
 
     private sealed record Request(int Id, string Op, int Milestone, string? Gem, ushort Target, List<byte>? Classes, bool Weekly);

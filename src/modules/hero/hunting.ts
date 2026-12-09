@@ -45,7 +45,23 @@ export async function killRanking(board: KillBoard, weekly = false): Promise<Kil
 const monsters = moduleRequest<{ id: number; target: MonsterHealth | null }>('Monster health', r => 'target' in r);
 const power = moduleRequest<{ id: number; cp: number | null }>('Combat power', r => r.cp === null || Number.isFinite(r.cp));
 
-export function installHunting(api?: InProcessApi) { rewards.install(api); monsters.install(api); ranking.install(api); power.install(api); }
+/** The mini game the character is in (`HuntingPanel.MiniGameStatus`): seconds until the start or the end, the wave, the Devil Square scores. */
+export type MiniGameStatus = {
+  type: number;
+  state: string;
+  startsIn: number | null;
+  endsIn: number | null;
+  wave: number;
+  waves: number;
+  score: number | null;
+  scores: { name: string; score: number; rank: number }[] | null;
+};
+const miniGame = moduleRequest<{ id: number; game: MiniGameStatus | null }>('Mini game', r => 'game' in r);
+
+export function installHunting(api?: InProcessApi) { rewards.install(api); monsters.install(api); ranking.install(api); power.install(api); miniGame.install(api); }
+export async function miniGameStatus(): Promise<MiniGameStatus | null> {
+  return (await miniGame.request({ op: 'miniGame' })).game;
+}
 export async function characterCombatPower() {
   return (await power.request({ op: 'combatPower' })).cp;
 }

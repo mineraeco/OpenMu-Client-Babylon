@@ -9,6 +9,18 @@ const labels = {
   es: { title: 'Notas de la versión', close: 'Cerrar', community: 'Grupo de MekkaMU en WhatsApp' },
 };
 
+const locales = { pt: 'pt-BR', en: 'en-US', es: 'es-ES' };
+
+/** The publication time of a release on the server clock (São Paulo), without seconds. */
+function published(lang: keyof typeof locales, publishedAt?: string) {
+  if (!publishedAt) return null;
+  const text = new Intl.DateTimeFormat(locales[lang], {
+    timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', year: 'numeric',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  }).format(new Date(publishedAt));
+  return <time className={styles.published} dateTime={publishedAt}>{text} (GMT−3)</time>;
+}
+
 /** The players' WhatsApp group. */
 export const WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/EVOAic3UZVLF2SlNsOE2SL';
 
@@ -40,10 +52,10 @@ export const ReleaseNotes = observer(function ReleaseNotes({ language }: { langu
         <button type="button" aria-label={close} onClick={() => dialog.current?.close()}>×</button>
       </header>
       <div className={styles.entries}>
-        <h3>{current.version}</h3>
+        <h3>{current.version} {published(lang, current.publishedAt)}</h3>
         <ul>{current.notes[lang].map(note => <li key={note}>{note}</li>)}</ul>
         {previous.map(release => <details key={release.version}>
-          <summary>{release.version}</summary>
+          <summary>{release.version} {published(lang, release.publishedAt)}</summary>
           <ul>{release.notes[lang].map(note => <li key={note}>{note}</li>)}</ul>
         </details>)}
       </div>

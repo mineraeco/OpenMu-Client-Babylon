@@ -1,6 +1,58 @@
 [
   {
+    "version": "alpha-1.3.5",
+    "publishedAt": "2026-12-09T03:23:00-03:00",
+    "notes": {
+      "pt": [
+        "Devil Square: a tela mostra quanto falta para começar ou acabar, a onda atual e o placar da rodada.",
+        "Devil Square: os chefes deixam 3 joias aleatórias, e os 3 melhores da rodada ganham 50, 30 e 10 WCoin.",
+        "Devil Square: o placar do fim não aparece mais como pontos do Blood Castle e mostra só a rodada atual.",
+        "Doppelganger: mostra quanto falta para começar depois que você entra.",
+        "Doppelganger: os monstros ficaram três vezes mais fortes, e uma nova partida só abre 30 minutos depois da anterior acabar.",
+        "Guild: o mestre que ficar 7 dias sem entrar perde o título. Ele passa para o assistente, depois para o battle master, depois para o membro com mais resets, sempre alguém que entrou nos últimos 7 dias. O antigo mestre continua na guild.",
+        "Guild > Membros mostra quem está online e há quanto tempo os outros entraram pela última vez.",
+        "Nova janela de pacotes de joias no Lahap: clique em 10, 20 ou 30 para montar o pacote na hora, e em Desfazer para abrir.",
+        "Corrigido o pacote de 20 Jewel of Chaos, que dizia faltar joias mesmo com 20 na mochila.",
+        "Janela de Eventos separada em eventos com horário, chefes e entrada por ingresso. Clique num evento para ver como funciona.",
+        "A recompensa semanal de WCoin agora é multiplicada pelo nível do VIP, como a diária.",
+        "O Scroll of Berserker do Summoner aparece com o nome certo.",
+        "As notas de versão mostram a data e a hora de cada atualização."
+      ],
+      "en": [
+        "Devil Square: the screen shows the time until the start or the end, the current wave and the round's scores.",
+        "Devil Square: the bosses drop 3 random jewels, and the round's top 3 win 50, 30 and 10 WCoin.",
+        "Devil Square: the final scores no longer show up as Blood Castle points and only list the current round.",
+        "Doppelganger: shows the time until the start after you enter.",
+        "Doppelganger: the monsters are three times as strong, and a new game opens only 30 minutes after the last one ended.",
+        "Guild: a master who doesn't log in for 7 days loses the title. It goes to the assistant, then the battle master, then the member with the most resets, always someone who logged in during the last 7 days. The old master stays in the guild.",
+        "Guild > Members shows who is online and how long ago the others last logged in.",
+        "New jewel pack window at Lahap: click 10, 20 or 30 to make the pack at once, and Undo to open it.",
+        "Fixed the pack of 20 Jewels of Chaos, which said jewels were missing even with 20 in the bag.",
+        "The Events window is split into scheduled events, bosses and ticket entry. Click an event to see how it works.",
+        "The weekly WCoin reward is now multiplied by the VIP level, like the daily one.",
+        "The Summoner's Scroll of Berserker shows the right name.",
+        "The release notes show the date and time of each update."
+      ],
+      "es": [
+        "Devil Square: la pantalla muestra cuánto falta para empezar o terminar, la oleada actual y el marcador de la ronda.",
+        "Devil Square: los jefes sueltan 3 joyas al azar, y los 3 mejores de la ronda ganan 50, 30 y 10 WCoin.",
+        "Devil Square: el marcador final ya no aparece como puntos de Blood Castle y solo muestra la ronda actual.",
+        "Doppelganger: muestra cuánto falta para empezar después de entrar.",
+        "Doppelganger: los monstruos son tres veces más fuertes, y una nueva partida solo abre 30 minutos después de que termine la anterior.",
+        "Gremio: el maestro que pase 7 días sin entrar pierde el título. Pasa al asistente, luego al battle master, luego al miembro con más resets, siempre alguien que entró en los últimos 7 días. El antiguo maestro sigue en el gremio.",
+        "Gremio > Miembros muestra quién está en línea y hace cuánto entraron los demás por última vez.",
+        "Nueva ventana de paquetes de joyas en Lahap: haz clic en 10, 20 o 30 para armar el paquete al instante, y en Deshacer para abrirlo.",
+        "Corregido el paquete de 20 Jewel of Chaos, que decía que faltaban joyas aun con 20 en la mochila.",
+        "La ventana de Eventos se separa en eventos con horario, jefes y entrada con ticket. Haz clic en un evento para ver cómo funciona.",
+        "La recompensa semanal de WCoin ahora se multiplica por el nivel VIP, como la diaria.",
+        "El Scroll of Berserker del Summoner aparece con el nombre correcto.",
+        "Las notas de versión muestran la fecha y la hora de cada actualización."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.3.4",
+    "publishedAt": "2026-12-08T23:21:00-03:00",
     "notes": {
       "pt": [
         "Erohim agora dropa os mesmos itens do Kundun de Kalima 7, em vez de zen, e renasce 2 horas depois de morrer. A janela de Eventos mostra se ele está vivo ou quanto falta para voltar.",
@@ -42,6 +94,7 @@
   },
   {
     "version": "alpha-1.3.3",
+    "publishedAt": "2026-12-08T19:59:00-03:00",
     "notes": {
       "pt": [
         "Castle Siege: uma guild agora se inscreve com 10 membros (antes eram 20).",
@@ -80,6 +133,7 @@
   },
   {
     "version": "alpha-1.3.2",
+    "publishedAt": "2026-12-08T15:31:00-03:00",
     "notes": {
       "pt": [
         "Castle Siege: o guarda de Valley of Loren abre a janela de inscrição da guild e do Sign of Lord, com o dono do castelo, o período e a data da batalha.",
@@ -124,6 +178,7 @@
   },
   {
     "version": "alpha-1.3.1",
+    "publishedAt": "2026-12-08T01:27:00-03:00",
     "notes": {
       "pt": [
         "MU Helper: quando um monstro bate no personagem de longe e a caminhada até ele não avança, o helper ataca dali mesmo em vez de ficar parado.",
@@ -150,6 +205,7 @@
   },
   {
     "version": "alpha-1.3.0",
+    "publishedAt": "2026-12-07T18:33:00-03:00",
     "notes": {
       "pt": [
         "Upar offline (/offlevel) agora tem limite diário por conta, somando todos os personagens: FREE 0h, Bronze 2h, Prata 5h e Gold 8h. O tempo recomeça à meia-noite de São Paulo e a tabela de VIP mostra as horas de cada plano.",
@@ -179,6 +235,7 @@
   },
   {
     "version": "alpha-1.2.9",
+    "publishedAt": "2026-12-07T14:48:00-03:00",
     "notes": {
       "pt": [
         "A refinação da Gemstone em Jewel of Harmony na Elpis tem 80% de chance e custa 1.000.000 zen por Gemstone. A janela da Elpis mostra a chance e o custo antes de combinar.",
@@ -199,6 +256,7 @@
   },
   {
     "version": "alpha-1.2.8",
+    "publishedAt": "2026-12-07T12:01:00-03:00",
     "notes": {
       "pt": [
         "As mensagens de abertura e fechamento dos eventos saem inteiras no idioma do jogo, por exemplo \"Castelo do Caos está aberto e fecha em 5 minuto(s).\" O nome do evento segue a opção de nomes em inglês.",
@@ -219,6 +277,7 @@
   },
   {
     "version": "alpha-1.2.7",
+    "publishedAt": "2026-12-07T10:50:00-03:00",
     "notes": {
       "pt": [
         "O bônus de XP da party agora soma à sua taxa: cada classe diferente a até 10 passos acrescenta 2 pontos (360× vira 364× com duas classes, 370× com cinco). Membros da mesma classe contam como uma só.",
@@ -236,6 +295,7 @@
   },
   {
     "version": "alpha-1.2.6",
+    "publishedAt": "2026-12-07T08:54:00-03:00",
     "notes": {
       "pt": [
         "Os buffs mostram quanto tempo falta, também para os membros da party, e somem quando acabam. A barra da party mostra os buffs de cada membro ao lado do mapa. O Soul Barrier dura o tempo certo para quem recebe e renova quando é lançado de novo.",
@@ -262,6 +322,7 @@
   },
   {
     "version": "alpha-1.2.5",
+    "publishedAt": "2026-12-07T01:00:00-03:00",
     "notes": {
       "pt": [
         "O golpe final de outro membro do grupo aparece em cinza e não conta mais no seu DPS nem nos seus abates do MU Helper. Os seus golpes continuam com as cores de sempre.",
@@ -279,6 +340,7 @@
   },
   {
     "version": "alpha-1.2.4",
+    "publishedAt": "2026-12-06T22:25:00-03:00",
     "notes": {
       "pt": [
         "A lista do mercado mostra o nome do conjunto dos itens ancient, como no tooltip, por exemplo \"de Broy, Botas de adamantina\". A busca do mercado também encontra o item pelo nome do conjunto."
@@ -293,6 +355,7 @@
   },
   {
     "version": "alpha-1.2.3",
+    "publishedAt": "2026-12-06T21:14:00-03:00",
     "notes": {
       "pt": [
         "A barra da party mostra o mapa de cada membro, e o golpe final de um membro aparece para todo o grupo. O chat ganhou a opção de mostrar o horário das mensagens.",
@@ -313,6 +376,7 @@
   },
   {
     "version": "alpha-1.2.2",
+    "publishedAt": "2026-12-05T00:42:00-03:00",
     "notes": {
       "pt": [
         "O Magic Backpack libera 32 espaços imediatamente e pode ser comprado até quatro vezes por personagem. A loja mostra quantas expansões ainda restam.",
@@ -330,6 +394,7 @@
   },
   {
     "version": "alpha-1.2.1",
+    "publishedAt": "2026-12-04T03:45:00-03:00",
     "notes": {
       "pt": [
         "O MU Helper de todas as classes troca para o monstro mais próximo dentro do raio de caça, mesmo quando a habilidade ainda alcança o alvo anterior. A regra também vale para a caça offline."
@@ -344,6 +409,7 @@
   },
   {
     "version": "alpha-1.2.0",
+    "publishedAt": "2026-12-04T02:24:00-03:00",
     "notes": {
       "pt": [
         "A janela C reúne Pontos e Estatísticas lado a lado. Expanda a seta para consultar os bônus de dano, defesa, HP, mana e Zen do personagem.",
@@ -367,6 +433,7 @@
   },
   {
     "version": "alpha-1.1.0",
+    "publishedAt": "2026-12-03T21:37:00-03:00",
     "notes": {
       "pt": [
         "O ranking de Poder de Combate (CP) compara os personagens em PvP e PvM. Veja seu CP no card do personagem e ao lado dos resets na janela C.",
@@ -393,6 +460,7 @@
   },
   {
     "version": "alpha-1.0.0",
+    "publishedAt": "2026-12-03T10:54:00-03:00",
     "notes": {
       "pt": [
         "Ao trocar de personagem, o MU Helper usa as habilidades do personagem atual. Retirar um livro da Summoner também limpa a magia que ele concedia.",

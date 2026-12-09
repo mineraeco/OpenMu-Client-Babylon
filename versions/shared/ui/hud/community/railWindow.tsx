@@ -3,10 +3,12 @@ import type { ReactNode } from 'react';
 import { MuResizeGrip, useWindowChrome } from '@/controllers/interface/components/mu_window';
 import { t } from '@/i18n';
 
-export const RailWindow = observer(function RailWindow({ id, title, caption, onClose, children }: {
+export const RailWindow = observer(function RailWindow({ id, title, caption, onClose, children, extraWidth = 0 }: {
   id: 'community-ranking' | 'community-events'; title: string; caption?: ReactNode; onClose: () => void; children: ReactNode;
+  /** MekkaMU: the width of a side pane open next to the content, like the events' details. */
+  extraWidth?: number;
 }) {
-  const width = id === 'community-ranking' ? 495 : 350;
+  const width = (id === 'community-ranking' ? 495 : 350) + extraWidth;
   const height = id === 'community-ranking' ? 432 : 390;
   const chrome = useWindowChrome(id, { width, height, onClose });
   const centered = chrome.anchored ? {

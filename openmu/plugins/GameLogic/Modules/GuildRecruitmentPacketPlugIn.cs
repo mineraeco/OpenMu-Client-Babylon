@@ -46,6 +46,12 @@ public sealed class GuildRecruitmentPacketPlugIn : IModulePacketPlugIn
             return;
         }
 
+        if (request?.Op == "seen")
+        {
+            await this.SendLastSeenAsync(player, character.Id, request.Id).ConfigureAwait(false);
+            return;
+        }
+
         if (request is null || request.Op is not ("list" or "open" or "close" or "apply" or "approve" or "reject" or "transfer" or "notice")
             || request.Target?.Length > 40 || request.Search?.Length > 32 || request.Notice?.Length > 120)
         {
@@ -115,6 +121,35 @@ public sealed class GuildRecruitmentPacketPlugIn : IModulePacketPlugIn
         var notice = await readNotice.ExecuteScalarAsync().ConfigureAwait(false) as string ?? string.Empty;
         await tx.CommitAsync().ConfigureAwait(false);
         var result = JsonSerializer.SerializeToUtf8Bytes(new { request.Id, success, accepting, notice, more = rows.Count > pageSize, rows = rows.Take(pageSize) }, Json);
+        await player.InvokeViewPlugInAsync<IModulePacketViewPlugIn>(v => v.SendModulePacketAsync(this.Key, result)).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends how long ago each member of the actor's guild was last seen in the game, in seconds, by character name.
+    /// The game counts the account: it's seen when any of its characters enters or leaves the game.
+    /// </summary>
+    private async ValueTask SendLastSeenAsync(Player player, Guid actor, int requestId)
+    {
+        var seen = new Dictionary<string, long>();
+        await using (var connection = new NpgsqlConnection(ConnectionString.Value))
+        {
+            await connection.OpenAsync().ConfigureAwait(false);
+            await using var cmd = new NpgsqlCommand("""
+                SELECT c."Name", GREATEST(0, EXTRACT(EPOCH FROM (now() - a."LastSeenDate")))::bigint
+                FROM guild."GuildMember" m
+                JOIN data."Character" c ON c."Id"=m."Id"
+                JOIN data."Account" a ON a."Id"=c."AccountId"
+                WHERE m."GuildId"=(SELECT "GuildId" FROM guild."GuildMember" WHERE "Id"=@actor)
+                """, connection);
+            cmd.Parameters.AddWithValue("actor", actor);
+            await using var reader = await cmd.ExecuteReaderAsync().ConfigureAwait(false);
+            while (await reader.ReadAsync().ConfigureAwait(false))
+            {
+                seen[reader.GetString(0)] = reader.GetInt64(1);
+            }
+        }
+
+        var result = JsonSerializer.SerializeToUtf8Bytes(new { id = requestId, seen }, Json);
         await player.InvokeViewPlugInAsync<IModulePacketViewPlugIn>(v => v.SendModulePacketAsync(this.Key, result)).ConfigureAwait(false);
     }
 
