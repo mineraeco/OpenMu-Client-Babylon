@@ -1,5 +1,20 @@
 [
   {
+    "version": "alpha-1.3.6",
+    "publishedAt": "2026-12-09T04:20:00-03:00",
+    "notes": {
+      "pt": [
+        "Mais monstros nos pontos de caça extras: 7 por ponto em Lorencia, Noria, Elbeland, Devias, Dungeon, Atlans, Tarkan e Lost Tower; 8 em Icarus, Aida, Kanturu, Kanturu 3 e Kanturu Relics; 6 em Raklion; 5 em Peace Swamp; e 11 nos pontos da Arena. Os spawns originais dos mapas não mudaram."
+      ],
+      "en": [
+        "More monsters at the extra hunting spots: 7 per spot in Lorencia, Noria, Elbeland, Devias, Dungeon, Atlans, Tarkan and Lost Tower; 8 in Icarus, Aida, Kanturu, Kanturu 3 and Kanturu Relics; 6 in Raklion; 5 in Peace Swamp; and 11 at the Arena spots. The maps' original spawns are unchanged."
+      ],
+      "es": [
+        "Más monstruos en los puntos de caza extra: 7 por punto en Lorencia, Noria, Elbeland, Devias, Dungeon, Atlans, Tarkan y Lost Tower; 8 en Icarus, Aida, Kanturu, Kanturu 3 y Kanturu Relics; 6 en Raklion; 5 en Peace Swamp; y 11 en los puntos de la Arena. Los spawns originales de los mapas no cambiaron."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.3.5",
     "publishedAt": "2026-12-09T03:23:00-03:00",
     "notes": {
