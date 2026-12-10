@@ -117,4 +117,7 @@ export default {
   'spots.unavailable': "Daftar spot tidak tersedia saat ini.",
   'spots.railOpen': "Tampilkan menu",
   'spots.railClose': "Sembunyikan menu",
+  'spots.favorites': "Favorit",
+  'spots.favorite': "Tambahkan ke favorit",
+  'spots.unfavorite': "Hapus dari favorit",
 } satisfies Partial<Record<keyof typeof en, string>>;

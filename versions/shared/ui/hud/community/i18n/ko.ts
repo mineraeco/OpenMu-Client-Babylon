@@ -117,4 +117,7 @@ export default {
   'spots.unavailable': "지금은 사냥터 목록을 불러올 수 없습니다.",
   'spots.railOpen': "메뉴 보이기",
   'spots.railClose': "메뉴 숨기기",
+  'spots.favorites': "즐겨찾기",
+  'spots.favorite': "즐겨찾기에 추가",
+  'spots.unfavorite': "즐겨찾기에서 제거",
 } satisfies Partial<Record<keyof typeof en, string>>;

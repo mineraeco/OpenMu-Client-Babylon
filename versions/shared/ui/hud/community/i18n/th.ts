@@ -117,4 +117,7 @@ export default {
   'spots.unavailable': "รายการจุดล่าไม่พร้อมใช้งานในขณะนี้",
   'spots.railOpen': "แสดงเมนู",
   'spots.railClose': "ซ่อนเมนู",
+  'spots.favorites': "รายการโปรด",
+  'spots.favorite': "เพิ่มในรายการโปรด",
+  'spots.unfavorite': "นำออกจากรายการโปรด",
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -38,7 +38,7 @@ export const SpotTravel = new class {
     let timer: ReturnType<typeof setTimeout>;
     let offMap: (() => void) | undefined;
     let offRequest: (() => void) | undefined;
-    let warped = false;
+    let routed = false;
     let previous: Tile | undefined;
     let stalled = 0;
     let walking = false;
@@ -61,28 +61,31 @@ export const SpotTravel = new class {
       const hero = world?.playerEntity;
       if (!world || !hero || hero.dying || Hero.name !== traveler) { this.cancel(); return; }
       try {
-        if (world.mapIndex !== spot.map) {
-          if (warped) { fail(); return; }
+        // Asked once, on the spot's map too: a Move entry can land much closer than the walk (Devias 3 from the town).
+        if (!routed) {
           const route = await huntingSpotRoute(spot);
           if (!active) return;
-          if (!route || route.warp === null) { fail(); return; }
-          warped = true;
-          timer = setTimeout(fail, 30000);
-          offRequest = onMapChangeRequested(map => {
-            if (map !== spot.map) { fail(); return; }
-            clearTimeout(timer);
-            offRequest?.();
-          });
-          offMap = onMapChanged(map => {
-            clearTimeout(timer);
-            offMap?.();
-            if (map !== spot.map) { fail(); return; }
-            // The server parks the hero until the new map's objects are in scope.
-            timer = setTimeout(() => void advance(), 1000);
-          });
-          warpCommandRequest(route.warp);
-          return;
+          routed = true;
+          if (!route || (route.warp === null && world.mapIndex !== spot.map)) { fail(); return; }
+          if (route.warp !== null) {
+            timer = setTimeout(fail, 30000);
+            offRequest = onMapChangeRequested(map => {
+              if (map !== spot.map) { fail(); return; }
+              clearTimeout(timer);
+              offRequest?.();
+            });
+            offMap = onMapChanged(map => {
+              clearTimeout(timer);
+              offMap?.();
+              if (map !== spot.map) { fail(); return; }
+              // The server parks the hero until the new map's objects are in scope.
+              timer = setTimeout(() => void advance(), 1000);
+            });
+            warpCommandRequest(route.warp);
+            return;
+          }
         }
+        if (world.mapIndex !== spot.map) { fail(); return; }
 
         const from = tile(hero.transform.pos);
         if (distance(from, spot) <= 1) {

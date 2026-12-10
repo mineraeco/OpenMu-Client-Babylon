@@ -115,6 +115,9 @@ const en = {
   'spots.unavailable': "The spot list is unavailable right now.",
   'spots.railOpen': "Show menu",
   'spots.railClose': "Hide menu",
+  'spots.favorites': "Favorites",
+  'spots.favorite': "Add to favorites",
+  'spots.unfavorite': "Remove from favorites",
 };
 
 export default en;

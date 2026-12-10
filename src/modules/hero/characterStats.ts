@@ -576,6 +576,9 @@ function calculateAttackRatePvp(
   }
 }
 
+/** MekkaMU: agility gives 70% of the usual defense and defense rate (`agility-defense.sql`, 10/12/2026). */
+export const AGILITY_DEFENSE_SHARE = 0.7;
+
 function calculateDefense(input: CharacterStatsInput, base: BaseClass): number {
   const { agility, items } = input;
 
@@ -583,23 +586,23 @@ function calculateDefense(input: CharacterStatsInput, base: BaseClass): number {
 
   switch (base) {
     case BaseClass.Elf:
-      defense = Math.trunc(agility / 10);
+      defense = Math.trunc((agility * AGILITY_DEFENSE_SHARE) / 10);
       break;
     case BaseClass.Knight:
     case BaseClass.Summoner:
-      defense = Math.trunc(agility / 3);
+      defense = Math.trunc((agility * AGILITY_DEFENSE_SHARE) / 3);
       break;
     case BaseClass.Wizard:
-      defense = Math.trunc(agility / 4);
+      defense = Math.trunc((agility * AGILITY_DEFENSE_SHARE) / 4);
       break;
     case BaseClass.DarkLord:
-      defense = Math.trunc(agility / 7);
+      defense = Math.trunc((agility * AGILITY_DEFENSE_SHARE) / 7);
       break;
     case BaseClass.RageFighter:
-      defense = Math.trunc(agility / 8);
+      defense = Math.trunc((agility * AGILITY_DEFENSE_SHARE) / 8);
       break;
     default:
-      defense = Math.trunc(agility / 5);
+      defense = Math.trunc((agility * AGILITY_DEFENSE_SHARE) / 5);
       break;
   }
 
@@ -649,16 +652,16 @@ function calculateDefenseRate(
   switch (base) {
     case BaseClass.Elf:
     case BaseClass.Summoner:
-      blocking = Math.trunc(agility / 4);
+      blocking = Math.trunc((agility * AGILITY_DEFENSE_SHARE) / 4);
       break;
     case BaseClass.DarkLord:
-      blocking = Math.trunc(agility / 7);
+      blocking = Math.trunc((agility * AGILITY_DEFENSE_SHARE) / 7);
       break;
     case BaseClass.RageFighter:
-      blocking = Math.trunc(agility / 10);
+      blocking = Math.trunc((agility * AGILITY_DEFENSE_SHARE) / 10);
       break;
     default:
-      blocking = Math.trunc(agility / 3);
+      blocking = Math.trunc((agility * AGILITY_DEFENSE_SHARE) / 3);
       break;
   }
 

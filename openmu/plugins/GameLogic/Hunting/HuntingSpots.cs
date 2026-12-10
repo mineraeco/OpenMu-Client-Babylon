@@ -24,6 +24,9 @@ internal static class HuntingSpots
     /// <summary>The spot's area is 5 by 5 squares around its center.</summary>
     private const int Radius = 2;
 
+    /// <summary>On the spot's map, a Move entry is taken when it saves at least this many steps of walking.</summary>
+    private const int ShortcutSteps = 30;
+
     private static readonly ConditionalWeakTable<GameConfiguration, IReadOnlyList<Spot>> Cache = new();
 
     /// <summary>The spots, sorted by map and monster level, with the map names in the player's language.</summary>
@@ -49,8 +52,9 @@ internal static class HuntingSpots
     }
 
     /// <summary>
-    /// The Move entry to the spot's map with the shortest walk to the spot, <see langword="null"/> when the player is on
-    /// the map already. <c>ok</c> is false when the spot is unknown or no Move entry reaches it.
+    /// The Move entry to the spot's map with the shortest walk to the spot. On the spot's map it is <see langword="null"/>
+    /// unless a Move entry lands clearly closer than the walk from where the player stands (Devias 3 for the Elite Yetis
+    /// when the player is in the town). <c>ok</c> is false when the spot is unknown or no Move entry reaches it.
     /// </summary>
     public static async ValueTask<(bool Ok, int? Warp)> RouteAsync(Player player, short map, byte x, byte y)
     {
@@ -59,27 +63,32 @@ internal static class HuntingSpots
             return (false, null);
         }
 
-        if (player.CurrentMap?.Definition.Number == map && player.CurrentMiniGame is null)
-        {
-            return (true, null);
-        }
-
-        if (await player.GameContext.GetMapAsync((ushort)map).ConfigureAwait(false) is not { } target)
+        var onMap = player.CurrentMap?.Definition.Number == map && player.CurrentMiniGame is null;
+        var target = onMap ? player.CurrentMap : await player.GameContext.GetMapAsync((ushort)map).ConfigureAwait(false);
+        if (target is null)
         {
             return (false, null);
         }
 
         // Walls split some maps, so the gate is chosen by the walk from the spot to it (as the party visit does).
         var steps = AutoPartyPacketPlugIn.WalkingSteps(target.Terrain, new Point(x, y));
-        var warp = player.GameContext.Configuration.WarpList
+        var best = player.GameContext.Configuration.WarpList
             .Where(w => w.IsWarpable && w.Gate?.Map == target.Definition && w.Costs <= player.Money && w.IsAllowedFor(player))
             .Select(w => (Warp: w, Steps: AutoPartyPacketPlugIn.GateSteps(steps, w.Gate!)))
             .Where(e => e.Steps < int.MaxValue)
             .OrderBy(e => e.Steps)
             .ThenBy(e => e.Warp.Costs)
-            .Select(e => (int?)e.Warp.Index)
+            .Select(e => ((int Index, int Steps)?)(e.Warp.Index, e.Steps))
             .FirstOrDefault();
-        return (warp is not null, warp);
+        if (onMap)
+        {
+            // The Move costs a loading screen, so it has to save a real walk.
+            var position = player.Position;
+            var walk = steps[position.X, position.Y];
+            return (true, best is { } gate && gate.Steps + ShortcutSteps < walk ? gate.Index : null);
+        }
+
+        return (best is not null, best?.Index);
     }
 
     private static IReadOnlyList<Spot> Get(GameConfiguration configuration)

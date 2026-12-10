@@ -117,4 +117,7 @@ export default {
   'spots.unavailable': "练级点列表暂时不可用。",
   'spots.railOpen': "显示菜单",
   'spots.railClose': "隐藏菜单",
+  'spots.favorites': "收藏",
+  'spots.favorite': "添加到收藏",
+  'spots.unfavorite': "从收藏中移除",
 } satisfies Partial<Record<keyof typeof en, string>>;

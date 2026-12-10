@@ -117,4 +117,7 @@ export default {
   'spots.unavailable': "Η λίστα σημείων δεν είναι διαθέσιμη τώρα.",
   'spots.railOpen': "Εμφάνιση μενού",
   'spots.railClose': "Απόκρυψη μενού",
+  'spots.favorites': "Αγαπημένα",
+  'spots.favorite': "Προσθήκη στα αγαπημένα",
+  'spots.unfavorite': "Αφαίρεση από τα αγαπημένα",
 } satisfies Partial<Record<keyof typeof en, string>>;

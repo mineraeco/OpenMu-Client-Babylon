@@ -117,4 +117,7 @@ export default {
   'spots.unavailable': "L'elenco degli spot non è disponibile ora.",
   'spots.railOpen': "Mostra menu",
   'spots.railClose': "Nascondi menu",
+  'spots.favorites': "Preferiti",
+  'spots.favorite': "Aggiungi ai preferiti",
+  'spots.unfavorite': "Rimuovi dai preferiti",
 } satisfies Partial<Record<keyof typeof en, string>>;

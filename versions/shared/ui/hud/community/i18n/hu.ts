@@ -117,4 +117,7 @@ export default {
   'spots.unavailable': "A spotlista most nem érhető el.",
   'spots.railOpen': "Menü mutatása",
   'spots.railClose': "Menü elrejtése",
+  'spots.favorites': "Kedvencek",
+  'spots.favorite': "Hozzáadás a kedvencekhez",
+  'spots.unfavorite': "Eltávolítás a kedvencek közül",
 } satisfies Partial<Record<keyof typeof en, string>>;

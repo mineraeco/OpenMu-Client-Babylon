@@ -117,4 +117,7 @@ export default {
   'spots.unavailable': "狩場リストは現在利用できません。",
   'spots.railOpen': "メニューを表示",
   'spots.railClose': "メニューを隠す",
+  'spots.favorites': "お気に入り",
+  'spots.favorite': "お気に入りに追加",
+  'spots.unfavorite': "お気に入りから削除",
 } satisfies Partial<Record<keyof typeof en, string>>;

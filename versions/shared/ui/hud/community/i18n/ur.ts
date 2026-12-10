@@ -117,4 +117,7 @@ export default {
   'spots.unavailable': "مقامات کی فہرست ابھی دستیاب نہیں۔",
   'spots.railOpen': "مینو دکھائیں",
   'spots.railClose': "مینو چھپائیں",
+  'spots.favorites': "پسندیدہ",
+  'spots.favorite': "پسندیدہ میں شامل کریں",
+  'spots.unfavorite': "پسندیدہ سے ہٹائیں",
 } satisfies Partial<Record<keyof typeof en, string>>;

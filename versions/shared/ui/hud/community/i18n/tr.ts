@@ -117,4 +117,7 @@ export default {
   'spots.unavailable': "Spot listesi şu anda kullanılamıyor.",
   'spots.railOpen': "Menüyü göster",
   'spots.railClose': "Menüyü gizle",
+  'spots.favorites': "Favoriler",
+  'spots.favorite': "Favorilere ekle",
+  'spots.unfavorite': "Favorilerden çıkar",
 } satisfies Partial<Record<keyof typeof en, string>>;

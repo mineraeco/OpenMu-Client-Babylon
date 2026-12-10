@@ -84,7 +84,8 @@ public class MarketplaceEscrowAction
                     EscrowOperation.List => await this.ListAsync(player, token).ConfigureAwait(false),
                     EscrowOperation.Cancel => await this.TakeOutAsync(player, token, 0).ConfigureAwait(false),
                     EscrowOperation.Buy => await this.TakeOutAsync(player, token, (int)token.Amount).ConfigureAwait(false),
-                    EscrowOperation.Collect => await this.CollectAsync(player, token, instruction?.Character, instruction?.InventoryId).ConfigureAwait(false),
+                    // Collecting in game pays the character who clicks, so a full seller does not block the proceeds.
+                    EscrowOperation.Collect => await this.CollectAsync(player, token).ConfigureAwait(false),
                     _ => new EscrowResult(token.Operation, EscrowStatus.BadToken, token.ListingId, token.BoxId, null, 0),
                 };
             }).ConfigureAwait(false);
@@ -585,7 +586,7 @@ public class MarketplaceEscrowAction
 
         var recipient = recipientName is null ? player.SelectedCharacter : player.Account?.Characters.FirstOrDefault(c => inventoryId is { } id ? c.Inventory is IIdentifiable storage && storage.Id == id : c.Name == recipientName);
         if (recipient?.Inventory is null
-            || (token.Currency == MarketCurrency.Zen && (long)recipient.Inventory.Money + amount > MaximumMoney)
+            || (token.Currency == MarketCurrency.Zen && (long)recipient.Inventory.Money + amount > player.GameContext.Configuration.MaximumInventoryMoney)
             || (token.Currency == MarketCurrency.WCoinC && (long)player.Account!.WCoinC + amount > int.MaxValue))
         {
             context.Detach(box);

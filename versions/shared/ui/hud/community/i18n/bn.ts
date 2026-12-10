@@ -117,4 +117,7 @@ export default {
   'spots.unavailable': "স্পট তালিকা এখন পাওয়া যাচ্ছে না।",
   'spots.railOpen': "মেনু দেখান",
   'spots.railClose': "মেনু লুকান",
+  'spots.favorites': "প্রিয়",
+  'spots.favorite': "প্রিয়তে যোগ করুন",
+  'spots.unfavorite': "প্রিয় থেকে সরান",
 } satisfies Partial<Record<keyof typeof en, string>>;

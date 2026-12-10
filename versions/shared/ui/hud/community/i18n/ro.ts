@@ -117,4 +117,7 @@ export default {
   'spots.unavailable': "Lista de spoturi nu este disponibilă acum.",
   'spots.railOpen': "Arată meniul",
   'spots.railClose': "Ascunde meniul",
+  'spots.favorites': "Favorite",
+  'spots.favorite': "Adaugă la favorite",
+  'spots.unfavorite': "Elimină din favorite",
 } satisfies Partial<Record<keyof typeof en, string>>;

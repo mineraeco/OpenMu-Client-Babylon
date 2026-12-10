@@ -117,4 +117,7 @@ export default {
   'spots.unavailable': "Spot zerrenda ez dago erabilgarri orain.",
   'spots.railOpen': "Erakutsi menua",
   'spots.railClose': "Ezkutatu menua",
+  'spots.favorites': "Gogokoak",
+  'spots.favorite': "Gehitu gogokoetara",
+  'spots.unfavorite': "Kendu gogokoetatik",
 } satisfies Partial<Record<keyof typeof en, string>>;

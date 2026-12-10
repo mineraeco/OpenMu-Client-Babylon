@@ -87,7 +87,7 @@ internal sealed class MarketplaceBoxLock(NpgsqlConnection connection, NpgsqlTran
                   AND (c."InventoryId" = @inventory OR (@inventory IS NULL AND c."Name" = @character))
                   AND wallet."Id" = c."InventoryId" AND box."Id" = @box AND box."Id" <> wallet."Id"
                   AND box."Money" = @amount AND box."Money" >= 0
-                  AND wallet."Money" <= 2000000000 - box."Money"
+                  AND wallet."Money" <= 2147483647 - box."Money"
                   AND NOT EXISTS (SELECT 1 FROM data."Item" i WHERE i."ItemStorageId" = box."Id")
                 RETURNING box."Id")
             DELETE FROM data."ItemStorage" box USING credited WHERE box."Id" = credited."Id"

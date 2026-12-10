@@ -117,4 +117,7 @@ export default {
   'spots.unavailable': "Danh sách bãi hiện không khả dụng.",
   'spots.railOpen': "Hiện menu",
   'spots.railClose': "Ẩn menu",
+  'spots.favorites': "Yêu thích",
+  'spots.favorite': "Thêm vào yêu thích",
+  'spots.unfavorite': "Bỏ khỏi yêu thích",
 } satisfies Partial<Record<keyof typeof en, string>>;

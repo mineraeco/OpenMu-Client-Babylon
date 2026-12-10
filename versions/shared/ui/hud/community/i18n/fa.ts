@@ -117,4 +117,7 @@ export default {
   'spots.unavailable': "فهرست مکان‌ها اکنون در دسترس نیست.",
   'spots.railOpen': "نمایش منو",
   'spots.railClose': "پنهان کردن منو",
+  'spots.favorites': "علاقه‌مندی‌ها",
+  'spots.favorite': "افزودن به علاقه‌مندی‌ها",
+  'spots.unfavorite': "حذف از علاقه‌مندی‌ها",
 } satisfies Partial<Record<keyof typeof en, string>>;

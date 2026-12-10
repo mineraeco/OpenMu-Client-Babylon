@@ -117,4 +117,7 @@ export default {
   'spots.unavailable': "Hindi available ang listahan ng spot ngayon.",
   'spots.railOpen': "Ipakita ang menu",
   'spots.railClose': "Itago ang menu",
+  'spots.favorites': "Mga paborito",
+  'spots.favorite': "Idagdag sa mga paborito",
+  'spots.unfavorite': "Alisin sa mga paborito",
 } satisfies Partial<Record<keyof typeof en, string>>;

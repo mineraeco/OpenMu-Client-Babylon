@@ -117,4 +117,7 @@ export default {
   'spots.unavailable': "Lista spotova trenutno nije dostupna.",
   'spots.railOpen': "Prikaži meni",
   'spots.railClose': "Sakrij meni",
+  'spots.favorites': "Omiljeni",
+  'spots.favorite': "Dodaj u omiljene",
+  'spots.unfavorite': "Ukloni iz omiljenih",
 } satisfies Partial<Record<keyof typeof en, string>>;

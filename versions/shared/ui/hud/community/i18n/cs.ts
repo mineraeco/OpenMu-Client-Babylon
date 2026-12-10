@@ -117,4 +117,7 @@ export default {
   'spots.unavailable': "Seznam spotů teď není dostupný.",
   'spots.railOpen': "Zobrazit menu",
   'spots.railClose': "Skrýt menu",
+  'spots.favorites': "Oblíbené",
+  'spots.favorite': "Přidat do oblíbených",
+  'spots.unfavorite': "Odebrat z oblíbených",
 } satisfies Partial<Record<keyof typeof en, string>>;

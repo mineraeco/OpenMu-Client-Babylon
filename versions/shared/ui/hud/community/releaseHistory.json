@@ -1,5 +1,35 @@
 [
   {
+    "version": "alpha-1.4.1",
+    "publishedAt": "2026-12-10T12:00:00-03:00",
+    "notes": {
+      "pt": [
+        "Mercado: o Receber entrega o zen e as joias para o personagem que está jogando, não mais para o que vendeu. Antes, um vendedor com o zen cheio travava o recebimento.",
+        "Mercado: o limite para receber zen subiu de 2.000.000.000 para 2.147.483.647, o máximo que um personagem carrega.",
+        "Spots: marque a estrela para favoritar um spot. Os favoritos aparecem no topo em cartões com o mapa, o nome do spot e o botão Ir.",
+        "Spots: os mapas aparecem com o nome do Move (Kanturu Relics, Kanturu Ruins, Raklion, Swamp of Peace...).",
+        "Spots: o Ir usa o portão do Move mais perto do spot, como Devias 3 para os Elite Yeti, também quando você já está no mapa.",
+        "Agilidade: a defesa e a taxa de defesa que ela dá caíram 30%."
+      ],
+      "en": [
+        "Market: Collect gives the Zen and jewels to the character you are playing, not to the one who sold. A seller with full Zen used to block the collection.",
+        "Market: the Zen you can collect goes from 2,000,000,000 up to 2,147,483,647, the most a character can carry.",
+        "Spots: tap the star to favorite a spot. Favorites show at the top as cards with the map, the spot's name and the Go button.",
+        "Spots: maps use their Move names (Kanturu Relics, Kanturu Ruins, Raklion, Swamp of Peace...).",
+        "Spots: Go uses the Move gate closest to the spot, like Devias 3 for the Elite Yetis, also when you are on the map already.",
+        "Agility: the defense and defense rate it gives are 30% lower."
+      ],
+      "es": [
+        "Mercado: Recibir entrega el zen y las joyas al personaje con el que juegas, ya no al que vendió. Antes, un vendedor con el zen lleno bloqueaba el cobro.",
+        "Mercado: el límite de zen para recibir sube de 2.000.000.000 a 2.147.483.647, el máximo que carga un personaje.",
+        "Spots: marca la estrella para guardar un spot en favoritos. Los favoritos aparecen arriba en tarjetas con el mapa, el nombre del spot y el botón Ir.",
+        "Spots: los mapas aparecen con el nombre del Move (Kanturu Relics, Kanturu Ruins, Raklion, Swamp of Peace...).",
+        "Spots: Ir usa la puerta del Move más cercana al spot, como Devias 3 para los Elite Yeti, también cuando ya estás en el mapa.",
+        "Agilidad: la defensa y la tasa de defensa que da bajan un 30%."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.0",
     "publishedAt": "2026-12-09T15:17:00-03:00",
     "notes": {
