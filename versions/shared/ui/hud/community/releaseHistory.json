@@ -1,5 +1,35 @@
 [
   {
+    "version": "alpha-1.4.2",
+    "publishedAt": "2026-12-12T05:00:00-03:00",
+    "notes": {
+      "pt": [
+        "Personagem (C): a caixa de pontos aceita até 99.999 pontos de uma vez (cinco dígitos).",
+        "Spots: clicar no chão para andar cancela o Ir. Antes o personagem voltava a andar para o spot alguns segundos depois.",
+        "Spots e Move: os favoritos agora são de cada personagem e ficam salvos no servidor. Outro personagem, de outra conta ou no mesmo navegador, não vê mais os seus. Os favoritos antigos, que eram do navegador, precisam ser marcados de novo.",
+        "Recovery (Crystal of Recovery): a dica da skill mostra quanto SD ela recupera.",
+        "Crystal of Destruction: o Blade Knight aprende no nível 220, sem precisar da quest de Hero Status.",
+        "Itens: o nome do set ancient também fica em inglês (Vicious Dragon), como os outros nomes de item."
+      ],
+      "en": [
+        "Character (C): the points box takes up to 99,999 points at once (five digits).",
+        "Spots: clicking the ground to walk cancels Go. The character used to start walking to the spot again a few seconds later.",
+        "Spots and Move: favorites now belong to each character and are saved on the server. Another character, from another account or on the same browser, no longer sees yours. Old favorites, saved in the browser, must be starred again.",
+        "Recovery (Crystal of Recovery): the skill tip shows how much SD it restores.",
+        "Crystal of Destruction: the Blade Knight learns it at level 220, without the Hero Status quest.",
+        "Items: the ancient set name stays in English too (Vicious Dragon), like the other item names."
+      ],
+      "es": [
+        "Personaje (C): la caja de puntos acepta hasta 99.999 puntos de una vez (cinco dígitos).",
+        "Spots: hacer clic en el suelo para caminar cancela Ir. Antes el personaje volvía a caminar al spot unos segundos después.",
+        "Spots y Move: los favoritos ahora son de cada personaje y se guardan en el servidor. Otro personaje, de otra cuenta o en el mismo navegador, ya no ve los tuyos. Los favoritos antiguos, guardados en el navegador, hay que marcarlos de nuevo.",
+        "Recovery (Crystal of Recovery): la ayuda de la skill muestra cuánto SD recupera.",
+        "Crystal of Destruction: el Blade Knight la aprende en el nivel 220, sin la quest de Hero Status.",
+        "Ítems: el nombre del set ancient también queda en inglés (Vicious Dragon), como los demás nombres de ítem."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.1",
     "publishedAt": "2026-12-10T02:20:00-03:00",
     "notes": {

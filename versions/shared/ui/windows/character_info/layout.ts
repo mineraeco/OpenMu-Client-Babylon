@@ -54,12 +54,12 @@ export const ROW_FIELD_HEIGHT = 19;
 
 // With the amount box in the row the value keeps the left half of the plate
 // and the box takes the strip that is left between it and the `+`.
-export const VALUE_WIDTH_WITH_AMOUNT = 36;
-export const AMOUNT_X = 124;
-export const AMOUNT_WIDTH = 34;
+export const VALUE_WIDTH_WITH_AMOUNT = 29;
+export const AMOUNT_X = 117;
+export const AMOUNT_WIDTH = 41;
 export const AMOUNT_HEIGHT = 15;
 export const AMOUNT_DY = 2;
-export const AMOUNT_MAX_DIGITS = 4;
+export const AMOUNT_MAX_DIGITS = 5;
 
 export const STAT_BUTTON_SPRITE = 'newui_chainfo_btn_level.OZT';
 export const STAT_BUTTON_X = 160;

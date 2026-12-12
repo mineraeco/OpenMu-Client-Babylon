@@ -47,6 +47,7 @@ import {
 import { itemBaseName } from '@versions/shared/items/itemsDatabase';
 import { isPackedJewel, isSeedSphere, itemLevelName, stackCount } from '@/controllers/item_rules';
 import { learnableSkill } from '@/controllers/item_rules';
+import { skillDefinition } from '@versions/shared/skills/skillsDatabase';
 import { itemOptionTables, skillDisplayName, type SocketOption } from '@/controllers/assets';
 
 /**
@@ -426,6 +427,13 @@ function consumableLines(out: Lines, def: ItemDef, item: Item) {
   const taught = learnableSkill(item);
   const skill = taught === undefined ? undefined : skillDisplayName(taught);
   if (skill) out.add(t('item.learns', { skill }), 'blue');
+  // MekkaMU: the skill's own numbers, as its hotbar tip shows them, so a crystal says what it teaches.
+  const stats = taught === undefined ? undefined : skillDefinition(taught);
+  if (!stats) return;
+  if (stats.damage > 0) out.add(t('skills.damage', { value: stats.damage }));
+  if (stats.distance > 0) out.add(t('skills.distance', { value: stats.distance }));
+  if (stats.mana > 0) out.add(t('skills.mana', { value: stats.mana }));
+  if (stats.ag > 0) out.add(t('skills.ag', { value: stats.ag }));
 }
 
 /** Splinter of Armor, Bless of Guardian, Claw of Beast: the pieces their mix takes. */

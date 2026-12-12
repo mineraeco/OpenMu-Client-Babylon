@@ -22,6 +22,7 @@ export default {
   'skills.delay': 'Espera: {seconds} s',
   'skillTip.damageRange': "Daño actual: {min} ~ {max}",
   'skillTip.healAmount': "Cura {amount} de HP",
+  'skillTip.shieldAmount': "Recupera {amount} de SD",
   'buffStat.finalDefense': "Defensa final",
   'buffStat.greaterDamage': "Bono de daño",
   'buffStat.soulBarrierDecrement': "Reducción de daño recibido (Soul Barrier)",

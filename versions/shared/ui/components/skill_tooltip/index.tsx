@@ -170,6 +170,7 @@ export function useBuffValues(kind: 'skill' | 'effect', number: number) {
   return [
     ...(power?.damage ? [t('skillTip.damageRange', { min: whole.format(power.damage.min), max: whole.format(power.damage.max) })] : []),
     ...(power?.heal ? [t('skillTip.healAmount', { amount: whole.format(power.heal) })] : []),
+    ...(power?.shield ? [t('skillTip.shieldAmount', { amount: whole.format(power.shield) })] : []),
     ...mergeBuffValues(values.values).map(v => `${buffStatName(v.name)}: ${format.format(v.value)}${v.percent ? '%' : ''}`),
   ];
 }

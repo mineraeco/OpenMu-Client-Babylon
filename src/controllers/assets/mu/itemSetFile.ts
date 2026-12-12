@@ -4,8 +4,9 @@
  * `CSItemOption::OpenItemSetType` / `OpenItemSetOption` (CSItemOption.cpp:77-185). See assets/readme.md.
  */
 
-import { observable, runInAction } from 'mobx';
+import { observable, reaction, runInAction } from 'mobx';
 import { convertBux } from '../../terrain/mapFileEncryption';
+import { GameOptions } from '@/controllers/settings';
 import { onLanguageChanged } from '@/i18n';
 import { downloadDataFile } from './dataFolder';
 import { decodeLocalText, downloadLocalDataFile, repairPackText } from './localData';
@@ -64,7 +65,7 @@ const options = (record: Uint8Array, at: number, valuesAt: number, count: number
  * `ItemSetOption_<lang>.bmd` against the type table. The Korean apostrophe some
  * English names carry (`0xA1 0xAF`, "Chrono's") is read as a plain one.
  */
-export function parseItemSetOptions(bytes: Uint8Array, setOf: Uint8Array): (ItemSet | null)[] {
+export function parseItemSetOptions(bytes: Uint8Array, setOf: Uint8Array, repair = true): (ItemSet | null)[] {
   const itemCounts = new Array<number>(MAX_SETS).fill(0);
   for (const set of setOf) if (set < MAX_SETS) itemCounts[set]++;
 
@@ -78,7 +79,8 @@ export function parseItemSetOptions(bytes: Uint8Array, setOf: Uint8Array): (Item
       record.copyWithin(c + 1, c + 2, NAME_LENGTH);
       record[c] = 0x27;
     }
-    const name = repairPackText(decodeLocalText(record, 0, NAME_LENGTH));
+    const text = decodeLocalText(record, 0, NAME_LENGTH);
+    const name = repair ? repairPackText(text) : text;
     if (!name) {
       out.push(null);
       continue;
@@ -100,20 +102,36 @@ const tables = observable.box<ItemSetTables | null>(null, { deep: false });
 let pending: Promise<void> | null = null;
 
 /** Parses both files into the live tables (the loader's last step, and a test's way in). */
-export function loadItemSetTables(typeBytes: Uint8Array, optionBytes: Uint8Array): void {
+export function loadItemSetTables(typeBytes: Uint8Array, optionBytes: Uint8Array, repair = true): void {
   const setOf = parseItemSetTypes(typeBytes);
-  const parsed = { setOf, sets: parseItemSetOptions(optionBytes, setOf) };
+  const parsed = { setOf, sets: parseItemSetOptions(optionBytes, setOf, repair) };
   pending ??= Promise.resolve();
   runInAction(() => tables.set(parsed));
 }
 
+/**
+ * MekkaMU: the set name is part of the item's name ("Vicious Dragon Helm"), so with the item
+ * names in English (`englishItemNames`) the names come from the English table, not the pack's.
+ */
+async function optionFile(english: boolean): Promise<Uint8Array> {
+  if (english) {
+    try {
+      return await downloadDataFile('Local/Eng/itemsetoption_eng.bmd');
+    } catch {
+      // No English table on this server: the pack's own one below.
+    }
+  }
+  return downloadLocalDataFile('ItemSetOption', 'Local/ItemSetOption.bmd');
+}
+
 function load(): void {
+  const english = GameOptions.englishItemNames;
   pending = Promise.all([
     downloadDataFile('Local/itemsettype.bmd'),
-    downloadLocalDataFile('ItemSetOption', 'Local/ItemSetOption.bmd'),
+    optionFile(english),
   ])
     .then(([types, sets]) => {
-      if (types.length && sets.length) loadItemSetTables(types, sets);
+      if (types.length && sets.length) loadItemSetTables(types, sets, !english);
     })
     .catch(err => console.warn('Ancient set tables are missing:', err));
 }
@@ -128,3 +146,8 @@ export function itemSetTables(): ItemSetTables | null {
 onLanguageChanged(() => {
   if (pending) load();
 });
+
+// After the module graph has evaluated, as `itemNameFile.ts` does: the options may not be in yet.
+queueMicrotask(() => reaction(() => GameOptions.englishItemNames, () => {
+  if (pending) load();
+}));

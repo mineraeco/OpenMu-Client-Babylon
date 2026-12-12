@@ -5,7 +5,7 @@
  */
 
 /** Ceiling on one run, and on what the amount box accepts. */
-export const MAX_AMOUNT = 9999;
+export const MAX_AMOUNT = 99999;
 
 /**
  * From this many points on, the run is confirmed before it starts. Points are

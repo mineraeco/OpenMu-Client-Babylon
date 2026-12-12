@@ -80,7 +80,7 @@ other folders share.
   packet; offline it answers itself after 30 ms). The answer emits `statPointAnswered`.
 - `StatAllocation` runs "add N points": one request in flight, the next sent when the server answers
   (`statPointAnswered`), stopped on a refusal, a 5 s timeout, `warpCompleted` or `wsClosed`.
-  `statAmounts.ts` is its pure arithmetic (cap 9999, confirm from 100).
+  `statAmounts.ts` is its pure arithmetic (cap 99999, confirm from 100).
 - `experience.ts` is OpenMU's default experience table; the server sends no next-level value after a
   level-up, so `net.ts` derives the bar's bracket from it.
 - Emotes are sent by `src/ecs/systems/emoteSystem.ts` (`Hero.sendAnimationRequest`). Walking goes out

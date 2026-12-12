@@ -1,6 +1,7 @@
 import { t } from '../../i18n';
 import { action, makeObservable, observable, runInAction } from 'mobx';
 import { PartyVisit } from '../party/visit';
+import { SpotTravel } from '../hero/spotTravel';
 import { Hero } from '../hero';
 import { Session } from '../session';
 import { Ecs } from '../../ecs/current';
@@ -108,6 +109,7 @@ export const Commands = new (class _Commands {
 
   reset(): void {
     PartyVisit.cancel();
+    SpotTravel.cancel();
     runInAction(() => {
       this.windowOpen = false;
       this.pending = null;
@@ -385,6 +387,8 @@ export const Commands = new (class _Commands {
    */
   stopFollowing(): void {
     PartyVisit.cancel();
+    // MekkaMU: the same walk of the hero's own ends a Spots trip, or its next step walks again.
+    if (SpotTravel.target) SpotTravel.cancel();
     if (!this.following) return;
     runInAction(() => {
       this.following = null;

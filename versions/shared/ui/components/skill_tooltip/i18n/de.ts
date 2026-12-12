@@ -22,6 +22,7 @@ export default {
   'skills.delay': 'Verzögerung: {seconds} s',
   'skillTip.damageRange': "Schaden jetzt: {min} ~ {max}",
   'skillTip.healAmount': "Heilt {amount} LP",
+  'skillTip.shieldAmount': "Stellt {amount} SD wieder her",
   'buffStat.finalDefense': "Final Defense",
   'buffStat.greaterDamage': "Greater Damage Bonus",
   'buffStat.soulBarrierDecrement': "Soul Barrier Damage Receive Decrement",

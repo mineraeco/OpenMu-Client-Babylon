@@ -39,11 +39,14 @@ public sealed class HeroExperiencePacketPlugIn : IModulePacketPlugIn
             return;
         }
 #endif
-        if (payload.Length == 8 && payload.Span[4] == 5)
+        if (payload.Length is 8 or 10 && payload.Span[4] == 5)
         {
-            // Several stat points at once, as `/add str 100` adds them: [id][5][stat 0-4][amount u16].
+            // Several stat points at once, as `/add str 100` adds them: [id][5][stat 0-4][amount u16, or u32 up to 99999].
             // The protocol's own request adds one point; the original client repeats it point by point.
-            var added = await AddStatPointsAsync(player, payload.Span[5], BinaryPrimitives.ReadUInt16LittleEndian(payload.Span[6..])).ConfigureAwait(false);
+            var amount = payload.Length == 8
+                ? BinaryPrimitives.ReadUInt16LittleEndian(payload.Span[6..])
+                : Math.Min(BinaryPrimitives.ReadUInt32LittleEndian(payload.Span[6..]), MaximumStatPointsPerRequest);
+            var added = await AddStatPointsAsync(player, payload.Span[5], (int)amount).ConfigureAwait(false);
             var answer = JsonSerializer.SerializeToUtf8Bytes(new { id = BinaryPrimitives.ReadUInt32LittleEndian(payload.Span), added });
             await player.InvokeViewPlugInAsync<IModulePacketViewPlugIn>(view => view.SendModulePacketAsync(this.Key, answer)).ConfigureAwait(false);
             return;
@@ -75,11 +78,14 @@ public sealed class HeroExperiencePacketPlugIn : IModulePacketPlugIn
 
             object? damage = null;
             float? heal = null;
+            float? shield = null;
             if (payload.Span[4] == 2 && player.SkillList?.GetSkill(number) is { Skill: { } skill } skillEntry)
             {
                 if (skill.SkillType == SkillType.Regeneration)
                 {
-                    heal = HealAmount(player, skillEntry);
+                    // Heal restores health, the Muse Elf's Recovery the shield.
+                    heal = RegenerationAmount(player, skillEntry, Stats.CurrentHealth);
+                    shield = RegenerationAmount(player, skillEntry, Stats.CurrentShield);
                 }
                 else if (skill.SkillType is not (SkillType.Buff or SkillType.SummonMonster or SkillType.PassiveBoost) && TryGetBaseDamage(player, skillEntry, out var minimum, out var maximum))
                 {
@@ -93,7 +99,7 @@ public sealed class HeroExperiencePacketPlugIn : IModulePacketPlugIn
                 value = Math.Min(v.Value, v.Maximum ?? float.MaxValue) * (v.Percent ? 100 : 1),
                 percent = v.Percent,
             });
-            var response = JsonSerializer.SerializeToUtf8Bytes(new { id = BinaryPrimitives.ReadUInt32LittleEndian(payload.Span), values = shown, damage, heal });
+            var response = JsonSerializer.SerializeToUtf8Bytes(new { id = BinaryPrimitives.ReadUInt32LittleEndian(payload.Span), values = shown, damage, heal, shield });
             await player.InvokeViewPlugInAsync<IModulePacketViewPlugIn>(view => view.SendModulePacketAsync(this.Key, response)).ConfigureAwait(false);
             return;
 
@@ -205,10 +211,13 @@ public sealed class HeroExperiencePacketPlugIn : IModulePacketPlugIn
         await player.InvokeViewPlugInAsync<IModulePacketViewPlugIn>(view => view.SendModulePacketAsync(this.Key, reply)).ConfigureAwait(false);
     }
 
+    /// <summary>The most points one request adds: the amount box of the character info window takes five digits.</summary>
+    private const uint MaximumStatPointsPerRequest = 99999;
+
     private static readonly PlayerActions.Character.IncreaseStatsAction IncreaseStats = new();
 
     /// <summary>Adds up to <paramref name="amount"/> points to a stat (the client's order: str, agi, vit, ene, cmd) and returns how many were added.</summary>
-    private static async ValueTask<int> AddStatPointsAsync(Player player, byte stat, ushort amount)
+    private static async ValueTask<int> AddStatPointsAsync(Player player, byte stat, int amount)
     {
         var attribute = stat switch
         {
@@ -225,14 +234,27 @@ public sealed class HeroExperiencePacketPlugIn : IModulePacketPlugIn
             return 0;
         }
 
-        amount = (ushort)Math.Min(amount, character.LevelUpPoints);
-        if (amount == 0)
+        amount = Math.Min(amount, character.LevelUpPoints);
+        if (amount <= 0)
         {
             return 0;
         }
 
         var before = attributes[attribute];
-        await IncreaseStats.IncreaseStatsAsync(player, attribute, amount).ConfigureAwait(false);
+        while (amount > 0)
+        {
+            // OpenMU's action takes a ushort; more than that goes in parts.
+            var part = (ushort)Math.Min(amount, ushort.MaxValue);
+            var pointsBefore = character.LevelUpPoints;
+            await IncreaseStats.IncreaseStatsAsync(player, attribute, part).ConfigureAwait(false);
+            if (character.LevelUpPoints == pointsBefore)
+            {
+                break;
+            }
+
+            amount -= part;
+        }
+
         return (int)(attributes[attribute] - before);
     }
 
@@ -310,8 +332,8 @@ public sealed class HeroExperiencePacketPlugIn : IModulePacketPlugIn
         return maximum > 0;
     }
 
-    /// <summary>The health one cast restores, as `AttackableExtensions.ApplyRegenerationAsync` adds it.</summary>
-    private static float? HealAmount(Player player, SkillEntry skillEntry)
+    /// <summary>What one cast restores of <paramref name="attribute"/>, as `AttackableExtensions.ApplyRegenerationAsync` adds it.</summary>
+    private static float? RegenerationAmount(Player player, SkillEntry skillEntry, AttributeDefinition attribute)
     {
         if (player.Attributes is null || skillEntry.Skill?.MagicEffectDef is not { } effect)
         {
@@ -321,7 +343,7 @@ public sealed class HeroExperiencePacketPlugIn : IModulePacketPlugIn
         var total = 0f;
         foreach (var powerUp in effect.PowerUpDefinitions)
         {
-            if (powerUp.TargetAttribute != Stats.CurrentHealth)
+            if (powerUp.TargetAttribute != attribute)
             {
                 continue;
             }

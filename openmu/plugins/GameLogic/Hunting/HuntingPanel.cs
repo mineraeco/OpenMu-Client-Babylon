@@ -96,6 +96,15 @@ internal static class HuntingPanel
             var (ok, warp) = await HuntingSpots.RouteAsync(player, req.Map, req.X, req.Y).ConfigureAwait(false);
             response = new { req.Id, ok, warp };
         }
+        else if (req.Op == "favorites")
+        {
+            response = new { req.Id, favorites = await CharacterFavorites.ListAsync(actor.Id).ConfigureAwait(false) };
+        }
+        else if (req.Op == "favorite" && CharacterFavorites.IsKind(req.Kind))
+        {
+            await CharacterFavorites.SetAsync(actor.Id, req.Kind!, req.Key, req.On).ConfigureAwait(false);
+            response = new { req.Id, favorites = await CharacterFavorites.ListAsync(actor.Id).ConfigureAwait(false) };
+        }
         else if (req.Op == "miniGame")
         {
             response = new { req.Id, game = MiniGameStatus(player) };
@@ -208,5 +217,5 @@ internal static class HuntingPanel
         };
     }
 
-    private sealed record Request(int Id, string Op, int Milestone, string? Gem, ushort Target, List<byte>? Classes, bool Weekly, short Map, byte X, byte Y);
+    private sealed record Request(int Id, string Op, int Milestone, string? Gem, ushort Target, List<byte>? Classes, bool Weekly, short Map, byte X, byte Y, string? Kind, string? Key, bool On);
 }

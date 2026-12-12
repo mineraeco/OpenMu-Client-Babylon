@@ -69,9 +69,21 @@ export async function huntingSpotRoute(spot: HuntingSpot): Promise<{ warp: numbe
   const reply = await spotRoutes.request({ op: 'spotRoute', map: spot.map, x: spot.x, y: spot.y });
   return reply.ok ? { warp: reply.warp } : null;
 }
+/** The character's starred Spots rows ("map/x/y") and Move rows (the entry's index), kept by the server per character. */
+export type FavoriteKind = 'spot' | 'warp';
+export type FavoriteLists = Record<FavoriteKind, string[]>;
+const favorites = moduleRequest<{ id: number; favorites: FavoriteLists }>('Favorites',
+  r => Array.isArray(r.favorites?.spot) && Array.isArray(r.favorites?.warp));
+export async function characterFavorites(): Promise<FavoriteLists> {
+  return (await favorites.request({ op: 'favorites' })).favorites;
+}
+/** Stars or unstars one row; the answer is the character's lists after the change. */
+export async function setCharacterFavorite(kind: FavoriteKind, key: string, on: boolean): Promise<FavoriteLists> {
+  return (await favorites.request({ op: 'favorite', kind, key, on })).favorites;
+}
 const miniGame = moduleRequest<{ id: number; game: MiniGameStatus | null }>('Mini game', r => 'game' in r);
 
-export function installHunting(api?: InProcessApi) { rewards.install(api); monsters.install(api); ranking.install(api); power.install(api); miniGame.install(api); spots.install(api); spotRoutes.install(api); }
+export function installHunting(api?: InProcessApi) { rewards.install(api); monsters.install(api); ranking.install(api); power.install(api); miniGame.install(api); spots.install(api); spotRoutes.install(api); favorites.install(api); }
 export async function miniGameStatus(): Promise<MiniGameStatus | null> {
   return (await miniGame.request({ op: 'miniGame' })).game;
 }

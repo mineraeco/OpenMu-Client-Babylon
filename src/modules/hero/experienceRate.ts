@@ -128,16 +128,17 @@ export function watchExperienceRate(update: (rates: ExperienceRates | null) => v
 
 export type BuffValue = { name: string; value: number; percent: boolean };
 
-/** What the server adds for a skill: its damage range for the caster as he is now, or what a heal restores. */
-export type SkillPower = { damage?: { min: number; max: number }; heal?: number };
+/** What the server adds for a skill: its damage range for the caster as he is now, or what a heal restores (HP, or SD for Recovery). */
+export type SkillPower = { damage?: { min: number; max: number }; heal?: number; shield?: number };
 
-function skillPower(reply: { damage?: unknown; heal?: unknown }): SkillPower {
+function skillPower(reply: { damage?: unknown; heal?: unknown; shield?: unknown }): SkillPower {
   const power: SkillPower = {};
   const damage = reply.damage as { min?: unknown; max?: unknown } | null | undefined;
   if (damage && Number.isFinite(damage.min) && Number.isFinite(damage.max) && (damage.max as number) > 0) {
     power.damage = { min: damage.min as number, max: damage.max as number };
   }
   if (typeof reply.heal === 'number' && Number.isFinite(reply.heal) && reply.heal > 0) power.heal = reply.heal;
+  if (typeof reply.shield === 'number' && Number.isFinite(reply.shield) && reply.shield > 0) power.shield = reply.shield;
   return power;
 }
 
@@ -187,12 +188,15 @@ export function requestStatPoints(stat: number, amount: number): Promise<number>
       resolve(Math.max(0, reply.added));
     });
     const timeout = setTimeout(() => { stop(); reject(new Error('stat points request timed out')); }, 5000);
-    const bytes = new Uint8Array(8);
+    // Up to 65535 in a u16; the five-digit box (up to 99999) needs the u32 form.
+    const wide = amount > 0xffff;
+    const bytes = new Uint8Array(wide ? 10 : 8);
     const view = new DataView(bytes.buffer);
     view.setUint32(0, id, true);
     bytes[4] = 5;
     bytes[5] = stat;
-    view.setUint16(6, Math.min(amount, 0xffff), true);
+    if (wide) view.setUint32(6, Math.min(amount, 99999), true);
+    else view.setUint16(6, amount, true);
     api.sendPacket(bytes);
   });
 }

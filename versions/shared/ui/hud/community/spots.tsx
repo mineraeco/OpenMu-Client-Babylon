@@ -2,29 +2,19 @@ import { useEffect, useMemo, useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import { t } from '@/i18n';
 import { Ecs } from '@/ecs/current';
-import { LocalStorage } from '@/core/localStorage';
 import { huntingSpots, type HuntingSpot, type HuntingSpotList } from '@/modules/hero/hunting';
 import { SpotTravel } from '@/modules/hero/spotTravel';
+import { Favorites } from '@/modules/hero/favorites';
 import { RailWindow } from './railWindow';
 import { spotKey, spotLabels, spotLabelsByKey, spotMapName } from './spotLabels';
-
-const FAVORITES_KEY = 'mekkamu.spots.favorites';
-
-function loadFavorites(): string[] {
-  try {
-    const saved: unknown = JSON.parse(LocalStorage.load(FAVORITES_KEY) ?? '[]');
-    return Array.isArray(saved) ? saved.filter((key): key is string => typeof key === 'string') : [];
-  } catch {
-    return [];
-  }
-}
 
 /** MekkaMU: the server's own hunting spots by map, each with Go: move, walk there and start the helper. */
 export const SpotsMenu = observer(function SpotsMenu({ onClose }: { onClose: () => void }) {
   const [list, setList] = useState<HuntingSpotList | null>(null);
   const [failed, setFailed] = useState(false);
   const [map, setMap] = useState<number | null>(null);
-  const [favorites, setFavorites] = useState(loadFavorites);
+  // The character's own stars, kept by the server.
+  const favorites = Favorites.keys('spot');
   useEffect(() => {
     let live = true;
     huntingSpots().then(result => {
@@ -44,12 +34,7 @@ export const SpotsMenu = observer(function SpotsMenu({ onClose }: { onClose: () 
     .map(key => list?.spots.find(spot => spotKey(spot) === key))
     .filter((spot): spot is HuntingSpot => spot !== undefined), [favorites, list]);
   const target = SpotTravel.target;
-  const toggleFavorite = (spot: HuntingSpot) => {
-    const key = spotKey(spot);
-    const next = favorites.includes(key) ? favorites.filter(k => k !== key) : [...favorites, key];
-    setFavorites(next);
-    LocalStorage.save(FAVORITES_KEY, JSON.stringify(next));
-  };
+  const toggleFavorite = (spot: HuntingSpot) => Favorites.toggle('spot', spotKey(spot));
   const isGoing = (spot: HuntingSpot) => target?.map === spot.map && target.x === spot.x && target.y === spot.y;
   const goButton = (spot: HuntingSpot) => {
     const going = isGoing(spot);

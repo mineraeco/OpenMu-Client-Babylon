@@ -9,8 +9,8 @@ it.each([
   ['de', 'Release notes', '35% one random jewel'],
 ])('offers the current release and its notes in %s', (language, title, note) => {
   const markup = renderToStaticMarkup(<ReleaseNotes language={language} />);
-  expect(markup).toContain(`aria-label="${title} · alpha-1.4.1"`);
-  expect(markup).toContain('<summary>alpha-1.3.9 <time');
+  expect(markup).toContain(`aria-label="${title} · alpha-1.4.2"`);
+  expect(markup).toContain('<summary>alpha-1.4.0 <time');
   expect(markup).toContain(title);
   expect(markup).toContain(note);
   expect(markup).toContain('aria-haspopup="dialog"');
