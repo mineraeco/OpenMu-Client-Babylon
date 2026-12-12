@@ -1,6 +1,7 @@
 import type en from './en';
 
 export default {
+  'ranking.title': "Ranking",
   'ranking.yours': "Hạng của bạn",
   'ranking.overall': "Tổng thể",
   'ranking.guilds': "Bang hội",

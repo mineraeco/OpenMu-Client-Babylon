@@ -1,4 +1,5 @@
 const en = {
+  'ranking.title': "Ranking",
   'ranking.yours': "Your position",
   'ranking.overall': "Overall",
   'ranking.guilds': "Guilds",

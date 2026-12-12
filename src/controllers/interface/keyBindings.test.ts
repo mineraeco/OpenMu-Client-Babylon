@@ -6,6 +6,7 @@ const store = vi.hoisted(() => {
   g.localStorage = { getItem: (k: string) => data.get(k) ?? null, setItem: (k: string, v: string) => void data.set(k, v), removeItem: (k: string) => void data.delete(k) };
   // A profile saved before the window menu took U: every action written out, the session panel on U.
   data.set('mu_keys:Saved', JSON.stringify({ sessionStats: 'KeyU', inventory: 'KeyI' }));
+  data.set('mu_keys:Taken', JSON.stringify({ targetNearest: 'KeyB' }));
   return data;
 });
 
@@ -25,6 +26,22 @@ describe('the window menu key', () => {
     expect(KeyBindings.windowMenu).toBe('KeyU');
     expect(KeyBindings.inventory).toBe('KeyI');
     setKeyProfile('');
-    expect(store.size).toBe(1);
+    expect(store.size).toBe(2);
+  });
+});
+
+describe('the spots and ranking keys', () => {
+  it('share S with the bag and take B', () => {
+    expect(KeyBindings.spots).toBe('KeyS');
+    expect(KeyBindings.sortInventory).toBe('KeyS');
+    expect(KeyBindings.ranking).toBe('KeyB');
+  });
+
+  it('leave a key alone which a saved profile already uses', () => {
+    setKeyProfile('Taken');
+    expect(KeyBindings.targetNearest).toBe('KeyB');
+    expect(KeyBindings.ranking).toBe('');
+    expect(KeyBindings.spots).toBe('KeyS');
+    setKeyProfile('');
   });
 });

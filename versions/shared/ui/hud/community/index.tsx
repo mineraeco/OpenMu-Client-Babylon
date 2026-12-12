@@ -7,6 +7,10 @@ import { observer } from 'mobx-react-lite';
 import { GameOptions, setGameOption, uiScaleFactor } from '@/controllers/settings';
 import { Ecs } from '@/ecs/current';
 import { i18n, t } from '@/i18n';
+import { MuWindows } from '@/controllers/interface';
+import { useEventBus } from '@/controllers/interface/hooks';
+import { isKey } from '@/controllers/interface/keyBindings';
+import { playUiSound } from '@/controllers/sound/sfx';
 import { isMekkaHost } from '../../pages/mekkaLogo';
 import { ReleaseNotes } from './releaseNotes';
 import { ItemShop } from '@/modules/item_shop';
@@ -38,6 +42,19 @@ const InWorldHud = observer(function InWorldHud({ scope }: { scope: string }) {
   const collapsed = GameOptions.communityRailCollapsed;
   const eventsEnabled = moduleOn('events') && GameOptions.eventTimers;
   const rankingEnabled = serverSetting('vipMembership');
+  useEventBus('keyPressed', key => {
+    if (!rankingEnabled) return;
+    // The same key arranges the bag while it is open.
+    const arranges = isKey('sortInventory', key) && MuWindows.isOpen('inventory');
+    if (isKey('spots', key) && !arranges) {
+      setSpots(open => !open);
+      playUiSound('click');
+    }
+    if (isKey('ranking', key)) {
+      setRanking(open => !open);
+      playUiSound('click');
+    }
+  });
   const scale = uiScaleFactor(GameOptions.uiScale);
   const minimap = GameOptions.minimapCollapsed ? MINIMAP_COLLAPSED_HEIGHT : MINIMAP_SLOT_HEIGHT;
   const top = MINIMAP_SLOT_TOP + (GameOptions.minimapCorner ? (minimap + 6) * scale : 0);
@@ -62,7 +79,7 @@ const InWorldHud = observer(function InWorldHud({ scope }: { scope: string }) {
         {rankingEnabled && <button className="rail-menu" type="button" aria-expanded={showSpots} aria-controls="community-spots"
           onClick={() => setSpots(open => !open)}><i aria-hidden="true">⌖</i>{t('spots.title')}</button>}
         {rankingEnabled && <button className="rail-menu" type="button" aria-expanded={showRanking} aria-controls="community-ranking"
-          onClick={() => setRanking(open => !open)}><i aria-hidden="true">♜</i>Ranking</button>}
+          onClick={() => setRanking(open => !open)}><i aria-hidden="true">♜</i>{t('ranking.title')}</button>}
         {eventsEnabled && <button className="rail-menu" type="button" aria-expanded={showEvents} aria-controls="community-events"
           onClick={() => setEvents(open => !open)}><i aria-hidden="true">◷</i>{t('gm.section.events')}</button>}
         {eventsEnabled && <div className="rail-event-preview" ref={setEventHost} />}

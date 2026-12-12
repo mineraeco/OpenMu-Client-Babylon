@@ -1,6 +1,7 @@
 import type en from './en';
 
 export default {
+  'ranking.title': "Ranking",
   'ranking.yours': "Helyezésed",
   'ranking.overall': "Összesített",
   'ranking.guilds': "Céhek",

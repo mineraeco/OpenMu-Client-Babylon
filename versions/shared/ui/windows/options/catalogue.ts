@@ -294,6 +294,8 @@ const WINDOW_KEYS: readonly KeyAction[] = [
   'emoteMenu',
   'muHelperConfig',
   'sessionStats',
+  'spots',
+  'ranking',
   'options',
 ];
 

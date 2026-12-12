@@ -1,6 +1,7 @@
 import type en from './en';
 
 export default {
+  'ranking.title': "Ranking",
   'ranking.yours': "আপনার অবস্থান",
   'ranking.overall': "সামগ্রিক",
   'ranking.guilds': "গিল্ড",

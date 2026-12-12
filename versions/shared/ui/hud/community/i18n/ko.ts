@@ -1,6 +1,7 @@
 import type en from './en';
 
 export default {
+  'ranking.title': "Ranking",
   'ranking.yours': "내 순위",
   'ranking.overall': "전체",
   'ranking.guilds': "길드",

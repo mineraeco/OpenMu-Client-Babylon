@@ -1,6 +1,7 @@
 import type en from './en';
 
 export default {
+  'ranking.title': "Ranking",
   'ranking.yours': "Zure postua",
   'ranking.overall': "Orokorra",
   'ranking.guilds': "Gremioak",

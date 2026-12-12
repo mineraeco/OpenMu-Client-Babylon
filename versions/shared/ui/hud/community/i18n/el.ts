@@ -1,6 +1,7 @@
 import type en from './en';
 
 export default {
+  'ranking.title': "Ranking",
   'ranking.yours': "Η θέση σου",
   'ranking.overall': "Γενική",
   'ranking.guilds': "Συντεχνίες",

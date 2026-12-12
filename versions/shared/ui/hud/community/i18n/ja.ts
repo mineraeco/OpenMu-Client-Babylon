@@ -1,6 +1,7 @@
 import type en from './en';
 
 export default {
+  'ranking.title': "Ranking",
   'ranking.yours': "自分の順位",
   'ranking.overall': "総合",
   'ranking.guilds': "ギルド",

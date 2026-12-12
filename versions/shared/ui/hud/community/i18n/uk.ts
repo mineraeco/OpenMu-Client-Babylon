@@ -1,6 +1,7 @@
 import type en from './en';
 
 export default {
+  'ranking.title': "Ranking",
   'ranking.yours': "Ваше місце",
   'ranking.overall': "Загалом",
   'ranking.guilds': "Гільдії",

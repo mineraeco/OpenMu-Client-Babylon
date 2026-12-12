@@ -30,6 +30,8 @@ export type KeyAction =
   | 'hideUi'
   | 'sessionStats'
   | 'sortInventory'
+  | 'spots'
+  | 'ranking'
   | 'targetNearest'
   | 'replyWhisper'
   | 'performanceReadout';
@@ -58,6 +60,8 @@ export const KEY_ACTION_LABEL_KEYS: Record<KeyAction, TextKey> = {
   hideUi: 'keys.hideUi',
   sessionStats: 'keys.sessionStats',
   sortInventory: 'keys.sortInventory',
+  spots: 'spots.title',
+  ranking: 'ranking.title',
   targetNearest: 'keys.targetNearest',
   replyWhisper: 'keys.replyWhisper',
   performanceReadout: 'keys.performanceReadout',
@@ -94,6 +98,10 @@ const DEFAULTS: KeyBindings = {
   // Ours: F6, a key no handler of the original reads (NewUIHotKey.cpp, ZzzInterface.cpp).
   sessionStats: 'F6',
   sortInventory: 'KeyS',
+  // MekkaMU: S arranges the bag while it is open and opens the spots otherwise.
+  spots: 'KeyS',
+  // R, its first choice, is the fourth potion slot.
+  ranking: 'KeyB',
   targetNearest: 'KeyN',
   replyWhisper: 'KeyY',
   // Unbound on purpose: a diagnostics readout should not claim a letter from
@@ -171,6 +179,9 @@ function readStored(name: string): Partial<KeyBindings> | null {
 /** Defaults that moved: a saved profile still holding the old one takes the new (the session panel left U). */
 const MOVED_DEFAULTS: Partial<KeyBindings> = { sessionStats: 'KeyU' };
 
+/** Actions added after profiles were saved: they stay without a key when the player already gave theirs away. */
+const ADDED_ACTIONS: readonly KeyAction[] = ['spots', 'ranking'];
+
 function load(): KeyBindings {
   // The character's own set if it has one, else the shared one.
   const parsed = (profile ? readStored(profile) : null) ?? readStored('');
@@ -183,6 +194,12 @@ function load(): KeyBindings {
       if (typeof code === 'string' && code && !RESERVED.has(code) && MOVED_DEFAULTS[action] !== code) {
         loaded[action] = code;
       }
+    }
+    for (const added of ADDED_ACTIONS) {
+      if (parsed[added]) continue;
+      const taken = KEY_ACTIONS.some(action =>
+        action !== added && loaded[action] === DEFAULTS[added] && DEFAULTS[action] !== DEFAULTS[added]);
+      if (taken) loaded[added] = '';
     }
     return loaded;
   } catch {
@@ -224,8 +241,8 @@ export function actionOfKey(code: string): KeyAction | null {
 }
 
 /**
- * Binds `code` to `action`. Another action already on that key is swapped
- * onto the old key so no action is left without one. Returns false when the
+ * Binds `code` to `action`. The actions already on that key are swapped
+ * onto the old key so none is left without one. Returns false when the
  * key is reserved.
  */
 export function setKeyBinding(action: KeyAction, code: string): boolean {
@@ -233,9 +250,9 @@ export function setKeyBinding(action: KeyAction, code: string): boolean {
   const previous = KeyBindings[action];
   if (previous === code) return true;
 
-  const other = actionOfKey(code);
+  const others = KEY_ACTIONS.filter(other => KeyBindings[other] === code);
   runInAction(() => {
-    if (other) KeyBindings[other] = previous;
+    for (const other of others) KeyBindings[other] = previous;
     KeyBindings[action] = code;
   });
 

@@ -110,7 +110,7 @@ const KillResults = observer(function KillResults({ board: kind }: { board: Kill
 export const RankingMenu = observer(function RankingMenu({ onClose }: { onClose: () => void }) {
   const [mode, setMode] = useState<MenuMode>('resets');
   const [classes, setClasses] = useState<CharacterClassNumber[]>([]);
-  return <RailWindow id="community-ranking" title="Ranking" onClose={onClose}>
+  return <RailWindow id="community-ranking" title={t('ranking.title')} onClose={onClose}>
       {serverSetting('combatPowerRanking') && <div className="ranking-classes" role="group" aria-label="Ranking">
         <button type="button" aria-pressed={mode === 'resets'} onClick={() => setMode('resets')}>Resets</button>
         <button type="button" aria-pressed={mode === 'cp'} onClick={() => setMode('cp')}>CP</button>

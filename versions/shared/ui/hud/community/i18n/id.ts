@@ -1,6 +1,7 @@
 import type en from './en';
 
 export default {
+  'ranking.title': "Ranking",
   'ranking.yours': "Peringkatmu",
   'ranking.overall': "Keseluruhan",
   'ranking.guilds': "Guild",

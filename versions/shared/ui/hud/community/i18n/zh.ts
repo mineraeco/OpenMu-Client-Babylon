@@ -1,6 +1,7 @@
 import type en from './en';
 
 export default {
+  'ranking.title': "Ranking",
   'ranking.yours': "你的排名",
   'ranking.overall': "总排名",
   'ranking.guilds': "公会",
