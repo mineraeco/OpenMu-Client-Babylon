@@ -1,7 +1,7 @@
 [
   {
     "version": "alpha-1.4.2",
-    "publishedAt": "2026-12-12T05:00:00-03:00",
+    "publishedAt": "2026-12-12T03:38:00-03:00",
     "notes": {
       "pt": [
         "Personagem (C): a caixa de pontos aceita até 99.999 pontos de uma vez (cinco dígitos).",
