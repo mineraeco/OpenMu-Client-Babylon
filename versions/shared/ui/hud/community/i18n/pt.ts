@@ -93,7 +93,7 @@ export default {
   'shop.vaultInstant': 'Abre imediatamente 120 espaços no baú compartilhado da conta.',
   'shop.storage': 'Depósito da loja',
   'community.partyBonus': "Party",
-  'community.partyBonusHelp': "Soma à sua taxa 2% da taxa do servidor por classe diferente na party a até 10 passos de você, até 10% com cinco classes (ex.: 360× vira 364× com duas classes). Já incluído na sua taxa.",
+  'community.partyBonusHelp': "Soma à sua taxa 10% da taxa do servidor por classe diferente na party a até 10 passos de você, até 50% com cinco classes (ex.: 360× vira 380× com duas classes). Já incluído na sua taxa.",
   'vip.until': "até {date}",
   'vip.renew': "Renovar",
   'vip.upgrade': "Fazer upgrade",

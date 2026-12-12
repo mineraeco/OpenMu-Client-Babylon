@@ -93,7 +93,7 @@ export default {
   'shop.vaultInstant': "Ajoute immédiatement 120 places au coffre partagé du compte.",
   'shop.storage': 'Dépôt de la boutique',
   'community.partyBonus': "Groupe",
-  'community.partyBonusHelp': "Ajoute à ton taux 2 % du taux du serveur par classe différente du groupe à 10 pas ou moins, jusqu'à 10 % avec cinq classes (ex. 360× devient 364× avec deux classes). Déjà inclus dans ton taux.",
+  'community.partyBonusHelp': "Ajoute à ton taux 10 % du taux du serveur par classe différente du groupe à 10 pas ou moins, jusqu'à 50 % avec cinq classes (ex. 360× devient 380× avec deux classes). Déjà inclus dans ton taux.",
   'vip.until': "jusqu'au {date}",
   'vip.renew': "Renouveler",
   'vip.upgrade': "Passer à ce plan",
