@@ -14,7 +14,6 @@ import {
   skillDefinition,
   type SkillDefinition,
 } from '@versions/shared/skills/skillsDatabase';
-import { itemBaseName, ItemsDatabase } from '@versions/shared/items/itemsDatabase';
 import { skillDisplayName } from '@/controllers/assets';
 import { uiClick } from '@/controllers/sound/sfx';
 import { useEventBus } from '@/controllers/interface/hooks';
@@ -513,19 +512,6 @@ const RecoveryTab = observer(() => {
   </div>;
 });
 
-// Resolve a translated name when it unambiguously identifies the same item offline.
-function serverItemName(input: string): string {
-  const query = input.toLowerCase();
-  const names = new Set<string>();
-  for (const item of ItemsDatabase.all()) {
-    const local = itemBaseName(item.Group, item.Index).toLowerCase();
-    if (local.includes(query) || item.ItemName.toLowerCase().includes(query)) names.add(item.ItemName);
-    if (names.size > 1) return input;
-  }
-  const [neutral] = names;
-  return neutral && neutral.length <= MAX_FILTERED_ITEM_CHARS ? neutral : input;
-}
-
 const ObtainTab = observer(() => {
   const draft = MuHelperState.draft;
   const community = serverSetting('communityHud');
@@ -538,9 +524,9 @@ const ObtainTab = observer(() => {
   const maxChars = enhanced || filters ? MAX_FILTERED_ITEM_CHARS : MAX_EXTRA_ITEM_CHARS;
 
   const addItem = () => {
-    const input = itemName.trim().slice(0, maxChars);
-    if (!input) return;
-    const name = enhanced ? serverItemName(input) : input;
+    // As typed: an entry collects every item whose name contains it, like "Sign".
+    const name = itemName.trim().slice(0, maxChars);
+    if (!name) return;
     edit(d => {
       if (d.extraItems.length >= MAX_EXTRA_ITEMS) return;
       if (!d.extraItems.includes(name)) {

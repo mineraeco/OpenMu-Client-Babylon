@@ -100,7 +100,7 @@ const DEFAULTS: KeyBindings = {
   sortInventory: 'KeyS',
   // MekkaMU: S arranges the bag while it is open and opens the spots otherwise.
   spots: 'KeyS',
-  // R, its first choice, is the fourth potion slot.
+  // R stays the fourth potion slot.
   ranking: 'KeyB',
   targetNearest: 'KeyN',
   replyWhisper: 'KeyY',
