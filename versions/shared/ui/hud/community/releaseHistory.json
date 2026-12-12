@@ -1,5 +1,23 @@
 [
   {
+    "version": "alpha-1.4.3",
+    "publishedAt": "2026-12-12T10:00:00-03:00",
+    "notes": {
+      "pt": [
+        "Crystal of Destruction: a quest de Hero Status (Marlon) voltou a ser exigida, junto com o nível 220. Tirar a quest na alpha-1.4.2 foi um engano.",
+        "Quest de Hero Status: ao completar, ela vale na hora. Antes o personagem precisava sair e entrar de novo no jogo para conseguir aprender a skill do Crystal of Destruction. O mesmo vale para o combo da quest Dark Stone."
+      ],
+      "en": [
+        "Crystal of Destruction: the Hero Status quest (Marlon) is required again, together with level 220. Removing the quest in alpha-1.4.2 was a mistake.",
+        "Hero Status quest: it counts as soon as you complete it. Before, the character had to leave and enter the game again to learn the skill of the Crystal of Destruction. The same goes for the combo from the Dark Stone quest."
+      ],
+      "es": [
+        "Crystal of Destruction: la quest de Hero Status (Marlon) vuelve a ser necesaria, junto con el nivel 220. Quitar la quest en la alpha-1.4.2 fue un error.",
+        "Quest de Hero Status: al completarla, cuenta de inmediato. Antes el personaje tenía que salir y volver a entrar al juego para aprender la skill del Crystal of Destruction. Lo mismo vale para el combo de la quest Dark Stone."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.2",
     "publishedAt": "2026-12-12T03:38:00-03:00",
     "notes": {
