@@ -7,6 +7,8 @@ export default {
   'skills.thisSkill': '此技能',
   'skills.classCannotLearn': '你的職業無法學習{name}',
   'skills.alreadyKnown': '你已經學會了{name}',
+  'skills.needMarlonQuest':
+    '學習{name}前，需先完成Marlon的任務（英雄資格）',
   'skills.needMore': '學習{name}需要{label}{required}（還差{more}）',
   'master.nextLevel': '下一等級：',
   'master.requirements': '條件：',

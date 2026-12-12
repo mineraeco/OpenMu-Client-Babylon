@@ -7,6 +7,8 @@ export default {
   'skills.thisSkill': 'αυτή τη δεξιότητα',
   'skills.classCannotLearn': 'Η κλάση σας δεν μπορεί να μάθει {name}',
   'skills.alreadyKnown': 'Γνωρίζετε ήδη {name}',
+  'skills.needMarlonQuest':
+    'Για να μάθεις {name}, ολοκλήρωσε πρώτα την αποστολή του Marlon (ιδιότητα ήρωα)',
   'skills.needMore': 'Απαιτείται {label} {required} για να μάθετε {name} (λείπουν {more})',
   'master.nextLevel': 'Επόμενο επίπεδο:',
   'master.requirements': 'Απαιτήσεις:',

@@ -7,6 +7,8 @@ export default {
   'skills.thisSkill': 'هذه المهارة',
   'skills.classCannotLearn': 'لا يمكن لفئتك تعلّم {name}',
   'skills.alreadyKnown': 'أنت تعرف {name} بالفعل',
+  'skills.needMarlonQuest':
+    'لتعلّم {name}، أكمل أولاً مهمة Marlon (مكانة البطل)',
   'skills.needMore': 'يلزم {label} {required} لتعلّم {name} (ينقصك {more})',
   'master.nextLevel': 'المستوى التالي:',
   'master.requirements': 'المتطلبات:',

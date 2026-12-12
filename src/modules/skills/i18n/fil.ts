@@ -7,6 +7,8 @@ export default {
   'skills.thisSkill': 'ang skill na ito',
   'skills.classCannotLearn': 'Hindi matututunan ng iyong klase ang {name}',
   'skills.alreadyKnown': 'Alam mo na ang {name}',
+  'skills.needMarlonQuest':
+    'Para matutunan ang {name}, tapusin muna ang quest ni Marlon (katayuan ng bayani)',
   'skills.needMore':
     'Kailangan ng {label} {required} para matutunan ang {name} (kulang pa ng {more})',
   'master.nextLevel': 'Susunod na Level:',

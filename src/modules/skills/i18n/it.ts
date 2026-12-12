@@ -7,6 +7,8 @@ export default {
   'skills.thisSkill': 'questa abilità',
   'skills.classCannotLearn': 'La tua classe non può imparare {name}',
   'skills.alreadyKnown': 'Conosci già {name}',
+  'skills.needMarlonQuest':
+    'Per imparare {name}, completa prima la missione di Marlon (stato di eroe)',
   'skills.needMore':
     '{label} {required} per imparare {name} (ne mancano {more})',
 

@@ -7,6 +7,8 @@ export default {
   'skills.thisSkill': 'skill ini',
   'skills.classCannotLearn': 'Kelasmu tidak dapat mempelajari {name}',
   'skills.alreadyKnown': 'Kamu sudah menguasai {name}',
+  'skills.needMarlonQuest':
+    'Untuk mempelajari {name}, selesaikan dulu quest Marlon (status pahlawan)',
   'skills.needMore': '{label} {required} diperlukan untuk mempelajari {name} (kurang {more})',
   'master.nextLevel': 'Level Berikutnya:',
   'master.requirements': 'Syarat:',

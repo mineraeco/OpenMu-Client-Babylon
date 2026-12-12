@@ -7,6 +7,8 @@ export default {
   'skills.thisSkill': '이 스킬',
   'skills.classCannotLearn': '당신의 직업은 {name}을(를) 배울 수 없습니다',
   'skills.alreadyKnown': '{name}은(는) 이미 배웠습니다',
+  'skills.needMarlonQuest':
+    '{name}을(를) 배우려면 먼저 Marlon의 퀘스트(영웅의 자격)를 완료해야 합니다',
   'skills.needMore': '{name}을(를) 배우려면 {label} {required} 필요 ({more} 부족)',
 
   'master.nextLevel': '다음 레벨:',

@@ -7,6 +7,8 @@ export default {
   'skills.thisSkill': 'สกิลนี้',
   'skills.classCannotLearn': 'อาชีพของคุณเรียน {name} ไม่ได้',
   'skills.alreadyKnown': 'คุณรู้ {name} อยู่แล้ว',
+  'skills.needMarlonQuest':
+    'ต้องทำเควสต์ของ Marlon (สถานะฮีโร่) ให้สำเร็จก่อนจึงจะเรียน {name} ได้',
   'skills.needMore':
     'ต้องมี {label} {required} เพื่อเรียน {name} (ขาดอีก {more})',
 

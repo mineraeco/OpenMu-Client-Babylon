@@ -7,6 +7,8 @@ export default {
   'skills.thisSkill': 'Ця навичка',
   'skills.classCannotLearn': '{name}: недоступно для вашого класу',
   'skills.alreadyKnown': '{name}: уже вивчено',
+  'skills.needMarlonQuest':
+    'Щоб вивчити {name}, спершу виконайте завдання Marlon (статус героя)',
   'skills.needMore': '{name}: для вивчення - {label} {required} (бракує {more})',
   'master.nextLevel': 'Наступний рівень:',
   'master.requirements': 'Вимоги:',

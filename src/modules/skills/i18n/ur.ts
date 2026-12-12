@@ -7,6 +7,8 @@ export default {
   'skills.thisSkill': 'یہ سکل',
   'skills.classCannotLearn': 'آپ کی کلاس نہیں سیکھ سکتی: {name}',
   'skills.alreadyKnown': 'آپ پہلے سے جانتے ہیں: {name}',
+  'skills.needMarlonQuest':
+    '{name} سیکھنے کے لیے پہلے Marlon کی مہم (ہیرو کا درجہ) مکمل کریں',
   'skills.needMore': 'سکل {name} سیکھنے کے لیے {label} {required} درکار ({more} مزید درکار)',
   'master.nextLevel': 'اگلا لیول:',
   'master.requirements': 'شرائط:',

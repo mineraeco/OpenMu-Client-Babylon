@@ -7,6 +7,8 @@ export default {
   'skills.thisSkill': 'aquesta habilitat',
   'skills.classCannotLearn': 'La teva classe no pot aprendre {name}',
   'skills.alreadyKnown': 'Ja coneixes {name}',
+  'skills.needMarlonQuest':
+    "Per aprendre {name}, completa abans la missió de Marlon (estat d'heroi)",
   'skills.needMore': 'Es requereix {label} {required} per aprendre {name} (en falten {more})',
   'master.nextLevel': 'Nivell següent:',
   'master.requirements': 'Requisits:',

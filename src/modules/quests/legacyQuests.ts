@@ -26,6 +26,7 @@ import { playUiSound } from '../../controllers/sound/sfx';
 import { showObjectEffect } from '../../ecs/systems/objectEffectSystem';
 import { MAX_QUESTS, QuestActKind, type QuestDefinition } from '@/controllers/assets/mu';
 import { Merchant } from '../npc_shop';
+import { Bag } from '../inventory';
 import { Hero } from '../hero';
 import { Session } from '../session';
 import { addNotification } from '../chat';
@@ -138,6 +139,11 @@ export function legacyQuestCurrentIndex(): number {
 /** `getQuestState2(index)`: stored state, 0…2. */
 export function legacyQuestState(index: number): number {
   return state.states[index] ?? LegacyQuestState.None;
+}
+
+/** Whether the server's list says the hero has not finished quest `index`. False until the list arrives. */
+export function legacyQuestMissing(index: number): boolean {
+  return state.received && legacyQuestState(index) !== LegacyQuestState.Finished;
 }
 
 /** The NPC's lines of the current page. */
@@ -757,6 +763,8 @@ export function installLegacyQuests(): void {
     if (world && target?.transform) showObjectEffect(world.scene, target, 'levelUp');
     playUiSound('changeUp');
   });
+
+  Bag.questMissing = legacyQuestMissing;
 
   EventBus.on('npcTalkStarted', () => hideLegacyQuestWindow());
   EventBus.on('heroWalked', () => closeLegacyQuestWindow());

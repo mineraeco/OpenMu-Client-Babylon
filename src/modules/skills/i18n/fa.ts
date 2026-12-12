@@ -7,6 +7,8 @@ export default {
   'skills.thisSkill': 'این مهارت',
   'skills.classCannotLearn': 'کلاس شما نمی‌تواند مهارت {name} را بیاموزد',
   'skills.alreadyKnown': 'مهارت {name} را از پیش می‌دانید',
+  'skills.needMarlonQuest':
+    'برای یادگیری {name}، ابتدا مأموریت Marlon (جایگاه قهرمان) را کامل کنید',
   'skills.needMore':
     'برای آموختن مهارت {name} به {label} {required} نیاز است ({more} دیگر لازم است)',
   'master.nextLevel': 'سطح بعدی:',

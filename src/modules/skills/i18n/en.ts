@@ -5,6 +5,8 @@ const en = {
   'skills.thisSkill': 'this skill',
   'skills.classCannotLearn': 'Your class cannot learn {name}',
   'skills.alreadyKnown': 'You already know {name}',
+  'skills.needMarlonQuest':
+    "{name} needs Marlon's quest (Hero Status) completed",
   'skills.needMore':
     '{label} {required} required to learn {name} ({more} more needed)',
 

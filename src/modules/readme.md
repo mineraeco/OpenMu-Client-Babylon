@@ -50,7 +50,7 @@ There is no central store any more. What used to be `Store` lives here: `Hero` (
 `addNotification` (chat). The page is the interface controller's (`uiState.ts`), the world `Ecs.world`
 (`src/ecs/current.ts`), the loading flags, the message box and the weather status their
 controllers'. When two modules would import each other, one hands the other a port instead
-(`Bag.grids` from economy, `Bag.beforeConsume` from npc_shop, chat's notification sink from social).
+(`Bag.grids` from economy, `Bag.beforeConsume` from npc_shop, `Bag.questMissing` from quests, chat's notification sink from social).
 
 No module registers a listener when it is loaded, only when it is installed, so a module that is
 off hears nothing (`switchOff.test.ts` checks every module). What still registers at load, ahead

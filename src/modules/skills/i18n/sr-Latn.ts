@@ -7,6 +7,8 @@ export default {
   'skills.thisSkill': 'ova veština',
   'skills.classCannotLearn': 'Tvoja klasa ne može da nauči: {name}',
   'skills.alreadyKnown': 'Već znaš: {name}',
+  'skills.needMarlonQuest':
+    'Da naučiš {name}, prvo završi Marlonov zadatak (status heroja)',
   'skills.needMore': '{label} {required} je potrebno za učenje: {name} (nedostaje još {more})',
   'master.nextLevel': 'Sledeći nivo:',
   'master.requirements': 'Uslovi:',

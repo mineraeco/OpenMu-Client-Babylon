@@ -7,6 +7,8 @@ export default {
   'skills.thisSkill': 'このスキル',
   'skills.classCannotLearn': 'あなたの職業では{name}を習得できません',
   'skills.alreadyKnown': '{name}はすでに習得しています',
+  'skills.needMarlonQuest':
+    '{name}の習得には、先にMarlonのクエスト（英雄の資格）の完了が必要です',
   'skills.needMore': '{name}の習得には{label} {required} が必要です（あと {more}）',
 
   'master.nextLevel': '次のレベル：',

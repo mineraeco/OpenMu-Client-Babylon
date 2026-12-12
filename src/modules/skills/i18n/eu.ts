@@ -7,6 +7,8 @@ export default {
   'skills.thisSkill': 'trebetasun hau',
   'skills.classCannotLearn': 'Zure klaseak ezin du ikasi: {name}',
   'skills.alreadyKnown': 'Dagoeneko badakizu: {name}',
+  'skills.needMarlonQuest':
+    '{name} ikasteko, osatu lehenago Marlonen misioa (heroi-estatusa)',
   'skills.needMore': '{label} {required} behar da hau ikasteko: {name} (falta: {more})',
   'master.nextLevel': 'Hurrengo maila:',
   'master.requirements': 'Baldintzak:',

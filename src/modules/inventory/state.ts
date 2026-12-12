@@ -419,7 +419,8 @@ export const Bag = new (class {
       stats,
       Hero.heroStats(),
       HeroSkills.skills.map(s => s.number),
-      number === 63 && !Session.isOffline ? 'server' : 'client'
+      number === 63 && !Session.isOffline ? 'server' : 'client',
+      this.questMissing ?? undefined
     );
     if (error) {
       addNotification(error, 'error');
@@ -649,6 +650,9 @@ export const Bag = new (class {
 
   /** Runs before a use goes out: the merchant closes its window (set by the npc_shop module). */
   beforeConsume: (() => void) | null = null;
+
+  /** Set by `quests`: whether the hero still has to finish a legacy quest, for a skill item which asks for it. */
+  questMissing: ((index: number) => boolean) | null = null;
 
   constructor() {
     makeObservable(this, {

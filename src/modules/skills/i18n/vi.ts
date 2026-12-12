@@ -7,6 +7,8 @@ export default {
   'skills.thisSkill': 'kỹ năng này',
   'skills.classCannotLearn': 'Lớp nhân vật của bạn không thể học {name}',
   'skills.alreadyKnown': 'Bạn đã biết {name}',
+  'skills.needMarlonQuest':
+    'Để học {name}, hãy hoàn thành nhiệm vụ của Marlon (danh hiệu anh hùng) trước',
   'skills.needMore': 'Cần {label} {required} để học {name} (còn thiếu {more})',
   'master.nextLevel': 'Cấp kế tiếp:',
   'master.requirements': 'Yêu cầu:',

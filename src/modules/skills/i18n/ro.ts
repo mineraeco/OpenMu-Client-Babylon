@@ -7,6 +7,8 @@ export default {
   'skills.thisSkill': 'această abilitate',
   'skills.classCannotLearn': 'Clasa ta nu poate învăța {name}',
   'skills.alreadyKnown': 'Știi deja {name}',
+  'skills.needMarlonQuest':
+    'Pentru a învăța {name}, termină mai întâi misiunea lui Marlon (statut de erou)',
   'skills.needMore':
     '{label} {required} pentru a învăța {name} (mai lipsesc {more})',
 

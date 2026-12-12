@@ -7,6 +7,8 @@ export default {
   'skills.thisSkill': 'tato dovednost',
   'skills.classCannotLearn': 'Nedostupné pro tvoje povolání: {name}',
   'skills.alreadyKnown': 'Už naučeno: {name}',
+  'skills.needMarlonQuest':
+    'Pro naučení {name} nejdřív dokonči Marlonův úkol (status hrdiny)',
   'skills.needMore': 'K naučení je nutné {label} {required} (chybí {more}): {name}',
   'master.nextLevel': 'Další úroveň:',
   'master.requirements': 'Požadavky:',

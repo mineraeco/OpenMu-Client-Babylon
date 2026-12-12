@@ -7,6 +7,8 @@ export default {
   'skills.thisSkill': 'bu yetenek',
   'skills.classCannotLearn': 'Sınıfın bunu öğrenemez: {name}',
   'skills.alreadyKnown': 'Bunu zaten biliyorsun: {name}',
+  'skills.needMarlonQuest':
+    "{name} öğrenmek için önce Marlon'un görevini (kahraman statüsü) tamamla",
   'skills.needMore': 'Öğrenmek için {label} {required} gerekir: {name} ({more} eksik)',
   'master.nextLevel': 'Sonraki Seviye:',
   'master.requirements': 'Gereksinimler:',

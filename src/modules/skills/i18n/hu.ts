@@ -7,6 +7,8 @@ export default {
   'skills.thisSkill': 'ez a képesség',
   'skills.classCannotLearn': 'A kasztod nem tanulhatja meg: {name}',
   'skills.alreadyKnown': 'Már ismered: {name}',
+  'skills.needMarlonQuest':
+    'A(z) {name} megtanulásához előbb teljesítsd Marlon küldetését (hősi rang)',
   'skills.needMore': '{label} {required} szükséges a megtanuláshoz: {name} (még {more} hiányzik)',
   'master.nextLevel': 'Következő szint:',
   'master.requirements': 'Feltételek:',
