@@ -175,7 +175,11 @@ function targetSquareAt(
 
 const POTION_GROUP = 14;
 
+/** Invitation to Santa Village (13/66): each use warps the hero there. */
+const isSantaInvitation = (item: Item): boolean => item.group === 13 && item.num === 66;
+
 function isConsumable(item: Item): boolean {
+  if (isSantaInvitation(item)) return true;
   if (item.group !== POTION_GROUP) return false;
 
   const n = item.num;
