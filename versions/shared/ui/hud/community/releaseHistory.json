@@ -1,5 +1,41 @@
 [
   {
+    "version": "alpha-1.4.7",
+    "publishedAt": "2026-12-13T17:00:00-03:00",
+    "notes": {
+      "pt": [
+        "Coliseu: arena PvP nova, aberta pelo botão Coliseu na lateral. Desafie qualquer jogador, de graça ou apostando WCoin, em melhor de 3 com até 5 minutos. Quem não luta pode assistir de fora da cerca e apostar entre os espectadores. Ranking de lutas, vitórias e derrotas.",
+        "Coliseu: até 5 lutas por dia entre as mesmas duas contas, e até 2 por dia quando os dois lutadores estão no mesmo IP.",
+        "Billion Coin: compre na Lumen, no bar de Lorencia, por 1.000.000.000 zen mais a taxa do castelo. Qualquer NPC compra de volta por 990.000.000. Vale no trade e no Mercado.",
+        "Lahap agora junta pacotes de 40 e 50 joias, e também pacotes de Billion Coin de 10 a 50. O ícone do pacote mostra o número em cima.",
+        "Santa Village: o Papai Noel dá 30 WCoin por dia para cada conta. Os Little Santas dão buffs de 30 minutos (velocidade de ataque, vida, dano, mana, defesa e AG) ou enchem vida e mana.",
+        "Novo /move raklion2: leva para Raklion em 80,115, a partir do nível 280, por 15.000 zen.",
+        "Dark Raven: a dica mostra só Dark Lord, e a barra de comandos do corvo volta a aparecer.",
+        "Ring of Wizard mostra todos os seus bônus na dica, e a Torre Infinita ficou mais leve com o Phantom Knight."
+      ],
+      "en": [
+        "Coliseum: a new PvP arena, opened from the Coliseum button on the side. Challenge any player, for free or betting WCoin, best of 3 within 5 minutes. Anyone not fighting can watch from behind the fence and bet among the spectators. Ranking of fights, wins and losses.",
+        "Coliseum: at most 5 fights a day between the same two accounts, and at most 2 a day when both fighters share an IP.",
+        "Billion Coin: buy it from Lumen, at the Lorencia bar, for 1,000,000,000 zen plus the castle tax. Any NPC buys it back for 990,000,000. It trades and sells on the Market.",
+        "Lahap now packs 40 and 50 jewels, and Billion Coin bundles from 10 to 50. The bundle icon shows the number on top.",
+        "Santa Village: Santa Claus gives every account 30 WCoin a day. The Little Santas give 30-minute buffs (attack speed, life, damage, mana, defense and AG) or refill life and mana.",
+        "New /move raklion2: takes you to Raklion at 80,115, from level 280, for 15,000 zen.",
+        "Dark Raven: the tooltip shows Dark Lord only, and the raven's command bar shows up again.",
+        "Ring of Wizard shows all of its bonuses in the tooltip, and the Infinite Tower runs lighter with the Phantom Knight."
+      ],
+      "es": [
+        "Coliseo: una nueva arena PvP, abierta desde el botón Coliseo del costado. Desafía a cualquier jugador, gratis o apostando WCoin, al mejor de 3 en hasta 5 minutos. Quien no pelea puede mirar detrás de la cerca y apostar entre los espectadores. Ranking de peleas, victorias y derrotas.",
+        "Coliseo: hasta 5 peleas por día entre las mismas dos cuentas, y hasta 2 por día cuando los dos luchadores comparten IP.",
+        "Billion Coin: cómprala a Lumen, en el bar de Lorencia, por 1.000.000.000 zen más el impuesto del castillo. Cualquier NPC la recompra por 990.000.000. Se puede intercambiar y vender en el Mercado.",
+        "Lahap ahora junta paquetes de 40 y 50 joyas, y paquetes de Billion Coin de 10 a 50. El ícono del paquete muestra el número encima.",
+        "Santa Village: Papá Noel da 30 WCoin por día a cada cuenta. Los Little Santas dan buffs de 30 minutos (velocidad de ataque, vida, daño, maná, defensa y AG) o llenan la vida y el maná.",
+        "Nuevo /move raklion2: lleva a Raklion en 80,115, desde el nivel 280, por 15.000 zen.",
+        "Dark Raven: la descripción muestra solo Dark Lord, y la barra de comandos del cuervo vuelve a aparecer.",
+        "Ring of Wizard muestra todos sus bonos en la descripción, y la Torre Infinita va más liviana con el Phantom Knight."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.6",
     "publishedAt": "2026-12-13T03:30:00-03:00",
     "notes": {

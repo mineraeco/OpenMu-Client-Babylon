@@ -3,13 +3,13 @@ import { expect, it } from 'vitest';
 import { ReleaseNotes } from './releaseNotes';
 
 it.each([
-  ['pt', 'Notas da versão', 'Torre Infinita: 20 monstros'],
-  ['en', 'Release notes', 'Infinite Tower: 20 monsters'],
-  ['es', 'Notas de la versión', 'Torre Infinita: 20 monstruos'],
-  ['de', 'Release notes', 'Infinite Tower: 20 monsters'],
+  ['pt', 'Notas da versão', 'Coliseu: arena PvP nova'],
+  ['en', 'Release notes', 'Coliseum: a new PvP arena'],
+  ['es', 'Notas de la versión', 'Coliseo: una nueva arena PvP'],
+  ['de', 'Release notes', 'Coliseum: a new PvP arena'],
 ])('offers the current release and its notes in %s', (language, title, note) => {
   const markup = renderToStaticMarkup(<ReleaseNotes language={language} />);
-  expect(markup).toContain(`aria-label="${title} · alpha-1.4.6"`);
+  expect(markup).toContain(`aria-label="${title} · alpha-1.4.7"`);
   expect(markup).toContain('<summary>alpha-1.4.2 <time');
   expect(markup).toContain(title);
   expect(markup).toContain(note);
