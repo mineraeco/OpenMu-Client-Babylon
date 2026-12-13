@@ -16,7 +16,7 @@ public sealed class TowerSettings
     /// <summary>The seconds between arriving on a floor and its monsters.</summary>
     public int PauseSeconds { get; set; } = 3;
 
-    public int MonsterCount { get; set; } = 10;
+    public int MonsterCount { get; set; } = 20;
 
     /// <summary>The level of the monsters of floor 1. Each floor adds it again: 2, 4, 6...</summary>
     public int LevelsPerFloor { get; set; } = 2;
@@ -24,13 +24,13 @@ public sealed class TowerSettings
     /// <summary>Every floor with this step has a boss, alone.</summary>
     public int BossStep { get; set; } = 10;
 
-    public int BossLevelsPerFloor { get; set; } = 5;
+    public int BossLevelsPerFloor { get; set; } = 3;
 
     /// <summary>How much more health a boss has than a common monster of its level.</summary>
     public int BossHealthFactor { get; set; } = 5;
 
     /// <summary>The WCoin of a boss is its floor multiplied by this number.</summary>
-    public int BossWCoinPerFloor { get; set; } = 50;
+    public int BossWCoinPerFloor { get; set; } = 25;
 
     /// <summary>Every floor with this step gives a Talisman of Chaos Assembly instead of WCoin.</summary>
     public int TalismanStep { get; set; } = 50;
@@ -42,15 +42,15 @@ public sealed class TowerSettings
     public int FloorWCoin { get; set; } = 25;
 
     /// <summary>The chance in percent that a common floor gives jewels instead of WCoin.</summary>
-    public int JewelPercent { get; set; } = 50;
+    public int JewelPercent { get; set; } = 80;
 
-    /// <summary>How many jewels come, with the weight of each amount.</summary>
-    public List<TowerJewelAmount> JewelAmounts { get; set; } = [new(1, 70), new(10, 20), new(20, 7), new(30, 3)];
+    /// <summary>How many jewels come, with the weight of each amount. The weights add up to <see cref="JewelPercent"/>, so each one is the chance of the floor.</summary>
+    public List<TowerJewelAmount> JewelAmounts { get; set; } = [new(1, 50), new(10, 15), new(20, 10), new(30, 5)];
 
-    /// <summary>The jewels: the loose one and its packed item, whose level 0, 1 and 2 hold 10, 20 and 30.</summary>
+    /// <summary>The jewels, Bless and Soul: the loose one and its packed item, whose level 0, 1 and 2 hold 10, 20 and 30.</summary>
     public List<TowerJewel> Jewels { get; set; } =
     [
-        new(14, 13, 30), new(14, 14, 31), new(14, 16, 136), new(14, 22, 137), new(14, 31, 138), new(14, 42, 140), new(12, 15, 141),
+        new(14, 13, 30), new(14, 14, 31),
     ];
 }
 

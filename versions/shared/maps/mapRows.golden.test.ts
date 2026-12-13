@@ -44,15 +44,15 @@ import type { ENUM_WORLD } from '@/core/types';
  * must not move with them. Update on purpose only.
  */
 const HASHES = {
-  beds: 'ae3d764ba4e50dfe0e228f5f055a3a4d9d18da4f0376c722c5c2ce721376c062',
-  music: '54f0021bf17d47f2872ad4103ddaf310d57cb5c1e3923d8854886de4c4eaa39d',
+  beds: '862b4461c8378551c381e0dccaf15afa08d0bc8344ec5a625c3782c7669fcdd1',
+  music: '4efdb696ad7ed922cf6f1788778a0f4c71e9dce397eb94b19ba1ae70034e3aba',
   objectLoops: 'e215aeac385d6ba683d233c6c7d62b1c2d64f32f7f291781a537967fcf40559a',
   monsterCues: '4e7ba9bf7341271206e455f17cc01cfcbe27c0645e04dcf06994d0dfacf30e7f',
-  looks: 'cfad046b38680a4a11f0bfc2641145c76c46138dbf6122e2d888376ba2b5edd8',
-  objectLights: '16f1f9327ba62a60cd83097aba66f89180b7fdab2a519b86abd696230a153130',
+  looks: '1cbf9edc459ba1a361d00256c7b63cc5ff4acac47e8e7615955884970e95e338',
+  objectLights: '113041475e5042f2ce5a03764e1147fd1df79bcf07d1028526fcdcce74f36a19',
   weather: '534da46d8902e3308061227333539d88da1f7e9f9fea4779b4776607f9b00310',
-  terrain: '34e64214ffaa890a0ebd19d0a99cb1b703b495b2b5c957fdecb4f741e4f6145f',
-  worldLists: 'd3659c5bc1d03bf2f1db5f76c115adb38aa560a4a2570d11e361a5d5f5ed759d',
+  terrain: '89a3eebfef8f808b5c98e3736d24d09c82b29799e77e8e5b9256d54b66bfe28d',
+  worldLists: 'd539caea32628974fbeaedeea9033e940b943f6b1f941734ad36146781b24822',
 };
 
 vi.hoisted(() => {

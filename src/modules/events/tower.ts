@@ -16,14 +16,17 @@ const MAPS: ReadonlySet<ENUM_WORLD> = new Set([ENUM_WORLD.WD_82TOWER]);
 /** How long the line of a lost floor stays up, also after the way back to town. */
 const LOST_SECONDS = 12;
 const MESSAGE_MS = 5000;
+/** How long the banner of a cleared floor stays in the middle of the screen. */
+const BANNER_SECONDS = 6;
 
 const state = observable(
-  { entrance: null as TowerEntrance | null, visit: null as TowerVisit | null, seconds: 0 },
+  { entrance: null as TowerEntrance | null, visit: null as TowerVisit | null, seconds: 0, banner: null as TowerVisit | null },
   {},
   { deep: false }
 );
 /** When the visit's seconds end. The clock reads the time, because the frames stop in a background tab. */
 let endsAt = 0;
+let bannerEndsAt = 0;
 
 /** The Tower Keeper's window, or null when it is closed. */
 export function towerEntrance(): TowerEntrance | null {
@@ -33,6 +36,11 @@ export function towerEntrance(): TowerEntrance | null {
 /** The visit and the seconds left, or null outside the tower. */
 export function towerClock(): { visit: TowerVisit; seconds: number } | null {
   return state.visit && { visit: state.visit, seconds: Math.ceil(state.seconds) };
+}
+
+/** The cleared floor and its prize, for a few seconds in the middle of the screen. */
+export function towerBanner(): TowerVisit | null {
+  return state.banner;
 }
 
 export function closeTower(): void {
@@ -52,6 +60,13 @@ function receive(next: TowerState): void {
       state.entrance = next;
       return;
     }
+    // The banner in the middle of the screen, once per floor.
+    if (next.phase === 'cleared' && (state.visit?.phase !== 'cleared' || state.visit.floor !== next.floor)) {
+      state.banner = next;
+      bannerEndsAt = Date.now() + BANNER_SECONDS * 1000;
+    }
+    // It goes as soon as the next floor starts.
+    if (next.phase !== 'cleared') state.banner = null;
     state.visit = next;
     state.seconds = next.phase === 'lost' ? LOST_SECONDS : next.seconds;
     endsAt = Date.now() + state.seconds * 1000;
@@ -59,6 +74,7 @@ function receive(next: TowerState): void {
 }
 
 function update(map: ENUM_WORLD): void {
+  if (state.banner && (Date.now() >= bannerEndsAt || !MAPS.has(map))) runInAction(() => (state.banner = null));
   if (!state.visit) return;
   runInAction(() => {
     state.seconds = Math.max(0, (endsAt - Date.now()) / 1000);

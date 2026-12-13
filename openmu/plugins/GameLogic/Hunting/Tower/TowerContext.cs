@@ -29,7 +29,7 @@ internal sealed class TowerContext : MiniGameContext
     private const byte HallStartY = 153;
 
     private static readonly (byte StartX, byte StartY, byte EndX, byte EndY) Corridor = (157, 136, 165, 151);
-    private static readonly (byte StartX, byte StartY, byte EndX, byte EndY) Gate = (160, 186, 162, 190);
+    private static readonly (byte StartX, byte StartY, byte EndX, byte EndY) Gate = (160, 180, 162, 182);
     private static readonly Point Arrival = new(161, 155);
 
     private readonly Player _player;
@@ -122,6 +122,8 @@ internal sealed class TowerContext : MiniGameContext
     {
         try
         {
+            // The NPCs of the entrance: an instance map doesn't place its spawns by itself.
+            await this._spawner.InitializeStateAsync(this.Map).ConfigureAwait(false);
             if (!await this.WaitForAsync(() => this._player.CurrentMap == this.Map && this._player.Position.Y >= HallStartY).ConfigureAwait(false))
             {
                 return;
@@ -213,10 +215,10 @@ internal sealed class TowerContext : MiniGameContext
             GameMap = this.Map.Definition,
             Quantity = 1,
             SpawnTrigger = SpawnTrigger.OnceAtEventStart,
-            X1 = (byte)(isBoss ? 160 : 147),
-            X2 = (byte)(isBoss ? 162 : 176),
-            Y1 = (byte)(isBoss ? 171 : 165),
-            Y2 = (byte)(isBoss ? 173 : 181),
+            X1 = (byte)(isBoss ? 160 : 150),
+            X2 = (byte)(isBoss ? 162 : 173),
+            Y1 = (byte)(isBoss ? 168 : 162),
+            Y2 = (byte)(isBoss ? 170 : 177),
         };
         return await this._spawner.InitializeSpawnAsync(index, this.Map, area, null, NullDropGenerator.Instance).ConfigureAwait(false) is not null;
     }

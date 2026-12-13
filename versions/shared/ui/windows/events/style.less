@@ -434,6 +434,34 @@
 
 .tower-clock-reward { color: #f1cb85; }
 
+// The cleared floor and its prize, big over the middle of the screen.
+.tower-banner {
+  position: fixed;
+  top: 32%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: .3rem;
+  padding: .7rem 1.6rem;
+  background: rgba(0, 0, 0, .55);
+  border-radius: 6px;
+  pointer-events: none;
+  text-align: center;
+  color: rgb(255, 200, 80);
+  text-shadow: 0 2px 4px #000;
+  z-index: 50;
+  animation: tower-banner-in .35s ease-out;
+  strong { font-size: 2.4rem; line-height: 1.1; }
+  span { font-size: 1.15rem; }
+  em { font-style: normal; font-size: 1.5rem; color: #fff1c4; }
+}
+
+@keyframes tower-banner-in {
+  from { opacity: 0; transform: translateX(-50%) scale(.85); }
+  to { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+
 // MekkaMU: Jerint's Imperial Guardian card and the fortress clock.
 .imperial-guardian-tickets {
   display: grid;

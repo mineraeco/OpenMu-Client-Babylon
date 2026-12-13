@@ -2,7 +2,7 @@ import { serverSetting } from '@/modules/servers/serverManifest';
 import { NpcPanel, NpcPrompt } from '../_shared/npcPanel';
 import { CastleSiegeWindow } from './castleSiegeWindow';
 import { DoppelgangerCard, DoppelgangerClock } from './doppelgangerWindow';
-import { TowerCard, TowerClock } from './towerWindow';
+import { TowerBanner, TowerCard, TowerClock } from './towerWindow';
 import { DevilSquareClock } from './devilSquareClock';
 import { ImperialGuardianCard, ImperialGuardianClock } from './imperialGuardianWindow';
 import { CastleSeniorWindow, LandOfTrialsGuardWindow } from './castleSeniorWindow';
@@ -914,6 +914,7 @@ export const EventWindows = observer(() => (
     <DevilSquareClock />
     <TowerCard />
     <TowerClock />
+    <TowerBanner />
     <ImperialGuardianCard />
     <ImperialGuardianClock />
     <GoldenArcherWindow />

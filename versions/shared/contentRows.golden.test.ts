@@ -28,11 +28,11 @@ import './skills';
  * must not move with them. Update on purpose only.
  */
 const HASHES = {
-  meshAnimations: 'cc6043586025c52fc1eec32f879646073c775701d4a2db7638c793b5fc74c3c4',
+  meshAnimations: 'df804d8180f5f4267e4644f20354e5ecd20bafdb76bd4abd5c3cee8d5e0a3f2f',
   footsteps: 'bc29165166ef34d17ea6a9608e886848c69712c0208812d9e4e2949a459e312b',
   deathBurst: 'baf4b07991baf76832a9ae71199d6a35ca39b6aaf1644e9f353257ccbe82c432',
   ambient: '41300460968ce59b12238edc77287ba84361b0631534c0cb77a0eee3f3b8a5c3',
-  boids: '97656f6281a53a6923d537a8a2eb80fdf3b362f8aa90f3c6de64bbab9beedf28',
+  boids: 'bba4dd0c9090d08542510c62e79d95fab13f3b1c7c3f527637c30941d8f8a23b',
   packetSounds: 'b2ba044b23b516f77ad3d7dd87882521c6105384468e8f6e92798dfc45f26d30',
   warriorGlint: '1389fbfce19304f55df3cdc1db7fb6e86d7c4702b4625de504f1f43bd66dacfe',
   characterLights: 'b902ca420087248e66c327a109ca93da5c7ecdee74bde201beb512b28ab8b738',

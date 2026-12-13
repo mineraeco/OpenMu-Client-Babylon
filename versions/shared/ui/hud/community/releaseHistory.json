@@ -1,5 +1,35 @@
 [
   {
+    "version": "alpha-1.4.6",
+    "publishedAt": "2026-12-13T03:30:00-03:00",
+    "notes": {
+      "pt": [
+        "Torre Infinita: 20 monstros por andar. Os bosses, a cada 10 andares, agora têm nível 3 vezes o andar (antes era 5).",
+        "Novos prêmios da torre nos andares comuns: 20% de chance de 25 WCoin; senão joias, só Bless ou Soul: 1 (50%), 10 (15%), 20 (10%) ou 30 (5%). Os bosses pagam 25 WCoin por andar (250 no andar 10).",
+        "Torre Infinita com visual novo: piso e paredes de Dungeon, bem mais claro, e um salão menor.",
+        "Ao vencer um andar, aparece um aviso grande no meio da tela com o prêmio. Ele some ao passar para o próximo andar.",
+        "A Potion Girl Amy agora fica no salão de entrada da torre.",
+        "O minimapa da torre mostra o portão para o próximo andar no lugar certo."
+      ],
+      "en": [
+        "Infinite Tower: 20 monsters per floor. The bosses, every 10 floors, now have level 3 times the floor (it was 5).",
+        "New tower prizes on common floors: 20% chance of 25 WCoin; otherwise jewels, Bless or Soul only: 1 (50%), 10 (15%), 20 (10%) or 30 (5%). Bosses pay 25 WCoin per floor (250 on floor 10).",
+        "The Infinite Tower has a new look: Dungeon floor and walls, much brighter, and a smaller hall.",
+        "When you win a floor, a big notice shows the prize in the middle of the screen. It goes away when you move on to the next floor.",
+        "Potion Girl Amy now stands in the tower's entrance hall.",
+        "The tower minimap shows the gate to the next floor in the right place."
+      ],
+      "es": [
+        "Torre Infinita: 20 monstruos por piso. Los jefes, cada 10 pisos, ahora tienen nivel 3 veces el piso (antes era 5).",
+        "Nuevos premios de la torre en los pisos comunes: 20% de probabilidad de 25 WCoin; si no, joyas, solo Bless o Soul: 1 (50%), 10 (15%), 20 (10%) o 30 (5%). Los jefes pagan 25 WCoin por piso (250 en el piso 10).",
+        "La Torre Infinita tiene un aspecto nuevo: suelo y paredes de Dungeon, mucho más claro, y una sala más pequeña.",
+        "Al ganar un piso, aparece un aviso grande con el premio en el centro de la pantalla. Desaparece al pasar al siguiente piso.",
+        "La Potion Girl Amy ahora está en la sala de entrada de la torre.",
+        "El minimapa de la torre muestra la puerta al siguiente piso en el lugar correcto."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.5",
     "publishedAt": "2026-12-13T00:30:00-03:00",
     "notes": {

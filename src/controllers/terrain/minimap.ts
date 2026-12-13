@@ -128,7 +128,8 @@ async function readWorldMinimap(map: ENUM_WORLD): Promise<WorldMinimap | null> {
     }
   }
 
-  const markers = await readMarkers(worldNum);
+  // A map with its own ground (`terrainWorld`) has none of the asset world's markers.
+  const markers = layer?.terrainWorld ? [] : await readMarkers(worldNum);
   return { image, markers: markers.length ? markers : [...(layer?.minimapMarkers ?? [])] };
 }
 

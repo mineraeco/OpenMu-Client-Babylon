@@ -2,7 +2,7 @@ import { observer } from 'mobx-react-lite';
 import { t } from '@/i18n';
 import { events } from '@/modules/events';
 import { EVENT_TEXT } from '@/modules/events/recipes';
-import { enterTower, towerClock, towerEntrance } from '@/modules/events/tower';
+import { enterTower, towerBanner, towerClock, towerEntrance } from '@/modules/events/tower';
 import { itemDisplayName } from '@/controllers/interface/itemTooltip';
 import { isPackedJewel } from '@/controllers/item_rules';
 import type { TowerItem, TowerVisit } from '@/modules/hero/hunting';
@@ -12,8 +12,9 @@ import { NpcPanel } from '../_shared/npcPanel';
 
 /** An item of a prize; the packed jewels say how many they hold. */
 function itemLine({ group, number, level }: TowerItem): string {
-  const name = itemDisplayName({ group, num: number, lvl: level });
-  return isPackedJewel(group, number) ? `${name} ×${(level + 1) * 10}` : name;
+  // A packed jewel's level is how many it holds: shown as the count, not as +N.
+  if (isPackedJewel(group, number)) return `${itemDisplayName({ group, num: number, lvl: 0 })} ×${(level + 1) * 10}`;
+  return itemDisplayName({ group, num: number, lvl: level });
 }
 
 function rewardLine(reward: NonNullable<TowerVisit['reward']>): string {
@@ -34,6 +35,17 @@ export const TowerCard = observer(() => {
     <p>{t('event.towerRules', { minutes: Math.round(tower.seconds / 60) })}</p>
     <button type="button" onClick={() => void enterTower()}>{EVENT_TEXT.enter}</button>
   </NpcPanel>;
+});
+
+/** The cleared floor and its prize, big in the middle of the screen. */
+export const TowerBanner = observer(() => {
+  const banner = towerBanner();
+  if (!banner) return null;
+  return <div className="tower-banner" role="status">
+    <strong>{t('event.towerFloor', { floor: banner.floor })}</strong>
+    <span>{t('event.towerCleared')}</span>
+    {banner.reward && <em>{rewardLine(banner.reward)}</em>}
+  </div>;
 });
 
 function clock(seconds: number): string {

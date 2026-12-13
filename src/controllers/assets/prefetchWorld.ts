@@ -39,7 +39,7 @@ export function reloadTerrainFile(url: string): Promise<Uint8Array> {
   return plainBytes(resolveUrlToDataFolder(url), { cache: 'reload', signal: AbortSignal.timeout(45_000) });
 }
 
-/** The five terrain files and the tile textures of one world, in load order. */
+/** The five terrain files and the tile textures of one world, in load order. A map with its own ground (`terrainWorld`) has its own light too. */
 export function terrainFilesFor(map: ENUM_WORLD): string[] {
   const folder = `World${assetWorldNum(map)}/`;
   const groundNum = maps.terrainWorldNum(map);
@@ -49,7 +49,7 @@ export function terrainFilesFor(map: ENUM_WORLD): string[] {
     `${ground}EncTerrain${groundNum}.att`,
     `${ground}TerrainHeight.OZB`,
     `${ground}EncTerrain${groundNum}.map`,
-    `${folder}TerrainLight.OZJ`,
+    `${ground}TerrainLight.OZJ`,
     `${ground}EncTerrain${groundNum}.obj`,
     ...getTilesList(map).map(tile => `${folder}${tile}.OZJ`),
   ];

@@ -9,7 +9,7 @@ vi.hoisted(() => {
 await import('@versions/shared/skills/skillVisuals');
 const { ENUM_WORLD } = await import('@/core/types');
 const { installHunting } = await import('../hero/hunting');
-const { enterTower, installTower, towerClock, towerEntrance, towerLayer } = await import('./tower');
+const { enterTower, installTower, towerBanner, towerClock, towerEntrance, towerLayer } = await import('./tower');
 
 const sent: Array<Record<string, unknown>> = [];
 const listeners: Array<(packet: Uint8Array) => void> = [];
@@ -52,6 +52,24 @@ describe('the infinite tower', () => {
     expect(towerClock()).toMatchObject({ seconds: 290, visit: { remaining: 10 } });
     pass(ENUM_WORLD.WD_0LORENCIA, 1);
     expect(towerClock()).toBeNull();
+  });
+
+  it('puts the cleared floor and its prize in the middle of the screen for a few seconds', () => {
+    const reward = { wCoin: 25, items: [] };
+    deliver({ tower: { ...visit, floor: 7, phase: 'fight' } });
+    deliver({ tower: { ...visit, floor: 7, phase: 'cleared', remaining: 0, reward } });
+    expect(towerBanner()).toMatchObject({ floor: 7, reward });
+    pass(ENUM_WORLD.WD_82TOWER, 4);
+    deliver({ tower: { ...visit, floor: 7, phase: 'cleared', remaining: 0, reward } });
+    pass(ENUM_WORLD.WD_82TOWER, 3);
+    expect(towerBanner()).toBeNull();
+  });
+
+  it('takes the banner away as soon as the next floor starts', () => {
+    deliver({ tower: { ...visit, floor: 8, phase: 'cleared', remaining: 0, reward: { wCoin: 25, items: [] } } });
+    expect(towerBanner()).not.toBeNull();
+    deliver({ tower: { ...visit, floor: 9, phase: 'entrance' } });
+    expect(towerBanner()).toBeNull();
   });
 
   it('keeps the line of a lost floor for a while back in town', () => {
