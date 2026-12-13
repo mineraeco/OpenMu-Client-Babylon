@@ -121,4 +121,6 @@ export default {
   'spots.favorites': "รายการโปรด",
   'spots.favorite': "เพิ่มในรายการโปรด",
   'spots.unfavorite': "นำออกจากรายการโปรด",
+  'ranking.tower': "หอคอย",
+  'ranking.floor': "ชั้น",
 } satisfies Partial<Record<keyof typeof en, string>>;

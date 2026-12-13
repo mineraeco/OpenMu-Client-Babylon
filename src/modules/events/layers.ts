@@ -12,6 +12,7 @@ import { goldenArcherLayer } from './goldenArcher';
 import { kanturuLayer } from './kanturu';
 import { castleSiegeLayer } from './castleSiege';
 import { castleSeniorLayer } from './castleSenior';
+import { towerLayer } from './tower';
 import { scheduleLayer } from './schedule';
 
 /**
@@ -36,5 +37,6 @@ export const EVENT_LAYERS: readonly EventLayer[] = [
   kanturuLayer, // the Refinery Tower gateway and the in-event figure
   castleSiegeLayer, // the guardsman's registration window
   castleSeniorLayer, // the Senior's castle management and the Land of Trials guard
+  towerLayer, // the infinite tower's window and clock
   scheduleLayer, // when the three events next open, for the HUD rows
 ];

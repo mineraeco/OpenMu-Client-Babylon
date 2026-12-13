@@ -164,7 +164,7 @@ describe('assetsIndex', () => {
       ...numbers('public/game-assets', /^(?:World|Object)(\d+)$/i),
       ...numbers('Data', /^World(\d+)$/i),
     ]);
-    const read = new Set(MAP_LAYERS.flatMap(layer => layer.worlds.map(world => layer.assetWorld ?? world + 1)));
+    const read = new Set(MAP_LAYERS.flatMap(layer => layer.worlds.flatMap(world => [layer.assetWorld ?? world + 1, layer.terrainWorld ?? layer.assetWorld ?? world + 1])));
     const worlds = Object.fromEntries(INDEXED_VERSIONS.map(v => [v.id, [...v.data.worlds]]));
 
     const sorted = (list: number[]) => list.sort((a, b) => a - b);
@@ -178,7 +178,7 @@ describe('assetsIndex', () => {
   // drawn on a map's models, so one no map reads is dead weight (object55 / object56 were).
   it('ships texture packs with only the world folders a map reads, counted as index.json says', () => {
     const PACKS = join(import.meta.dirname, '..', 'public/packs');
-    const read = new Set(MAP_LAYERS.flatMap(layer => layer.worlds.map(world => layer.assetWorld ?? world + 1)));
+    const read = new Set(MAP_LAYERS.flatMap(layer => layer.worlds.flatMap(world => [layer.assetWorld ?? world + 1, layer.terrainWorld ?? layer.assetWorld ?? world + 1])));
     const index = JSON.parse(readFileSync(join(PACKS, 'index.json'), 'utf8'));
 
     for (const pack of index.packs as { id: string; textures: number; bytes: number }[]) {

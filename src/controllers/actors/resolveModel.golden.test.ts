@@ -7,8 +7,8 @@ import { createHash } from 'node:crypto';
  * `isKnownObjectType` knows it, and the NPC tables the generic factories read (file and scale).
  * Moving NPC content must leave these hashes alone; update them on purpose.
  */
-const RESOLVE_HASH = '0182484853a171ceaa3005b628d78d8618ba7b8b70d494a589a3b75e2f8a789e';
-const TABLES_HASH = 'b948d063eafc9dc9cd6503e72c2b26666ac10b176438ca7685aca8f7f5425665';
+const RESOLVE_HASH = 'f743adc34690f41e2baed072ae27914062f69975ecbef8f160fedb53a0fcb7ea';
+const TABLES_HASH = '6225479fd4d688a8fd6820d6d58efd8652597253f16bcc7f113cacc700dc5257';
 
 const hash = (v: unknown) => createHash('sha256').update(JSON.stringify(v)).digest('hex');
 
@@ -36,7 +36,7 @@ describe('model resolution', () => {
       return [type, m.isKnownObjectType(type), f.name, f.OverrideScale, base, f.NpcClass ?? null, f.NpcAlwaysFly ?? false, firstOf.get(f)];
     });
 
-    expect(rows.filter(r => r[1]).length).toBe(530);
+    expect(rows.filter(r => r[1]).length).toBe(531);
     expect(hash(rows)).toBe(RESOLVE_HASH);
   }, 120_000);
 
@@ -44,7 +44,7 @@ describe('model resolution', () => {
     const m = await load();
     const tables = [m.NPC_MODEL_TABLE, m.GEARED_NPC_TABLE, m.TRANSFORMED_NPC_TABLE, m.TRAP_MODEL_TABLE, m.CHARACTER_SKIN_PARTS];
 
-    expect(tables.map(t => Object.keys(t).length)).toEqual([90, 13, 8, 6, 9]);
+    expect(tables.map(t => Object.keys(t).length)).toEqual([91, 13, 8, 6, 9]);
     expect(hash(tables)).toBe(TABLES_HASH);
   }, 120_000);
 });

@@ -121,4 +121,6 @@ export default {
   'spots.favorites': "Oblíbené",
   'spots.favorite': "Přidat do oblíbených",
   'spots.unfavorite': "Odebrat z oblíbených",
+  'ranking.tower': "Věž",
+  'ranking.floor': "Patro",
 } satisfies Partial<Record<keyof typeof en, string>>;

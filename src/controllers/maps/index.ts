@@ -142,6 +142,11 @@ class Maps implements Controller {
     return this.layerFor(world)?.assetWorld ?? world + 1;
   }
 
+  /** The folder of the world's ground files: the entry's `terrainWorld`, else `assetWorldNum`. */
+  terrainWorldNum(world: ENUM_WORLD): number {
+    return this.layerFor(world)?.terrainWorld ?? this.assetWorldNum(world);
+  }
+
   /** Tile textures by slot; empty (and an error) for a world without an entry. */
   tiles(world: ENUM_WORLD): readonly string[] {
     const layer = this.layerFor(world);

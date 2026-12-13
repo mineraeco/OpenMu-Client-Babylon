@@ -121,4 +121,6 @@ export default {
   'spots.favorites': "Kedvencek",
   'spots.favorite': "Hozzáadás a kedvencekhez",
   'spots.unfavorite': "Eltávolítás a kedvencek közül",
+  'ranking.tower': "Torony",
+  'ranking.floor': "Emelet",
 } satisfies Partial<Record<keyof typeof en, string>>;

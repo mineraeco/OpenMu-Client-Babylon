@@ -92,7 +92,7 @@ public sealed class KillRankingPlugIn : IPlayerKillCountedPlugIn, IAttackableGot
     }
 
     private int PointsFor(IAttackable attackable)
-        => attackable is Monster { SummonedBy: null, CurrentMap: { } map } monster
+        => attackable is Monster { SummonedBy: null, CurrentMap: { } map } monster && !Tower.TowerContext.IsTower(map)
             ? (this.Configuration ?? new KillRankingSettings()).PointsFor(monster.Definition.Number, map.MapId)
             : 0;
 

@@ -121,4 +121,6 @@ export default {
   'spots.favorites': "Αγαπημένα",
   'spots.favorite': "Προσθήκη στα αγαπημένα",
   'spots.unfavorite': "Αφαίρεση από τα αγαπημένα",
+  'ranking.tower': "Πύργος",
+  'ranking.floor': "Όροφος",
 } satisfies Partial<Record<keyof typeof en, string>>;

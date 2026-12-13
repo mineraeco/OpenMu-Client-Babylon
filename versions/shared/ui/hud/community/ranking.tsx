@@ -71,7 +71,7 @@ const GuildResults = observer(function GuildResults() {
   </>;
 });
 
-// PK counts the kills that raised the PK level. Bosses sum the points of the bosses where the character dealt the most damage.
+// The tower ranks by the highest cleared floor. PK counts the kills that raised the PK level. Bosses sum the points of the bosses where the character dealt the most damage.
 const KillResults = observer(function KillResults({ board: kind }: { board: KillBoard }) {
   const [weekly, setWeekly] = useState(false);
   const [board, setBoard] = useState<KillLeaderboard>();
@@ -84,12 +84,12 @@ const KillResults = observer(function KillResults({ board: kind }: { board: Kill
       .catch(() => { if (active) setFailed(true); });
     return () => { active = false; };
   }, [kind, weekly, attempt]);
-  const scoreLabel = kind === 'pk' ? t('ranking.kills') : t('ranking.points');
+  const scoreLabel = { pk: t('ranking.kills'), boss: t('ranking.points'), tower: t('ranking.floor') }[kind];
   return <>
-    <div className="ranking-classes" role="group" aria-label={kind === 'pk' ? t('ranking.pk') : t('ranking.bosses')}>
+    {kind !== 'tower' && <div className="ranking-classes" role="group" aria-label={kind === 'pk' ? t('ranking.pk') : t('ranking.bosses')}>
       <button type="button" aria-pressed={!weekly} onClick={() => setWeekly(false)}>{t('ranking.allTime')}</button>
       <button type="button" aria-pressed={weekly} onClick={() => setWeekly(true)}>{t('ranking.week')}</button>
-    </div>
+    </div>}
     {failed ? <button onClick={() => { setFailed(false); retry(n => n + 1); }}>{t('vip.retry')}</button>
       : !board ? <p className="ranking-message" role="status">{t('common.loading')}</p> : <>
     {board.own && <section className="ranking-own" aria-label={t('ranking.yours')}>
@@ -117,8 +117,9 @@ export const RankingMenu = observer(function RankingMenu({ onClose }: { onClose:
         <button type="button" aria-pressed={mode === 'guilds'} onClick={() => setMode('guilds')}>{t('ranking.guilds')}</button>
         <button type="button" aria-pressed={mode === 'pk'} onClick={() => setMode('pk')}>{t('ranking.pk')}</button>
         <button type="button" aria-pressed={mode === 'boss'} onClick={() => setMode('boss')}>{t('ranking.bosses')}</button>
+        <button type="button" aria-pressed={mode === 'tower'} onClick={() => setMode('tower')}>{t('ranking.tower')}</button>
       </div>}
-      {mode === 'guilds' ? <GuildResults /> : mode === 'pk' || mode === 'boss' ? <KillResults key={mode} board={mode} /> : <>
+      {mode === 'guilds' ? <GuildResults /> : mode === 'pk' || mode === 'boss' || mode === 'tower' ? <KillResults key={mode} board={mode} /> : <>
       <div className="ranking-classes" role="group" aria-label={t('gm.live.col.class')}>
         <button type="button" aria-pressed={!classes.length} onClick={() => setClasses([])}>{t('marketplace.cat.all')}</button>
         {classFamilyShortcuts.map(([label, id]) => <button type="button" key={id}

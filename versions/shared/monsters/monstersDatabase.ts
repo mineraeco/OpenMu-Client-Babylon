@@ -2,6 +2,7 @@ import { localisedNpcName } from '@/controllers/assets';
 import type { MonsterRow } from '@/controllers/monsters';
 import { t } from '@/i18n';
 import { monsters } from './all';
+import { TOWER_KEEPER } from './tower_keeper/type';
 
 /** The monsters area's lookups over the monster folders (`<name>/index.ts`, one per type). */
 export const MonstersDatabase = {
@@ -18,6 +19,8 @@ export const MonstersDatabase = {
  * still uses `MonstersDatabase.get`; this is only what the player reads.
  */
 export function monsterDisplayName(type: number, fallback?: string): string {
+  // Ours: no pack and no original table names it.
+  if (type === TOWER_KEEPER) return t('item.towerKeeper');
   return (
     localisedNpcName(type) ??
     MonstersDatabase.get(type)?.Name ??

@@ -22,7 +22,8 @@ public sealed class HuntingDropsPlugIn : IAttackableGotKilledPlugIn, ISupportCus
 
     public async ValueTask AttackableGotKilledAsync(IAttackable killed, IAttacker? killer)
     {
-        if (killed is not Monster { SummonedBy: null } monster || killer.GetResponsiblePlayer() is not { } player)
+        if (killed is not Monster { SummonedBy: null } monster || killer.GetResponsiblePlayer() is not { } player
+            || Tower.TowerContext.IsTower(monster.CurrentMap))
         {
             return;
         }

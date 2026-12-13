@@ -2,6 +2,7 @@
 
 const en = {
   'item.monsterFallback': 'Monster {type}',
+  'item.towerKeeper': 'Tower Keeper',
 };
 
 export default en;

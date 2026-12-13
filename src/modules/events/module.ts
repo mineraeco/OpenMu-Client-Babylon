@@ -12,6 +12,7 @@ import { installKanturu } from './kanturu';
 import { installCastleSiege } from './castleSiege';
 import { installDoppelganger } from './doppelganger';
 import { installCastleSenior } from './castleSenior';
+import { installTower } from './tower';
 import { installRaklion } from './raklion';
 import { installImperialGuardian } from './imperialGuardian';
 
@@ -35,5 +36,6 @@ export default defineModule({
     installCastleSenior();
     installRaklion();
     installImperialGuardian();
+    installTower();
   },
 });

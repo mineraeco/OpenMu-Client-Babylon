@@ -307,6 +307,20 @@ const en = {
   'event.igResult.failed': "The mission failed.",
   'event.igResult.cleared': "Zone cleared!",
   'event.igResult.success': "Fortress conquered! +{experience} experience",
+  'event.towerTitle': "Infinite Tower",
+  'event.towerFloor': "Floor {floor}",
+  'event.towerNext': "You are on floor {floor}",
+  'event.towerLevel': "{count} monsters of level {level}",
+  'event.towerBoss': "A boss of level {level}, alone",
+  'event.towerPrize': "First clear: jewels or {wcoin} WCoin",
+  'event.towerBossPrize': "First clear: {wcoin} WCoin",
+  'event.towerPaid': "Your account already got the WCoin of this floor.",
+  'event.towerRules': "You have {minutes} minutes for each floor. If you fall, you come back to the same floor.",
+  'event.towerWalk': "Walk to the hall: the fight starts when you enter it.",
+  'event.towerCleared': "Floor cleared! The gate to the next floor is open.",
+  'event.towerLost': "You fell on floor {floor}. You come back to this same floor.",
+  'event.towerParty': "Leave your party first: the tower is climbed alone.",
+  'event.towerRefused': "You can't enter the tower now.",
 };
 
 export default en;

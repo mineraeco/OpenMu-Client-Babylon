@@ -121,4 +121,6 @@ export default {
   'spots.favorites': "Gogokoak",
   'spots.favorite': "Gehitu gogokoetara",
   'spots.unfavorite': "Kendu gogokoetatik",
+  'ranking.tower': "Dorrea",
+  'ranking.floor': "Solairua",
 } satisfies Partial<Record<keyof typeof en, string>>;

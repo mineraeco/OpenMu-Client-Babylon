@@ -121,4 +121,6 @@ export default {
   'spots.favorites': "المفضلة",
   'spots.favorite': "إضافة إلى المفضلة",
   'spots.unfavorite': "إزالة من المفضلة",
+  'ranking.tower': "البرج",
+  'ranking.floor': "الطابق",
 } satisfies Partial<Record<keyof typeof en, string>>;

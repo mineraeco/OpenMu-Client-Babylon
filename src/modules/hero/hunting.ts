@@ -34,12 +34,13 @@ export async function guildRanking(): Promise<GuildLeaderboard> {
   const board = await ranking.request({ op: 'guildRanking' }) as GuildLeaderboard;
   return { ranking: board.ranking, castleOwner: board.castleOwner ?? null };
 }
-export type KillBoard = 'pk' | 'boss';
+export type KillBoard = 'pk' | 'boss' | 'tower';
+const KILL_BOARD_OPS: Record<KillBoard, string> = { pk: 'pkRanking', boss: 'bossRanking', tower: 'towerRanking' };
 export type RankedKiller = { name: string; classNumber: CharacterClassNumber; score: number; kills: number; position: number };
 export type KillLeaderboard = { ranking: RankedKiller[]; own: { overall: number; score: number; kills: number } | null };
-/** PK kills that raised the PK level, or boss points of the top damage dealer (`mu_plugins.pk_leaderboard` / `boss_leaderboard`), all time or this week (from Monday). */
+/** PK kills that raised the PK level, or boss points of the top damage dealer (`mu_plugins.pk_leaderboard` / `boss_leaderboard`), all time or this week (from Monday). The tower board's score is the highest floor (`tower_leaderboard`), without a week. */
 export async function killRanking(board: KillBoard, weekly = false): Promise<KillLeaderboard> {
-  const result = await ranking.request({ op: board === 'pk' ? 'pkRanking' : 'bossRanking', weekly }) as unknown as KillLeaderboard;
+  const result = await ranking.request({ op: KILL_BOARD_OPS[board], weekly }) as unknown as KillLeaderboard;
   return { ranking: result.ranking, own: result.own ?? null };
 }
 const monsters = moduleRequest<{ id: number; target: MonsterHealth | null }>('Monster health', r => 'target' in r);
@@ -83,7 +84,35 @@ export async function setCharacterFavorite(kind: FavoriteKind, key: string, on: 
 }
 const miniGame = moduleRequest<{ id: number; game: MiniGameStatus | null }>('Mini game', r => 'game' in r);
 
-export function installHunting(api?: InProcessApi) { rewards.install(api); monsters.install(api); ranking.install(api); power.install(api); miniGame.install(api); spots.install(api); spotRoutes.install(api); favorites.install(api); }
+/** The infinite tower: the window's data from its NPC (`inside` false), or the visit's state (`openmu/plugins/GameLogic/Hunting/Tower`). */
+export type TowerEntrance = { inside: false; best: number; floor: number; level: number; boss: boolean; monsters: number; seconds: number; wcoin: number; /** The account already got the WCoin of this floor. */ paid: boolean; items: TowerItem[] };
+export type TowerItem = { group: number; number: number; level: number };
+export type TowerVisit = {
+  inside: true;
+  floor: number;
+  phase: 'entrance' | 'fight' | 'cleared' | 'lost';
+  level: number;
+  boss: boolean;
+  remaining: number;
+  seconds: number;
+  reward: { wCoin: number; items: TowerItem[] } | null;
+};
+export type TowerState = TowerEntrance | TowerVisit;
+const towerEntry = moduleRequest<{ id: number; refusal: string | null }>('Tower', r => 'refusal' in r);
+/** Asks to enter; the answer is null or why the hero can't. */
+export async function enterTowerRequest(): Promise<string | null> {
+  return (await towerEntry.request({ op: 'towerEnter' })).refusal;
+}
+let onTower: ((state: TowerState) => void) | undefined;
+/** The server sends the tower's state by itself; the events module listens. */
+export function listenTower(listener: (state: TowerState) => void) { onTower = listener; }
+function readTower(bytes: Uint8Array) {
+  let packet: { tower?: TowerState };
+  try { packet = JSON.parse(new TextDecoder().decode(bytes)); } catch { return; }
+  if (packet?.tower && Number.isInteger(packet.tower.floor)) onTower?.(packet.tower);
+}
+
+export function installHunting(api?: InProcessApi) { towerEntry.install(api); api?.onPacket(readTower); rewards.install(api); monsters.install(api); ranking.install(api); power.install(api); miniGame.install(api); spots.install(api); spotRoutes.install(api); favorites.install(api); }
 export async function miniGameStatus(): Promise<MiniGameStatus | null> {
   return (await miniGame.request({ op: 'miniGame' })).game;
 }

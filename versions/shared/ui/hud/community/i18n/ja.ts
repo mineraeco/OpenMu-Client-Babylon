@@ -121,4 +121,6 @@ export default {
   'spots.favorites': "お気に入り",
   'spots.favorite': "お気に入りに追加",
   'spots.unfavorite': "お気に入りから削除",
+  'ranking.tower': "塔",
+  'ranking.floor': "階",
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -121,4 +121,6 @@ export default {
   'spots.favorites': "Preferiti",
   'spots.favorite': "Aggiungi ai preferiti",
   'spots.unfavorite': "Rimuovi dai preferiti",
+  'ranking.tower': "Torre",
+  'ranking.floor': "Piano",
 } satisfies Partial<Record<keyof typeof en, string>>;

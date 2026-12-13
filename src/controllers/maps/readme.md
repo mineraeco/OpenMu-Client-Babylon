@@ -12,7 +12,8 @@ world, and the room helpers. The maps themselves are content in `versions/shared
 - `maps` (`index.ts`, a `Controller`):
   - lifecycle: `create(world)` once per warp, `reset()` on map change, `register(layer)` at
     runtime (returns the unregister).
-  - readers: `layerFor`, `all`, `worldsOf`, `worldsWhere`, `assetWorldNum`, `tiles`,
+  - readers: `layerFor`, `all`, `worldsOf`, `worldsWhere`, `assetWorldNum`,
+    `terrainWorldNum`, `tiles`,
     `cutoutTileFor`, `spawn`, `isOutdoor`, `canRain`, `isSnow`, `isUnderwater`, `clearColorFor`,
     `roomsOf`, `blendMeshFor`, `isEffectOnly`, `emissionsFor`.
   - the map's own rows: `rowFor(world, pick)` (the row resolved for the world), `worldSet(pick)`
@@ -32,7 +33,8 @@ world, and the room helpers. The maps themselves are content in `versions/shared
   over the entry's declared data.
 - An entry is mostly data: the worlds it serves (event maps serve a range of instances on one
   art set), `assetWorld` when the `Data/World<n>` folder is not `world + 1`
-  (`CMapManager::LoadWorld`, MapManager.cpp:1206-1225), tile slots (MapManager.cpp:1362-1420),
+  (`CMapManager::LoadWorld`, MapManager.cpp:1206-1225), `terrainWorld` when only the ground files are
+  its own (the infinite tower), tile slots (MapManager.cpp:1362-1420),
   spawn, climate flags, `clearColor` (`SetWorldClearColor`, SceneManager.cpp:336-365), and
   per-object-type tables (`blendMeshes`, `effectOnly`, `emissions`).
 - A controller reads a map's row at run time, never at module load: `maps.rowFor(world, l =>

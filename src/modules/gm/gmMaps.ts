@@ -91,6 +91,8 @@ export const GM_MAPS: readonly GmMap[] = [
   { number: 71, name: 'Imperial Guardian 3', kind: 'event' },
   { number: 72, name: 'Imperial Guardian 4', kind: 'event' },
 
+  { number: 82, name: 'Infinite Tower', kind: 'event' },
+
   { number: 40, name: 'GM Area', kind: 'other' },
 ];
 

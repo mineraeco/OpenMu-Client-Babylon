@@ -121,4 +121,6 @@ export default {
   'spots.favorites': "पसंदीदा",
   'spots.favorite': "पसंदीदा में जोड़ें",
   'spots.unfavorite': "पसंदीदा से हटाएँ",
+  'ranking.tower': "मीनार",
+  'ranking.floor': "मंज़िल",
 } satisfies Partial<Record<keyof typeof en, string>>;

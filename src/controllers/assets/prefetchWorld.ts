@@ -4,6 +4,7 @@ import { plainBytes } from './compressedAssets';
 import { downloadDataBytesBuffer } from './download';
 import { getTilesList } from '../terrain/getTilesList';
 import { assetWorldNum } from './worldAssets';
+import { maps } from '../maps';
 
 /**
  * One in-memory promise per terrain file URL, shared by `prefetchWorldTerrain`
@@ -40,15 +41,16 @@ export function reloadTerrainFile(url: string): Promise<Uint8Array> {
 
 /** The five terrain files and the tile textures of one world, in load order. */
 export function terrainFilesFor(map: ENUM_WORLD): string[] {
-  const worldNum = assetWorldNum(map);
-  const folder = `World${worldNum}/`;
+  const folder = `World${assetWorldNum(map)}/`;
+  const groundNum = maps.terrainWorldNum(map);
+  const ground = `World${groundNum}/`;
 
   return [
-    `${folder}EncTerrain${worldNum}.att`,
-    `${folder}TerrainHeight.OZB`,
-    `${folder}EncTerrain${worldNum}.map`,
+    `${ground}EncTerrain${groundNum}.att`,
+    `${ground}TerrainHeight.OZB`,
+    `${ground}EncTerrain${groundNum}.map`,
     `${folder}TerrainLight.OZJ`,
-    `${folder}EncTerrain${worldNum}.obj`,
+    `${ground}EncTerrain${groundNum}.obj`,
     ...getTilesList(map).map(tile => `${folder}${tile}.OZJ`),
   ];
 }

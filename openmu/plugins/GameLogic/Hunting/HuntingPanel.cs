@@ -15,6 +15,7 @@ using Npgsql;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic.CashShop;
 using MUnique.OpenMU.GameLogic.MiniGames;
+using MUnique.OpenMU.GameLogic.Hunting.Tower;
 
 /// <summary>Account-bound playtime actions and the monster levels from this channel's configuration.</summary>
 internal static class HuntingPanel
@@ -34,7 +35,7 @@ internal static class HuntingPanel
         Request? req;
         try { req = JsonSerializer.Deserialize<Request>(payload.Span, Json); }
         catch (JsonException) { return; }
-        if (req is null || (req.Op is not ("rewards" or "combatPower") && player.PlayerState.CurrentState != PlayerState.EnteredWorld)) return;
+        if (req is null || (req.Op is not ("rewards" or "combatPower" or "towerEnter") && player.PlayerState.CurrentState != PlayerState.EnteredWorld)) return;
         object response;
         if (req.Op == "target")
         {
@@ -86,6 +87,16 @@ internal static class HuntingPanel
             var board = JsonNode.Parse((string)(await cmd.ExecuteScalarAsync().ConfigureAwait(false))!)!.AsObject();
             board["id"] = req.Id;
             response = board;
+        }
+        else if (req.Op == "towerRanking")
+        {
+            var board = await TowerProgress.GetLeaderboardAsync(actor.Id).ConfigureAwait(false);
+            board["id"] = req.Id;
+            response = board;
+        }
+        else if (req.Op == "towerEnter")
+        {
+            response = new { req.Id, refusal = await TowerPlugIn.EnterAsync(player).ConfigureAwait(false) };
         }
         else if (req.Op == "spots")
         {

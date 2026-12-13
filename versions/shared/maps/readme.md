@@ -18,7 +18,8 @@ One folder per map. Each folder exports one `MapLayer` (the contract in
 
 ## How it works
 - A `MapLayer` is mostly data: `name` (= folder name), `worlds` it serves, `assetWorld` when the
-  `World<n>` folder is not `world + 1`, `tiles` by slot, `cutoutTile`, `spawn`, sky kind
+  `World<n>` folder is not `world + 1`, `terrainWorld` when only its ground files are its own (`tower`),
+  `tiles` by slot, `cutoutTile`, `spawn`, sky kind
   (`outdoor`, `rain`, `snow`, `snowfall`, `underwater`, `desert`), `clearColor`, `rooms`, and the
   per-object-type tables `blendMeshes`, `effectOnly`, `emissions`.
 - The map's own rows for the other controllers: `sound` (beds, one-shots, music, town tracks,

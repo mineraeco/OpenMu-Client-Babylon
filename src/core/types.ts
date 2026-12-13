@@ -154,6 +154,8 @@ export enum ENUM_WORLD {
   WD_79UNITEDMARKETPLACE = 79,
   WD_80KARUTAN1 = 80,
   WD_81KARUTAN2 = 81,
+  /** The infinite tower, a map of ours: no original client has it. */
+  WD_82TOWER = 82,
   NUM_WD,
 }
 

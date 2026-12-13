@@ -43,6 +43,7 @@ import {
   imperialGuardianWindow,
   openImperialGuardian,
 } from './imperialGuardian';
+import { closeTower, towerEntrance } from './tower';
 import { closeGoldenArcher } from './goldenArcher';
 import { closeKanturu, kanturuDialog } from './kanturu';
 import { castleSiegeWindow, closeCastleSiege, openCastleSiege } from './castleSiege';
@@ -253,12 +254,14 @@ class Events {
       devilSquareWindow().open ||
       duelWatchWindow().open ||
       doppelgangerWindow().open ||
-      imperialGuardianWindow().open;
+      imperialGuardianWindow().open ||
+      towerEntrance() !== null;
     closeBloodCastle();
     closeDevilSquare();
     closeDuelWatch();
     closeDoppelganger();
     closeImperialGuardian();
+    closeTower();
     if (open) this.closeNpcTalk();
     return open;
   }

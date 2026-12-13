@@ -121,4 +121,6 @@ export default {
   'spots.favorites': "收藏",
   'spots.favorite': "添加到收藏",
   'spots.unfavorite': "从收藏中移除",
+  'ranking.tower': "塔",
+  'ranking.floor': "层数",
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -119,6 +119,8 @@ const en = {
   'spots.favorites': "Favorites",
   'spots.favorite': "Add to favorites",
   'spots.unfavorite': "Remove from favorites",
+  'ranking.tower': "Tower",
+  'ranking.floor': "Floor",
 };
 
 export default en;

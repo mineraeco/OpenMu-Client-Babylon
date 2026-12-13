@@ -47,6 +47,12 @@ export interface MapLayer {
    */
   readonly assetWorld?: number;
 
+  /**
+   * The `World<n>` folder of the ground alone (`EncTerrain<n>.*` and `TerrainHeight.OZB`), for a map of
+   * ours built from the tiles and models of another one. Omit = `assetWorld`.
+   */
+  readonly terrainWorld?: number;
+
   /** Map-provided minimap artwork for worlds shipped without a mini_map.OZT. */
   readonly minimapImage?: MuSprite;
 

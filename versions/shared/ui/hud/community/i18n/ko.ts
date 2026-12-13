@@ -121,4 +121,6 @@ export default {
   'spots.favorites': "즐겨찾기",
   'spots.favorite': "즐겨찾기에 추가",
   'spots.unfavorite': "즐겨찾기에서 제거",
+  'ranking.tower': "탑",
+  'ranking.floor': "층",
 } satisfies Partial<Record<keyof typeof en, string>>;
