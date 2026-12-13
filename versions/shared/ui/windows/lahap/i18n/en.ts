@@ -34,6 +34,7 @@ const en = {
   'lahap.jewel.7': 'Jewel of Chaos',
   'lahap.jewel.8': 'Lower Refining Stone',
   'lahap.jewel.9': 'Higher Refining Stone',
+  'lahap.jewel.10': 'Billion Coin',
 };
 
 export default en;

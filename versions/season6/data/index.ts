@@ -18,6 +18,6 @@ export const season6Data: VersionData = {
   // World55/56 or Object55/56 (the old character and login scenes): its trees hold them, nothing reads them.
   worlds: [
     1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 19, 25, 31, 32, 34, 35, 38, 39, 40, 41, 42, 43, 47, 52, 57,
-    58, 59, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 78, 79, 80, 81, 82, 83,
+    58, 59, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 78, 79, 80, 81, 82, 83, 84,
   ],
 };

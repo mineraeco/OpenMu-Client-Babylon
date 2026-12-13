@@ -26,7 +26,7 @@ const BOLD = new Set([
   ...ids(ItemGroup.Wing, 15, 30, 31, [136, 143]),
   id(ItemGroup.Helper, 14),
 ]);
-const PACKED_JEWELS = new Set(ids(ItemGroup.Wing, 30, 31, [136, 143]));
+const PACKED_JEWELS = new Set(ids(ItemGroup.Wing, 30, 31, [136, 144]));
 
 /** `whiteTextItems`, `yellowTextItems`, `orangeTextItems` (ZzzInventory.cpp:6028-6200). */
 const SET_COLOUR = new Map<number, string>([

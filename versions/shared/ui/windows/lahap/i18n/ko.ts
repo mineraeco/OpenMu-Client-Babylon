@@ -36,4 +36,5 @@ export default {
   'lahap.jewel.7': '혼돈의 보석',
   'lahap.jewel.8': '하급 제련석',
   'lahap.jewel.9': '상급 제련석',
+  'lahap.jewel.10': 'Billion Coin',
 } satisfies Partial<Record<keyof typeof en, string>>;

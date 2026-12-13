@@ -25,6 +25,8 @@ import { CharacterStatus, EquippedPetLife } from './characterStatus';
 import { QuestTracker } from '../../windows/quests/tracker';
 import { ShopDialog } from './shop';
 import { SpotsMenu } from './spots';
+import { ColiseumMenu } from './coliseum';
+import { coliseumOpen, toggleColiseum } from '@/modules/events/coliseum';
 import { MINIMAP_COLLAPSED_HEIGHT } from '../minimap/corner';
 import './style.less';
 
@@ -78,6 +80,8 @@ const InWorldHud = observer(function InWorldHud({ scope }: { scope: string }) {
         }}><i aria-hidden="true">◇</i>{serverSetting('wcoinOnlyShop') ? `${t('shop.title')} WCoin` : t('bottomBar.itemShop')}</button>}
         {rankingEnabled && <button className="rail-menu" type="button" aria-expanded={showSpots} aria-controls="community-spots"
           onClick={() => setSpots(open => !open)}><i aria-hidden="true">⌖</i>{t('spots.title')}</button>}
+        {rankingEnabled && <button className="rail-menu" type="button" aria-expanded={coliseumOpen()} aria-controls="community-coliseum"
+          onClick={() => toggleColiseum()}><i aria-hidden="true">⚔</i>{t('event.coliseumTitle')}</button>}
         {rankingEnabled && <button className="rail-menu" type="button" aria-expanded={showRanking} aria-controls="community-ranking"
           onClick={() => setRanking(open => !open)}><i aria-hidden="true">♜</i>{t('ranking.title')}</button>}
         {eventsEnabled && <button className="rail-menu" type="button" aria-expanded={showEvents} aria-controls="community-events"
@@ -88,6 +92,7 @@ const InWorldHud = observer(function InWorldHud({ scope }: { scope: string }) {
     {eventsEnabled && <CommunityEvents host={eventHost} scope={scope} open={showEvents} onClose={() => setEvents(false)} />}
     {rankingEnabled && showRanking && <RankingMenu onClose={() => setRanking(false)} />}
     {rankingEnabled && showSpots && <SpotsMenu onClose={() => setSpots(false)} />}
+    {rankingEnabled && coliseumOpen() && <ColiseumMenu onClose={() => toggleColiseum(false)} />}
     {moduleOn('item_shop') && ItemShop.open && <ShopDialog />}
     {isMekkaHost(true) && <ReleaseNotes language={i18n.language} />}
   </>;

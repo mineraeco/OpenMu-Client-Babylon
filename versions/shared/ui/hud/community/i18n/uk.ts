@@ -123,4 +123,9 @@ export default {
   'spots.unfavorite': "Прибрати з обраного",
   'ranking.tower': "Вежа",
   'ranking.floor': "Поверх",
+  'ranking.coliseum': "Колізей",
+  'ranking.wins': "Перемоги",
+  'ranking.losses': "Поразки",
+  'ranking.draws': "Нічиї",
+  'ranking.fights': "Бої",
 } satisfies Partial<Record<keyof typeof en, string>>;

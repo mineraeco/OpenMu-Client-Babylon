@@ -71,7 +71,7 @@ const GuildResults = observer(function GuildResults() {
   </>;
 });
 
-// The tower ranks by the highest cleared floor. PK counts the kills that raised the PK level. Bosses sum the points of the bosses where the character dealt the most damage.
+// The tower ranks by the highest cleared floor. The Coliseum by the wins, then fewer losses. PK counts the kills that raised the PK level. Bosses sum the points of the bosses where the character dealt the most damage.
 const KillResults = observer(function KillResults({ board: kind }: { board: KillBoard }) {
   const [weekly, setWeekly] = useState(false);
   const [board, setBoard] = useState<KillLeaderboard>();
@@ -84,7 +84,8 @@ const KillResults = observer(function KillResults({ board: kind }: { board: Kill
       .catch(() => { if (active) setFailed(true); });
     return () => { active = false; };
   }, [kind, weekly, attempt]);
-  const scoreLabel = { pk: t('ranking.kills'), boss: t('ranking.points'), tower: t('ranking.floor') }[kind];
+  const scoreLabel = { pk: t('ranking.kills'), boss: t('ranking.points'), tower: t('ranking.floor'), coliseum: t('ranking.wins') }[kind];
+  const fights = kind === 'coliseum';
   return <>
     {kind !== 'tower' && <div className="ranking-classes" role="group" aria-label={kind === 'pk' ? t('ranking.pk') : t('ranking.bosses')}>
       <button type="button" aria-pressed={!weekly} onClick={() => setWeekly(false)}>{t('ranking.allTime')}</button>
@@ -94,13 +95,17 @@ const KillResults = observer(function KillResults({ board: kind }: { board: Kill
       : !board ? <p className="ranking-message" role="status">{t('common.loading')}</p> : <>
     {board.own && <section className="ranking-own" aria-label={t('ranking.yours')}>
       <h3>{t('ranking.yours')} <span>{Hero.name}</span></h3>
-      <dl><div><dt>{scoreLabel}</dt><dd>{board.own.score}</dd></div><div><dt>{t('ranking.overall')}</dt><dd>#{board.own.overall}</dd></div></dl>
+      <dl><div><dt>{scoreLabel}</dt><dd>{board.own.score}</dd></div>
+        {fights && <><div><dt>{t('ranking.losses')}</dt><dd>{board.own.losses ?? 0}</dd></div><div><dt>{t('ranking.draws')}</dt><dd>{board.own.draws ?? 0}</dd></div></>}
+        <div><dt>{t('ranking.overall')}</dt><dd>#{board.own.overall}</dd></div></dl>
     </section>}
     {!board.ranking.length ? <p className="ranking-message" role="status">{t('marketplace.noMatch')}</p> :
     <div className="ranking-scroll" onWheel={e => e.stopPropagation()} tabIndex={0}><table>
-    <thead><tr><th>#</th><th>{t('characterInfo.title')}</th><th>{t('gm.live.col.class')}</th><th>{scoreLabel}</th>{kind === 'boss' && <th>{t('ranking.kills')}</th>}</tr></thead>
+    <thead><tr><th>#</th><th>{t('characterInfo.title')}</th><th>{t('gm.live.col.class')}</th>{fights && <th>{t('ranking.fights')}</th>}<th>{scoreLabel}</th>{kind === 'boss' && <th>{t('ranking.kills')}</th>}
+      {fights && <><th>{t('ranking.losses')}</th><th>{t('ranking.draws')}</th></>}</tr></thead>
     <tbody>{board.ranking.map(row => <tr key={row.name} className={row.name === Hero.name ? 'is-self' : undefined}>
-      <td>{row.position}</td><th scope="row">{row.name}</th><td>{getClassName(row.classNumber)}</td><td>{row.score}</td>{kind === 'boss' && <td>{row.kills}</td>}
+      <td>{row.position}</td><th scope="row">{row.name}</th><td>{getClassName(row.classNumber)}</td>{fights && <td>{row.fights ?? 0}</td>}<td>{row.score}</td>{kind === 'boss' && <td>{row.kills}</td>}
+      {fights && <><td>{row.losses ?? 0}</td><td>{row.draws ?? 0}</td></>}
     </tr>)}</tbody>
   </table></div>}
   </>}
@@ -118,8 +123,9 @@ export const RankingMenu = observer(function RankingMenu({ onClose }: { onClose:
         <button type="button" aria-pressed={mode === 'pk'} onClick={() => setMode('pk')}>{t('ranking.pk')}</button>
         <button type="button" aria-pressed={mode === 'boss'} onClick={() => setMode('boss')}>{t('ranking.bosses')}</button>
         <button type="button" aria-pressed={mode === 'tower'} onClick={() => setMode('tower')}>{t('ranking.tower')}</button>
+        <button type="button" aria-pressed={mode === 'coliseum'} onClick={() => setMode('coliseum')}>{t('ranking.coliseum')}</button>
       </div>}
-      {mode === 'guilds' ? <GuildResults /> : mode === 'pk' || mode === 'boss' || mode === 'tower' ? <KillResults key={mode} board={mode} /> : <>
+      {mode === 'guilds' ? <GuildResults /> : mode === 'pk' || mode === 'boss' || mode === 'tower' || mode === 'coliseum' ? <KillResults key={mode} board={mode} /> : <>
       <div className="ranking-classes" role="group" aria-label={t('gm.live.col.class')}>
         <button type="button" aria-pressed={!classes.length} onClick={() => setClasses([])}>{t('marketplace.cat.all')}</button>
         {classFamilyShortcuts.map(([label, id]) => <button type="button" key={id}

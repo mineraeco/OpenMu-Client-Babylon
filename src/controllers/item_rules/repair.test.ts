@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isRepairBanned, itemValue, repairCost } from './itemValue';
+import { isRepairBanned, isSellingBanned, itemValue, repairCost } from './itemValue';
 
 const at = (group: number, num: number, durability?: number) => ({ group, num, durability });
 
@@ -35,5 +35,17 @@ describe('the selling price of a worn item', () => {
 
   it('keeps the price of the Fenrir parts and the Wizard\'s Ring', () => {
     expect(itemValue(at(13, 20, 1), 1)).toBe(itemValue(at(13, 20, 255), 1));
+  });
+});
+
+// MekkaMU: the Billion Coin holds zen, so an NPC buys it back for 99%; its bundle is past any purse.
+describe('the Billion Coin', () => {
+  it('costs 1,000,000,000 and sells for 990,000,000', () => {
+    expect(itemValue(at(14, 170, 1), 0)).toBe(1_000_000_000);
+    expect(itemValue(at(14, 170, 1), 1)).toBe(990_000_000);
+  });
+
+  it('is not sold as a bundle', () => {
+    expect(isSellingBanned(at(12, 144))).toBe(true);
   });
 });

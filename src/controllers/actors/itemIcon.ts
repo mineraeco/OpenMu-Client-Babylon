@@ -45,6 +45,9 @@ const HOVER_SPIN = 0.45;
  */
 const MEKKA_ICON_SCALE: Readonly<Record<string, number>> = {
   '13_5': 0.0032,
+  // The Billion Coin and its bundle: the Luky Penny's model and size (ITEM_ICON_SCALE '14_100').
+  '14_170': 0.004,
+  '12_144': 0.004,
 };
 
 /** The shot of `item`'s icon, or null when it has no model (Gladiator's Glory, 13/95). */

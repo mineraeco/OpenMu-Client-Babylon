@@ -46,6 +46,13 @@ it('shows the required level of rings and pendants, which OpenMU takes from the 
   expect(low?.usable).toBe(false);
 });
 
+it('lists what the Wizard Ring gives, at +0 and +3 only', () => {
+  const ring = (lvl: number) => lines({ group: 13, num: 20, lvl, durability: 30 }).map(line => line.text);
+  expect(ring(0)).toEqual(expect.arrayContaining(['Increase Wizardry Dmg +10%', 'Increase Damage +10%']));
+  expect(ring(3).some(text => text.includes('+10%'))).toBe(true);
+  expect(ring(1).some(text => text.includes('+10%'))).toBe(false);
+});
+
 const TYPES = 'Data/Local/itemsettype.bmd';
 const OPTIONS = 'Data/Local/Eng/itemsetoption_eng.bmd';
 // Data/ is not checked out everywhere (CI without assets).

@@ -1,5 +1,5 @@
 /** The packed jewels, `ITEM_PACKED_*` (_enum.h:2635-2636, :2697-2704): group 12, 30-31 and 136-143. */
-const PACKED: ReadonlySet<number> = new Set([30, 31, 136, 137, 138, 139, 140, 141, 142, 143]);
+const PACKED: ReadonlySet<number> = new Set([30, 31, 136, 137, 138, 139, 140, 141, 142, 143, 144]); // MekkaMU: 144, the Billion Coin
 
 /** The potions `RenderNumberOfItem` counts (NewUIInventoryCtrl.cpp:1543-1578), as [first, last] of group 14. */
 const STACKING_POTIONS: readonly (readonly [number, number])[] = [

@@ -36,4 +36,5 @@ export default {
   'lahap.jewel.7': 'Bijuteria Haosului',
   'lahap.jewel.8': 'Piatră de rafinare inferioară',
   'lahap.jewel.9': 'Piatră de rafinare superioară',
+  'lahap.jewel.10': 'Billion Coin',
 } satisfies Partial<Record<keyof typeof en, string>>;

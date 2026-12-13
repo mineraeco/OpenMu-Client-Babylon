@@ -1,4 +1,4 @@
-/** The ten jewels in `eGEMTYPE` order (_enum.h:3770-3805): the single one, the packed one (group 12). */
+/** The ten jewels (and MekkaMU's Billion Coin, packed the same way) in `eGEMTYPE` order (_enum.h:3770-3805): the single one, the packed one (group 12). */
 export const JEWELS: readonly { readonly single: readonly [number, number]; readonly packed: number }[] = [
   { single: [14, 13], packed: 30 }, // Bless
   { single: [14, 14], packed: 31 }, // Soul
@@ -10,4 +10,5 @@ export const JEWELS: readonly { readonly single: readonly [number, number]; read
   { single: [12, 15], packed: 141 }, // Chaos
   { single: [14, 43], packed: 142 }, // Lower Refine Stone
   { single: [14, 44], packed: 143 }, // Higher Refine Stone
+  { single: [14, 170], packed: 144 }, // MekkaMU: Billion Coin
 ];

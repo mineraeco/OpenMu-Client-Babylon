@@ -99,6 +99,18 @@ const open = new Set<ConnectionPresence>();
  */
 const bySession = new Map<string, Set<ConnectionPresence>>();
 
+// Docker and loopback peers are the box's own reverse proxy (Caddy), which
+// sets X-Forwarded-For to the address it saw. Anyone else is the player.
+const PRIVATE_PEER = /^(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|::1$|f[cd])/;
+
+/** The player's address, for the presence answer. Only the last forwarded hop is Caddy's own; earlier ones are the client's claim. */
+export function clientIp(peer: string, forwarded: string | null): string | null {
+  const plain = peer.replace(/^::ffff:/, "");
+  if (!PRIVATE_PEER.test(plain)) return plain || null;
+  const last = forwarded?.split(",").pop()?.trim().replace(/^::ffff:/, "");
+  return last || plain || null;
+}
+
 export interface PresenceAnswer {
   account: string;
   online: boolean;
@@ -108,6 +120,8 @@ export interface PresenceAnswer {
    * repeats. A bot that plays on one port reaches only the players on it.
    */
   ports: number[];
+  /** The addresses the account's live sockets come from, without repeats. The Coliseum limits fights from one address. */
+  ips: string[];
   /** Now while online; when the last socket closed otherwise; null if never seen. */
   lastSeenAt: number | null;
   /**
@@ -211,8 +225,13 @@ export class ConnectionPresence {
    * @param targetPort The game server port this socket dialled, when known.
    * The marketplace's bots each live on one game server, and a player is
    * only reachable by the bot on theirs; this is how presence says which.
+   * @param ip The player's address (see clientIp in main.ts), when known.
    */
-  constructor(session: string | null = null, readonly targetPort: number | null = null) {
+  constructor(
+    session: string | null = null,
+    readonly targetPort: number | null = null,
+    readonly ip: string | null = null
+  ) {
     open.add(this);
 
     // The proxy screens the query string before it gets here, but the map
@@ -476,12 +495,14 @@ export function lookup(account: string): PresenceAnswer {
         (a, b) => a - b
       )
     : [];
+  const ips = set ? [...new Set([...set].map(c => c.ip).filter((ip): ip is string => ip !== null))].sort() : [];
 
   return {
     account,
     online: connections > 0,
     connections,
     ports,
+    ips,
     lastSeenAt: connections > 0 ? now : (lastSeen.get(key) ?? null),
     startedAt,
     now,

@@ -36,4 +36,5 @@ export default {
   'lahap.jewel.7': 'カオスの宝石',
   'lahap.jewel.8': '下級精錬の石',
   'lahap.jewel.9': '上級精錬の石',
+  'lahap.jewel.10': 'Billion Coin',
 } satisfies Partial<Record<keyof typeof en, string>>;

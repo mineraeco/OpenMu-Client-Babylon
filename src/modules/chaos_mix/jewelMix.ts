@@ -24,8 +24,8 @@ import {
  * The window is versions/shared/ui/windows/lahap; the readme says what OpenMU answers.
  */
 
-/** `FIRST`, `SECOND`, `THIRD`: the stack sizes of the three combine buttons. */
-export const STACK_SIZES = [10, 20, 30] as const;
+/** `FIRST`, `SECOND`, `THIRD`: the stack sizes of the combine buttons. MekkaMU adds 40 and 50. */
+export const STACK_SIZES = [10, 20, 30, 40, 50] as const;
 /** `kDetachUnitValue` per jewel combined, `kAttachValue` to dismantle (CComGem.cpp:25-26, `CalcGen`). */
 const COMBINE_ZEN_PER_JEWEL = 50_000;
 const DISMANTLE_ZEN = 1_000_000;
@@ -73,7 +73,7 @@ export function singleCount(items: readonly (Item | null)[], jewel: number, size
   return count;
 }
 
-/** Ours (`jewelBundling`): the biggest stack of 10, 20 or 30 that `count` single jewels fill, 0 under 10. */
+/** Ours (`jewelBundling`): the biggest stack of 10 to 50 that `count` single jewels fill, 0 under 10. */
 export function bundleSizeFor(count: number): number {
   for (let i = STACK_SIZES.length - 1; i >= 0; i--) if (count >= STACK_SIZES[i]) return STACK_SIZES[i];
   return 0;

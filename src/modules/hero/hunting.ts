@@ -34,10 +34,12 @@ export async function guildRanking(): Promise<GuildLeaderboard> {
   const board = await ranking.request({ op: 'guildRanking' }) as GuildLeaderboard;
   return { ranking: board.ranking, castleOwner: board.castleOwner ?? null };
 }
-export type KillBoard = 'pk' | 'boss' | 'tower';
-const KILL_BOARD_OPS: Record<KillBoard, string> = { pk: 'pkRanking', boss: 'bossRanking', tower: 'towerRanking' };
-export type RankedKiller = { name: string; classNumber: CharacterClassNumber; score: number; kills: number; position: number };
-export type KillLeaderboard = { ranking: RankedKiller[]; own: { overall: number; score: number; kills: number } | null };
+export type KillBoard = 'pk' | 'boss' | 'tower' | 'coliseum';
+const KILL_BOARD_OPS: Record<KillBoard, string> = { pk: 'pkRanking', boss: 'bossRanking', tower: 'towerRanking', coliseum: 'coliseumRanking' };
+/** The Coliseum board also counts the fights, losses and draws; its score is the wins. */
+type FightCounts = { fights?: number; losses?: number; draws?: number };
+export type RankedKiller = { name: string; classNumber: CharacterClassNumber; score: number; kills: number; position: number } & FightCounts;
+export type KillLeaderboard = { ranking: RankedKiller[]; own: ({ overall: number; score: number; kills: number } & FightCounts) | null };
 /** PK kills that raised the PK level, or boss points of the top damage dealer (`mu_plugins.pk_leaderboard` / `boss_leaderboard`), all time or this week (from Monday). The tower board's score is the highest floor (`tower_leaderboard`), without a week. */
 export async function killRanking(board: KillBoard, weekly = false): Promise<KillLeaderboard> {
   const result = await ranking.request({ op: KILL_BOARD_OPS[board], weekly }) as unknown as KillLeaderboard;
@@ -106,13 +108,112 @@ export async function enterTowerRequest(): Promise<string | null> {
 let onTower: ((state: TowerState) => void) | undefined;
 /** The server sends the tower's state by itself; the events module listens. */
 export function listenTower(listener: (state: TowerState) => void) { onTower = listener; }
+
+/** The Coliseum window: the open challenges, the fights now and the rules (`openmu/plugins/GameLogic/Hunting/Coliseum`). */
+export type ColiseumChallenge = { id: number; name: string; target: string | null; stake: number; mine: boolean; forMe: boolean; seconds: number };
+export type ColiseumLiveFight = {
+  id: number;
+  first: string;
+  second: string;
+  wins: number[];
+  stake: number;
+  spectators: number;
+  betsOpen: boolean;
+  pool: number[];
+  /** The hero fights in it, and can't bet on it. */
+  mine: boolean;
+  /** The hero's own bet on it. */
+  bet: { side: number; amount: number } | null;
+};
+export type ColiseumBoard = {
+  challenges: ColiseumChallenge[];
+  fights: ColiseumLiveFight[];
+  wcoin: number;
+  maxStake: number;
+  maxBet: number;
+  rounds: number;
+  minutes: number;
+  /** How long a challenge waits for someone to take it. */
+  waitSeconds: number;
+  /** The wait between the accepted challenge and the first round, for the spectators. */
+  startSeconds: number;
+};
+/** A fight as one fighter sees it: `wins` is [own, enemy's]. */
+export type ColiseumFight = {
+  phase: 'arrival' | 'countdown' | 'fight' | 'round' | 'ended';
+  round: number;
+  rounds: number;
+  enemy: string;
+  enemyId: number;
+  wins: [number, number];
+  seconds: number;
+  countdown: number;
+  stake: number;
+  result: 'win' | 'loss' | 'draw' | null;
+  prize: number;
+};
+/** A fight as a spectator sees it: both fighters, the bets of the spectators and the own one. */
+export type ColiseumWatch = {
+  id: number;
+  phase: ColiseumFight['phase'];
+  round: number;
+  rounds: number;
+  names: [string, string];
+  wins: [number, number];
+  seconds: number;
+  countdown: number;
+  stake: number;
+  result: 'first' | 'second' | 'draw' | null;
+  betsOpen: boolean;
+  maxBet: number;
+  wcoin: number;
+  pool: [number, number];
+  bet: { side: number; amount: number } | null;
+  payout: number;
+};
+/**
+ * A line for the whole server: a challenge opened, a fight started, or its result (`name` is the winner).
+ * `bet` goes only to who bet from the window: `name` and `target` are the fighters, `stake` the bet, `payout` what came back.
+ */
+export type ColiseumNotice = {
+  kind: 'open' | 'start' | 'result' | 'bet';
+  id?: number;
+  name: string;
+  target: string | null;
+  stake: number;
+  seconds?: number;
+  wins?: number[];
+  draw?: boolean;
+  payout?: number;
+};
+export type ColiseumState = { board?: ColiseumBoard; fight?: ColiseumFight; watch?: ColiseumWatch | null; notice?: ColiseumNotice; refusal?: string };
+export type ColiseumCommand =
+  | { op: 'coliseum' }
+  | { op: 'coliseumOpen'; stake: number; name?: string }
+  | { op: 'coliseumCancel' }
+  | { op: 'coliseumAccept'; challenge: number }
+  | { op: 'coliseumWatch'; challenge: number };
+const coliseumRequests = moduleRequest<{ id: number; refusal: string | null; board: ColiseumBoard }>('Coliseum', r => Array.isArray(r.board?.challenges));
+/** The board after the command, and why it was refused (null when it went through). */
+export function coliseumRequest(command: ColiseumCommand) {
+  return coliseumRequests.request(command);
+}
+const coliseumBets = moduleRequest<{ id: number; refusal: string | null; bet: true }>('Coliseum bet', r => r.bet === true);
+/** A bet on a fighter (side 0 or 1) of a fight, or a spectator's way back to town; null when it went through. */
+export async function coliseumBetRequest(command: { op: 'coliseumBet'; challenge: number; side: number; stake: number } | { op: 'coliseumLeave' }): Promise<string | null> {
+  return (await coliseumBets.request(command)).refusal;
+}
+let onColiseum: ((state: ColiseumState) => void) | undefined;
+export function listenColiseum(listener: (state: ColiseumState) => void) { onColiseum = listener; }
+
 function readTower(bytes: Uint8Array) {
-  let packet: { tower?: TowerState };
+  let packet: { tower?: TowerState; coliseum?: ColiseumState };
   try { packet = JSON.parse(new TextDecoder().decode(bytes)); } catch { return; }
   if (packet?.tower && Number.isInteger(packet.tower.floor)) onTower?.(packet.tower);
+  if (packet?.coliseum && typeof packet.coliseum === 'object') onColiseum?.(packet.coliseum);
 }
 
-export function installHunting(api?: InProcessApi) { towerEntry.install(api); api?.onPacket(readTower); rewards.install(api); monsters.install(api); ranking.install(api); power.install(api); miniGame.install(api); spots.install(api); spotRoutes.install(api); favorites.install(api); }
+export function installHunting(api?: InProcessApi) { towerEntry.install(api); coliseumRequests.install(api); coliseumBets.install(api); api?.onPacket(readTower); rewards.install(api); monsters.install(api); ranking.install(api); power.install(api); miniGame.install(api); spots.install(api); spotRoutes.install(api); favorites.install(api); }
 export async function miniGameStatus(): Promise<MiniGameStatus | null> {
   return (await miniGame.request({ op: 'miniGame' })).game;
 }

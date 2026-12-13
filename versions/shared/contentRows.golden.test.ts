@@ -28,7 +28,7 @@ import './skills';
  * must not move with them. Update on purpose only.
  */
 const HASHES = {
-  meshAnimations: 'df804d8180f5f4267e4644f20354e5ecd20bafdb76bd4abd5c3cee8d5e0a3f2f',
+  meshAnimations: '530f0dcf6da8a1fedf0566fbac3584fab1e7d44fce9bf182f5851aae687d098b',
   footsteps: 'bc29165166ef34d17ea6a9608e886848c69712c0208812d9e4e2949a459e312b',
   deathBurst: 'baf4b07991baf76832a9ae71199d6a35ca39b6aaf1644e9f353257ccbe82c432',
   ambient: '41300460968ce59b12238edc77287ba84361b0631534c0cb77a0eee3f3b8a5c3',

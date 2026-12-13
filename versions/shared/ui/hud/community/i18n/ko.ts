@@ -123,4 +123,9 @@ export default {
   'spots.unfavorite': "즐겨찾기에서 제거",
   'ranking.tower': "탑",
   'ranking.floor': "층",
+  'ranking.coliseum': "콜로세움",
+  'ranking.wins': "승",
+  'ranking.losses': "패",
+  'ranking.draws': "무",
+  'ranking.fights': "대결",
 } satisfies Partial<Record<keyof typeof en, string>>;

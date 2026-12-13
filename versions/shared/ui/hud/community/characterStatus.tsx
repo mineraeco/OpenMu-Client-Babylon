@@ -27,9 +27,9 @@ const Vital = observer(({ label, current, max, fraction }: {
 });
 
 export const EquippedPetLife = observer(function EquippedPetLife() {
-  return <>{[InventoryConstants.PetSlot, InventoryConstants.LeftHandSlot].map(slot => {
+  return <>{[InventoryConstants.PetSlot, InventoryConstants.RightHandSlot].map(slot => {
     const item = Hero.items[slot];
-    if (!item || item.expiresAt || item.group !== PET_GROUP || (slot === InventoryConstants.LeftHandSlot && item.num !== DARK_RAVEN)) return null;
+    if (!item || item.expiresAt || item.group !== PET_GROUP || (slot === InventoryConstants.RightHandSlot && item.num !== DARK_RAVEN)) return null;
     const maximum = itemStats(item)?.maxDurability;
     if (!maximum || item.durability === undefined) return null;
     const name = itemBaseName(item.group, item.num);

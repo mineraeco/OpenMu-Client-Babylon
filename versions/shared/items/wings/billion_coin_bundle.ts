@@ -1,0 +1,33 @@
+import { defineItem } from '@/controllers/items';
+
+/** MekkaMU: Lahap's pack of 10 to 50 Billion Coins. */
+export default defineItem({
+  Group: 12,
+  Index: 144,
+  ItemSlot: -1,
+  Skill: 0,
+  X: 1,
+  Y: 1,
+  Serial: 1,
+  Opt: 1,
+  Drop: 0,
+  ItemName: 'Billion Coin Bundle',
+  Lvl: 0,
+  Def: 0,
+  Dur: 0,
+  ReqLvl: 0,
+  Ene: 0,
+  Str: 0,
+  Agi: 0,
+  Comm: 0,
+  Zen: 0,
+  'DW/SM': 1,
+  'DK/BK': 1,
+  'Elf/ME': 1,
+  MG: 1,
+  DL: 1,
+  SUM: 1,
+  RF: 1,
+  szModelFolder: 'Item/',
+  szModelName: 'coin7.glb',
+});

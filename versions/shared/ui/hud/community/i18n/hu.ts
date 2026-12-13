@@ -123,4 +123,9 @@ export default {
   'spots.unfavorite': "Eltávolítás a kedvencek közül",
   'ranking.tower': "Torony",
   'ranking.floor': "Emelet",
+  'ranking.coliseum': "Kolosszeum",
+  'ranking.wins': "Győzelmek",
+  'ranking.losses': "Vereségek",
+  'ranking.draws': "Döntetlenek",
+  'ranking.fights': "Harcok",
 } satisfies Partial<Record<keyof typeof en, string>>;

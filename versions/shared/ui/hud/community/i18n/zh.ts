@@ -123,4 +123,9 @@ export default {
   'spots.unfavorite': "从收藏中移除",
   'ranking.tower': "塔",
   'ranking.floor': "层数",
+  'ranking.coliseum': "竞技场",
+  'ranking.wins': "胜",
+  'ranking.losses': "负",
+  'ranking.draws': "平",
+  'ranking.fights': "场次",
 } satisfies Partial<Record<keyof typeof en, string>>;

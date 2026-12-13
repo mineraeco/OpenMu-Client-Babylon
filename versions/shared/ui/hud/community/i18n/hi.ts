@@ -123,4 +123,9 @@ export default {
   'spots.unfavorite': "पसंदीदा से हटाएँ",
   'ranking.tower': "मीनार",
   'ranking.floor': "मंज़िल",
+  'ranking.coliseum': "कोलोसियम",
+  'ranking.wins': "जीत",
+  'ranking.losses': "हार",
+  'ranking.draws': "बराबरी",
+  'ranking.fights': "मुकाबले",
 } satisfies Partial<Record<keyof typeof en, string>>;

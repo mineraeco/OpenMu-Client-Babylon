@@ -123,4 +123,9 @@ export default {
   'spots.unfavorite': "นำออกจากรายการโปรด",
   'ranking.tower': "หอคอย",
   'ranking.floor': "ชั้น",
+  'ranking.coliseum': "โคลอสเซียม",
+  'ranking.wins': "ชนะ",
+  'ranking.losses': "แพ้",
+  'ranking.draws': "เสมอ",
+  'ranking.fights': "การต่อสู้",
 } satisfies Partial<Record<keyof typeof en, string>>;

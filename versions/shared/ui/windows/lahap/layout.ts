@@ -26,11 +26,11 @@ export const MENU_BUTTON_GAP = 40;
 
 /**
  * `CGemIntegrationUnityMsgBox`: 10 middle slices with the jewel buttons, 7 with the count buttons
- * (`ResetWndSize`), Close 50 off the bottom. The jewels two to a row from (20, 50), 84 wide, 5 apart;
+ * (`ResetWndSize`), Close 50 off the bottom. MekkaMU: 12 and 11, for the Billion Coin's row and the 40 and 50 buttons. The jewels two to a row from (20, 50), 84 wide, 5 apart;
  * the counts from (50, 50), 128 wide, 10 apart.
  */
-export const COMBINE_LINES = 10;
-export const COMBINE_COUNT_LINES = 7;
+export const COMBINE_LINES = 12;
+export const COMBINE_COUNT_LINES = 11;
 export const JEWEL_X = 20;
 export const JEWEL_Y = 50;
 export const JEWEL_WIDTH = SMALL_BUTTON_WIDTH + 20;

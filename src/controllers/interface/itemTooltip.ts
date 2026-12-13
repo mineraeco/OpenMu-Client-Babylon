@@ -349,6 +349,16 @@ function petLines(out: Lines, def: ItemDef) {
   for (const [key, color] of PET_LINES[def.index] ?? []) out.add(t(key), color);
 }
 
+/** The Wizard's Ring +0 / +3 and item 13/107: wizardry and damage by percent, and attack speed (ZzzInventory.cpp, ITEM_WIZARDS_RING). */
+function wizardRingLines(out: Lines, item: Item, def: ItemDef) {
+  if (def.group !== ItemGroup.Helper) return;
+  const percent = def.index === 20 && [0, 3].includes(item.lvl ?? 0) ? 10 : def.index === 107 ? 15 : 0;
+  if (!percent) return;
+  out.add(t('item.setOpt.wizardry', { value: percent }), 'blue');
+  out.add(t('item.increaseDamage', { value: percent }), 'blue');
+  out.add(t('item.pet.attackSpeed10'), 'blue');
+}
+
 /** Guardian Angel, Imp and Horn of Dinorant, beside the wing lines (ZzzInventory.cpp:4196-4207, :4306-4311). */
 function helperLines(out: Lines, def: ItemDef) {
   if (def.group !== ItemGroup.Helper) return;
@@ -375,6 +385,7 @@ const PACKED_CONTENT: Readonly<Record<number, readonly [number, number]>> = {
   141: [ItemGroup.Wing, 15],
   142: [ItemGroup.Potion, 43],
   143: [ItemGroup.Potion, 44],
+  144: [ItemGroup.Potion, 170],
 };
 
 function jewelLines(out: Lines, def: ItemDef, item: Item) {
@@ -536,6 +547,7 @@ export function buildItemTooltip(
   const have = extras ? withWornStats(hero, extras.worn) : hero;
   const cut = requirementCut(item, hero, extras);
   petLines(out, def);
+  wizardRingLines(out, item, def);
   equipmentLines(out, item, stats, have, worn, cut);
   setOptionBlock(out, item, hero, extras);
   socketLines(out, item, hero, extras);

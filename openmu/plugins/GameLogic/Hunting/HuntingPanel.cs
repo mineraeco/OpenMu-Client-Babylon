@@ -15,6 +15,7 @@ using Npgsql;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic.CashShop;
 using MUnique.OpenMU.GameLogic.MiniGames;
+using MUnique.OpenMU.GameLogic.Hunting.Coliseum;
 using MUnique.OpenMU.GameLogic.Hunting.Tower;
 
 /// <summary>Account-bound playtime actions and the monster levels from this channel's configuration.</summary>
@@ -35,7 +36,7 @@ internal static class HuntingPanel
         Request? req;
         try { req = JsonSerializer.Deserialize<Request>(payload.Span, Json); }
         catch (JsonException) { return; }
-        if (req is null || (req.Op is not ("rewards" or "combatPower" or "towerEnter") && player.PlayerState.CurrentState != PlayerState.EnteredWorld)) return;
+        if (req is null || (req.Op is not ("rewards" or "combatPower" or "towerEnter" or "coliseum" or "coliseumOpen" or "coliseumCancel" or "coliseumAccept" or "coliseumWatch") && player.PlayerState.CurrentState != PlayerState.EnteredWorld)) return;
         object response;
         if (req.Op == "target")
         {
@@ -97,6 +98,30 @@ internal static class HuntingPanel
         else if (req.Op == "towerEnter")
         {
             response = new { req.Id, refusal = await TowerPlugIn.EnterAsync(player).ConfigureAwait(false) };
+        }
+        else if (req.Op == "coliseumBet")
+        {
+            response = new { req.Id, refusal = await ColiseumBoard.BetAsync(player, req.Challenge, req.Side, req.Stake).ConfigureAwait(false), bet = true };
+        }
+        else if (req.Op == "coliseumLeave")
+        {
+            await ColiseumBoard.LeaveAsync(player).ConfigureAwait(false);
+            response = new { req.Id, refusal = (string?)null, bet = true };
+        }
+        else if (req.Op == "coliseumRanking")
+        {
+            var board = await ColiseumRecords.GetLeaderboardAsync(actor.Id, req.Weekly).ConfigureAwait(false);
+            board["id"] = req.Id;
+            response = board;
+        }
+        else if (req.Op is "coliseum" or "coliseumOpen" or "coliseumCancel" or "coliseumAccept" or "coliseumWatch")
+        {
+            string? refusal = null;
+            if (req.Op == "coliseumOpen") refusal = await ColiseumBoard.OpenAsync(player, req.Stake, req.Name).ConfigureAwait(false);
+            else if (req.Op == "coliseumAccept") refusal = await ColiseumBoard.AcceptAsync(player, req.Challenge).ConfigureAwait(false);
+            else if (req.Op == "coliseumCancel") ColiseumBoard.Cancel(player);
+            else if (req.Op == "coliseumWatch") refusal = await ColiseumBoard.WatchAsync(player, req.Challenge).ConfigureAwait(false);
+            response = new { req.Id, refusal, board = ColiseumBoard.GetBoard(player) };
         }
         else if (req.Op == "spots")
         {
@@ -228,5 +253,5 @@ internal static class HuntingPanel
         };
     }
 
-    private sealed record Request(int Id, string Op, int Milestone, string? Gem, ushort Target, List<byte>? Classes, bool Weekly, short Map, byte X, byte Y, string? Kind, string? Key, bool On);
+    private sealed record Request(int Id, string Op, int Milestone, string? Gem, ushort Target, List<byte>? Classes, bool Weekly, short Map, byte X, byte Y, string? Kind, string? Key, bool On, int Stake, string? Name, int Challenge, int Side);
 }

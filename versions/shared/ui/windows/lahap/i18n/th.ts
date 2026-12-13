@@ -36,4 +36,5 @@ export default {
   'lahap.jewel.7': 'อัญมณีแห่งความโกลาหล',
   'lahap.jewel.8': 'หินขัดเกลาขั้นต่ำ',
   'lahap.jewel.9': 'หินขัดเกลาขั้นสูง',
+  'lahap.jewel.10': 'Billion Coin',
 } satisfies Partial<Record<keyof typeof en, string>>;

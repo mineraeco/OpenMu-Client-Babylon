@@ -123,4 +123,9 @@ export default {
   'spots.unfavorite': "Αφαίρεση από τα αγαπημένα",
   'ranking.tower': "Πύργος",
   'ranking.floor': "Όροφος",
+  'ranking.coliseum': "Κολοσσαίο",
+  'ranking.wins': "Νίκες",
+  'ranking.losses': "Ήττες",
+  'ranking.draws': "Ισοπαλίες",
+  'ranking.fights': "Μάχες",
 } satisfies Partial<Record<keyof typeof en, string>>;

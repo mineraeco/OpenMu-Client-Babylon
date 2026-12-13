@@ -187,7 +187,7 @@ const SCREEN_POSE_2: readonly PoseRow[] = [
   [[t(13, 93)], [-90, 0, 0], 0.005], // 8467 MODEL_HELPER + 93
   [[t(13, 94)], [-90, 0, 0], 0.005], // 8472 MODEL_HELPER + 94
   [[t(13, 66)], [270, 0, 0], 0.01, -0.05], // 8477 MODEL_HELPER + 66
-  [[t(14, 100)], [0, 0, 0], 0.01, -0.05], // 8483 MODEL_POTION + 100
+  [[t(14, 100), t(14, 170), t(12, 144)], [0, 0, 0], 0.01, -0.05], // 8483 MODEL_POTION + 100; MekkaMU's Billion Coin and its bundle use its model
   [[t(14, 99)], [290, -40, 0], 0.02, -0.03], // 8489 MODEL_CHRISTMAS_FIRECRACKER
   [[t(5, 33)], [180, 90, 10], 0.02, -0.06], // 8496 MODEL_CHROMATIC_STAFF
   [[t(5, 34)], [180, 90, 10], 0, -0.05], // 8502 MODEL_RAVEN_STICK
@@ -320,7 +320,7 @@ const ANCHORS: readonly AnchorRow[] = [
   [[t(12, 4)], 0.5, 0.4], // 9995 ITEM_WINGS_OF_SOUL
   [[t(12, 5)], 0.5, 0.75], // 10000 ITEM_WINGS_OF_DRAGON
   [[t(12, 6)], 0.5, 0.55], // 10005 ITEM_WINGS_OF_DARKNESS
-  [[t(14, 100)], 0.49, 0.28], // 10010 ITEM_POTION + 100
+  [[t(14, 100), t(14, 170), t(12, 144)], 0.49, 0.28], // 10010 ITEM_POTION + 100, and MekkaMU's Billion Coin and its bundle
   [[[t(12, 136), t(12, 143)]], 0.55, 0.82], // 10016 the packed jewels (12/30, 31 matched above)
   [[[t(14, 0), t(14, 511)]], 0.5, 0.95], // 10021 ITEM_POTION .. ITEM_POTION + MAX_ITEM_INDEX
   [[[t(12, 12), t(12, 14)], [t(12, 16), t(12, 19)]], 0.5, 0.75], // 10026 ITEM_ORB_OF_RAGEFUL_BLOW, ITEM_ORB_OF_GREATER_FORTITUDE...

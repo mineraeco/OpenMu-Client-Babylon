@@ -36,4 +36,5 @@ export default {
   'lahap.jewel.7': 'Juwel des Chaos',
   'lahap.jewel.8': 'Niederer Veredelungsstein',
   'lahap.jewel.9': 'Höherer Veredelungsstein',
+  'lahap.jewel.10': 'Billion Coin',
 } satisfies Partial<Record<keyof typeof en, string>>;

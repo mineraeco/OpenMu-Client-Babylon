@@ -1,7 +1,8 @@
 import { defineSkill } from '@/controllers/skills/define';
+import { ENUM_WORLD } from '@/core/types';
 import { EFFECT_LUMINOSITY } from '@/controllers/lighting/skills';
 import { BOMB_SPARKS, DUST, FIRE_PUFF, FIRE_SPARKS, FIRE_TRAIL, MODEL, RGBS, SHADE_MOTES, TEX } from '@/controllers/fx/recipes';
-import { DEG, FIRE_BLEND_MESH, FX_FLICKER, dropOldest, groundAt, lightHere, magicScrew, muForward, randInt, rideLightFor, stones, writePath } from '../../_shared';
+import { DEG, FIRE_BLEND_MESH, FX_FLICKER, currentMap, dropOldest, groundAt, lightHere, magicScrew, muForward, randInt, rideLightFor, stones, writePath } from '../../_shared';
 import { type LightRecipe } from '@/controllers/lighting/lightSource';
 import { type ModelOptions } from '@/controllers/fx/model';
 import { delay, entityGone, entityPos, entityYaw, fxNow, scaleRGB, type ParticleRecipe, type PointSource, type RGB } from '@/controllers/fx/core';
@@ -313,6 +314,8 @@ const bossHellfireGraded: Step = seq(
  */
 const phantomKnight = (n: number, feet: Vector3, c: SkillContext, graded = false): void => {
   if (n !== 14) return;
+  // MekkaMU: the infinite tower's floors 101+ fill the room with Phantom Knights; 36 spirits each cost too many frames.
+  if (currentMap() === ENUM_WORLD.WD_82TOWER) return;
   const from = new Vector3(feet.x, feet.y + 1, feet.z);
   for (let i = 0; i < 36; i++) {
     const head = from.clone();

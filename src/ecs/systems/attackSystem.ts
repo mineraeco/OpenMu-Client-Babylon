@@ -24,6 +24,7 @@ import { skillDefinition } from '@versions/shared/skills/skillsDatabase';
 import { truncatePathWithinRange } from '../../controllers/actors/approachPath';
 import { isHostilePlayer } from '../../controllers/combat/playerTarget';
 import { duelEnemyId } from '../../modules/events/duel';
+import { coliseumEnemyId } from '../../modules/events/coliseum';
 import { ammoInHand, ammoReload, type Hands } from '../../controllers/combat/weaponRange';
 import { InventoryConstants } from '@/core/inventoryConstants';
 import { StorageKind } from '../../modules/inventory/itemStorage';
@@ -181,7 +182,7 @@ export function canAttackPlayer(
 ): boolean {
   return (
     isAttackablePlayer(world, e) &&
-    isHostilePlayer(e, { duelEnemyId: duelEnemyId(), ctrl })
+    isHostilePlayer(e, { duelEnemyId: duelEnemyId() ?? coliseumEnemyId(), ctrl })
   );
 }
 

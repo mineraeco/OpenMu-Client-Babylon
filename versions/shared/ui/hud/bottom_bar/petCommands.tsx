@@ -48,7 +48,8 @@ const COMMANDS: readonly {
 const BAR_TOP = 480 - 51;
 
 function ravenEquipped(): boolean {
-  const item = Hero.items[InventoryConstants.LeftHandSlot];
+  // The raven sits in the original's left hand, `EQUIPMENT_WEAPON_LEFT` (1), which this client calls RightHandSlot.
+  const item = Hero.items[InventoryConstants.RightHandSlot];
   return !!item && item.group === PET_GROUP && item.num === DARK_RAVEN_INDEX;
 }
 

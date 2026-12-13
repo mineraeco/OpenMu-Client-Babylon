@@ -57,7 +57,30 @@ function parse(bytes: Uint8Array): MoveReqEntry[] {
     });
   }
 
-  return entries;
+  return withMekkaRows(entries);
+}
+
+/** MekkaMU: the Move window says Raklion for the data name LaCleon. */
+const RENAMED: Readonly<Record<string, string>> = { LaCleon: 'Raklion' };
+
+/**
+ * MekkaMU: rows the server's warp list has and the file has not, put after the row they follow.
+ * Raklion2 (index 49) lands at 80,115 on Raklion; its gate is the first Raklion row's, which only
+ * tells the window the map.
+ */
+const EXTRA_ROWS: readonly { after: number; row: (base: MoveReqEntry) => MoveReqEntry }[] = [
+  { after: 34, row: base => ({ ...base, index: 49, name: 'Raklion2', alias: 'Raklion2' }) },
+];
+
+export function withMekkaRows(entries: MoveReqEntry[]): MoveReqEntry[] {
+  const out: MoveReqEntry[] = [];
+  for (const entry of entries) {
+    out.push({ ...entry, name: RENAMED[entry.name] ?? entry.name });
+    for (const extra of EXTRA_ROWS) {
+      if (extra.after === entry.index && !entries.some(e => e.index === extra.row(entry).index)) out.push(extra.row(out[out.length - 1]));
+    }
+  }
+  return out;
 }
 
 /** The move list, in file order (the order the window shows). Cached after the first call. */

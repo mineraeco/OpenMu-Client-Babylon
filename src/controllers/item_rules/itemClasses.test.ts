@@ -128,9 +128,14 @@ describe.skipIf(!existsSync(ITEM_BMD))('the class columns', () => {
   const named = (group: number, index: number) => (bytes[(group * 512 + index) * 84] ^ 0xfc) !== 0;
 
   it('match Item.bmd on every row it has', () => {
-    const rows = items.filter(row => 'SUM' in row && named(row.Group, row.Index));
+    // MekkaMU: the Dark Raven is the Dark Lord's alone, whatever Item.bmd says (itemStats.ts).
+    const rows = items.filter(row => 'SUM' in row && named(row.Group, row.Index) && !(row.Group === 13 && row.Index === 5));
     expect(rows.length).toBeGreaterThan(600);
     const wrong = rows.filter(row => def(row.Group, row.Index).classes.join() !== bmdClasses(bytes, row.Group, row.Index).join());
     expect(wrong.map(row => `${row.Group}/${row.Index}`)).toEqual([]);
+  });
+
+  it('give the Dark Raven to the Dark Lord alone', () => {
+    expect(def(13, 5).classes).toEqual([0, 0, 0, 0, 1, 0, 0]);
   });
 });

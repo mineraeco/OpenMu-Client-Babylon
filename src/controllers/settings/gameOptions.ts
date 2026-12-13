@@ -423,6 +423,8 @@ export type GameOptions = {
   minimapCollapsed: boolean;
   /** MekkaMU: the community HUD's right menu (market, shop, ranking...) folded to its arrow. */
   communityRailCollapsed: boolean;
+  /** MekkaMU: the Coliseum's challenges and results shown over the game (off in its window). */
+  coliseumNotices: boolean;
   /**
    * Ctrl-click moves an item to whichever window is open - vault, trade, mix
    * tray, or the merchant - and back again, and Ctrl-click on a shop entry
@@ -722,6 +724,7 @@ const DEFAULTS: GameOptions = {
   minimapCorner: true,
   minimapCollapsed: false,
   communityRailCollapsed: false,
+  coliseumNotices: true,
   quickItemActions: true,
   confirmValuableItems: true,
   autoManaPotion: false,

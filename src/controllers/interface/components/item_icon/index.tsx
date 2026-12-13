@@ -5,6 +5,7 @@ import { itemIconKey, itemIconPackChain } from '@/controllers/assets/itemIconPac
 import { ITEM_ICON_FIT } from '@/controllers/interface/item_icons/itemIconFit';
 import { liveItemIcon, liveItemIconKey, spinLiveItemIcon } from '@/controllers/interface/item_icons/liveItemIcon';
 import { isPackedJewel, itemLevelLook, stackCount } from '@/controllers/item_rules';
+import { JEWELS } from '@/core/jewels';
 
 /**
  * `<img fetchpriority>` is not a React 18 prop (it arrives with React 19), so
@@ -49,6 +50,49 @@ function fitTransform(item: Item, equipped = false): string | undefined {
   if (!fit) return undefined;
   const [zoom, dx, dy] = fit;
   return `scale(${zoom}) translate(${dx * 100}%, ${dy * 100}%)`;
+}
+
+/** MekkaMU: the Billion Coin (14/170) wears the gold WCoin coin of the Mercado, with a B. */
+const coinSvg = (x: number, y: number, r: number) =>
+  `<g transform="translate(${x} ${y})"><circle r="${r}" fill="url(#g)" stroke="#f3d983" stroke-width="2"/>` +
+  `<circle r="${r - 2.5}" fill="none" stroke="#ab782a" stroke-width="1.2"/>` +
+  `<text y="${r * 0.36}" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="${r * 1.15}" fill="#462b0b">B</text></g>`;
+const coinPicture = (coins: string) =>
+  'data:image/svg+xml,' +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><radialGradient id="g" cx="35%" cy="25%" r="80%">' +
+      '<stop offset="0" stop-color="#ffdf88"/><stop offset="1" stop-color="#8f5a16"/></radialGradient></defs>' +
+      coins +
+      '</svg>'
+  );
+const BILLION_COIN_PICTURES: Readonly<Record<string, string>> = {
+  '14_170': coinPicture(coinSvg(32, 32, 26)),
+};
+
+/** The count over a drawn bundle, in the cream and dark rim the pack's 10/20/30 pictures have. */
+const COUNT_STYLE = {
+  position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', pointerEvents: 'none',
+  color: '#f6e7bf', font: 'bold 15px/1 Georgia, serif',
+  textShadow: '-1px -1px 0 #3a2410, 1px -1px 0 #3a2410, -1px 1px 0 #3a2410, 1px 1px 0 #3a2410, 0 0 3px #000',
+} as const;
+
+/**
+ * MekkaMU: the pack has pictures only for 10, 20 and 30 of the original jewels. The bundles of 40
+ * and 50, and every Billion Coin bundle, show the loose item with the count on top.
+ */
+const PackedCount = observer(function PackedCount({ item }: { item: Item }) {
+  const jewel = JEWELS.find(j => j.packed === item.num);
+  if (!jewel) return <span className="item-icon">{stackCount(item)}</span>;
+  return (
+    <span className="item-icon" style={{ position: 'relative', display: 'grid', placeItems: 'center' }}>
+      <ItemIcon item={{ group: jewel.single[0], num: jewel.single[1] } as Item} />
+      <b style={COUNT_STYLE}>{stackCount(item)}</b>
+    </span>
+  );
+});
+
+function drawsCount(item: Item): boolean {
+  return isPackedJewel(item.group, item.num) && (item.num === 144 || (item.lvl ?? 0) >= 3);
 }
 
 /** The turning picture covers the item's squares, as the live still does. */
@@ -100,6 +144,9 @@ export const ItemIcon = memo(
     useEffect(() => {
       setFallbackStep(0);
     }, [key]);
+    const coin = BILLION_COIN_PICTURES[`${item.group}_${item.num}`];
+    if (coin) return <img src={coin} className="item-icon" alt="" draggable={false} />;
+    if (drawsCount(item)) return <PackedCount item={item} />;
     const chain = itemIconPackChain(item);
     const still = stillIcon(item, chain, fallbackStep, setFallbackStep, equipped);
     if (isPackedJewel(item.group, item.num)) return still;

@@ -156,6 +156,8 @@ export enum ENUM_WORLD {
   WD_81KARUTAN2 = 81,
   /** The infinite tower, a map of ours: no original client has it. */
   WD_82TOWER = 82,
+  /** The Coliseum, our PvP arena: no original client has it. */
+  WD_83COLISEUM = 83,
   NUM_WD,
 }
 

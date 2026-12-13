@@ -123,4 +123,9 @@ export default {
   'spots.unfavorite': "Bỏ khỏi yêu thích",
   'ranking.tower': "Tháp",
   'ranking.floor': "Tầng",
+  'ranking.coliseum': "Đấu Trường",
+  'ranking.wins': "Thắng",
+  'ranking.losses': "Thua",
+  'ranking.draws': "Hòa",
+  'ranking.fights': "Trận",
 } satisfies Partial<Record<keyof typeof en, string>>;

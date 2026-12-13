@@ -40,7 +40,7 @@ internal static class MarketPayment
             return 1;
         }
 
-        return mix?.MixedJewel is { } bundle && def.Group == bundle.Group && def.Number == bundle.Number && item.Level <= 2
+        return mix?.MixedJewel is { } bundle && def.Group == bundle.Group && def.Number == bundle.Number && item.Level <= 4
             ? (item.Level + 1) * 10 : 0;
     }
 
@@ -57,7 +57,7 @@ internal static class MarketPayment
             return null;
         }
 
-        var limit = Math.Min(total, price + 29);
+        var limit = Math.Min(total, price + 49);
         var last = new Coin?[limit + 1];
         foreach (var coin in coins)
         {

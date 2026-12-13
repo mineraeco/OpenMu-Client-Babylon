@@ -100,7 +100,7 @@ function equippedSlotOf(pet: PetTypeEnum): number | null {
   const slot =
     pet === PetTypeEnum.DarkHorse
       ? InventoryConstants.PetSlot
-      : InventoryConstants.LeftHandSlot;
+      : InventoryConstants.RightHandSlot; // the raven's slot, 1 (see petCommands.tsx)
   const num = pet === PetTypeEnum.DarkHorse ? DARK_HORSE : DARK_RAVEN;
   const item = Hero.items[slot];
   return item && item.group === PET_GROUP && item.num === num ? slot : null;

@@ -89,6 +89,18 @@ export function resetCamera(): void {
   pitchOffsetDeg = 0;
 }
 
+/** A spectator's far view of a fight, which the next warp takes back. */
+let arenaView = false;
+
+/** The farthest view, so a spectator behind the rail sees the whole fight. */
+export function viewArena(): void {
+  level = DISTANCE_BY_LEVEL.length - 1;
+  headingDeg = DEFAULT_HEADING_DEG;
+  pitchOffsetDeg = 0;
+  arenaView = true;
+  syncMoved();
+}
+
 function syncMoved(): void {
   const turn = Math.abs(((((headingDeg - DEFAULT_HEADING_DEG) % 360) + 540) % 360) - 180);
   const moved =
@@ -308,8 +320,9 @@ export function installCameraControl(
   EventBus.on('warpCompleted', ({ map }) => {
     openingLevel = openingLevelFor(map);
     const pinned = byWorld.get(map)?.distance !== undefined;
-    const leftPinned = wasPinned && !pinned;
+    const leftPinned = (wasPinned && !pinned) || arenaView;
     wasPinned = pinned;
+    arenaView = false;
     if (isOn('cameraKeepsView') && !pinned && !leftPinned) return;
     resetCamera();
     distance = DISTANCE_BY_LEVEL[level];

@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite';
 import { t, type TextKey } from '@/i18n';
 import { CommunityLahap } from './community';
 import { serverSetting } from '@/modules/servers/serverManifest';
-import { JewelMix, STACK_SIZES, combineZen } from '@/modules/chaos_mix/jewelMix';
+import { JEWELS, JewelMix, STACK_SIZES, combineZen } from '@/modules/chaos_mix/jewelMix';
 import { isTypingInField } from '@/ecs/systems/keyboardInputSystem';
 import { playUiSound } from '@/controllers/sound/sfx';
 import { MsgBoxFrame, MSGBOX_WIDTH, msgBoxHeight } from '@/controllers/interface/components/msg_box_frame';
@@ -152,7 +152,7 @@ const Combine = observer(() => {
               () => JewelMix.chooseSize(k)
             )
           )
-        : Array.from({ length: 10 }, (_, i) =>
+        : JEWELS.map((_, i) =>
             button(
               jewelName(i),
               JEWEL_X + (i % 2) * (JEWEL_GAP_X + JEWEL_WIDTH),

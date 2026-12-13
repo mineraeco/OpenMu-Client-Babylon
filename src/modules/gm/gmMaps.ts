@@ -43,8 +43,8 @@ export const GM_MAPS: readonly GmMap[] = [
   { number: 41, name: 'Barracks of Balgass', kind: 'field' },
   { number: 42, name: 'Balgass Refuge', kind: 'field' },
   { number: 56, name: 'Swamp of Calmness', kind: 'field' },
-  { number: 57, name: 'La Cleon', kind: 'field' },
-  { number: 58, name: 'La Cleon Boss', kind: 'field' },
+  { number: 57, name: 'Raklion', kind: 'field' },
+  { number: 58, name: 'Raklion Boss', kind: 'field' },
   { number: 63, name: 'Vulcanus', kind: 'field' },
   { number: 80, name: 'Karutan 1', kind: 'field' },
   { number: 81, name: 'Karutan 2', kind: 'field' },
@@ -92,6 +92,7 @@ export const GM_MAPS: readonly GmMap[] = [
   { number: 72, name: 'Imperial Guardian 4', kind: 'event' },
 
   { number: 82, name: 'Infinite Tower', kind: 'event' },
+  { number: 83, name: 'Coliseum', kind: 'event' },
 
   { number: 40, name: 'GM Area', kind: 'other' },
 ];

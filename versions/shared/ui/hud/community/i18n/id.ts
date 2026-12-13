@@ -123,4 +123,9 @@ export default {
   'spots.unfavorite': "Hapus dari favorit",
   'ranking.tower': "Menara",
   'ranking.floor': "Lantai",
+  'ranking.coliseum': "Koloseum",
+  'ranking.wins': "Menang",
+  'ranking.losses': "Kalah",
+  'ranking.draws': "Seri",
+  'ranking.fights': "Pertarungan",
 } satisfies Partial<Record<keyof typeof en, string>>;

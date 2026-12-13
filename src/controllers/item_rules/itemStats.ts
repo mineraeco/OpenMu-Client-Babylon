@@ -46,6 +46,10 @@ export const CLASS_COLUMNS = [
   'RF',
 ] as const;
 
+/** MekkaMU: the Dark Raven names five classes in the item files, but only the Dark Lord can wear it. */
+const DARK_RAVEN = 5;
+const DARK_LORD_ONLY = [0, 0, 0, 0, 1, 0, 0];
+
 /** How many of those the Item.txt itself named. See `classUnrestricted`. */
 const ITEM_TXT_CLASS_COLUMNS = 6;
 
@@ -135,7 +139,7 @@ export function itemDef(group: number, index: number): ItemDef | null {
     reqCmd: num(raw, 'Command', 'Comm'),
     skill: num(raw, 'Skill'),
     attType: num(raw, 'Type'),
-    classes: CLASS_COLUMNS.map(column => num(raw, column)),
+    classes: group === 13 && index === DARK_RAVEN ? DARK_LORD_ONLY : CLASS_COLUMNS.map(column => num(raw, column)),
     resistances: [
       'Ice',
       'Poison',

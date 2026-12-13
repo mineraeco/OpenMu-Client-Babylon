@@ -123,4 +123,9 @@ export default {
   'spots.unfavorite': "Kendu gogokoetatik",
   'ranking.tower': "Dorrea",
   'ranking.floor': "Solairua",
+  'ranking.coliseum': "Koliseoa",
+  'ranking.wins': "Garaipenak",
+  'ranking.losses': "Porrotak",
+  'ranking.draws': "Berdinketak",
+  'ranking.fights': "Borrokak",
 } satisfies Partial<Record<keyof typeof en, string>>;

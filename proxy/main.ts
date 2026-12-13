@@ -1,6 +1,6 @@
 import type { Server, ServerWebSocket, Socket } from "bun";
 import { CLEAR, currentWeather, weatherForced, weatherPacket, weatherSlotSeconds, type WeatherState } from "./weather";
-import { ConnectionPresence, PRESENCE_HOST, PRESENCE_PORT, startPresenceServer } from "./presence";
+import { clientIp, ConnectionPresence, PRESENCE_HOST, PRESENCE_PORT, startPresenceServer } from "./presence";
 import { parseAllowTargets, targetAllowed, type ReservedTarget } from "./allowTargets";
 import { SESSION_NONCE_RE } from "../src/controllers/net/sessionNonce";
 import { ADMIN_STREAM_PATH, type RefusalReason } from "../src/controllers/net/protocols/adminProtocol";
@@ -373,7 +373,8 @@ Bun.serve<WebSocketData>({
     // turns out not to be a websocket handshake has to close it: otherwise it
     // sits in the presence registry, and with a nonce in the ticket map, for
     // the life of the process.
-    const presence = new ConnectionPresence(session, targetPort);
+    const ip = clientIp(server.requestIP(req)?.address ?? "", req.headers.get("x-forwarded-for"));
+    const presence = new ConnectionPresence(session, targetPort, ip);
     const track = tracker ? tracker.open(session, targetPort) : null;
 
     const data: RelayData = { kind: "relay", targetHost, targetPort, presence, track, band: null, ping: null };

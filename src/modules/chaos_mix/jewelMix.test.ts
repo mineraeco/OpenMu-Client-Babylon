@@ -137,7 +137,7 @@ describe('bundling from the bag (jewelBundling)', () => {
   });
 
   it('picks the biggest stack the jewels fill', () => {
-    expect([9, 10, 19, 25, 30, 41].map(bundleSizeFor)).toEqual([0, 10, 10, 20, 30, 30]);
+    expect([9, 10, 19, 25, 30, 41, 50, 77].map(bundleSizeFor)).toEqual([0, 10, 10, 20, 30, 40, 50, 50]);
   });
 
   it('asks to bundle on a right click and sends the Lahap Mix with no close', () => {

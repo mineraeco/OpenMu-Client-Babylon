@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  clientIp,
   ConnectionPresence,
   handlePresenceRequest,
   lookup,
@@ -554,5 +555,26 @@ describe('the session ticket', () => {
     expect(handlePresenceRequest(new Request('http://presence.local/presence/not%20a%20name')).status).toBe(400);
     expect(handlePresenceRequest(new Request('http://presence.local/elsewhere')).status).toBe(404);
     expect(handlePresenceRequest(new Request('http://presence.local/presence', { method: 'POST' })).status).toBe(405);
+  });
+});
+
+describe('clientIp', () => {
+  it('takes the peer itself when it is a player', () => {
+    expect(clientIp('203.0.113.7', '10.0.0.9')).toBe('203.0.113.7');
+    expect(clientIp('::ffff:203.0.113.7', null)).toBe('203.0.113.7');
+  });
+
+  it("takes Caddy's own hop when the peer is the box's reverse proxy", () => {
+    expect(clientIp('172.18.0.4', '1.2.3.4, 198.51.100.2')).toBe('198.51.100.2');
+    expect(clientIp('127.0.0.1', null)).toBe('127.0.0.1');
+  });
+
+  it('puts each address of an account in its answer once', () => {
+    const one = new ConnectionPresence(null, 55901, '198.51.100.2');
+    const two = new ConnectionPresence(null, 55901, '198.51.100.2');
+    for (const c of [one, two]) loggedIn(c, 'ipuser');
+    expect(lookup('ipuser').ips).toEqual(['198.51.100.2']);
+    one.close();
+    two.close();
   });
 });

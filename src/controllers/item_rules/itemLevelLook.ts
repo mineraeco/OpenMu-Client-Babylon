@@ -110,6 +110,8 @@ export function itemLevelName(
     if (lvl === 1) return text('item.darkRavenSpirit');
   }
   if (group === 14 && num === 21 && lvl === 3) return text('item.signOfLord');
+  // MekkaMU: a Billion Coin bundle is named by its count ("Billion Coin 40"), not "+3".
+  if (group === 12 && num === 144) return `${itemBaseName(14, 170)} ${((lvl ?? 0) + 1) * 10}`;
   const orb = group === 12 && num === 11 ? ORB_OF_SUMMONING[lvl ?? 0] : undefined;
   if (orb) return text(orb);
   // MekkaMU: a Seed Sphere's level picks its bonus, shown in the tooltip, so its name carries no "+N".

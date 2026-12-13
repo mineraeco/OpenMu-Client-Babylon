@@ -18,6 +18,9 @@ import {
 /** `goldType` of `ItemValue`: 0 = NPC buy price, 1 = sell price, 2 = repair base. */
 type GoldType = 0 | 1 | 2;
 
+const BILLION_COIN = 170;
+const BILLION_PRICE = 1_000_000_000;
+
 const idiv = (a: number, b: number) => Math.trunc(a / b);
 
 /** `Gold / 100 * 100` above 1000, `/ 10 * 10` above 100. */
@@ -79,6 +82,9 @@ export function itemValue(item: Item, goldType: GoldType): number {
   const level = item.lvl ?? 0;
   const durability = item.durability ?? 0;
   const { group, index } = def;
+
+  // MekkaMU: the Billion Coin holds zen; an NPC takes it back for 99% (ItemPriceCalculator on the server).
+  if (group === ItemGroup.Potion && index === BILLION_COIN) return goldType === 1 ? BILLION_PRICE * 0.99 : goldType === 0 ? BILLION_PRICE : 0;
 
   if (zen !== 0) {
     let gold = zen;
@@ -299,6 +305,7 @@ export function isSellingBanned(item: Item): boolean {
   if (group === ItemGroup.Helper && index === 20 && level !== 0) return true; // Wizard's Ring +1/+2
   if (group === ItemGroup.Helper && index === 19) return true; // Weapon of Archangel
   if (group === ItemGroup.Helper && (index === 4 || index === 5)) return true; // Dark Horse / Raven
+  if (group === ItemGroup.Wing && index === 144) return true; // MekkaMU: the Billion Coin Bundle, past any purse
 
   return false;
 }

@@ -121,6 +121,11 @@ const en = {
   'spots.unfavorite': "Remove from favorites",
   'ranking.tower': "Tower",
   'ranking.floor': "Floor",
+  'ranking.coliseum': "Coliseum",
+  'ranking.wins': "Wins",
+  'ranking.losses': "Losses",
+  'ranking.draws': "Draws",
+  'ranking.fights': "Fights",
 };
 
 export default en;

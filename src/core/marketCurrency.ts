@@ -23,7 +23,7 @@ export function marketJewelUnits(currency: JewelCurrency, item: { group: number;
   const [group, num] = marketJewels[currency];
   const level = item.lvl ?? 0;
   if (item.group === group && item.num === num && level === 0) return 1;
-  if (item.group !== 12 || level < 0 || level > 2) return 0;
+  if (item.group !== 12 || level < 0 || level > 4) return 0;
   const pack = JEWELS.find(j => j.single[0] === group && j.single[1] === num);
   return item.num === pack?.packed ? (level + 1) * 10 : 0;
 }
@@ -41,6 +41,6 @@ export function isMarketCurrency(value: unknown): value is MarketCurrency {
 }
 
 export function maximumPrice(currency: MarketCurrency): number {
-  // A fully expanded Season 6 bag holds 192 Lahap bundles of 30.
-  return currency in marketJewels ? 192 * 30 : 2_000_000_000;
+  // A fully expanded Season 6 bag holds 192 Lahap bundles of 50.
+  return currency in marketJewels ? 192 * 50 : 2_000_000_000;
 }
