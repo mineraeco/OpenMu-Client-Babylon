@@ -1,5 +1,32 @@
 [
   {
+    "version": "alpha-1.4.5",
+    "publishedAt": "2026-12-13T00:30:00-03:00",
+    "notes": {
+      "pt": [
+        "Torre Infinita: novo evento solo. Fale com o Guardião da Torre em Lorencia (140, 140). Cada andar tem 10 monstros de nível 2 vezes o andar e 5 minutos para vencer. A cada 10 andares vem um boss sozinho, de nível 5 vezes o andar.",
+        "Torre Infinita: se perder, você volta para o mesmo andar na próxima entrada. Não há limite de tentativas nem custo.",
+        "Prêmios da torre, só na primeira vitória de cada andar: andares comuns dão joias (1, 10, 20 ou 30) ou 25 WCoin; bosses dão 50 WCoin por andar (500 no andar 10); a cada 50 andares sai só um Chaos Talisman; o andar 150 dá o Chaos Talisman e a asa nível 3 da sua classe, +0, sem luck e sem opções.",
+        "O WCoin de cada andar da torre sai uma vez por conta. Joias e itens saem para cada personagem.",
+        "Ranking: nova aba Torre, pelo andar mais alto. No empate, fica na frente quem chegou primeiro."
+      ],
+      "en": [
+        "Infinite Tower: a new solo event. Talk to the Tower Keeper in Lorencia (140, 140). Each floor has 10 monsters of level 2 times the floor and 5 minutes to win. Every 10 floors a boss comes alone, at level 5 times the floor.",
+        "Infinite Tower: if you lose, you come back to the same floor on your next entry. There is no attempt limit and no cost.",
+        "Tower prizes, only on the first win of each floor: common floors give jewels (1, 10, 20 or 30) or 25 WCoin; bosses give 50 WCoin per floor (500 on floor 10); every 50 floors give only a Chaos Talisman; floor 150 gives the Chaos Talisman and the level 3 wing of your class, +0, no luck and no options.",
+        "The WCoin of each tower floor is paid once per account. Jewels and items go to each character.",
+        "Ranking: a new Tower tab, by the highest floor. On a tie, whoever got there first is ahead."
+      ],
+      "es": [
+        "Torre Infinita: nuevo evento en solitario. Habla con el Guardián de la Torre en Lorencia (140, 140). Cada piso tiene 10 monstruos de nivel 2 veces el piso y 5 minutos para ganar. Cada 10 pisos aparece un jefe solo, de nivel 5 veces el piso.",
+        "Torre Infinita: si pierdes, vuelves al mismo piso en la próxima entrada. No hay límite de intentos ni costo.",
+        "Premios de la torre, solo en la primera victoria de cada piso: los pisos comunes dan joyas (1, 10, 20 o 30) o 25 WCoin; los jefes dan 50 WCoin por piso (500 en el piso 10); cada 50 pisos sale solo un Chaos Talisman; el piso 150 da el Chaos Talisman y el ala nivel 3 de tu clase, +0, sin luck y sin opciones.",
+        "El WCoin de cada piso de la torre se paga una vez por cuenta. Las joyas y los objetos van a cada personaje.",
+        "Ranking: nueva pestaña Torre, por el piso más alto. En empate, va delante quien llegó primero."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.4",
     "publishedAt": "2026-12-12T14:20:00-03:00",
     "notes": {
