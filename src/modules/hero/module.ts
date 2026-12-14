@@ -2,6 +2,7 @@ import { defineModule } from '../module';
 import { installExperienceRate } from './experienceRate';
 import { installNet } from './net';
 import { installHunting } from './hunting';
+import { installTitles } from './titles';
 import { installEffectTimes } from './effectTimes';
 
 export default defineModule({
@@ -10,6 +11,7 @@ export default defineModule({
   install(api) {
     installExperienceRate(api);
     installHunting(api);
+    if (api) installTitles();
     installEffectTimes(api);
     installNet();
   },

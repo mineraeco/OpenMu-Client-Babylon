@@ -1,0 +1,241 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { observer } from 'mobx-react-lite';
+import { i18n, t, type TextKey } from '@/i18n';
+import { localisedItemName } from '@/controllers/assets/mu';
+import { itemDef } from '@/controllers/item_rules/itemStats';
+import { Hero, refreshTitle, setHeroTitleBonus } from '@/modules/hero';
+import {
+  achievementBoard,
+  claimAchievement,
+  showAchievementTitle,
+  type Achievement,
+  type AchievementBoard,
+  type AchievementPrize,
+  type AchievementRefusal,
+  type AchievementTitleBonus,
+} from '@/modules/hero/hunting';
+import { monsterName, titleText } from './titleText';
+import { spotMapName } from '../community/spotLabels';
+
+/** The sections of the tab, in order; a Spots monster's achievement goes under hunting, by map. */
+type Section = 'progress' | 'bosses' | 'pvp' | 'events' | 'jewels' | 'hunting' | 'titles';
+const SECTIONS: readonly Section[] = ['progress', 'bosses', 'pvp', 'events', 'jewels', 'hunting', 'titles'];
+const MINI_BOSSES = new Set(['iceQueen', 'gorgon']);
+
+function sectionOf(achievement: Achievement): Exclude<Section, 'titles'> {
+  switch (achievement.kind) {
+    case 'Resets':
+    case 'TowerFloor':
+    case 'Zen':
+      return 'progress';
+    case 'BossKills':
+    case 'AllBosses':
+      return 'bosses';
+    case 'PlayerKills':
+    case 'ColiseumWins':
+      return 'pvp';
+    case 'Event':
+      return 'events';
+    case 'Jewels':
+      return 'jewels';
+    default:
+      return MINI_BOSSES.has(achievement.id) ? 'bosses' : 'hunting';
+  }
+}
+
+/** The next star whose prize waits, or 0. */
+function claimable(achievement: Achievement): number {
+  for (let star = 1; star <= achievement.stars; star++) {
+    const prize = achievement.prizes[star - 1];
+    if (!achievement.claimed.includes(star) && prize && (prize.wcoin > 0 || prize.items.length > 0)) return star;
+  }
+  return 0;
+}
+
+/** The loose jewel of each jewel achievement (`AchievementPlugIn.JewelOf`), named like the item in the current language. */
+const JEWEL_ITEMS: Readonly<Record<string, readonly [number, number]>> = {
+  bless: [14, 13], soul: [14, 14], life: [14, 16], creation: [14, 22], guardian: [14, 31], harmony: [14, 42], chaos: [12, 15],
+};
+
+function achievementName(achievement: Achievement): string {
+  const jewel = achievement.kind === 'Jewels' ? JEWEL_ITEMS[achievement.id] : undefined;
+  if (jewel) return itemName(jewel[0], jewel[1]);
+  return achievement.monster !== null
+    ? monsterName(achievement.monster, achievement.name)
+    : t(('ach.' + achievement.id) as TextKey);
+}
+
+function itemName(group: number, num: number) {
+  return localisedItemName(group, num) ?? itemDef(group, num)?.name ?? group + '/' + num;
+}
+
+/** The jewel bundles (group 12) hold ten jewels a level, from ten at level 0. */
+const BUNDLES = new Set([30, 31, 136, 137, 138, 139, 140, 141]);
+
+function prizeText(prize: AchievementPrize | undefined): string {
+  if (!prize) return '';
+  const parts = prize.items.map(([group, num, level, count]) =>
+    count + ' × ' + itemName(group, num) + (group === 12 && BUNDLES.has(num) ? ` (${(level + 1) * 10})` : ''));
+  if (prize.wcoin > 0) parts.push(prize.wcoin.toLocaleString(i18n.language) + ' WCoin');
+  return parts.join(' + ');
+}
+
+/** The bonus of a title, as "+2% XP · +400 HP". */
+export function titleBonusText(title: AchievementTitleBonus): string {
+  const parts: string[] = [];
+  if (title.experience) parts.push(`+${title.experience}% XP`);
+  if (title.zen) parts.push(`+${title.zen}% Zen`);
+  if (title.attack) parts.push(`+${title.attack} ${t('ach.attack')}`);
+  if (title.defense) parts.push(`+${title.defense} ${t('ach.defense')}`);
+  if (title.health) parts.push(`+${title.health} HP`);
+  if (title.mana) parts.push(`+${title.mana} MP`);
+  return parts.join(' · ') || t('ach.noBonus');
+}
+
+const compact = () => new Intl.NumberFormat(i18n.language, { notation: 'compact', maximumFractionDigits: 1 });
+
+/** The achievements of the character, refreshed every minute, and whether a prize waits. */
+export function useAchievements() {
+  const [board, setBoard] = useState<AchievementBoard>();
+  const [error, setError] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [refusal, setRefusal] = useState<AchievementRefusal | null>(null);
+  const mounted = useRef(true);
+
+  const refresh = useCallback(async () => {
+    try {
+      const next = await achievementBoard();
+      if (mounted.current) {
+        setBoard(next);
+        setError(false);
+      }
+    } catch {
+      if (mounted.current) setError(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    mounted.current = true;
+    const first = window.setTimeout(refresh, 0);
+    const timer = window.setInterval(refresh, 60000);
+    return () => {
+      mounted.current = false;
+      window.clearTimeout(first);
+      window.clearInterval(timer);
+    };
+  }, [refresh]);
+
+  async function act(run: () => Promise<{ board: AchievementBoard; refusal: AchievementRefusal | null }>) {
+    setBusy(true);
+    setRefusal(null);
+    try {
+      const reply = await run();
+      if (!mounted.current) return;
+      setBoard(reply.board);
+      setRefusal(reply.refusal);
+      setError(false);
+    } catch {
+      if (mounted.current) setError(true);
+    } finally {
+      if (mounted.current) setBusy(false);
+    }
+  }
+
+  const claim = (achievement: string, star: number) => act(() => claimAchievement(achievement, star));
+  const wear = async (achievement: string) => {
+    await act(() => showAchievementTitle(achievement));
+    refreshTitle(Hero.name);
+  };
+  const ready = !!board?.achievements.some(a => claimable(a) > 0);
+  const worn = board?.achievements.find(a => a.id === board.title)?.title;
+  useEffect(() => {
+    if (board) setHeroTitleBonus(worn?.attack ?? 0, worn?.defense ?? 0);
+  }, [board, worn]);
+  return { board, error, busy, refusal, ready, refresh, claim, wear };
+}
+
+const Stars = observer(({ achievement }: { achievement: Achievement }) => (
+  <span className="ach-stars" aria-label={t('ach.stars', { stars: achievement.stars, total: achievement.goals.length })}>
+    {achievement.goals.map((_, index) => (
+      <span key={index} className={index < achievement.stars ? 'on' : ''} aria-hidden="true">★</span>
+    ))}
+  </span>
+));
+
+const Row = observer(({ achievement, busy, onClaim }: { achievement: Achievement; busy: boolean; onClaim: (star: number) => void }) => {
+  const format = compact();
+  const next = achievement.goals.find(goal => achievement.amount < goal);
+  const target = next ?? achievement.goals[achievement.goals.length - 1];
+  const star = claimable(achievement);
+  const shownPrize = star ? achievement.prizes[star - 1] : achievement.prizes[achievement.stars];
+  return (
+    <li className={'ach-row' + (star ? ' ready' : '') + (next === undefined ? ' done' : '')}>
+      <div className="ach-head">
+        <strong>{achievementName(achievement)}</strong>
+        <Stars achievement={achievement} />
+      </div>
+      <progress value={Math.min(achievement.amount, target)} max={target} />
+      <div className="ach-foot">
+        <span>{format.format(achievement.amount)} / {format.format(target)}</span>
+        {achievement.title && <small className="ach-title-prize">
+          {t('ach.titlePrize')}: {titleText(achievement.title.id, achievement.monster)}
+        </small>}
+      </div>
+      {(shownPrize || star > 0) && <div className="ach-claim">
+        <small>{prizeText(shownPrize)}</small>
+        {star > 0 && <button disabled={busy} onClick={() => onClaim(star)}>{t('hunt.claim')} {'★'.repeat(star)}</button>}
+      </div>}
+    </li>
+  );
+});
+
+export const Achievements = observer(function Achievements({ achievements }: { achievements: ReturnType<typeof useAchievements> }) {
+  const { board, error, busy, refusal, refresh, claim, wear } = achievements;
+  const [section, setSection] = useState<Section>('progress');
+  if (!board) {
+    return <section className="achievements">
+      {error ? <button onClick={() => void refresh()}>{t('vip.retry')}</button> : <p aria-busy="true">{t('common.loading')}</p>}
+    </section>;
+  }
+
+  const bySection = (wanted: Section) => board.achievements.filter(a => sectionOf(a) === wanted);
+  const earned = board.achievements.flatMap(a => a.title && a.stars === a.goals.length ? [{ ...a, title: a.title }] : []);
+  return <section className="achievements" aria-label={t('ach.tab')}>
+    <nav className="ach-sections">{SECTIONS.map(id => {
+      const ready = id !== 'titles' && bySection(id).some(a => claimable(a) > 0);
+      return <button key={id} aria-pressed={section === id} onClick={() => setSection(id)}>
+        {t(('ach.section.' + id) as TextKey)}{ready && <b className="reward-badge">!</b>}
+      </button>;
+    })}</nav>
+    {refusal && <p role="alert">{t(('ach.refusal.' + refusal) as TextKey)}</p>}
+    {error && <p role="alert">{t('vip.failed')}</p>}
+    {section === 'titles' ? <ul className="ach-titles">
+      {earned.length === 0 && <li><small>{t('ach.noTitles')}</small></li>}
+      {earned.map(a => {
+        const worn = board.title === a.id;
+        return <li key={a.id} className={worn ? 'worn' : ''}>
+          <div><strong>{titleText(a.title.id, a.monster)}</strong>
+            <small>{achievementName(a)} · {titleBonusText(a.title)}</small></div>
+          <button disabled={busy} onClick={() => void wear(worn ? '' : a.id)}>{t(worn ? 'ach.unwear' : 'ach.wear')}</button>
+        </li>;
+      })}
+    </ul> : section === 'hunting' ? <>
+      {bySection('hunting').filter(a => a.monster === null).length > 0 && <ul className="ach-list">
+        {bySection('hunting').filter(a => a.monster === null).map(a =>
+          <Row key={a.id} achievement={a} busy={busy} onClaim={star => void claim(a.id, star)} />)}
+      </ul>}
+      {[...new Set(bySection('hunting').flatMap(a => a.map === null ? [] : [a.map]))].map(map =>
+        <details key={map} className="ach-map" open={bySection('hunting').some(a => a.map === map && claimable(a) > 0)}>
+          <summary>{spotMapName(map, board.maps[map])}</summary>
+          <ul className="ach-list">{bySection('hunting').filter(a => a.map === map).map(a =>
+            <Row key={a.id} achievement={a} busy={busy} onClaim={star => void claim(a.id, star)} />)}</ul>
+        </details>)}
+    </> : <ul className="ach-list">
+      {bySection(section).map(a => <Row key={a.id} achievement={a} busy={busy} onClaim={star => void claim(a.id, star)} />)}
+    </ul>}
+    {board.title && <p className="ach-worn"><small>{t('ach.worn')}:</small> {(() => {
+      const worn = board.achievements.find(a => a.id === board.title);
+      return worn?.title ? titleText(worn.title.id, worn.monster) : '';
+    })()}</p>}
+  </section>;
+});

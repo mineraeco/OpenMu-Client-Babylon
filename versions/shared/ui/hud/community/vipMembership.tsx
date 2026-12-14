@@ -6,11 +6,12 @@ import { vipStatus, vipCheckout, type VipPlan, type VipStatus } from '@/modules/
 
 import { Social } from '@/modules/social/social';
 import { PlaytimeRewards, usePlaytimeRewards } from './playtimeRewards';
+import { Achievements, useAchievements } from '../achievements';
 
 const tierName = (tier: number) => ['FREE', 'Bronze', t('vip.silver'), 'Gold'][tier] ?? '–';
 
-type VipTab = 'plans' | 'rewards' | 'benefits';
-const tabs = [['plans', 'vip.tabPlans'], ['rewards', 'vip.tabRewards'], ['benefits', 'vip.tabBenefits']] as const;
+type VipTab = 'plans' | 'rewards' | 'achievements' | 'benefits';
+const tabs = [['plans', 'vip.tabPlans'], ['rewards', 'vip.tabRewards'], ['achievements', 'ach.tab'], ['benefits', 'vip.tabBenefits']] as const;
 
 /** The /offlevel time the account has left today, or why there is none. */
 function offlineLeft(status: VipStatus): string {
@@ -49,6 +50,7 @@ function PlanAction({ plan, status, money, disabled, onBuy }: {
 
 export const VipMembership = observer(({ portrait, experience }: { portrait: ReactNode; experience: ReactNode }) => {
   const rewards = usePlaytimeRewards();
+  const achievements = useAchievements();
   const dialog = useRef<HTMLDialogElement>(null);
   const attempts = useRef(new Map<number, string>());
   const [status, setStatus] = useState<VipStatus>();
@@ -95,7 +97,7 @@ export const VipMembership = observer(({ portrait, experience }: { portrait: Rea
   }
   const money = new Intl.NumberFormat(i18n.language, { style: 'currency', currency: 'BRL' });
   return <>
-    <button className="vip-portrait-button" aria-label={t('vip.title')} onClick={() => setOpen(true)}>{portrait}{rewards.ready &&
+    <button className="vip-portrait-button" aria-label={t('vip.title')} onClick={() => setOpen(true)}>{portrait}{(rewards.ready || achievements.ready) &&
       <b className="reward-badge" title={t('hunt.claim')} aria-label={t('hunt.claim')}>!</b>}</button>
     {experience}
     <button className="vip-tier" onClick={() => setOpen(true)} aria-label={t('vip.current') + ' ' + tierName(status?.tier ?? -1)}>
@@ -106,12 +108,12 @@ export const VipMembership = observer(({ portrait, experience }: { portrait: Rea
         </div><button className="vip-close" autoFocus aria-label={t('common.close')} onClick={() => dialog.current?.close()}>×</button></header>
       <div className="vip-tabs" role="tablist">{tabs.map(([id, label]) =>
         <button key={id} role="tab" id={'vip-tab-' + id} aria-selected={tab === id} aria-controls="vip-panel"
-          tabIndex={tab === id ? 0 : -1} onClick={() => setTab(id)}>{t(label)}{id === 'rewards' && rewards.ready &&
+          tabIndex={tab === id ? 0 : -1} onClick={() => setTab(id)}>{t(label)}{(id === 'rewards' ? rewards.ready : id === 'achievements' && achievements.ready) &&
           <b className="reward-badge" aria-label={t('hunt.claim')}>!</b>}</button>)}</div>
       <div className="vip-body" role="tabpanel" id="vip-panel" aria-labelledby={'vip-tab-' + tab}>
-      {tab !== 'rewards' && failed && <p role="alert">{t('vip.failed')} <button onClick={() => setRefresh(n => n + 1)}>{t('vip.retry')}</button></p>}
-      {tab !== 'rewards' && !status && !failed && <p aria-busy="true">{t('common.loading')}</p>}
-      {tab !== 'rewards' && status && <div className="vip-account"><div><small>{t('vip.current')}</small><strong>{tierName(status.tier)}</strong>
+      {tab !== 'rewards' && tab !== 'achievements' && failed && <p role="alert">{t('vip.failed')} <button onClick={() => setRefresh(n => n + 1)}>{t('vip.retry')}</button></p>}
+      {tab !== 'rewards' && tab !== 'achievements' && !status && !failed && <p aria-busy="true">{t('common.loading')}</p>}
+      {tab !== 'rewards' && tab !== 'achievements' && status && <div className="vip-account"><div><small>{t('vip.current')}</small><strong>{tierName(status.tier)}</strong>
         {status.until && <small className="vip-until">{t('vip.until', { date: new Date(status.until).toLocaleDateString(i18n.language) })}</small>}</div></div>}
       {tab === 'plans' && status && <>
         <ul className="vip-plans">{status.plans.filter(plan => plan.tier > 0).map(plan =>
@@ -158,6 +160,7 @@ export const VipMembership = observer(({ portrait, experience }: { portrait: Rea
           <small>{t('vip.offlineResets')}</small>
         </div></>}
       {tab === 'rewards' && <PlaytimeRewards rewards={rewards} />}
+      {tab === 'achievements' && <Achievements achievements={achievements} />}
       </div>
     </dialog>, document.fullscreenElement ?? document.body)}
   </>;

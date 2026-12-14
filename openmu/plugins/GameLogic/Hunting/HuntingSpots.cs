@@ -91,6 +91,10 @@ internal static class HuntingSpots
         return (best is not null, best?.Index);
     }
 
+    /// <summary>Each spot's monster and map, in the order of the Spots menu (the achievements of the Spots monsters).</summary>
+    public static IEnumerable<(short Monster, short Map, LocalizedString Name)> Monsters(GameConfiguration configuration)
+        => Get(configuration).Select(spot => (spot.Monster, spot.Map, spot.Name));
+
     private static IReadOnlyList<Spot> Get(GameConfiguration configuration)
     {
         return Cache.GetValue(configuration, Find);

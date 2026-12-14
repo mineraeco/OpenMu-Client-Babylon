@@ -140,6 +140,9 @@ function durabilityPercent(item: Item, wing = false, magic = false): number {
 const itemMagicPower = (item: Item) => itemStats(item)?.magicPower ?? 0;
 
 type CharacterStatsInput = {
+  /** MekkaMU: the attack and defense of the achievement title the hero shows (`AchievementTitles` on the server). */
+  titleAttack?: number;
+  titleDefense?: number;
   charClass: CharacterClassNumber;
   level: number;
   strength: number;
@@ -1027,27 +1030,29 @@ export function deriveCharacterStats(bare: CharacterStatsInput): DerivedStats {
     return ring?.group === GROUP_HELPER && ring.num === ELITE_SKELETON_RING;
   });
 
+  // MekkaMU: the title adds to the base damage of every kind, after the rest.
+  const titleAttack = bare.titleAttack ?? 0;
   return {
     attackSpeed: attackSpeedOf(bare.charClass, bare.agility),
     magicSpeed: magicSpeedOf(bare.charClass, bare.agility),
-    damageMin: damage.min + harmony.min,
-    damageMax: damage.max + harmony.max,
+    damageMin: damage.min + harmony.min + titleAttack,
+    damageMax: damage.max + harmony.max + titleAttack,
     damageBlue: damage.blue,
     petEvent: petEvent(pet, input),
     ...rates,
     attackRatePvpBonus: harmony.attackRate,
-    defense: defense + (eliteRing ? Math.trunc(defense / 10) : 0) + petDefense,
+    defense: defense + (eliteRing ? Math.trunc(defense / 10) : 0) + petDefense + (bare.titleDefense ?? 0),
     harmonyDefense: harmony.defense,
     defenseRate,
     blockingBuff: buffBlocking(bare, defenseRate),
     defenseRatePvp: calculateDefenseRatePvp(input, base),
     defenseRatePvpBonus: harmony.defenseRate,
-    wizardryMin: wizardry.min + maxMg,
-    wizardryMax: wizardry.max + maxMg,
+    wizardryMin: wizardry.min + maxMg + titleAttack,
+    wizardryMax: wizardry.max + maxMg + titleAttack,
     // (int)((iMagicDamageMaxInitial + maxMg) * magicPercent) (:1352).
     staffRate: magic.percent === null ? null : Math.trunc(Math.fround((skilled.max + maxMg) * magic.percent)),
-    curseMin: curse.min,
-    curseMax: curse.max,
+    curseMin: curse.min + titleAttack,
+    curseMax: curse.max + titleAttack,
     curseRate: curseRate(input, curse.max),
     totals: { str: input.strength, agi: input.agility, vit: input.vitality, ene: input.energy, cmd: input.leadership },
     added: { str: add.str, agi: add.agi, vit: add.vit, ene: add.ene, cmd: add.cmd },

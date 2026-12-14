@@ -19,7 +19,7 @@ import { runInAction } from 'mobx';
 import { useEffect, useRef, useState } from 'react';
 import { EventBus } from '@/core/eventBus';
 import { useEventBus } from '@/controllers/interface/hooks';
-import { Hero } from '@/modules/hero';
+import { Hero, heroTitleBonus } from '@/modules/hero';
 import { HeroSkills, skills } from '@/modules/skills';
 import { skillDefinition } from '@versions/shared/skills/skillsDatabase';
 import { CHARACTER_WINDOW_QUEST, quests } from '@/modules/quests';
@@ -504,6 +504,8 @@ export const CharacterInfo = observer(() => {
     buffs,
     partySize: Social.partyMembers.length,
     picked: held?.fromStorage === StorageKind.Inventory ? { slot: held.fromSlot, item: held.item } : null,
+    titleAttack: heroTitleBonus().attack,
+    titleDefense: heroTitleBonus().defense,
   });
 
   const strengthDetails: DetailLine[] = [];

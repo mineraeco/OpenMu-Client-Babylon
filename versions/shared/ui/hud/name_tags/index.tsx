@@ -37,6 +37,8 @@ import { GuildMemberRoleEnum } from '@versions/shared/packets/ServerToClientPack
 import { devQuery } from '@/core/devSeams';
 import { onLanguageChanged } from '@/i18n';
 import { EmojiText } from '../../components/emoji_text';
+import { titleOf } from '@/modules/hero';
+import { TITLE_COLOUR, titleText } from '../achievements/titleText';
 import {
   type TagInputs,
   type TagSlot,
@@ -71,6 +73,8 @@ type Line = {
   isName?: true;
   /** The `[Store] ` half of a shop-title line, drawn in its own colour. */
   prefix?: { text: string; colour: string };
+  /** The achievement title over everything else, in a smaller font. */
+  small?: true;
   /** The guild mark, drawn 8x8 in front of the text (the guild lists' `RenderBitmap(BITMAP_GUILD, x, y, 8, 8)`, UIControls.cpp:1214). */
   mark?: string;
 };
@@ -102,6 +106,12 @@ function buildLines(entity: TagEntity): Line[] {
   if (isHero) box = { text: HERO_TEXT, bg: HERO_BG };
 
   const lines: Line[] = [];
+
+  // MekkaMU: the achievement title the character shows sits on top of the balloon.
+  const title = titleOf(entity.objectNameInWorld);
+  if (title) {
+    lines.push({ text: titleText(title.title, title.monster), colour: TITLE_COLOUR, bg: box.bg, small: true });
+  }
 
   // `IsShopInViewport(c->Owner)`: a player with a stall up shows its title
   // instead of the guild lines.
@@ -318,7 +328,7 @@ const NameTag = ({
       {state.lines.map((line, i) => (
         <div
           key={i}
-          className={`line${line.bold ? ' bold' : ''}${
+          className={`line${line.bold ? ' bold' : ''}${line.small ? ' small' : ''}${
             state.blink && line.isName ? ' blink' : ''
           }`}
           style={{

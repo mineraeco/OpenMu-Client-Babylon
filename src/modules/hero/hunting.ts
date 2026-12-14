@@ -225,7 +225,55 @@ function readTower(bytes: Uint8Array) {
   if (packet?.coliseum && typeof packet.coliseum === 'object') onColiseum?.(packet.coliseum);
 }
 
-export function installHunting(api?: InProcessApi) { towerEntry.install(api); coliseumRequests.install(api); coliseumBets.install(api); api?.onPacket(readTower); rewards.install(api); monsters.install(api); ranking.install(api); power.install(api); miniGame.install(api); spots.install(api); spotRoutes.install(api); favorites.install(api); }
+/** A star's prize: WCoin for the account and items as [group, number, level, count]. */
+export type AchievementPrize = { wcoin: number; items: [number, number, number, number][] };
+/** A title and the bonus it gives while shown: experience and Zen in percent, the rest in points. */
+export type AchievementTitleBonus = { id: string; experience: number; zen: number; attack: number; defense: number; health: number; mana: number };
+/**
+ * One achievement (`AchievementBoard` in openmu/plugins): `amount` against the `goals` of its stars, the stars it
+ * reached and took. A Spots monster's has `monster`, `map`, `tier` (0 weak, 1 medium, 2 advanced) and its `name`.
+ */
+export type Achievement = {
+  id: string;
+  kind: string;
+  amount: number;
+  goals: number[];
+  stars: number;
+  claimed: number[];
+  prizes: AchievementPrize[];
+  title: AchievementTitleBonus | null;
+  monster: number | null;
+  map: number | null;
+  tier: number | null;
+  name: string | null;
+};
+/** The achievements of the character, the achievement whose title it shows, and the map names of the Spots monsters. */
+export type AchievementBoard = { achievements: Achievement[]; title: string | null; maps: Record<string, string> };
+/** Why a claim or a title was refused: unknown, locked or claimed. */
+export type AchievementRefusal = 'unknown' | 'locked' | 'claimed';
+const achievements = moduleRequest<{ id: number; achievements: AchievementBoard; refusal?: AchievementRefusal | null }>('Achievements',
+  r => Array.isArray(r.achievements?.achievements));
+export async function achievementBoard(): Promise<AchievementBoard> {
+  return (await achievements.request({ op: 'achievements' })).achievements;
+}
+/** Takes the prize of a star; the board comes back with the refusal, if any. */
+export async function claimAchievement(achievement: string, star: number) {
+  const reply = await achievements.request({ op: 'achievementClaim', achievement, star });
+  return { board: reply.achievements, refusal: reply.refusal ?? null };
+}
+/** Shows the title of an achievement, or none with an empty id. */
+export async function showAchievementTitle(achievement: string) {
+  const reply = await achievements.request({ op: 'achievementTitle', achievement });
+  return { board: reply.achievements, refusal: reply.refusal ?? null };
+}
+/** The title another character shows: its id, and the monster's number for a Spots monster title. */
+export type ShownTitle = { title: string; monster: number | null };
+const titles = moduleRequest<{ id: number; titles: Record<string, ShownTitle> }>('Titles', r => !!r.titles && typeof r.titles === 'object');
+/** The titles of the named online characters which show one (at most 8 names a request). */
+export async function characterTitles(names: readonly string[]): Promise<Record<string, ShownTitle>> {
+  return (await titles.request({ op: 'titles', names: names.slice(0, 8) })).titles;
+}
+export function installHunting(api?: InProcessApi) { achievements.install(api); titles.install(api); towerEntry.install(api); coliseumRequests.install(api); coliseumBets.install(api); api?.onPacket(readTower); rewards.install(api); monsters.install(api); ranking.install(api); power.install(api); miniGame.install(api); spots.install(api); spotRoutes.install(api); favorites.install(api); }
 export async function miniGameStatus(): Promise<MiniGameStatus | null> {
   return (await miniGame.request({ op: 'miniGame' })).game;
 }

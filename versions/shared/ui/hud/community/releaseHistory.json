@@ -1,5 +1,38 @@
 [
   {
+    "version": "alpha-1.4.9",
+    "publishedAt": "2026-12-14T13:30:00-03:00",
+    "notes": {
+      "pt": [
+        "Conquistas: nova aba Conquistas na janela VIP, com Progresso, Chefes, PvP, Eventos, Joias, Caça e Títulos. Cada conquista tem 3 estrelas; as duas primeiras dão joias e WCoin, e a terceira dá um título.",
+        "Títulos aparecem pequenos acima do nome do personagem. Escolha qual mostrar na seção Títulos. Títulos de chefe dão ataque, defesa, vida ou mana; os outros dão bônus de experiência (vale para Master) ou de Zen.",
+        "Contam resets, andar da Torre, Zen ganho, cada monstro dos Spots, mini-bosses, chefes (crédito de quem deu mais dano), PK (a mesma vítima conta uma vez por hora), vitórias no Coliseu, eventos terminados e joias.",
+        "Joias contam só quando um monstro derrubou e você pegou do chão, ou quando o servidor deu (recompensas, Torre, conquistas). Troca, mercado e joia largada por jogador não contam, igual ao Zen.",
+        "Kills em party contam para todos que ganham experiência. O MU Helper offline não conta.",
+        "Coleções de caça: todos os monstros fracos, médios ou avançados com estrelas dão títulos de experiência maiores.",
+        "Site: guia de Conquistas."
+      ],
+      "en": [
+        "Achievements: new Achievements tab in the VIP window, with Progress, Bosses, PvP, Events, Jewels, Hunting and Titles. Each achievement has 3 stars; the first two give jewels and WCoin, the third gives a title.",
+        "Titles show small above the character name. Pick which one to show in the Titles section. Boss titles give attack, defense, life or mana; the others give experience (master too) or Zen bonuses.",
+        "Counted: resets, Tower floor, Zen earned, each Spots monster, mini-bosses, bosses (credit to the top damage), PK (the same victim counts once per hour), Coliseum wins, finished events and jewels.",
+        "Jewels count only when a monster dropped them and you picked them up, or when the server gave them (rewards, Tower, achievements). Trade, market and jewels dropped by players don't count, like Zen.",
+        "Party kills count for everyone who gets experience. The offline MU Helper doesn't count.",
+        "Hunting collections: every weak, medium or advanced monster with stars gives bigger experience titles.",
+        "Site: Achievements guide."
+      ],
+      "es": [
+        "Logros: nueva pestaña Logros en la ventana VIP, con Progreso, Jefes, PvP, Eventos, Joyas, Caza y Títulos. Cada logro tiene 3 estrellas; las dos primeras dan joyas y WCoin, y la tercera da un título.",
+        "Los títulos aparecen pequeños sobre el nombre del personaje. Elige cuál mostrar en la sección Títulos. Los títulos de jefe dan ataque, defensa, vida o maná; los demás dan bonus de experiencia (también Master) o de Zen.",
+        "Cuentan resets, piso de la Torre, Zen ganado, cada monstruo de los Spots, mini-jefes, jefes (crédito para quien hizo más daño), PK (la misma víctima cuenta una vez por hora), victorias en el Coliseo, eventos terminados y joyas.",
+        "Las joyas cuentan solo cuando un monstruo las dejó y las recogiste del suelo, o cuando el servidor las dio (recompensas, Torre, logros). Intercambio, mercado y joyas tiradas por jugadores no cuentan, igual que el Zen.",
+        "Las muertes en party cuentan para todos los que ganan experiencia. El MU Helper offline no cuenta.",
+        "Colecciones de caza: todos los monstruos débiles, medios o avanzados con estrellas dan títulos de experiencia mayores.",
+        "Sitio: guía de Logros."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.8",
     "publishedAt": "2026-12-14T01:30:00-03:00",
     "notes": {

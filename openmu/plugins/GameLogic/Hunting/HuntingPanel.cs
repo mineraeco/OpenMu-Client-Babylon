@@ -15,6 +15,7 @@ using Npgsql;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic.CashShop;
 using MUnique.OpenMU.GameLogic.MiniGames;
+using MUnique.OpenMU.GameLogic.Hunting.Achievements;
 using MUnique.OpenMU.GameLogic.Hunting.Coliseum;
 using MUnique.OpenMU.GameLogic.Hunting.Tower;
 
@@ -141,6 +142,21 @@ internal static class HuntingPanel
             await CharacterFavorites.SetAsync(actor.Id, req.Kind!, req.Key, req.On).ConfigureAwait(false);
             response = new { req.Id, favorites = await CharacterFavorites.ListAsync(actor.Id).ConfigureAwait(false) };
         }
+        else if (req.Op == "achievements")
+        {
+            response = new { req.Id, achievements = await AchievementBoard.StateAsync(player).ConfigureAwait(false) };
+        }
+        else if (req.Op is "achievementClaim" or "achievementTitle")
+        {
+            var refusal = req.Op == "achievementClaim"
+                ? await AchievementBoard.ClaimAsync(player, req.Achievement, req.Star).ConfigureAwait(false)
+                : await AchievementBoard.SetTitleAsync(player, req.Achievement).ConfigureAwait(false);
+            response = new { req.Id, refusal, achievements = await AchievementBoard.StateAsync(player).ConfigureAwait(false) };
+        }
+        else if (req.Op == "titles")
+        {
+            response = new { req.Id, titles = AchievementBoard.Titles(player, req.Names ?? []) };
+        }
         else if (req.Op == "miniGame")
         {
             response = new { req.Id, game = MiniGameStatus(player) };
@@ -253,5 +269,5 @@ internal static class HuntingPanel
         };
     }
 
-    private sealed record Request(int Id, string Op, int Milestone, string? Gem, ushort Target, List<byte>? Classes, bool Weekly, short Map, byte X, byte Y, string? Kind, string? Key, bool On, int Stake, string? Name, int Challenge, int Side, bool Party);
+    private sealed record Request(int Id, string Op, int Milestone, string? Gem, ushort Target, List<byte>? Classes, bool Weekly, short Map, byte X, byte Y, string? Kind, string? Key, bool On, int Stake, string? Name, int Challenge, int Side, bool Party, string? Achievement, int Star, List<string>? Names);
 }
