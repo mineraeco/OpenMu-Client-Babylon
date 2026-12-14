@@ -1,5 +1,44 @@
 [
   {
+    "version": "alpha-1.4.8",
+    "publishedAt": "2026-12-14T01:30:00-03:00",
+    "notes": {
+      "pt": [
+        "Torre Infinita em party: o Guardião da Torre agora tem Torre solo e Torre party, cada uma com seu progresso, prêmios e ranking. O líder entra com até 5 membros perto do NPC; cada membro a mais traz mais monstros e mais vida. Quem morre espera na entrada e volta no próximo andar.",
+        "Torre Infinita com salas sorteadas: Salão, Pântano, Labirinto, Corredor das armadilhas, Cruz e Pântano das armadilhas. As armadilhas machucam, cuidado onde pisa.",
+        "Torre Infinita: cada andar comum traz um só tipo de monstro, que muda a cada andar. Prêmios por faixa de andar: 25 WCoin em 30% dos andares comuns, senão Bless ou Soul (pacotes só a partir do andar 31); bosses pagam andar x 10, 15, 20 ou 25 WCoin conforme a faixa.",
+        "Ranking da Torre: botões Solo e Party na mesma aba, no jogo e no site.",
+        "Ice Queen (Devias) e Gorgon (Dungeon 3) viraram mini-bosses: 3x mais fortes, voltam 30 minutos depois de morrer e sempre deixam uma joia. Os spots delas saíram do menu.",
+        "O aviso de inventário cheio e o Lahap contam as extensões da bolsa. O DPS aparece também batendo na mão.",
+        "Coliseu: mostra o minuto de preparação e um START grande no começo da luta. Diário de quests e baú no visual novo, baú mais alto.",
+        "Billion Coin com nome no seu idioma, e os pergaminhos de Summoner com os nomes certos.",
+        "Site: rankings do Coliseu e da Torre (solo e party) e guias novos."
+      ],
+      "en": [
+        "Infinite Tower in party: the Tower Keeper now offers a Solo tower and a Party tower, each with its own progress, prizes and ranking. The leader enters with up to 5 members near the NPC; each extra member brings more monsters and more life. Whoever dies waits at the entrance and rejoins on the next floor.",
+        "Infinite Tower with random rooms: Hall, Swamp, Maze, Trap corridor, Cross and Trap swamp. The traps hurt, watch your step.",
+        "Infinite Tower: each common floor has a single monster kind, changing every floor. Prizes by floor tier: 25 WCoin on 30% of common floors, otherwise Bless or Soul (bundles only from floor 31); bosses pay floor x 10, 15, 20 or 25 WCoin by tier.",
+        "Tower ranking: Solo and Party buttons in the same tab, in game and on the site.",
+        "Ice Queen (Devias) and Gorgon (Dungeon 3) are now mini-bosses: 3x stronger, back 30 minutes after dying, and always leave a jewel. Their spots left the menu.",
+        "The full bag warning and Lahap count the bag extensions. DPS also shows when hitting by hand.",
+        "Coliseum: shows the minute of preparation and a big START when the fight begins. Quest log and vault in the new look, taller vault.",
+        "Billion Coin named in your language, and the Summoner scrolls carry their right names.",
+        "Site: Coliseum and Tower (solo and party) rankings and new guides."
+      ],
+      "es": [
+        "Torre Infinita en party: el Guardián de la Torre ahora ofrece Torre solo y Torre party, cada una con su progreso, premios y ranking. El líder entra con hasta 5 miembros cerca del NPC; cada miembro extra trae más monstruos y más vida. Quien muere espera en la entrada y vuelve en el siguiente piso.",
+        "Torre Infinita con salas al azar: Salón, Pantano, Laberinto, Pasillo de trampas, Cruz y Pantano de trampas. Las trampas lastiman, cuidado dónde pisas.",
+        "Torre Infinita: cada piso común trae un solo tipo de monstruo, que cambia en cada piso. Premios por tramo de piso: 25 WCoin en el 30% de los pisos comunes, si no Bless o Soul (paquetes solo desde el piso 31); los jefes pagan piso x 10, 15, 20 o 25 WCoin según el tramo.",
+        "Ranking de la Torre: botones Solo y Party en la misma pestaña, en el juego y en el sitio.",
+        "Ice Queen (Devias) y Gorgon (Dungeon 3) ahora son mini-jefes: 3x más fuertes, vuelven 30 minutos después de morir y siempre dejan una joya. Sus spots salieron del menú.",
+        "El aviso de inventario lleno y Lahap cuentan las extensiones de la bolsa. El DPS también aparece golpeando a mano.",
+        "Coliseo: muestra el minuto de preparación y un START grande al empezar la pelea. Diario de misiones y baúl con el aspecto nuevo, baúl más alto.",
+        "Billion Coin con nombre en tu idioma, y los pergaminos de Summoner con sus nombres correctos.",
+        "Sitio: rankings del Coliseo y de la Torre (solo y party) y guías nuevas."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.7",
     "publishedAt": "2026-12-13T17:00:00-03:00",
     "notes": {
