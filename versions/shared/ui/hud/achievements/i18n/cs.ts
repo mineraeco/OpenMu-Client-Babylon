@@ -184,7 +184,7 @@ export default {
   "title.dragonTamer": "Krotitel Draků",
   "title.wandSnatcher": "Sebral Mágovi Hůlku",
   "title.bossOfBosses": "Boss Bossů",
-  "title.cpfCanceler": "Rušitel Pasů",
+  "title.cpfCanceler": "Rušitel Občanek",
   "title.oneOnOneBoss": "Bestie 1v1",
   "title.squareDevil": "Ďábel z Náměstí",
   "title.castleCaretaker": "Správce Hradu",

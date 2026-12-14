@@ -184,7 +184,7 @@ export default {
   "title.dragonTamer": "مروّض التنانين",
   "title.wandSnatcher": "أخذ عصا الساحر",
   "title.bossOfBosses": "زعيم الزعماء",
-  "title.cpfCanceler": "ملغي الجوازات",
+  "title.cpfCanceler": "ملغي الهويات",
   "title.oneOnOneBoss": "وحش الواحد ضد واحد",
   "title.squareDevil": "شيطان الساحة",
   "title.castleCaretaker": "ناطور القلعة",

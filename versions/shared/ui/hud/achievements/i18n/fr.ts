@@ -184,7 +184,7 @@ export default {
   "title.dragonTamer": "Dompteur de Dragons",
   "title.wandSnatcher": "A Piqué la Baguette du Mage",
   "title.bossOfBosses": "Boss des Boss",
-  "title.cpfCanceler": "Annuleur de Passeports",
+  "title.cpfCanceler": "Annuleur de Cartes d'Identité",
   "title.oneOnOneBoss": "Bête du 1v1",
   "title.squareDevil": "Diable de la Place",
   "title.castleCaretaker": "Concierge du Château",

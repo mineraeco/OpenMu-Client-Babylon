@@ -184,7 +184,7 @@ export default {
   "title.dragonTamer": "Drachenzähmer",
   "title.wandSnatcher": "Hat dem Magier den Stab geklaut",
   "title.bossOfBosses": "Boss der Bosse",
-  "title.cpfCanceler": "Pass-Entwerter",
+  "title.cpfCanceler": "Ausweis-Entwerter",
   "title.oneOnOneBoss": "1v1-Bestie",
   "title.squareDevil": "Teufel vom Platz",
   "title.castleCaretaker": "Hausmeister der Burg",

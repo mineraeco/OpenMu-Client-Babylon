@@ -184,7 +184,7 @@ export default {
   "title.dragonTamer": "Δαμαστής Δράκων",
   "title.wandSnatcher": "Πήρε το Ραβδί του Μάγου",
   "title.bossOfBosses": "Αρχηγός των Αρχηγών",
-  "title.cpfCanceler": "Ακυρωτής Διαβατηρίων",
+  "title.cpfCanceler": "Ακυρωτής Ταυτοτήτων",
   "title.oneOnOneBoss": "Θηρίο του 1v1",
   "title.squareDevil": "Διάβολος της Πλατείας",
   "title.castleCaretaker": "Επιστάτης του Κάστρου",

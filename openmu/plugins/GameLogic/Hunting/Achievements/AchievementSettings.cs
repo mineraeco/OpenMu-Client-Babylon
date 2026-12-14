@@ -28,12 +28,12 @@ public sealed class AchievementSettings
     /// <summary>Every other achievement.</summary>
     public List<AchievementDefinition> Achievements { get; set; } =
     [
-        Define("resets", AchievementKind.Resets, [], [100, 250, 500], Big, Title("noSocialLife", experience: 3)),
-        Define("tower", AchievementKind.TowerFloor, [], [50, 150, 250], Big, Title("rapunzel", zen: 3)),
+        Define("resets", AchievementKind.Resets, [], [100, 250, 500], Big, Title("noSocialLife", attack: 500, defense: 500)),
+        Define("tower", AchievementKind.TowerFloor, [], [50, 150, 250], Big, Title("rapunzel", defense: 500, health: 1_000)),
         Define("zen", AchievementKind.Zen, [], [10_000_000_000, 100_000_000_000, 1_000_000_000_000], Medium, Title("elonMusk", zen: 10)),
 
         Define("iceQueen", AchievementKind.MonsterKills, [25], [25, 100, 500], Medium, Title("queenThawer", experience: 2)),
-        Define("gorgon", AchievementKind.MonsterKills, [18], [25, 100, 500], Medium, Title("stoneProof", experience: 2)),
+        Define("gorgon", AchievementKind.MonsterKills, [18], [25, 100, 500], Medium, Title("stoneProof", defense: 270)),
 
         Define("kalimaIllusions", AchievementKind.BossKills, [161, 181, 189, 197, 267], [50, 200, 500], Big, Title("seenThisMovie", health: 400)),
         Define("kalimaSix", AchievementKind.BossKills, [338], [15, 60, 200], Big, Title("fairIllusionist", attack: 40)),
@@ -50,29 +50,29 @@ public sealed class AchievementSettings
         Define("whiteWizard", AchievementKind.BossKills, [135], [10, 50, 150], Big, Title("wandSnatcher", defense: 60)),
         Define("allBosses", AchievementKind.AllBosses, [], [1], [Star(0)], Title("bossOfBosses", attack: 1_500, defense: 500, health: 500, mana: 500)),
 
-        Define("pk", AchievementKind.PlayerKills, [], [50, 100, 500], Medium, Title("cpfCanceler", zen: 3)),
-        Define("coliseum", AchievementKind.ColiseumWins, [], [25, 100, 500], Big, Title("oneOnOneBoss", zen: 3)),
+        Define("pk", AchievementKind.PlayerKills, [], [50, 100, 500], Medium, Title("cpfCanceler", attack: 500)),
+        Define("coliseum", AchievementKind.ColiseumWins, [], [25, 100, 500], Big, Title("oneOnOneBoss", attack: 500)),
 
         Define("devilSquare", AchievementKind.Event, [1], [25, 100, 250], EventPrizes, Title("squareDevil", experience: 2)),
         Define("bloodCastle", AchievementKind.Event, [2], [25, 100, 250], EventPrizes, Title("castleCaretaker", experience: 2)),
-        Define("chaosCastle", AchievementKind.Event, [3], [25, 100, 250], EventPrizes, Title("lastOffTheBus", zen: 2)),
+        Define("chaosCastle", AchievementKind.Event, [3], [25, 100, 250], EventPrizes, Title("lastOffTheBus", attack: 230)),
         Define("illusionTemple", AchievementKind.Event, [4], [25, 100, 250], EventPrizes, Title("enlightened", experience: 2)),
         Define("doppelganger", AchievementKind.Event, [5], [25, 100, 250], EventPrizes, Title("evilTwin", experience: 2)),
-        Define("imperialGuardian", AchievementKind.Event, [7], [25, 100, 250], EventPrizes, Title("evictedGaion", zen: 2)),
+        Define("imperialGuardian", AchievementKind.Event, [7], [25, 100, 250], EventPrizes, Title("evictedGaion", attack: 230)),
 
         // Jewels picked up from monster drops or given by the server (target: 1 Bless to 7 Chaos, as mu_plugins.achievement_jewel).
         Define("bless", AchievementKind.Jewels, [1], [250, 1_000, 5_000], Jewel(14, 13, 100), Title("blessed", experience: 2)),
         Define("soul", AchievementKind.Jewels, [2], [250, 1_000, 5_000], Jewel(14, 14, 100), Title("soldSoul", experience: 2)),
         Define("chaos", AchievementKind.Jewels, [7], [250, 1_000, 5_000], Jewel(12, 15, 100), Title("agentOfChaos", zen: 2)),
-        Define("life", AchievementKind.Jewels, [3], [50, 250, 1_000], Jewel(14, 16, 150), Title("nineLives", experience: 2)),
+        Define("life", AchievementKind.Jewels, [3], [50, 250, 1_000], Jewel(14, 16, 150), Title("nineLives", health: 500)),
         Define("creation", AchievementKind.Jewels, [4], [50, 250, 1_000], Jewel(14, 22, 150), Title("creationist", zen: 2)),
-        Define("guardian", AchievementKind.Jewels, [5], [50, 250, 1_000], Jewel(14, 31, 150), Title("guardianAngel", experience: 2)),
+        Define("guardian", AchievementKind.Jewels, [5], [50, 250, 1_000], Jewel(14, 31, 150), Title("guardianAngel", defense: 270)),
         Define("harmony", AchievementKind.Jewels, [6], [50, 250, 1_000], Jewel(14, 42, 150), Title("peaceAndLove", zen: 2)),
 
         // A collection counts the Spots monsters of its tier (Targets[0]) which reached the stars of its goal.
-        Define("weakCollection", AchievementKind.MonsterCollection, [0, 3], [1], [Star(0)], Title("pestControl", experience: 2)),
-        Define("mediumCollection", AchievementKind.MonsterCollection, [1, 3], [1], [Star(0)], Title("bountyHunter", experience: 3)),
-        Define("advancedCollection", AchievementKind.MonsterCollection, [2, 2], [1], [Star(0)], Title("massExtinction", experience: 5)),
+        Define("weakCollection", AchievementKind.MonsterCollection, [0, 3], [1], [Star(0)], Title("pestControl", defense: 200)),
+        Define("mediumCollection", AchievementKind.MonsterCollection, [1, 3], [1], [Star(0)], Title("bountyHunter", attack: 300)),
+        Define("advancedCollection", AchievementKind.MonsterCollection, [2, 2], [1], [Star(0)], Title("massExtinction", attack: 1_000, defense: 1_000)),
     ];
 
     /// <summary>The WCoin and jewels a monster title of the Spots gives: none, it is only the name.</summary>

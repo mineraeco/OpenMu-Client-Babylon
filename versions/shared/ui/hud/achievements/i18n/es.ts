@@ -184,7 +184,7 @@ export default {
   "title.dragonTamer": "Domador de Dragones",
   "title.wandSnatcher": "Le Quitó la Varita al Mago",
   "title.bossOfBosses": "Jefe de Jefes",
-  "title.cpfCanceler": "Cancelador de Pasaportes",
+  "title.cpfCanceler": "Cancelador de DNI",
   "title.oneOnOneBoss": "Bestia del 1v1",
   "title.squareDevil": "Diablo de la Plaza",
   "title.castleCaretaker": "Portero del Castillo",

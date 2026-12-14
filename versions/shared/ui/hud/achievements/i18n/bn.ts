@@ -184,7 +184,7 @@ export default {
   "title.dragonTamer": "ড্রাগন পোষ মানানো",
   "title.wandSnatcher": "জাদুকরের ছড়ি কেড়ে নিয়েছে",
   "title.bossOfBosses": "বসদের বস",
-  "title.cpfCanceler": "পাসপোর্ট বাতিলকারী",
+  "title.cpfCanceler": "পরিচয়পত্র বাতিলকারী",
   "title.oneOnOneBoss": "ওয়ান-অন-ওয়ানের দানব",
   "title.squareDevil": "চত্বরের শয়তান",
   "title.castleCaretaker": "দুর্গের তত্ত্বাবধায়ক",

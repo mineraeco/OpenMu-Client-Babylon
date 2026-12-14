@@ -184,7 +184,7 @@ export default {
   "title.dragonTamer": "Îmblânzitor de Dragoni",
   "title.wandSnatcher": "I-a Luat Bagheta Magului",
   "title.bossOfBosses": "Șeful Șefilor",
-  "title.cpfCanceler": "Anulator de Pașapoarte",
+  "title.cpfCanceler": "Anulator de Buletine",
   "title.oneOnOneBoss": "Fiara de 1v1",
   "title.squareDevil": "Diavolul din Piață",
   "title.castleCaretaker": "Administratorul Castelului",

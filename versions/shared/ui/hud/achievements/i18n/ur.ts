@@ -184,7 +184,7 @@ export default {
   "title.dragonTamer": "اژدہا سدھانے والا",
   "title.wandSnatcher": "جادوگر کی چھڑی چھین لی",
   "title.bossOfBosses": "باسوں کا باس",
-  "title.cpfCanceler": "پاسپورٹ منسوخ کرنے والا",
+  "title.cpfCanceler": "شناختی کارڈ منسوخ کرنے والا",
   "title.oneOnOneBoss": "ون آن ون کا شیر",
   "title.squareDevil": "چوک کا شیطان",
   "title.castleCaretaker": "قلعے کا چوکیدار",

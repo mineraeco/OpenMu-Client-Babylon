@@ -184,7 +184,7 @@ export default {
   "title.dragonTamer": "ड्रैगन पालक",
   "title.wandSnatcher": "जादूगर की छड़ी छीन ली",
   "title.bossOfBosses": "बॉसों का बॉस",
-  "title.cpfCanceler": "पासपोर्ट रद्द करने वाला",
+  "title.cpfCanceler": "पहचान पत्र रद्द करने वाला",
   "title.oneOnOneBoss": "वन-ऑन-वन का शेर",
   "title.squareDevil": "चौक का शैतान",
   "title.castleCaretaker": "क़िले का चौकीदार",

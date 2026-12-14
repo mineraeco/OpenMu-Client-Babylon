@@ -184,7 +184,7 @@ export default {
   "title.dragonTamer": "Penjinak Naga",
   "title.wandSnatcher": "Merebut Tongkat Penyihir",
   "title.bossOfBosses": "Bos dari Segala Bos",
-  "title.cpfCanceler": "Pembatal Paspor",
+  "title.cpfCanceler": "Pembatal KTP",
   "title.oneOnOneBoss": "Jagoan 1v1",
   "title.squareDevil": "Setan Alun-alun",
   "title.castleCaretaker": "Penjaga Kastil",

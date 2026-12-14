@@ -182,7 +182,7 @@ const en = {
   "title.dragonTamer": "Dragon Tamer",
   "title.wandSnatcher": "Took the Wizard's Wand",
   "title.bossOfBosses": "Boss of Bosses",
-  "title.cpfCanceler": "Passport Canceler",
+  "title.cpfCanceler": "ID Canceler",
   "title.oneOnOneBoss": "1v1 Beast",
   "title.squareDevil": "Square Devil",
   "title.castleCaretaker": "Castle Caretaker",

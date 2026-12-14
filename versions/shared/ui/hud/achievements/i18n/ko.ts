@@ -184,7 +184,7 @@ export default {
   "title.dragonTamer": "드래곤 조련사",
   "title.wandSnatcher": "마법사 지팡이 뺏음",
   "title.bossOfBosses": "보스 중의 보스",
-  "title.cpfCanceler": "여권 말소자",
+  "title.cpfCanceler": "신분증 말소자",
   "title.oneOnOneBoss": "1대1 야수",
   "title.squareDevil": "광장의 악마",
   "title.castleCaretaker": "성 관리인",

@@ -184,7 +184,7 @@ export default {
   "title.dragonTamer": "Domatore di Draghi",
   "title.wandSnatcher": "Ha Rubato la Bacchetta al Mago",
   "title.bossOfBosses": "Boss dei Boss",
-  "title.cpfCanceler": "Annulla-Passaporti",
+  "title.cpfCanceler": "Annulla-Carte d'Identità",
   "title.oneOnOneBoss": "Belva dell'1v1",
   "title.squareDevil": "Diavolo della Piazza",
   "title.castleCaretaker": "Custode del Castello",

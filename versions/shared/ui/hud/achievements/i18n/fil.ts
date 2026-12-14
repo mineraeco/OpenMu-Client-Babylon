@@ -184,7 +184,7 @@ export default {
   "title.dragonTamer": "Tagapaamo ng Dragon",
   "title.wandSnatcher": "Inagaw ang Wand ng Mago",
   "title.bossOfBosses": "Boss ng mga Boss",
-  "title.cpfCanceler": "Tagakansela ng Pasaporte",
+  "title.cpfCanceler": "Tagakansela ng ID",
   "title.oneOnOneBoss": "Halimaw sa 1v1",
   "title.squareDevil": "Demonyo ng Plaza",
   "title.castleCaretaker": "Katiwala ng Kastilyo",

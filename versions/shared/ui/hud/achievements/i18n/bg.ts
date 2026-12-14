@@ -184,7 +184,7 @@ export default {
   "title.dragonTamer": "Укротител на Дракони",
   "title.wandSnatcher": "Взе Пръчката на Магьосника",
   "title.bossOfBosses": "Босът на Босовете",
-  "title.cpfCanceler": "Анулатор на Паспорти",
+  "title.cpfCanceler": "Анулатор на Лични Карти",
   "title.oneOnOneBoss": "Звяр в 1v1",
   "title.squareDevil": "Дяволът от Площада",
   "title.castleCaretaker": "Домоуправител на Замъка",

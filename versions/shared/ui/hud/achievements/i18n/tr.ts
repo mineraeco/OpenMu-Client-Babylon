@@ -184,7 +184,7 @@ export default {
   "title.dragonTamer": "Ejderha Terbiyecisi",
   "title.wandSnatcher": "Büyücünün Asasını Aldı",
   "title.bossOfBosses": "Patronların Patronu",
-  "title.cpfCanceler": "Pasaport İptalcisi",
+  "title.cpfCanceler": "Kimlik İptalcisi",
   "title.oneOnOneBoss": "1v1 Canavarı",
   "title.squareDevil": "Meydan Şeytanı",
   "title.castleCaretaker": "Kale Kapıcısı",

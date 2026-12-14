@@ -184,7 +184,7 @@ export default {
   "title.dragonTamer": "ドラゴン使い",
   "title.wandSnatcher": "魔法使いの杖を奪った",
   "title.bossOfBosses": "ボスの中のボス",
-  "title.cpfCanceler": "パスポート失効係",
+  "title.cpfCanceler": "IDカード失効係",
   "title.oneOnOneBoss": "タイマンの猛者",
   "title.squareDevil": "広場の悪魔",
   "title.castleCaretaker": "城の管理人",

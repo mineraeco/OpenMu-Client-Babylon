@@ -184,7 +184,7 @@ export default {
   "title.dragonTamer": "Domador de Dracs",
   "title.wandSnatcher": "Va Prendre la Vareta al Mag",
   "title.bossOfBosses": "Cap dels Caps",
-  "title.cpfCanceler": "Anul·lador de Passaports",
+  "title.cpfCanceler": "Anul·lador de DNI",
   "title.oneOnOneBoss": "Bèstia de l'1v1",
   "title.squareDevil": "Diable de la Plaça",
   "title.castleCaretaker": "Conserge del Castell",

@@ -184,7 +184,7 @@ export default {
   "title.dragonTamer": "Pogromca Smoków",
   "title.wandSnatcher": "Zabrał Magowi Różdżkę",
   "title.bossOfBosses": "Boss Bossów",
-  "title.cpfCanceler": "Kasownik Paszportów",
+  "title.cpfCanceler": "Kasownik Dowodów",
   "title.oneOnOneBoss": "Bestia 1v1",
   "title.squareDevil": "Diabeł z Placu",
   "title.castleCaretaker": "Dozorca Zamku",

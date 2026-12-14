@@ -184,7 +184,7 @@ export default {
   "title.dragonTamer": "Herensuge Hezitzailea",
   "title.wandSnatcher": "Magoari Makila Kendu Zion",
   "title.bossOfBosses": "Buruzagien Buruzagia",
-  "title.cpfCanceler": "Pasaporte Ezeztatzailea",
+  "title.cpfCanceler": "NAN Ezeztatzailea",
   "title.oneOnOneBoss": "1v1eko Piztia",
   "title.squareDevil": "Plazako Deabrua",
   "title.castleCaretaker": "Gazteluko Atezaina",

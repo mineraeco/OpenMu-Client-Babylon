@@ -184,7 +184,7 @@ export default {
   "title.dragonTamer": "Krotitelj Zmajeva",
   "title.wandSnatcher": "Uzeo Magu Štapić",
   "title.bossOfBosses": "Bos Bosova",
-  "title.cpfCanceler": "Poništavač Pasoša",
+  "title.cpfCanceler": "Poništavač Ličnih Karata",
   "title.oneOnOneBoss": "Zver 1 na 1",
   "title.squareDevil": "Đavo sa Trga",
   "title.castleCaretaker": "Upravnik Zamka",

@@ -184,7 +184,7 @@ export default {
   "title.dragonTamer": "驯龙师",
   "title.wandSnatcher": "抢了法师的魔杖",
   "title.bossOfBosses": "首领中的首领",
-  "title.cpfCanceler": "护照注销员",
+  "title.cpfCanceler": "身份证注销员",
   "title.oneOnOneBoss": "单挑猛兽",
   "title.squareDevil": "广场恶魔",
   "title.castleCaretaker": "城堡管理员",

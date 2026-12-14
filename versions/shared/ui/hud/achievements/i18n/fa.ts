@@ -184,7 +184,7 @@ export default {
   "title.dragonTamer": "رام‌کنندهٔ اژدها",
   "title.wandSnatcher": "عصای جادوگر رو گرفت",
   "title.bossOfBosses": "باسِ باس‌ها",
-  "title.cpfCanceler": "باطل‌کنندهٔ پاسپورت",
+  "title.cpfCanceler": "باطل‌کنندهٔ کارت ملی",
   "title.oneOnOneBoss": "غول تن‌به‌تن",
   "title.squareDevil": "شیطان میدون",
   "title.castleCaretaker": "سرایدار قلعه",

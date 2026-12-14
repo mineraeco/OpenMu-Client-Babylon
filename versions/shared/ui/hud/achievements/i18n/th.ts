@@ -184,7 +184,7 @@ export default {
   "title.dragonTamer": "ผู้ฝึกมังกร",
   "title.wandSnatcher": "ฉกไม้กายสิทธิ์พ่อมด",
   "title.bossOfBosses": "บอสของบอส",
-  "title.cpfCanceler": "นักยกเลิกพาสปอร์ต",
+  "title.cpfCanceler": "นักยกเลิกบัตรประชาชน",
   "title.oneOnOneBoss": "เจ้าพ่อ 1v1",
   "title.squareDevil": "ปีศาจลานกว้าง",
   "title.castleCaretaker": "ภารโรงปราสาท",

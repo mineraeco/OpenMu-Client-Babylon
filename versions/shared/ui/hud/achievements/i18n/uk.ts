@@ -184,7 +184,7 @@ export default {
   "title.dragonTamer": "Приборкувач Драконів",
   "title.wandSnatcher": "Відібрав Паличку в Мага",
   "title.bossOfBosses": "Бос Босів",
-  "title.cpfCanceler": "Анулятор Паспортів",
+  "title.cpfCanceler": "Анулятор Посвідчень",
   "title.oneOnOneBoss": "Звір 1 на 1",
   "title.squareDevil": "Чорт із Площі",
   "title.castleCaretaker": "Завгосп Замку",

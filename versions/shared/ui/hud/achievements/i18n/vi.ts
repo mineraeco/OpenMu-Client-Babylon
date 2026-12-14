@@ -184,7 +184,7 @@ export default {
   "title.dragonTamer": "Thuần Hóa Rồng",
   "title.wandSnatcher": "Giật Đũa Phép Của Pháp Sư",
   "title.bossOfBosses": "Trùm Của Các Trùm",
-  "title.cpfCanceler": "Kẻ Hủy Hộ Chiếu",
+  "title.cpfCanceler": "Kẻ Hủy Căn Cước",
   "title.oneOnOneBoss": "Quái Vật 1v1",
   "title.squareDevil": "Quỷ Quảng Trường",
   "title.castleCaretaker": "Quản Gia Lâu Đài",

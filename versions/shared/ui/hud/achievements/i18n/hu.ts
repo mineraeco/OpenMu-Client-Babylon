@@ -184,7 +184,7 @@ export default {
   "title.dragonTamer": "Sárkányszelídítő",
   "title.wandSnatcher": "Elvette a Mágus Pálcáját",
   "title.bossOfBosses": "Főnökök Főnöke",
-  "title.cpfCanceler": "Útlevél-érvénytelenítő",
+  "title.cpfCanceler": "Személyi-érvénytelenítő",
   "title.oneOnOneBoss": "1v1 Fenevad",
   "title.squareDevil": "A Tér Ördöge",
   "title.castleCaretaker": "A Vár Gondnoka",
