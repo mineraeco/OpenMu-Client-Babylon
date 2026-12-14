@@ -81,7 +81,8 @@ public sealed class DevilSquarePrizesPlugIn : IAttackableGotKilledPlugIn, IMiniG
         }
     }
 
-    private static async ValueTask DropAsync(Monster monster, Player player, byte group, short number)
+    /// <summary>Drops one item of the group and number for the player's party, as a monster drop.</summary>
+    internal static async ValueTask DropAsync(Monster monster, Player player, byte group, short number)
     {
         var definition = player.GameContext.Configuration.Items.FirstOrDefault(i => i.Group == group && i.Number == number && i.IsActive);
         if (definition is null)
