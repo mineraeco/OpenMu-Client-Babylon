@@ -1,5 +1,26 @@
 [
   {
+    "version": "alpha-1.4.15",
+    "publishedAt": "2026-12-14T19:20:00-03:00",
+    "notes": {
+      "pt": [
+        "Gens por guild: só o líder da guild entra ou sai da Gens no representante, e a guild inteira vai junto. Quem entra numa guild passa para a Gens do líder; quem troca de Gens assim começa a contribuição do zero.",
+        "Membros de guild não trocam de Gens sozinhos. Quem sai da guild continua na Gens e pode sair pelo representante.",
+        "Aliança só entre guilds da mesma Gens."
+      ],
+      "en": [
+        "Gens by guild: only the guild master joins or leaves a gens at the steward, and the whole guild follows. Whoever joins a guild moves into the gens of its master; changing gens this way starts the contribution over.",
+        "Guild members can't change their gens on their own. Whoever leaves the guild keeps the gens and can leave it at the steward.",
+        "Alliances only between guilds of the same gens."
+      ],
+      "es": [
+        "Gens por gremio: solo el líder del gremio entra o sale del Gens en el representante, y todo el gremio lo sigue. Quien entra en un gremio pasa al Gens del líder; quien cambia de Gens así empieza la contribución de cero.",
+        "Los miembros de un gremio no cambian de Gens por su cuenta. Quien sale del gremio sigue en el Gens y puede salir en el representante.",
+        "Alianzas solo entre gremios del mismo Gens."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.14",
     "publishedAt": "2026-12-14T18:55:00-03:00",
     "notes": {
