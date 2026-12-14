@@ -94,8 +94,16 @@ export function titleBonusText(title: AchievementTitleBonus): string {
 
 const compact = () => new Intl.NumberFormat(i18n.language, { notation: 'compact', maximumFractionDigits: 1 });
 
-/** The achievements of the character, refreshed every minute, and whether a prize waits. */
-export function useAchievements() {
+/** Achievements with a prize to claim first, the rest in their own order; a claimed one goes back to its place. */
+function readyFirst(list: Achievement[]): Achievement[] {
+  return [...list].sort((a, b) => Number(claimable(b) > 0) - Number(claimable(a) > 0));
+}
+
+/**
+ * The achievements of the character and whether a prize waits: refreshed every minute for the badge,
+ * and every few seconds while the tab is open (`live`), so the counts follow the hunt.
+ */
+export function useAchievements(live = false) {
   const [board, setBoard] = useState<AchievementBoard>();
   const [error, setError] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -117,13 +125,13 @@ export function useAchievements() {
   useEffect(() => {
     mounted.current = true;
     const first = window.setTimeout(refresh, 0);
-    const timer = window.setInterval(refresh, 60000);
+    const timer = window.setInterval(refresh, live ? 5000 : 60000);
     return () => {
       mounted.current = false;
       window.clearTimeout(first);
       window.clearInterval(timer);
     };
-  }, [refresh]);
+  }, [refresh, live]);
 
   async function act(run: () => Promise<{ board: AchievementBoard; refusal: AchievementRefusal | null }>) {
     setBusy(true);
@@ -198,7 +206,8 @@ export const Achievements = observer(function Achievements({ achievements }: { a
     </section>;
   }
 
-  const bySection = (wanted: Section) => board.achievements.filter(a => sectionOf(a) === wanted);
+  const bySection = (wanted: Section) => readyFirst(board.achievements.filter(a => sectionOf(a) === wanted));
+  const huntingMaps = [...new Set(bySection('hunting').flatMap(a => a.map === null ? [] : [a.map]))];
   const earned = board.achievements.flatMap(a => a.title && a.stars === a.goals.length ? [{ ...a, title: a.title }] : []);
   return <section className="achievements" aria-label={t('ach.tab')}>
     <nav className="ach-sections">{SECTIONS.map(id => {
@@ -224,7 +233,8 @@ export const Achievements = observer(function Achievements({ achievements }: { a
         {bySection('hunting').filter(a => a.monster === null).map(a =>
           <Row key={a.id} achievement={a} busy={busy} onClaim={star => void claim(a.id, star)} />)}
       </ul>}
-      {[...new Set(bySection('hunting').flatMap(a => a.map === null ? [] : [a.map]))].map(map =>
+      {[...huntingMaps.filter(map => bySection('hunting').some(a => a.map === map && claimable(a) > 0)),
+        ...huntingMaps.filter(map => !bySection('hunting').some(a => a.map === map && claimable(a) > 0))].map(map =>
         <details key={map} className="ach-map" open={bySection('hunting').some(a => a.map === map && claimable(a) > 0)}>
           <summary>{spotMapName(map, board.maps[map])}</summary>
           <ul className="ach-list">{bySection('hunting').filter(a => a.map === map).map(a =>

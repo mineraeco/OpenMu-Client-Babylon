@@ -50,7 +50,6 @@ function PlanAction({ plan, status, money, disabled, onBuy }: {
 
 export const VipMembership = observer(({ portrait, experience }: { portrait: ReactNode; experience: ReactNode }) => {
   const rewards = usePlaytimeRewards();
-  const achievements = useAchievements();
   const dialog = useRef<HTMLDialogElement>(null);
   const attempts = useRef(new Map<number, string>());
   const [status, setStatus] = useState<VipStatus>();
@@ -60,6 +59,7 @@ export const VipMembership = observer(({ portrait, experience }: { portrait: Rea
   const [payError, setPayError] = useState(false);
   const [confirm, setConfirm] = useState<'stats' | 'master' | null>(null);
   const [tab, setTab] = useState<VipTab>('plans');
+  const achievements = useAchievements(open && tab === 'achievements');
   const [buying, setBuying] = useState(false);
   useEffect(() => {
     let active = true;
