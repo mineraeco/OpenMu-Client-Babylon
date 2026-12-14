@@ -23,6 +23,9 @@ import {
   type MuHelperConfig,
 } from './config';
 
+/** How long after the last hit by hand the DPS stays on screen. */
+const MANUAL_DPS_WINDOW_MS = 10_000;
+
 /**
  * `MUHelper::g_MuHelper`: running or paused, the zen it has cost, and the config blob the server
  * keeps for it (`MuHelperConfigurationData`, decoded into `MuHelperState` below).
@@ -35,6 +38,10 @@ export const MuHelper = new (class {
   private readonly xpBySecond = new Map<number, { second: number; amount: number }>();
   damage = 0;
   kills = 0;
+  /** Hits by hand, helper off: when the current fight began and its last hit (MekkaMU shows their DPS too). */
+  fightStartedAt = 0;
+  lastHitAt = 0;
+  private readonly damageBySecond = new Map<number, { second: number; amount: number }>();
   /** The last zen the server charged for it (`ConsumeMoney`). */
   lastMoneyConsumed = 0;
   /** Zen charged since the helper last started (`m_iTotalCost`). */
@@ -45,7 +52,7 @@ export const MuHelper = new (class {
   constructor() {
     makeObservable(this, {
       active: observable,
-      startedAt: observable, xp: observable, damage: observable, kills: observable,
+      startedAt: observable, xp: observable, damage: observable, kills: observable, lastHitAt: observable,
       addExperience: action, addDamage: action, addKill: action,
       lastMoneyConsumed: observable,
       totalMoneyConsumed: observable,
@@ -76,7 +83,30 @@ export const MuHelper = new (class {
     return total;
   }
 
-  addDamage(value: number) { if (this.active) this.damage += value; }
+  addDamage(value: number, now = Date.now()) {
+    if (this.active) {
+      this.damage += value;
+      return;
+    }
+    if (now - this.lastHitAt > MANUAL_DPS_WINDOW_MS) this.fightStartedAt = now;
+    this.lastHitAt = now;
+    const second = Math.floor(now / 1000);
+    const bucket = this.damageBySecond.get(second % 10);
+    if (bucket?.second === second) bucket.amount += value;
+    else this.damageBySecond.set(second % 10, { second, amount: value });
+  }
+
+  /** Damage per second of the hits by hand over the last 10 seconds; null once the fight is over. */
+  manualDps(now: number): number | null {
+    if (this.active || !this.lastHitAt || now - this.lastHitAt > MANUAL_DPS_WINDOW_MS) return null;
+    const second = Math.floor(now / 1000);
+    let total = 0;
+    for (const bucket of this.damageBySecond.values()) {
+      if (bucket.second > second - 10 && bucket.second <= second) total += bucket.amount;
+    }
+    const seconds = Math.min(10, Math.max(1, (now - this.fightStartedAt) / 1000));
+    return total / seconds;
+  }
   addKill() { if (this.active) this.kills++; }
 
   setMuHelperStatus(active: boolean, moneyConsumed: number) {
@@ -156,7 +186,8 @@ export const MuHelper = new (class {
     this.stop();
     this.config = null;
     this.xpBySecond.clear();
-    this.startedAt = this.xp = this.kills = this.damage = 0;
+    this.startedAt = this.xp = this.kills = this.damage = this.lastHitAt = this.fightStartedAt = 0;
+    this.damageBySecond.clear();
     this.lastMoneyConsumed = this.totalMoneyConsumed = 0;
     MuHelperState.windowOpen = false;
     MuHelperState.config = defaultMuHelperConfig();

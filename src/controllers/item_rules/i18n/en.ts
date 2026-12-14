@@ -3,6 +3,7 @@
 const en = {
   'options.compare.shift': 'Hold Shift',
   'options.compare.always': 'Always',
+  'item.billionCoin': 'Billion Coin',
   'item.darkHorseSpirit': 'Spirit of Dark Horse',
   'item.darkRavenSpirit': 'Spirit of Dark Raven',
   'item.crestOfMonarch': 'Crest of Monarch',

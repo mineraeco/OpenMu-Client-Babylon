@@ -69,6 +69,20 @@ const HelperRates = observer(function HelperRates() {
     {eta && <span title={t('muHelperButtons.nextLevelHelp', { amount: format(Hero.expToNextLvl - Hero.exp) })}>{t('muHelperButtons.nextLevel', { time: eta })}</span>}</div>;
 });
 
+/** Helper off: the DPS of the hits by hand, shown until 10 seconds after the last one. */
+const ManualDps = observer(function ManualDps() {
+  const [now, setNow] = useState(Date.now);
+  const fighting = MuHelper.lastHitAt > 0;
+  useEffect(() => {
+    if (!fighting) return;
+    const timer = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, [fighting]);
+  const dps = MuHelper.manualDps(Math.max(now, MuHelper.lastHitAt));
+  if (dps === null) return null;
+  return <div className="helper-rates"><span>DPS {Math.round(dps).toLocaleString()}</span></div>;
+});
+
 const RIGHT = 10;
 const GAP = 6;
 
@@ -92,7 +106,7 @@ export const MuHelperButtons = observer(({ inline = false }: { inline?: boolean 
       <button type="button" className="helper-settings" aria-label={t('muHelperButtons.settings')}
         title={t('muHelperButtons.settings')} aria-expanded={MuHelperState.windowOpen}
         onClick={() => toggleMuHelperWindow()}>⚙</button>
-    </section>{MuHelper.active && <HelperRates />}</div>;
+    </section>{MuHelper.active ? <HelperRates /> : <ManualDps />}</div>;
   }
 
   if (!isOn('muHelperButtons')) return null;

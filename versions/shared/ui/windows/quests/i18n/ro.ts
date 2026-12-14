@@ -22,4 +22,6 @@ export default {
   'quest.npcFallback': 'NPC {type}',
   'quest.contribution': 'Contribuție: {value}',
   'quest.tracker.returnToNpc': 'Întoarce-te la NPC-ul misiunii',
+  'quest.open': 'Deschide',
+  'quest.giveUp': 'Renunță',
 } satisfies Partial<Record<keyof typeof en, string>>;

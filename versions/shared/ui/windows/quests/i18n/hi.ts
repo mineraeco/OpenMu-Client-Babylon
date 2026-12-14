@@ -23,4 +23,6 @@ export default {
   'quest.npcFallback': 'NPC {type}',
   'quest.contribution': 'योगदान: {value}',
   'quest.tracker.returnToNpc': 'क्वेस्ट NPC के पास लौटें',
+  'quest.open': 'खोलें',
+  'quest.giveUp': 'छोड़ें',
 } satisfies Partial<Record<keyof typeof en, string>>;

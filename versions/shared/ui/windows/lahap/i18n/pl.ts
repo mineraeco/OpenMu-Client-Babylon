@@ -36,5 +36,5 @@ export default {
   'lahap.jewel.7': 'Klejnot Chaosu',
   'lahap.jewel.8': 'Niższy kamień uszlachetniania',
   'lahap.jewel.9': 'Wyższy kamień uszlachetniania',
-  'lahap.jewel.10': 'Billion Coin',
+  'lahap.jewel.10': 'Moneta Miliarda',
 } satisfies Partial<Record<keyof typeof en, string>>;

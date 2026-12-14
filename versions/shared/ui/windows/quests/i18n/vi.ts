@@ -23,4 +23,6 @@ export default {
   'quest.npcFallback': 'NPC {type}',
   'quest.contribution': 'Cống hiến: {value}',
   'quest.tracker.returnToNpc': 'Quay lại gặp NPC nhiệm vụ',
+  'quest.open': 'Mở',
+  'quest.giveUp': 'Từ bỏ',
 } satisfies Partial<Record<keyof typeof en, string>>;

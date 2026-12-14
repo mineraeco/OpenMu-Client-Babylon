@@ -32,8 +32,8 @@ const ARENA_DELAY_MS = 500;
 const MESSAGE_MS = 5000;
 /** How long the result stays up, also after the way back to town. */
 const RESULT_SECONDS = 10;
-/** How long "Fight!" stays up when a round starts. */
-const GO_SECONDS = 1.5;
+/** How long the big START stays up when a round starts. */
+const GO_SECONDS = 2;
 /** A fight is forgotten when the hero is this long off the Coliseum (the warp in takes a moment). */
 const AWAY_SECONDS = 5;
 /** How long the call to watch a fight which just started stays up. */
@@ -119,9 +119,9 @@ export function coliseumFight(): { fight: ColiseumFight; seconds: number; countd
 }
 
 /** The fight the hero watches, with its seconds, or null. */
-export function coliseumWatch(): { watch: ColiseumWatch; seconds: number; countdown: number } | null {
+export function coliseumWatch(): { watch: ColiseumWatch; seconds: number; countdown: number; go: boolean } | null {
   const watch = state.watch;
-  return watch && { watch, seconds: Math.ceil(state.seconds), countdown: Math.ceil(state.countdown) };
+  return watch && { watch, seconds: Math.ceil(state.seconds), countdown: Math.ceil(state.countdown), go: state.go > 0 };
 }
 
 /** The other fighter while a fight runs: the one player the hero swings at without Ctrl. */
@@ -249,6 +249,11 @@ function startClock(seconds: number, countdown: number): void {
   awaySince = 0;
 }
 
+function startGo(): void {
+  goEndsAt = Date.now() + GO_SECONDS * 1000;
+  state.go = GO_SECONDS;
+}
+
 function receive(next: ColiseumState): void {
   if (next.notice?.kind === 'bet') betResult(next.notice);
   else if (next.notice) announce(next.notice);
@@ -262,6 +267,7 @@ function receive(next: ColiseumState): void {
         if (state.watch?.phase !== 'ended') state.watch = null;
         return;
       }
+      if (watch.phase === 'fight' && state.watch?.phase !== 'fight') startGo();
       state.watch = watch;
       startClock(watch.phase === 'ended' ? RESULT_SECONDS : watch.seconds, watch.countdown);
     });
@@ -271,10 +277,7 @@ function receive(next: ColiseumState): void {
   runInAction(() => {
     const before = state.fight;
     if (fight.phase === 'round') state.roundMine = !before || fight.wins[0] > before.wins[0];
-    if (fight.phase === 'fight' && before?.phase !== 'fight') {
-      goEndsAt = Date.now() + GO_SECONDS * 1000;
-      state.go = GO_SECONDS;
-    }
+    if (fight.phase === 'fight' && before?.phase !== 'fight') startGo();
     state.open = false;
     state.watch = null;
     state.fight = fight;

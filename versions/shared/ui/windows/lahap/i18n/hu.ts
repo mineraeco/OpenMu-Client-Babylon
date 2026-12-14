@@ -36,5 +36,5 @@ export default {
   'lahap.jewel.7': 'Jewel of Chaos',
   'lahap.jewel.8': 'Alsóbb finomítókő',
   'lahap.jewel.9': 'Felsőbb finomítókő',
-  'lahap.jewel.10': 'Billion Coin',
+  'lahap.jewel.10': 'Milliárdos Érme',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -22,4 +22,6 @@ export default {
   'quest.npcFallback': 'NPC{type}',
   'quest.contribution': '貢獻度：{value}',
   'quest.tracker.returnToNpc': '返回任務 NPC 處',
+  'quest.open': '打開',
+  'quest.giveUp': '放棄',
 } satisfies Partial<Record<keyof typeof en, string>>;

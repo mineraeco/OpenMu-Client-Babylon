@@ -23,4 +23,6 @@ export default {
   'quest.npcFallback': 'NPC {type}',
   'quest.contribution': 'Příspěvek: {value}',
   'quest.tracker.returnToNpc': 'Vrať se k NPC úkolu',
+  'quest.open': 'Otevřít',
+  'quest.giveUp': 'Vzdát se',
 } satisfies Partial<Record<keyof typeof en, string>>;

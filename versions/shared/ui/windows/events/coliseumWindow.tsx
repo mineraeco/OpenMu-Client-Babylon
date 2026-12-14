@@ -112,21 +112,39 @@ export const ColiseumClock = observer(() => {
   </aside>;
 });
 
-/** The countdown, "Fight!", who took the round and the result, big over the middle of the screen. */
+/** The countdown before a round: the minute of preparation, then the last seconds big. */
+function CountdownBanner({ countdown, round, rounds }: { countdown: number; round: number; rounds: number }) {
+  if (countdown > BIG_COUNTDOWN) {
+    return <div className="tower-banner coliseum-banner is-prepare" role="status">
+      <strong>{t('event.coliseumPrepare', { seconds: countdown })}</strong>
+      <span>{t('event.coliseumRound', { round, rounds })}</span>
+    </div>;
+  }
+  return <div className="tower-banner coliseum-banner" role="status" key={`c${countdown}`}>
+    <strong>{countdown}</strong>
+    <span>{t('event.coliseumRound', { round, rounds })}</span>
+  </div>;
+}
+
+const StartBanner = () => <div className="tower-banner coliseum-banner is-start" role="status"><strong>{t('event.coliseumStart')}</strong></div>;
+
+/** The spectator's countdown and START, the same as the fighters see. */
+export const ColiseumWatchBanner = observer(() => {
+  const state = coliseumWatch();
+  if (!state) return null;
+  const { watch, countdown, go } = state;
+  if (watch.phase === 'countdown' && countdown > 0) return <CountdownBanner countdown={countdown} round={watch.round} rounds={watch.rounds} />;
+  if (watch.phase === 'fight' && go) return <StartBanner />;
+  return null;
+});
+
+/** The countdown, START, who took the round and the result, big over the middle of the screen. */
 export const ColiseumBanner = observer(() => {
   const state = coliseumFight();
   if (!state) return null;
   const { fight, countdown, go, roundMine } = state;
-  // The long wait before the first round shows on the clock; the big number only for the last seconds.
-  if (fight.phase === 'countdown' && countdown > 0 && countdown <= BIG_COUNTDOWN) {
-    return <div className="tower-banner coliseum-banner" role="status" key={`c${countdown}`}>
-      <strong>{countdown}</strong>
-      <span>{t('event.coliseumRound', { round: fight.round, rounds: fight.rounds })}</span>
-    </div>;
-  }
-  if (fight.phase === 'fight' && go) {
-    return <div className="tower-banner coliseum-banner" role="status"><strong>{t('event.coliseumFight')}</strong></div>;
-  }
+  if (fight.phase === 'countdown' && countdown > 0) return <CountdownBanner countdown={countdown} round={fight.round} rounds={fight.rounds} />;
+  if (fight.phase === 'fight' && go) return <StartBanner />;
   if (fight.phase === 'round') {
     return <div className="tower-banner coliseum-banner" role="status">
       <strong>{roundMine ? t('event.coliseumRoundWon') : t('event.coliseumRoundLost', { name: fight.enemy })}</strong>

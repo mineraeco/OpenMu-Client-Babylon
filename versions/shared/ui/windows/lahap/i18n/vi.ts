@@ -36,5 +36,5 @@ export default {
   'lahap.jewel.7': 'Ngọc Hỗn Nguyên',
   'lahap.jewel.8': 'Đá Tinh Luyện Cấp Thấp',
   'lahap.jewel.9': 'Đá Tinh Luyện Cấp Cao',
-  'lahap.jewel.10': 'Billion Coin',
+  'lahap.jewel.10': 'Đồng Xu Tỷ',
 } satisfies Partial<Record<keyof typeof en, string>>;

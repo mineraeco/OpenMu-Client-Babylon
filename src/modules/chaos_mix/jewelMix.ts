@@ -11,6 +11,7 @@ import { Social } from '../social/social';
 import { Economy } from '../economy/economy';
 import { itemSize } from '../inventory';
 import { findFreeSlot } from '../inventory/inventoryFit';
+import { Capacity } from '../inventory/capacity';
 import { serverSetting } from '../servers/serverManifest';
 import {
   CloseNpcRequestPacket,
@@ -79,14 +80,14 @@ export function bundleSizeFor(count: number): number {
   return 0;
 }
 
-/** Ours: whether the bag has `count` free single squares, the bundle still in place. */
+/** Ours: whether the bag, its unlocked extensions included, has `count` free single squares, the bundle still in place. */
 export function hasRoomFor(items: readonly (Item | null)[], count: number): boolean {
   const occupied = bagSlots(items).map(({ slot, item }) => {
     const { w, h } = itemSize(item);
     return { slot, width: w, height: h };
   });
   for (let i = 0; i < count; i++) {
-    const slot = findFreeSlot(occupied, InventoryConstants.InventoryRows, 1, 1);
+    const slot = findFreeSlot(occupied, Capacity.bagRows, 1, 1);
     if (slot < 0) return false;
     occupied.push({ slot, width: 1, height: 1 });
   }

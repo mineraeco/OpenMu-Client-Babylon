@@ -6,7 +6,7 @@
 import { observable, runInAction } from 'mobx';
 import { convertBux } from '../../terrain/mapFileEncryption';
 import { GameOptions } from '@/controllers/settings';
-import { i18n, onLanguageChanged } from '@/i18n';
+import { i18n, onLanguageChanged, t } from '@/i18n';
 import {
   checkPackText,
   decodeLocalText,
@@ -89,6 +89,8 @@ export function localisedItemName(
   // still in their own language. Observable, so every open window redraws the
   // moment it is switched.
   if (GameOptions.englishItemNames) return undefined;
+  // MekkaMU's Billion Coin is in no pack: its name is our own text (its bundle reads it too).
+  if (group === 14 && index === 170) return t('item.billionCoin');
   // A name the pack itself gets wrong, replaced before the table is read.
   const label = (
     i18n.itemNameFixes?.[`${group}/${index}`] ??

@@ -1,5 +1,6 @@
 import { serverSetting } from '@/modules/servers/serverManifest';
 import { NpcPanel } from '../_shared/npcPanel';
+import { PlayerWindow } from '../_shared/playerWindow';
 import './style.less';
 import { t } from '@/i18n';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -903,6 +904,64 @@ const CastleTempleTab = () => (
   </>
 );
 
+/** Ours: the quest log (T) in the panel look of the other player windows, the same three tabs. */
+const CommunityQuestLog = observer(() => {
+  const tab = myQuestTab();
+  const selected = myQuestSelectedKey();
+  const close = () => showMyQuestWindow(false);
+  return <PlayerWindow community id={MY_QUEST_WINDOW_ID} className="quest-log" column={2} height={429}
+    label={t('quest.tab.quest')} onClose={close}>
+    <div className="quest-log-tabs" data-no-drag>
+      {TABS.map(entry => <button type="button" key={entry.key} aria-pressed={tab === entry.key}
+        onClick={uiClick(() => selectMyQuestTab(entry.key as MyQuestTab))}>{t(entry.labelKey)}</button>)}
+    </div>
+    <div className="quest-log-body" data-no-drag>
+      {tab === 'quest' && <CommunityQuestTab />}
+      {tab === 'jobChange' && <CommunityJobChangeTab />}
+      {tab === 'castleTemple' && <>
+        <h3>{t('quest.castleSiege')}</h3><p>{t('quest.noSiegeInfo')}</p>
+        <h3>{t('quest.illusionTemple')}</h3><p>{t('quest.noTempleInfo')}</p>
+      </>}
+    </div>
+    {tab === 'quest' && <div className="player-window-actions" data-no-drag>
+      <button type="button" disabled={!selected} onClick={uiClick(openSelectedQuest)}>{t('quest.open')}</button>
+      <button type="button" disabled={!selected} onClick={uiClick(() => askGiveUp(selected))}>{t('quest.giveUp')}</button>
+    </div>}
+  </PlayerWindow>;
+});
+
+const CommunityQuestTab = observer(() => {
+  const active = activeQuests();
+  const selected = myQuestSelectedKey();
+  const progress = selected ? questProgressOf(selected) : undefined;
+  return <>
+    <div className="quest-log-list">
+      {active.length === 0 ? <p className="quest-log-empty">{myQuestEmptyMessage()}</p>
+        : active.map(key => <button type="button" key={key} aria-pressed={selected === key}
+          onClick={uiClick(() => selectMyQuest(key))}>{questSubject(key)}</button>)}
+    </div>
+    <div className="quest-log-summary">
+      {selected ? <>
+        {questSummaryLines(selected).map((line, i) => <p key={`s${i}`}>{line}</p>)}
+        {progress?.lines.map((line, i) => line.kind === 'header'
+          ? <h3 key={`p${i}`}>{line.text}</h3> : <p key={`p${i}`} style={{ color: lineColor(line) }}>{line.text}</p>)}
+      </> : null}
+    </div>
+  </>;
+});
+
+const CommunityJobChangeTab = observer(() => {
+  if (!legacyQuestListReceived()) return <p>{t('quest.waitingServer')}</p>;
+  const state = legacyQuestState(legacyQuestCurrentIndex());
+  const stateText = state === LegacyQuestState.Finished ? t('quest.completed')
+    : state === LegacyQuestState.InProgress ? t('quest.inProgress') : t('quest.notStarted');
+  return <>
+    <h3>{legacyQuestWindowTitle()}</h3>
+    {legacyQuestPreviewLines().map((line, i) => <p key={i}>{line}</p>)}
+    <p className="quest-log-state">{stateText}</p>
+  </>;
+});
+
 /** `CNewUIMyQuestInfoWindow` (T): the quest log with its three tabs. */
 const MyQuestInfoWindow = observer(() => {
   useEventBus('keyPressed', key => {
@@ -913,6 +972,8 @@ const MyQuestInfoWindow = observer(() => {
   if (!myQuestWindowOpen()) return null;
 
   const tab = myQuestTab();
+
+  if (serverSetting('communityHud')) return <CommunityQuestLog />;
 
   return (
     <MuItemWindow id={MY_QUEST_WINDOW_ID} className="quest-window" column={2} onClose={() => showMyQuestWindow(false)}>

@@ -23,4 +23,6 @@ export default {
   'quest.npcFallback': 'NPC {type}',
   'quest.contribution': 'অবদান: {value}',
   'quest.tracker.returnToNpc': 'কোয়েস্ট NPC-র কাছে ফিরে যান',
+  'quest.open': 'খুলুন',
+  'quest.giveUp': 'ছেড়ে দিন',
 } satisfies Partial<Record<keyof typeof en, string>>;

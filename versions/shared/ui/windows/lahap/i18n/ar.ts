@@ -36,5 +36,5 @@ export default {
   'lahap.jewel.7': 'Jewel of Chaos',
   'lahap.jewel.8': 'حجر تنقية أدنى',
   'lahap.jewel.9': 'حجر تنقية أعلى',
-  'lahap.jewel.10': 'Billion Coin',
+  'lahap.jewel.10': 'عملة المليار',
 } satisfies Partial<Record<keyof typeof en, string>>;

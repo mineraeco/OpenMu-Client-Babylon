@@ -23,4 +23,6 @@ export default {
   'quest.npcFallback': 'NPC {type}',
   'quest.contribution': 'حصہ: {value}',
   'quest.tracker.returnToNpc': 'مہم NPC کے پاس واپس جائیں',
+  'quest.open': 'کھولیں',
+  'quest.giveUp': 'چھوڑ دیں',
 } satisfies Partial<Record<keyof typeof en, string>>;

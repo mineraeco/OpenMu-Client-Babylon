@@ -23,4 +23,6 @@ export default {
   'quest.npcFallback': 'NPC {type}',
   'quest.contribution': 'Katkı: {value}',
   'quest.tracker.returnToNpc': 'Görev NPC\'sine dön',
+  'quest.open': 'Aç',
+  'quest.giveUp': 'Vazgeç',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -23,4 +23,6 @@ export default {
   'quest.npcFallback': 'NPC {type}',
   'quest.contribution': 'Συνεισφορά: {value}',
   'quest.tracker.returnToNpc': 'Επιστρέψτε στο NPC της αποστολής',
+  'quest.open': 'Άνοιγμα',
+  'quest.giveUp': 'Εγκατάλειψη',
 } satisfies Partial<Record<keyof typeof en, string>>;

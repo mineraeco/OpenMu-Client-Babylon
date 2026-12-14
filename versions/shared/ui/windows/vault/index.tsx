@@ -113,7 +113,7 @@ export const Vault = observer(() => {
     <PlayerWindow
       community={community}
       width={COMMUNITY_VAULT_WIDTH}
-      height={community ? 386 : 460}
+      height={community ? 400 : 460}
       pair={MuWindows.isOpen('inventory') ? { other: 'inventory', side: 'left' } : undefined}
       id={WINDOW_ID}
       className="vault"
@@ -158,7 +158,8 @@ export const Vault = observer(() => {
 
       </>}
 
-      <div data-no-drag style={{ position: 'absolute', left: community ? 'var(--vault-items-left)' : GRID_X, top: community ? 76 : GRID_Y, width: COLUMNS * 20 + 12, height: ROWS * 20, overflowY: 'auto', overflowX: 'hidden', scrollbarWidth: 'thin' }}>
+      {/* MekkaMU: the 15 rows show whole; only the extended vault (30 rows) scrolls. */}
+      <div data-no-drag style={{ position: 'absolute', left: community ? 'var(--vault-items-left)' : GRID_X, top: community ? 76 : GRID_Y, width: COLUMNS * 20 + 12, height: ROWS * 20 + (community ? 4 : 0), overflowY: Capacity.extendedVault ? 'auto' : 'hidden', overflowX: 'hidden', scrollbarWidth: 'thin' }}>
       <div style={{ position: 'relative', height: Capacity.vaultRows * 20 }}>
       <ItemGrid
         frame={!community}

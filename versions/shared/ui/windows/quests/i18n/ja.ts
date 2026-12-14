@@ -22,4 +22,6 @@ export default {
   'quest.npcFallback': 'NPC {type}',
   'quest.contribution': '貢献度: {value}',
   'quest.tracker.returnToNpc': 'クエストNPCのところへ戻りましょう',
+  'quest.open': '開く',
+  'quest.giveUp': '放棄',
 } satisfies Partial<Record<keyof typeof en, string>>;

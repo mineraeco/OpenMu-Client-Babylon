@@ -32,4 +32,5 @@ export default {
   'item.orbOfDarkKnight': 'Orb of Dark Knight',
   'item.orbOfBali': 'Orb of Bali',
   'item.orbOfSoldier': 'Orb of Soldier',
+  'item.billionCoin': '十億金幣',
 } satisfies Partial<Record<keyof typeof en, string>>;

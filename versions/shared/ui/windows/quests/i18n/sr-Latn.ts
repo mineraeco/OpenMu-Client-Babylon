@@ -23,4 +23,6 @@ export default {
   'quest.npcFallback': 'NPC {type}',
   'quest.contribution': 'Doprinos: {value}',
   'quest.tracker.returnToNpc': 'Vrati se kod NPC lika zadatka',
+  'quest.open': 'Otvori',
+  'quest.giveUp': 'Odustani',
 } satisfies Partial<Record<keyof typeof en, string>>;

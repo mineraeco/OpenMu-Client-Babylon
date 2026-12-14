@@ -34,3 +34,22 @@ describe('the no healing potions warning', () => {
     expect(notices).toEqual([t('warn.noPotions')]);
   });
 });
+
+describe('the inventory full warning', () => {
+  it('waits for the unlocked extensions to fill too', async () => {
+    const { Capacity } = await import('../inventory/capacity');
+    const base = InventoryConstants.InventoryRows * InventoryConstants.RowSize;
+    const extra = InventoryConstants.RowsOfOneExtension * InventoryConstants.RowSize;
+    runInAction(() => {
+      Capacity.setInventory(1);
+      Hero.items.length = GRID + base + extra;
+      for (let i = 0; i < base; i++) Hero.items[GRID + i] = { group: 14, num: 13 };
+    });
+    expect(notices).not.toContain(t('warn.inventoryFull'));
+
+    runInAction(() => {
+      for (let i = 0; i < extra; i++) Hero.items[GRID + base + i] = { group: 14, num: 13 };
+    });
+    expect(notices).toContain(t('warn.inventoryFull'));
+  });
+});

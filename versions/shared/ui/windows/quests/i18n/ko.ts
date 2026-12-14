@@ -22,4 +22,6 @@ export default {
   'quest.npcFallback': 'NPC {type}',
   'quest.contribution': '기여도: {value}',
   'quest.tracker.returnToNpc': '퀘스트 NPC에게 돌아가세요',
+  'quest.open': '열기',
+  'quest.giveUp': '포기',
 } satisfies Partial<Record<keyof typeof en, string>>;

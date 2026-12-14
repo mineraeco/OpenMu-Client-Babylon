@@ -14,6 +14,8 @@ const en = {
   'quest.noSiegeInfo': 'No siege information',
   'quest.illusionTemple': 'Illusion Temple',
   'quest.noTempleInfo': 'No temple information',
+  'quest.open': 'Open',
+  'quest.giveUp': 'Give up',
   'quest.proceed': 'Proceed with quest',
   'quest.giveUpConfirm': 'If you give up, you will not be able to continue with this or any related quests. Do you really want to give up?',
   'quest.waitingServer': 'Waiting for the server...',

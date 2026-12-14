@@ -22,4 +22,6 @@ export default {
   'quest.npcFallback': 'NPC {type}',
   'quest.contribution': 'การมีส่วนร่วม: {value}',
   'quest.tracker.returnToNpc': 'กลับไปหา NPC ของเควสต์',
+  'quest.open': 'เปิด',
+  'quest.giveUp': 'ยกเลิก',
 } satisfies Partial<Record<keyof typeof en, string>>;

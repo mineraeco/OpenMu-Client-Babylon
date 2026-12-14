@@ -23,4 +23,6 @@ export default {
   'quest.npcFallback': 'NPC {type}',
   'quest.contribution': 'Ekarpena: {value}',
   'quest.tracker.returnToNpc': 'Itzuli misio-NPCarengana',
+  'quest.open': 'Ireki',
+  'quest.giveUp': 'Utzi',
 } satisfies Partial<Record<keyof typeof en, string>>;

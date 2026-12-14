@@ -23,4 +23,6 @@ export default {
   'quest.npcFallback': 'NPC {type}',
   'quest.contribution': 'Kontribusi: {value}',
   'quest.tracker.returnToNpc': 'Kembali ke NPC misi',
+  'quest.open': 'Buka',
+  'quest.giveUp': 'Menyerah',
 } satisfies Partial<Record<keyof typeof en, string>>;

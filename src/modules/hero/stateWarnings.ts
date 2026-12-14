@@ -4,6 +4,7 @@ import { Hero } from './state';
 import { GameOptions } from '@/controllers/settings';
 import { Notices } from '../chat/notices';
 import { InventoryConstants } from '@/core/inventoryConstants';
+import { Capacity } from '../inventory/capacity';
 import { itemSquares, squareFits, stampSquares } from '../inventory/inventoryLayout';
 import { calcMaxDurability, itemDef } from '@/controllers/item_rules';
 import { countHotkeyItems, UNBOUND_HOTKEY } from '../inventory/itemHotkeys';
@@ -22,7 +23,6 @@ import type { Item } from '../../ecs/world';
 const DURABILITY_STEPS = [30, 10] as const;
 
 const GRID_COLUMNS = InventoryConstants.RowSize;
-const GRID_ROWS = InventoryConstants.InventoryRows;
 const GRID_FIRST = InventoryConstants.LastEquippableItemSlotIndex + 1;
 
 const WORN_SLOTS = Array.from(
@@ -45,19 +45,19 @@ function durabilityPercent(item: Item): number | null {
   return Math.round(((item.durability ?? max) / max) * 100);
 }
 
-/** Whether a 1x1 item would still find a square in the inventory grid. */
-function gridHasRoom(items: (Item | null)[]): boolean {
-  const used = new Uint8Array(GRID_COLUMNS * GRID_ROWS);
+/** Whether a 1x1 item would still find a square in the bag, its unlocked extensions included. */
+function gridHasRoom(items: (Item | null)[], rows: number): boolean {
+  const used = new Uint8Array(GRID_COLUMNS * rows);
 
-  for (let square = 0; square < GRID_COLUMNS * GRID_ROWS; square++) {
+  for (let square = 0; square < GRID_COLUMNS * rows; square++) {
     const item = items[GRID_FIRST + square];
     if (!item) continue;
     const { w, h } = itemSquares(item);
-    stampSquares(used, GRID_COLUMNS, GRID_ROWS, square, w, h);
+    stampSquares(used, GRID_COLUMNS, rows, square, w, h);
   }
 
-  for (let square = 0; square < GRID_COLUMNS * GRID_ROWS; square++) {
-    if (squareFits(used, GRID_COLUMNS, GRID_ROWS, square, 1, 1)) return true;
+  for (let square = 0; square < GRID_COLUMNS * rows; square++) {
+    if (squareFits(used, GRID_COLUMNS, rows, square, 1, 1)) return true;
   }
 
   return false;
@@ -110,7 +110,7 @@ export function watchStateWarnings(): void {
   );
 
   reaction(
-    () => gridHasRoom(Hero.items),
+    () => gridHasRoom(Hero.items, Capacity.bagRows),
     room => {
       if (room) {
         warnedFull = false;

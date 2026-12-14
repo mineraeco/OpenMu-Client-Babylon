@@ -169,6 +169,15 @@ describe('bundling from the bag (jewelBundling)', () => {
     expect(hasRoomFor(Hero.items, 64)).toBe(false);
   });
 
+  it('counts the unlocked inventory extensions as room', async () => {
+    const { Capacity } = await import('@/modules/inventory/capacity');
+    bag({ 12: PACKED_SOUL_20 });
+    Capacity.setInventory(1);
+    expect(hasRoomFor(Hero.items, 80)).toBe(true);
+    expect(hasRoomFor(Hero.items, 96)).toBe(false);
+    Capacity.setInventory(0);
+  });
+
   it('leaves the right click alone on Classic or where the world does not allow it', () => {
     bag({ ...blesses(10), 40: PACKED_SOUL_20 });
     setFidelityChoice(FIDELITY_CLASSIC, {});

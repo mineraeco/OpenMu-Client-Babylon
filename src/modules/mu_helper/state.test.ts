@@ -144,4 +144,19 @@ describe('MU Helper session totals', () => {
     expect([MuHelper.xp, MuHelper.damage, MuHelper.kills]).toEqual([0, 0, 0]);
     MuHelper.setMuHelperStatus(false, 0);
   });
+
+  it('shows the DPS of hits by hand while the helper is off, until 10 seconds after the last hit', () => {
+    MuHelper.resetCharacter();
+    const t0 = 1_000_000;
+    MuHelper.addDamage(100, t0);
+    MuHelper.addDamage(300, t0 + 2000);
+    expect(MuHelper.damage).toBe(0);
+    expect(MuHelper.manualDps(t0 + 4000)).toBe(100);
+    expect(MuHelper.manualDps(t0 + 11_000)).toBe(30);
+    expect(MuHelper.manualDps(t0 + 12_001)).toBeNull();
+    MuHelper.setMuHelperStatus(true, 0);
+    expect(MuHelper.manualDps(t0 + 3000)).toBeNull();
+    MuHelper.setMuHelperStatus(false, 0);
+    MuHelper.resetCharacter();
+  });
 });

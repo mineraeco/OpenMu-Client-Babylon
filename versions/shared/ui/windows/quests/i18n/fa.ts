@@ -23,4 +23,6 @@ export default {
   'quest.npcFallback': 'شخصیت NPC {type}',
   'quest.contribution': 'مشارکت: {value}',
   'quest.tracker.returnToNpc': 'نزد مأموریت‌دهنده بازگردید',
+  'quest.open': 'باز کردن',
+  'quest.giveUp': 'انصراف',
 } satisfies Partial<Record<keyof typeof en, string>>;

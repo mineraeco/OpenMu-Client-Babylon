@@ -746,7 +746,7 @@ export const Economy = new (class _Economy {
       const { w, h } = itemSize(item);
       return [{ slot, width: w, height: h }];
     });
-    return findFreeSlot(occupied, InventoryConstants.InventoryRows, width, height) >= 0;
+    return findFreeSlot(occupied, Capacity.bagRows, width, height) >= 0;
   }
 
   /** `ItemCraftingResult` (0x86). */

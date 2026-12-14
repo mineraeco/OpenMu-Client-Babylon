@@ -36,5 +36,5 @@ export default {
   'lahap.jewel.7': '玛雅之石',
   'lahap.jewel.8': '低级精炼石',
   'lahap.jewel.9': '高级精炼石',
-  'lahap.jewel.10': 'Billion Coin',
+  'lahap.jewel.10': '十亿金币',
 } satisfies Partial<Record<keyof typeof en, string>>;

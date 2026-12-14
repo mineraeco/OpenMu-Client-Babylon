@@ -23,4 +23,6 @@ export default {
   'quest.npcFallback': 'NPC {type}',
   'quest.contribution': 'Внесок: {value}',
   'quest.tracker.returnToNpc': 'Поверніться до NPC завдання',
+  'quest.open': 'Відкрити',
+  'quest.giveUp': 'Відмовитися',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -23,4 +23,6 @@ export default {
   'quest.npcFallback': 'NPC {type}',
   'quest.contribution': 'Hozzájárulás: {value}',
   'quest.tracker.returnToNpc': 'Térj vissza a küldetés NPC-jéhez',
+  'quest.open': 'Megnyitás',
+  'quest.giveUp': 'Feladás',
 } satisfies Partial<Record<keyof typeof en, string>>;

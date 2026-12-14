@@ -23,4 +23,6 @@ export default {
   'quest.npcFallback': 'NPC {type}',
   'quest.contribution': 'Ambag: {value}',
   'quest.tracker.returnToNpc': 'Bumalik sa NPC ng quest',
+  'quest.open': 'Buksan',
+  'quest.giveUp': 'Sumuko',
 } satisfies Partial<Record<keyof typeof en, string>>;
