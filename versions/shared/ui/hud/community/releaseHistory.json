@@ -1,5 +1,26 @@
 [
   {
+    "version": "alpha-1.4.12",
+    "publishedAt": "2026-12-14T15:40:00-03:00",
+    "notes": {
+      "pt": [
+        "Títulos com novos bônus: Sem Vida Social +500 ataque e +500 defesa; Rapunzel +1.000 vida e +500 defesa; Dedetizador +200 defesa; Caçador de Recompensa +300 ataque; Extinção em Massa +1.000 ataque e +1.000 defesa.",
+        "Também viraram ataque, defesa ou vida: Cancelador de CPF e Brabo do X1 +500 ataque; Último a Sair do Busão e Despejou o Gaion +230 ataque; Imune a Olhar Feio e Anjo da Guarda +270 defesa; Sete Vidas +500 vida.",
+        "Com todos os títulos: +5.000 ataque, +3.500 defesa, +5.000 vida, +500 mana, +14% XP e +16% Zen."
+      ],
+      "en": [
+        "Titles with new bonuses: No Social Life +500 attack and +500 defense; Rapunzel +1,000 life and +500 defense; Pest Control +200 defense; Bounty Hunter +300 attack; Mass Extinction +1,000 attack and +1,000 defense.",
+        "Also turned into attack, defense or life: ID Canceler and the Coliseum title +500 attack; the Chaos Castle and Imperial Guardian titles +230 attack; the Gorgon and Guardian titles +270 defense; Nine Lives +500 life.",
+        "With every title: +5,000 attack, +3,500 defense, +5,000 life, +500 mana, +14% XP and +16% Zen."
+      ],
+      "es": [
+        "Títulos con nuevos bonus: Sin Vida Social +500 ataque y +500 defensa; Rapunzel +1.000 vida y +500 defensa; Fumigador +200 defensa; Cazarrecompensas +300 ataque; Extinción Masiva +1.000 ataque y +1.000 defensa.",
+        "También pasaron a ataque, defensa o vida: Cancelador de DNI y el título del Coliseo +500 ataque; los de Chaos Castle e Imperial Guardian +230 ataque; los de la Gorgona y Guardian +270 defensa; Siete Vidas +500 vida.",
+        "Con todos los títulos: +5.000 ataque, +3.500 defensa, +5.000 vida, +500 maná, +14% XP y +16% Zen."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.11",
     "publishedAt": "2026-12-14T15:05:00-03:00",
     "notes": {
