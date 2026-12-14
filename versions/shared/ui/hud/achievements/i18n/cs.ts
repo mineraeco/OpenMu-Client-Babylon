@@ -18,6 +18,7 @@ export default {
   "ach.attack": "útok",
   "ach.defense": "obrana",
   "ach.noBonus": "Bez bonusu",
+  "ach.totalBonus": "Bonus ze všech titulů",
   "ach.noTitles": "Zatím žádné tituly. Získej poslední hvězdu úspěchu a dostaneš jeden.",
   "ach.wear": "Nosit",
   "ach.unwear": "Sundat",

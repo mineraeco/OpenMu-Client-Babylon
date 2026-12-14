@@ -16,6 +16,7 @@ const en = {
   "ach.attack": "attack",
   "ach.defense": "defense",
   "ach.noBonus": "No bonus",
+  "ach.totalBonus": "Bonus of all titles",
   "ach.noTitles": "No titles yet. Reach the last star of an achievement to earn one.",
   "ach.wear": "Use",
   "ach.unwear": "Remove",

@@ -20,9 +20,9 @@ public sealed class AchievementSettings
     /// <summary>The goals and prizes of the Spots monsters: weak, medium and advanced.</summary>
     public List<AchievementTier> MonsterTiers { get; set; } =
     [
-        new([1_000, 5_000, 10_000], [Star(Item(14, 13)), Star(30), Star(0)]),
-        new([5_000, 20_000, 50_000], [Star(Item(14, 14), Item(14, 13)), Star(60), Star(0)]),
-        new([30_000, 100_000, 250_000], [Star(Item(12, 30)), Star(150), Star(0)]),
+        new([500, 2_500, 5_000], [Star(Item(14, 13)), Star(30), Star(0)]),
+        new([2_500, 10_000, 25_000], [Star(Item(14, 14), Item(14, 13)), Star(60), Star(0)]),
+        new([15_000, 50_000, 125_000], [Star(Item(12, 30)), Star(150), Star(0)]),
     ];
 
     /// <summary>Every other achievement.</summary>

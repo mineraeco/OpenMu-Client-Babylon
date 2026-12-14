@@ -18,6 +18,7 @@ export default {
   "ach.attack": "atac",
   "ach.defense": "apărare",
   "ach.noBonus": "Fără bonus",
+  "ach.totalBonus": "Bonusul tuturor titlurilor",
   "ach.noTitles": "Încă nu ai titluri. Ajunge la ultima stea a unei realizări ca să câștigi unul.",
   "ach.wear": "Folosește",
   "ach.unwear": "Scoate",

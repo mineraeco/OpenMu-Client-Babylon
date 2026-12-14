@@ -18,6 +18,7 @@ export default {
   "ach.attack": "Angriff",
   "ach.defense": "Verteidigung",
   "ach.noBonus": "Kein Bonus",
+  "ach.totalBonus": "Bonus aller Titel",
   "ach.noTitles": "Noch keine Titel. Erreiche den letzten Stern eines Erfolgs, um einen zu bekommen.",
   "ach.wear": "Tragen",
   "ach.unwear": "Ablegen",

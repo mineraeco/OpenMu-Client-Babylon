@@ -18,6 +18,7 @@ export default {
   "ach.attack": "atac",
   "ach.defense": "defensa",
   "ach.noBonus": "Sense bonificació",
+  "ach.totalBonus": "Bonus de tots els títols",
   "ach.noTitles": "Encara no tens cap títol. Arriba a l'última estrella d'un assoliment per guanyar-ne un.",
   "ach.wear": "Fer servir",
   "ach.unwear": "Treure",

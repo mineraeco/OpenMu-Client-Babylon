@@ -18,6 +18,7 @@ export default {
   "ach.attack": "tấn công",
   "ach.defense": "phòng thủ",
   "ach.noBonus": "Không có thưởng",
+  "ach.totalBonus": "Thưởng của mọi danh hiệu",
   "ach.noTitles": "Chưa có danh hiệu. Đạt ngôi sao cuối của một thành tựu để nhận.",
   "ach.wear": "Dùng",
   "ach.unwear": "Gỡ",

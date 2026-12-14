@@ -81,6 +81,17 @@ function prizeText(prize: AchievementPrize | undefined): string {
 }
 
 /** The bonus of a title, as "+2% XP · +400 HP". */
+/** The bonus of all the earned titles together: they add up. */
+function totalBonus(titles: AchievementTitleBonus[]): AchievementTitleBonus {
+  const sum = (key: 'experience' | 'zen' | 'attack' | 'defense' | 'health' | 'mana') => titles.reduce((total, title) => total + title[key], 0);
+  return { ...titles[0], experience: sum('experience'), zen: sum('zen'), attack: sum('attack'), defense: sum('defense'), health: sum('health'), mana: sum('mana') };
+}
+
+/** Whether the title gives any bonus: the Spots monster titles are only the name. */
+function hasBonus(title: AchievementTitleBonus): boolean {
+  return !!(title.experience || title.zen || title.attack || title.defense || title.health || title.mana);
+}
+
 export function titleBonusText(title: AchievementTitleBonus): string {
   const parts: string[] = [];
   if (title.experience) parts.push(`+${title.experience}% XP`);
@@ -155,10 +166,13 @@ export function useAchievements(live = false) {
     refreshTitle(Hero.name);
   };
   const ready = !!board?.achievements.some(a => claimable(a) > 0);
-  const worn = board?.achievements.find(a => a.id === board.title)?.title;
+  // Every earned title gives its bonus (they add up); the shown one is only the name above the head.
+  const earned = board?.achievements.flatMap(a => a.title && a.stars === a.goals.length ? [a.title] : []) ?? [];
+  const attack = earned.reduce((sum, title) => sum + title.attack, 0);
+  const defense = earned.reduce((sum, title) => sum + title.defense, 0);
   useEffect(() => {
-    if (board) setHeroTitleBonus(worn?.attack ?? 0, worn?.defense ?? 0);
-  }, [board, worn]);
+    if (board) setHeroTitleBonus(attack, defense);
+  }, [board, attack, defense]);
   return { board, error, busy, refusal, ready, refresh, claim, wear };
 }
 
@@ -187,6 +201,7 @@ const Row = observer(({ achievement, busy, onClaim }: { achievement: Achievement
         <span>{format.format(achievement.amount)} / {format.format(target)}</span>
         {achievement.title && <small className="ach-title-prize">
           {t('ach.titlePrize')}: {titleText(achievement.title.id, achievement.monster)}
+          {hasBonus(achievement.title) && <span className="ach-title-bonus"> ({titleBonusText(achievement.title)})</span>}
         </small>}
       </div>
       {(shownPrize || star > 0) && <div className="ach-claim">
@@ -220,6 +235,8 @@ export const Achievements = observer(function Achievements({ achievements }: { a
     {error && <p role="alert">{t('vip.failed')}</p>}
     {section === 'titles' ? <ul className="ach-titles">
       {earned.length === 0 && <li><small>{t('ach.noTitles')}</small></li>}
+      {earned.length > 0 && <li className="ach-total"><div><strong>{t('ach.totalBonus')}</strong>
+        <small>{titleBonusText(totalBonus(earned.map(a => a.title)))}</small></div></li>}
       {earned.map(a => {
         const worn = board.title === a.id;
         return <li key={a.id} className={worn ? 'worn' : ''}>

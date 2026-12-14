@@ -18,6 +18,7 @@ export default {
   "ach.attack": "támadás",
   "ach.defense": "védelem",
   "ach.noBonus": "Nincs bónusz",
+  "ach.totalBonus": "Az összes cím bónusza",
   "ach.noTitles": "Még nincs címed. Érd el egy teljesítmény utolsó csillagát, hogy kapj egyet.",
   "ach.wear": "Viselés",
   "ach.unwear": "Levétel",

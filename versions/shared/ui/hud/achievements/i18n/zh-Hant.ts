@@ -18,6 +18,7 @@ export default {
   "ach.attack": "攻擊",
   "ach.defense": "防禦",
   "ach.noBonus": "無加成",
+  "ach.totalBonus": "所有稱號加成",
   "ach.noTitles": "還沒有稱號。達到某個成就的最後一顆星即可獲得。",
   "ach.wear": "使用",
   "ach.unwear": "取下",

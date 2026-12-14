@@ -18,6 +18,7 @@ export default {
   "ach.attack": "атака",
   "ach.defense": "защита",
   "ach.noBonus": "Без бонус",
+  "ach.totalBonus": "Бонус от всички титли",
   "ach.noTitles": "Още нямаш титли. Стигни последната звезда на постижение, за да получиш една.",
   "ach.wear": "Носи",
   "ach.unwear": "Свали",

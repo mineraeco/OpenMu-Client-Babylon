@@ -18,6 +18,7 @@ export default {
   "ach.attack": "attacco",
   "ach.defense": "difesa",
   "ach.noBonus": "Nessun bonus",
+  "ach.totalBonus": "Bonus di tutti i titoli",
   "ach.noTitles": "Ancora nessun titolo. Raggiungi l'ultima stella di un obiettivo per ottenerne uno.",
   "ach.wear": "Usa",
   "ach.unwear": "Togli",

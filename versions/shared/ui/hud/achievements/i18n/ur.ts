@@ -18,6 +18,7 @@ export default {
   "ach.attack": "حملہ",
   "ach.defense": "دفاع",
   "ach.noBonus": "کوئی بونس نہیں",
+  "ach.totalBonus": "تمام القابات کا بونس",
   "ach.noTitles": "ابھی کوئی لقب نہیں۔ کسی کامیابی کے آخری ستارے تک پہنچ کر لقب حاصل کریں۔",
   "ach.wear": "استعمال کریں",
   "ach.unwear": "ہٹائیں",

@@ -18,6 +18,7 @@ export default {
   "ach.attack": "saldırı",
   "ach.defense": "savunma",
   "ach.noBonus": "Bonus yok",
+  "ach.totalBonus": "Tüm unvanların bonusu",
   "ach.noTitles": "Henüz unvanın yok. Bir başarımın son yıldızına ulaşarak unvan kazan.",
   "ach.wear": "Kullan",
   "ach.unwear": "Çıkar",

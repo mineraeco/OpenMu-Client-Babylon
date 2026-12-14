@@ -18,6 +18,7 @@ export default {
   "ach.attack": "حمله",
   "ach.defense": "دفاع",
   "ach.noBonus": "بدون پاداش",
+  "ach.totalBonus": "پاداش همهٔ عنوان‌ها",
   "ach.noTitles": "هنوز لقبی نداری. به آخرین ستارهٔ یک دستاورد برس تا یکی بگیری.",
   "ach.wear": "استفاده",
   "ach.unwear": "برداشتن",

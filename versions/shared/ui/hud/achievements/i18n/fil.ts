@@ -18,6 +18,7 @@ export default {
   "ach.attack": "atake",
   "ach.defense": "depensa",
   "ach.noBonus": "Walang bonus",
+  "ach.totalBonus": "Bonus ng lahat ng titulo",
   "ach.noTitles": "Wala ka pang titulo. Abutin ang huling bituin ng isang tagumpay para makakuha.",
   "ach.wear": "Gamitin",
   "ach.unwear": "Alisin",

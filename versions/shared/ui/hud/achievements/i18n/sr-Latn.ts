@@ -18,6 +18,7 @@ export default {
   "ach.attack": "napad",
   "ach.defense": "odbrana",
   "ach.noBonus": "Bez bonusa",
+  "ach.totalBonus": "Bonus svih titula",
   "ach.noTitles": "Još nemaš titule. Stigni do poslednje zvezde dostignuća da bi dobio jednu.",
   "ach.wear": "Nosi",
   "ach.unwear": "Skini",

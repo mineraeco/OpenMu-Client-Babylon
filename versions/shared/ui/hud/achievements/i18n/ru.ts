@@ -18,6 +18,7 @@ export default {
   "ach.attack": "атака",
   "ach.defense": "защита",
   "ach.noBonus": "Без бонуса",
+  "ach.totalBonus": "Бонус всех титулов",
   "ach.noTitles": "Титулов пока нет. Получи последнюю звезду достижения, чтобы заработать титул.",
   "ach.wear": "Надеть",
   "ach.unwear": "Снять",

@@ -18,6 +18,7 @@ export default {
   "ach.attack": "আক্রমণ",
   "ach.defense": "প্রতিরক্ষা",
   "ach.noBonus": "কোনো বোনাস নেই",
+  "ach.totalBonus": "সব উপাধির বোনাস",
   "ach.noTitles": "এখনও কোনো উপাধি নেই। একটি অর্জনের শেষ তারায় পৌঁছে একটি পাও।",
   "ach.wear": "ব্যবহার করো",
   "ach.unwear": "সরাও",

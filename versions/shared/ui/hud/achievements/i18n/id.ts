@@ -18,6 +18,7 @@ export default {
   "ach.attack": "serangan",
   "ach.defense": "pertahanan",
   "ach.noBonus": "Tanpa bonus",
+  "ach.totalBonus": "Bonus semua gelar",
   "ach.noTitles": "Belum ada gelar. Capai bintang terakhir sebuah pencapaian untuk mendapatkannya.",
   "ach.wear": "Pakai",
   "ach.unwear": "Lepas",

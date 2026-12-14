@@ -18,6 +18,7 @@ export default {
   "ach.attack": "هجوم",
   "ach.defense": "دفاع",
   "ach.noBonus": "بلا مكافأة",
+  "ach.totalBonus": "مكافأة كل الألقاب",
   "ach.noTitles": "لا ألقاب بعد. اوصل إلى آخر نجمة في إنجاز لتربح لقبًا.",
   "ach.wear": "استخدام",
   "ach.unwear": "إزالة",

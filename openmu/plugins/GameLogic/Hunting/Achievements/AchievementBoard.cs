@@ -21,21 +21,21 @@ internal static class AchievementBoard
     public static async ValueTask<IReadOnlyList<AchievementProgress>> ProgressAsync(Player player)
     {
         var counts = await ReadAsync(player).ConfigureAwait(false);
-        return AchievementCatalog.Evaluate(AchievementCatalog.Get(player.GameContext.Configuration, AchievementPlugIn.Rules), counts);
+        return Evaluate(player, counts);
     }
 
     /// <summary>The achievement whose title the character chose, and the progress of every achievement.</summary>
     public static async ValueTask<(string? Title, IReadOnlyList<AchievementProgress> Progress)> TitleAsync(Player player)
     {
         var counts = await ReadAsync(player).ConfigureAwait(false);
-        return (counts.Title, AchievementCatalog.Evaluate(AchievementCatalog.Get(player.GameContext.Configuration, AchievementPlugIn.Rules), counts));
+        return (counts.Title, Evaluate(player, counts));
     }
 
     /// <summary>The tab's state.</summary>
     public static async ValueTask<object> StateAsync(Player player)
     {
         var counts = await ReadAsync(player).ConfigureAwait(false);
-        var progress = AchievementCatalog.Evaluate(AchievementCatalog.Get(player.GameContext.Configuration, AchievementPlugIn.Rules), counts);
+        var progress = Evaluate(player, counts);
         var maps = player.GameContext.Configuration.Maps
             .Where(map => progress.Any(p => p.Entry.Map == map.Number))
             .ToDictionary(map => map.Number.ToString(), map => map.Name.GetTranslation(player.Culture) ?? map.Name.ToString());
@@ -74,7 +74,7 @@ internal static class AchievementBoard
         }
 
         var counts = await ReadAsync(player).ConfigureAwait(false);
-        var progress = AchievementCatalog.Evaluate(AchievementCatalog.Get(player.GameContext.Configuration, AchievementPlugIn.Rules), counts)
+        var progress = Evaluate(player, counts)
             .FirstOrDefault(p => p.Entry.Id == achievement);
         if (progress is null || star < 1 || star > progress.Goals.Length || star > progress.Entry.Stars.Count)
         {
@@ -134,7 +134,7 @@ internal static class AchievementBoard
         return null;
     }
 
-    /// <summary>Puts on the title of an achievement whose last star the character reached, or takes it off with an empty id.</summary>
+    /// <summary>Shows the title of an achievement whose last star the character reached above its name, or none with an empty id. The bonus of every earned title stays on.</summary>
     public static async ValueTask<string?> SetTitleAsync(Player player, string? achievement)
     {
         if (player.SelectedCharacter is not { } character)
@@ -161,7 +161,7 @@ internal static class AchievementBoard
             await cmd.ExecuteNonQueryAsync().ConfigureAwait(false);
         }
 
-        AchievementTitles.Apply(player, progress);
+        AchievementTitles.Show(player, progress);
         return null;
     }
 
@@ -180,6 +180,14 @@ internal static class AchievementBoard
         }
 
         return result;
+    }
+
+    /// <summary>The progress of every achievement; every earned title's bonus is put on the player on the way.</summary>
+    private static IReadOnlyList<AchievementProgress> Evaluate(Player player, AchievementCounts counts)
+    {
+        var progress = AchievementCatalog.Evaluate(AchievementCatalog.Get(player.GameContext.Configuration, AchievementPlugIn.Rules), counts);
+        AchievementTitles.UpdateBonus(player, progress);
+        return progress;
     }
 
     /// <summary>What the client shows of a title: its id and the bonus it gives.</summary>

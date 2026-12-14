@@ -10,8 +10,9 @@ using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.GameLogic.Attributes;
 
 /// <summary>
-/// The title each character in the world shows, and its bonus. The bonus is a set of attribute elements of the player,
-/// added when the character enters the world or puts the title on, and taken off with the title.
+/// The titles of each character in the world. Every title the character earned gives its bonus, and the bonuses add up
+/// (owner, 14 December 2026); the character picks only which one is shown above its name. The bonus is a set of attribute
+/// elements of the player, rebuilt whenever the achievements are read and taken off when the character leaves.
 /// </summary>
 internal static class AchievementTitles
 {
@@ -20,13 +21,16 @@ internal static class AchievementTitles
     /// <summary>The shown title of an online character, by its name.</summary>
     private static readonly ConcurrentDictionary<string, Shown> Names = new(StringComparer.OrdinalIgnoreCase);
 
+    /// <summary>The bonus of the earned titles of each player: which titles it is made of, and its elements.</summary>
+    private static readonly ConcurrentDictionary<Player, Bonus> Bonuses = new();
+
     /// <summary>The title of the character, or null.</summary>
     public static Shown? Of(Player player) => Players.GetValueOrDefault(player);
 
     /// <summary>The title of an online character, or null.</summary>
     public static Shown? Of(string name) => Names.GetValueOrDefault(name);
 
-    /// <summary>Reads the title of the character which entered the world and puts it on, when it still earns it.</summary>
+    /// <summary>Reads the titles of the character which entered the world: puts the bonus on and shows the chosen title.</summary>
     public static async ValueTask LoadAsync(Player player)
     {
         if (player.SelectedCharacter is not { } character)
@@ -40,26 +44,47 @@ internal static class AchievementTitles
             var (title, progress) = await AchievementBoard.TitleAsync(player).ConfigureAwait(false);
             if (title is not null)
             {
-                Apply(player, progress.FirstOrDefault(p => p.Entry.Id == title && p.HasTitle));
+                Show(player, progress.FirstOrDefault(p => p.Entry.Id == title && p.HasTitle));
             }
         }
         catch (Exception ex)
         {
-            player.Logger.LogError(ex, "Could not load the title of {character}.", character.Name);
+            player.Logger.LogError(ex, "Could not load the titles of {character}.", character.Name);
         }
     }
 
-    /// <summary>Puts the title of the achievement on the character, or takes the title off with null.</summary>
-    public static void Apply(Player player, AchievementProgress? progress)
+    /// <summary>Shows the title of the achievement above the character's name, or no title with null.</summary>
+    public static void Show(Player player, AchievementProgress? progress)
     {
-        Forget(player);
-        if (progress?.Entry.Title is not { } title || player.Attributes is not { } attributes || player.SelectedCharacter is not { } character)
+        Hide(player);
+        if (progress?.Entry.Title is not { } title || player.SelectedCharacter is not { } character)
         {
             return;
         }
 
+        var shown = new Shown(character.Name, progress.Entry.Id, title, progress.Entry.Monster);
+        Players[player] = shown;
+        Names[character.Name] = shown;
+    }
+
+    /// <summary>Puts on the bonus of every earned title of the progress, when the earned titles changed.</summary>
+    public static void UpdateBonus(Player player, IReadOnlyList<AchievementProgress> progress)
+    {
+        if (player.Attributes is not { } attributes || player.SelectedCharacter is null)
+        {
+            return;
+        }
+
+        var earned = progress.Where(p => p.HasTitle).Select(p => p.Entry).ToList();
+        var key = string.Join(',', earned.Select(e => e.Id).Order(StringComparer.Ordinal));
+        if (Bonuses.TryGetValue(player, out var current) && current.Key == key)
+        {
+            return;
+        }
+
+        RemoveBonus(player);
         var elements = new List<(IElement Element, AttributeDefinition Attribute)>();
-        void Bonus(float value, AggregateType aggregate, params AttributeDefinition[] targets)
+        void Add(float value, AggregateType aggregate, params AttributeDefinition[] targets)
         {
             if (value == 0)
             {
@@ -74,37 +99,53 @@ internal static class AchievementTitles
             }
         }
 
-        Bonus(title.ExperiencePercent / 100f, AggregateType.AddRaw, Stats.BonusExperienceRate);
-        Bonus(title.ZenPercent / 100f, AggregateType.AddRaw, Stats.MoneyAmountRate);
-        Bonus(title.Attack, AggregateType.AddRaw, Stats.BaseDamageBonus, Stats.CurseBaseDmg);
-        Bonus(title.Defense, AggregateType.AddFinal, Stats.DefenseFinal);
-        Bonus(title.Health, AggregateType.AddFinal, Stats.MaximumHealth);
-        Bonus(title.Mana, AggregateType.AddFinal, Stats.MaximumMana);
-        var shown = new Shown(character.Name, progress.Entry.Id, title, progress.Entry.Monster, elements);
-        Players[player] = shown;
-        Names[character.Name] = shown;
+        var titles = earned.Select(e => e.Title!).ToList();
+        Add(titles.Sum(t => t.ExperiencePercent) / 100f, AggregateType.AddRaw, Stats.BonusExperienceRate);
+        Add(titles.Sum(t => t.ZenPercent) / 100f, AggregateType.AddRaw, Stats.MoneyAmountRate);
+        Add(titles.Sum(t => t.Attack), AggregateType.AddRaw, Stats.BaseDamageBonus, Stats.CurseBaseDmg);
+        Add(titles.Sum(t => t.Defense), AggregateType.AddFinal, Stats.DefenseFinal);
+        Add(titles.Sum(t => t.Health), AggregateType.AddFinal, Stats.MaximumHealth);
+        Add(titles.Sum(t => t.Mana), AggregateType.AddFinal, Stats.MaximumMana);
+        Bonuses[player] = new Bonus(key, elements);
     }
 
-    /// <summary>Takes the title and its bonus off the player.</summary>
+    /// <summary>Takes the titles and their bonus off the player which leaves the world.</summary>
     public static void Forget(Player player)
     {
-        if (!Players.TryRemove(player, out var shown))
+        Hide(player);
+        RemoveBonus(player);
+    }
+
+    private static void Hide(Player player)
+    {
+        if (Players.TryRemove(player, out var shown))
+        {
+            Names.TryRemove(new KeyValuePair<string, Shown>(shown.Name, shown));
+        }
+    }
+
+    private static void RemoveBonus(Player player)
+    {
+        if (!Bonuses.TryRemove(player, out var bonus))
         {
             return;
         }
 
-        Names.TryRemove(new KeyValuePair<string, Shown>(shown.Name, shown));
-        foreach (var (element, attribute) in shown.Elements)
+        foreach (var (element, attribute) in bonus.Elements)
         {
             player.Attributes?.RemoveElement(element, attribute);
         }
     }
 
-    /// <summary>A title on a character.</summary>
+    /// <summary>A title shown on a character.</summary>
     /// <param name="Name">The name of the character.</param>
     /// <param name="Achievement">The achievement which gave it.</param>
     /// <param name="Title">The title and its bonus.</param>
     /// <param name="Monster">The Spots monster of a monster title, or -1.</param>
+    internal sealed record Shown(string Name, string Achievement, AchievementTitle Title, short Monster);
+
+    /// <summary>The bonus of the earned titles of a player.</summary>
+    /// <param name="Key">The ids of the earned titles.</param>
     /// <param name="Elements">The attribute elements of the bonus.</param>
-    internal sealed record Shown(string Name, string Achievement, AchievementTitle Title, short Monster, IReadOnlyList<(IElement Element, AttributeDefinition Attribute)> Elements);
+    private sealed record Bonus(string Key, IReadOnlyList<(IElement Element, AttributeDefinition Attribute)> Elements);
 }

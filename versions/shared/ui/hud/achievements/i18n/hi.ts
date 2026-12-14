@@ -18,6 +18,7 @@ export default {
   "ach.attack": "हमला",
   "ach.defense": "रक्षा",
   "ach.noBonus": "कोई बोनस नहीं",
+  "ach.totalBonus": "सभी उपाधियों का बोनस",
   "ach.noTitles": "अभी कोई उपाधि नहीं। किसी उपलब्धि के आख़िरी सितारे तक पहुँचकर एक पाएँ।",
   "ach.wear": "लगाएँ",
   "ach.unwear": "हटाएँ",

@@ -18,6 +18,7 @@ export default {
   "ach.attack": "erasoa",
   "ach.defense": "defentsa",
   "ach.noBonus": "Hobaririk ez",
+  "ach.totalBonus": "Titulu guztien bonusa",
   "ach.noTitles": "Ez duzu titulurik oraindik. Iritsi lorpen baten azken izarrera bat irabazteko.",
   "ach.wear": "Erabili",
   "ach.unwear": "Kendu",

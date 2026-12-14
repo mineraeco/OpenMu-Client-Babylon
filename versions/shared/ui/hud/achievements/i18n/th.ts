@@ -18,6 +18,7 @@ export default {
   "ach.attack": "โจมตี",
   "ach.defense": "ป้องกัน",
   "ach.noBonus": "ไม่มีโบนัส",
+  "ach.totalBonus": "โบนัสจากทุกฉายา",
   "ach.noTitles": "ยังไม่มีฉายา ไปให้ถึงดาวดวงสุดท้ายของความสำเร็จเพื่อรับฉายา",
   "ach.wear": "ใช้",
   "ach.unwear": "ถอด",

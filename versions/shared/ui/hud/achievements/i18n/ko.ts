@@ -18,6 +18,7 @@ export default {
   "ach.attack": "공격력",
   "ach.defense": "방어력",
   "ach.noBonus": "보너스 없음",
+  "ach.totalBonus": "모든 칭호 보너스",
   "ach.noTitles": "아직 칭호가 없습니다. 업적의 마지막 별에 도달하면 얻을 수 있습니다.",
   "ach.wear": "사용",
   "ach.unwear": "해제",

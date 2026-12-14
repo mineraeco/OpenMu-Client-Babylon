@@ -18,6 +18,7 @@ export default {
   "ach.attack": "攻撃力",
   "ach.defense": "防御力",
   "ach.noBonus": "ボーナスなし",
+  "ach.totalBonus": "全称号のボーナス",
   "ach.noTitles": "称号はまだありません。実績の最後の星に届くと手に入ります。",
   "ach.wear": "使う",
   "ach.unwear": "外す",

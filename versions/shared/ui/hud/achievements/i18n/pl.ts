@@ -18,6 +18,7 @@ export default {
   "ach.attack": "atak",
   "ach.defense": "obrona",
   "ach.noBonus": "Brak bonusu",
+  "ach.totalBonus": "Premia ze wszystkich tytułów",
   "ach.noTitles": "Nie masz jeszcze tytułów. Zdobądź ostatnią gwiazdkę osiągnięcia, aby dostać tytuł.",
   "ach.wear": "Załóż",
   "ach.unwear": "Zdejmij",
