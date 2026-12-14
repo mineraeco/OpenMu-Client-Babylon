@@ -1,4 +1,5 @@
 import { t, type TextKey } from '../../i18n';
+import { gensResultLine } from './gensResult';
 /** The Season 6 NPC dialogue - `CNewUINPCDialogue` (NewUINPCDialogue.cpp) on
  * `CQuestMng`'s `NPCDialogue.bmd` pages. Answer codes: readme.md "Notes". */
 import { observable, reaction, runInAction } from 'mobx';
@@ -205,7 +206,7 @@ function hideNpcDialogue(): void {
 }
 
 // Match the reply to the action while this steward still owns the dialog.
-type GensAction = 'join' | 'leave' | 'reward';
+import type { GensAction } from './gensResult';
 let awaitingGens: GensAction | null = null;
 
 function finishGensAction(action: GensAction, result: number): void {
@@ -213,7 +214,7 @@ function finishGensAction(action: GensAction, result: number): void {
   awaitingGens = null;
   setContents(0);
   runInAction(() => {
-    state.npcLines = [result === 0 ? '✓ ' + t('common.ok') : '⚠ ' + t('common.warning') + ' (' + result + ')', ...state.npcLines];
+    state.npcLines = [gensResultLine(action, result), ...state.npcLines];
   });
 }
 

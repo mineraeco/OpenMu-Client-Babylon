@@ -44,6 +44,20 @@ const en = {
   'quest.dialogue.goBack': 'Go back.',
   'quest.dialogue.words': 'What can I do for you?',
   'quest.dialogue.accept': 'Accept a quest.',
+  'gens.join.1': 'You already belong to a gens',
+  'gens.join.2': 'You left a gens recently, wait before joining again',
+  'gens.join.3': 'Your level is too low to join a gens',
+  'gens.join.4': 'Guild members cannot join a gens',
+  'gens.join.5': 'Guild masters cannot join a gens',
+  'gens.join.6': 'Leave your party before joining a gens',
+  'gens.join.7': 'Alliance members cannot join a gens',
+  'gens.leave.1': 'You do not belong to a gens',
+  'gens.leave.2': 'A guild master cannot leave the gens',
+  'gens.leave.3': 'Talk to the steward of your own gens',
+  'gens.reward.1': 'Gens rewards are only given in the reward days',
+  'gens.reward.2': 'Your gens rank has no reward',
+  'gens.reward.3': 'Your inventory is full',
+  'gens.reward.4': 'You already claimed this reward',
 };
 
 export default en;
