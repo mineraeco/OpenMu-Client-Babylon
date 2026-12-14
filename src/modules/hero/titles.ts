@@ -15,6 +15,8 @@ const TITLE_TTL_MS = 60_000;
 const BATCH = 8;
 
 const shown = observable.map<string, ShownTitle | null>();
+/** MekkaMU: the gens of the characters in scope (1 Duprian, 2 Vanert), asked with their titles. */
+const gens = observable.map<string, 1 | 2>();
 const askedAt = new Map<string, number>();
 let timer: ReturnType<typeof setInterval> | undefined;
 let busy = false;
@@ -35,6 +37,11 @@ export function setHeroTitleBonus(attack: number, defense: number) {
 /** The title the named character shows, or null. Observable. */
 export function titleOf(name: string | undefined): ShownTitle | null {
   return name ? shown.get(name.trimEnd()) ?? null : null;
+}
+
+/** The gens of the named character (1 Duprian, 2 Vanert), or null. Observable. */
+export function gensOf(name: string | undefined): 1 | 2 | null {
+  return name ? gens.get(name.trimEnd()) ?? null : null;
 }
 
 /** Forgets what the character showed, so that the next look asks the server (after the hero changed the title). */
@@ -58,11 +65,14 @@ async function scan() {
   try {
     for (let i = 0; i < names.length; i += BATCH) {
       const batch = names.slice(i, i + BATCH);
-      const titles = await characterTitles(batch);
+      const reply = await characterTitles(batch);
       runInAction(() => {
         for (const name of batch) {
           askedAt.set(name, Date.now());
-          shown.set(name, titles[name] ?? null);
+          shown.set(name, reply.titles[name] ?? null);
+          const member = reply.gens[name];
+          if (member) gens.set(name, member);
+          else gens.delete(name);
         }
       });
     }
@@ -77,6 +87,7 @@ async function scan() {
 export function installTitles() {
   if (timer !== undefined) clearInterval(timer);
   shown.clear();
+  gens.clear();
   askedAt.clear();
   setHeroTitleBonus(0, 0);
   timer = setInterval(() => void scan(), SCAN_SECONDS * 1000);

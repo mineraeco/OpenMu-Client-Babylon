@@ -285,10 +285,11 @@ export async function showAchievementTitle(achievement: string) {
 }
 /** The title another character shows: its id, and the monster's number for a Spots monster title. */
 export type ShownTitle = { title: string; monster: number | null };
-const titles = moduleRequest<{ id: number; titles: Record<string, ShownTitle> }>('Titles', r => !!r.titles && typeof r.titles === 'object');
-/** The titles of the named online characters which show one (at most 8 names a request). */
-export async function characterTitles(names: readonly string[]): Promise<Record<string, ShownTitle>> {
-  return (await titles.request({ op: 'titles', names: names.slice(0, 8) })).titles;
+const titles = moduleRequest<{ id: number; titles: Record<string, ShownTitle>; gens?: Record<string, 1 | 2> }>('Titles', r => !!r.titles && typeof r.titles === 'object');
+/** The titles of the named online characters which show one, and the gens of those in one (at most 8 names a request). */
+export async function characterTitles(names: readonly string[]): Promise<{ titles: Record<string, ShownTitle>; gens: Record<string, 1 | 2> }> {
+  const reply = await titles.request({ op: 'titles', names: names.slice(0, 8) });
+  return { titles: reply.titles, gens: reply.gens ?? {} };
 }
 export function installHunting(api?: InProcessApi) { achievements.install(api); gensWarBoard.install(api); titles.install(api); towerEntry.install(api); coliseumRequests.install(api); coliseumBets.install(api); api?.onPacket(readTower); rewards.install(api); monsters.install(api); ranking.install(api); power.install(api); miniGame.install(api); spots.install(api); spotRoutes.install(api); favorites.install(api); }
 export async function miniGameStatus(): Promise<MiniGameStatus | null> {

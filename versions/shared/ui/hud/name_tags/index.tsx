@@ -35,10 +35,13 @@ import { guildMarkDataUrl, isEmptyGuildMark } from '@/core/guildMark';
 import { Economy } from '@/modules/economy/economy';
 import { GuildMemberRoleEnum } from '@versions/shared/packets/ServerToClientPackets';
 import { devQuery } from '@/core/devSeams';
-import { onLanguageChanged } from '@/i18n';
+import { onLanguageChanged, t } from '@/i18n';
 import { EmojiText } from '../../components/emoji_text';
-import { titleOf } from '@/modules/hero';
+import { gensOf, titleOf } from '@/modules/hero';
 import { TITLE_COLOUR, titleText } from '../achievements/titleText';
+
+/** MekkaMU: Duprian gold and Vanert blue, as on the gens war bar of the Events window. */
+const GENS_COLOUR = { 1: '#e0b04f', 2: '#6fa6e8' } as const;
 import {
   type TagInputs,
   type TagSlot,
@@ -111,6 +114,11 @@ function buildLines(entity: TagEntity): Line[] {
   const title = titleOf(entity.objectNameInWorld);
   if (title) {
     lines.push({ text: titleText(title.title, title.monster), colour: TITLE_COLOUR, bg: box.bg, small: true });
+  }
+  // MekkaMU: the gens of the character, in its colour (the same as the Events window's war bar).
+  const gens = gensOf(entity.objectNameInWorld);
+  if (gens) {
+    lines.push({ text: `⚔ ${t(gens === 1 ? 'gensWar.duprian' : 'gensWar.vanert')}`, colour: GENS_COLOUR[gens], bg: box.bg, small: true });
   }
 
   // `IsShopInViewport(c->Owner)`: a player with a stall up shows its title

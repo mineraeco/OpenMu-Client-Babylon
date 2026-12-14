@@ -161,7 +161,7 @@ internal static class HuntingPanel
         }
         else if (req.Op == "titles")
         {
-            response = new { req.Id, titles = AchievementBoard.Titles(player, req.Names ?? []) };
+            response = new { req.Id, titles = AchievementBoard.Titles(player, req.Names ?? []), gens = GensWarPlugIn.GensOf(player, req.Names ?? []) };
         }
         else if (req.Op == "miniGame")
         {

@@ -50,6 +50,22 @@ public sealed class GensWarPlugIn : IGensContributionChangedPlugIn, IPlayerState
 
     public object CreateDefaultConfig() => new GensWarSettings();
 
+    /// <summary>The gens of the named online characters which are in one (1 Duprian, 2 Vanert), for their name balloon.</summary>
+    public static Dictionary<string, int> GensOf(Player player, IEnumerable<string> names)
+    {
+        var result = new Dictionary<string, int>();
+        foreach (var name in names.Distinct().Take(16))
+        {
+            if (player.GameContext.GetPlayerByCharacterName(name) is { SelectedCharacter: { } character } other
+                && other.GetGens() is var gens and not GensType.None)
+            {
+                result[character.Name] = (int)gens;
+            }
+        }
+
+        return result;
+    }
+
     public void ForceStart() => this._schedule.ForceStart();
 
     /// <summary>The Gens window: both gens' points of this and the last week, the winner and its bonus, and the ranking.</summary>
