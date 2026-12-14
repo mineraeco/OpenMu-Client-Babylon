@@ -13,12 +13,15 @@ using Model = MUnique.OpenMU.Persistence.BasicModel;
 /// <summary>Builds the monsters of a floor: the look and the moves of a known monster with the strength of the floor's level.</summary>
 internal static class TowerMonsters
 {
-    // Three monsters for each ten floors. After the last entry the list starts again.
-    private static readonly short[][] Common =
+    // One kind of monster per common floor, the next one on each floor, roughly from the weakest look to the strongest
+    // (owner, 14 December 2026: Spider, Goblin, Budge Dragon, Chain Scorpion, Strange Rabbit, Polluted Butterfly...).
+    // After the last entry the list starts again. The strength comes from the floor, not from the monster.
+    private static readonly short[] Common =
     [
-        [3, 26, 2], [14, 1, 6], [22, 23, 24], [17, 12, 13], [20, 16, 15], [36, 39, 9], [34, 40, 37], [41, 35, 10], [57, 58, 60], [61, 62, 65],
-        [72, 74, 71], [304, 305, 306], [290, 291, 294], [350, 351, 352], [356, 357, 358], [310, 312, 313], [549, 551, 550], [554, 555, 556],
-        [557, 558, 559], [562, 563, 564], [480, 482, 484], [486, 487, 489], [518, 519, 520], [569, 571, 573], [574, 575, 576],
+        3, 26, 2, 27, 418, 419, 0, 1, 420, 4, 28, 6, 421, 29, 7, 14, 12, 422, 30, 31, 423, 32, 33, 24, 23, 22, 424, 11, 5, 21,
+        425, 19, 17, 13, 20, 15, 8, 16, 9, 10, 36, 39, 34, 40, 37, 41, 35, 57, 58, 60, 61, 62, 65, 72, 74, 71, 304, 305, 306,
+        290, 291, 294, 350, 351, 352, 356, 357, 358, 310, 312, 313, 549, 551, 550, 554, 555, 556, 557, 558, 559, 562, 563, 564,
+        480, 482, 484, 486, 487, 489, 518, 519, 520, 569, 571, 573, 574, 575, 576,
     ];
 
     private static readonly short[] Bosses =
@@ -45,7 +48,7 @@ internal static class TowerMonsters
 
     public static bool IsBoss(TowerSettings rules, int floor) => floor % rules.BossStep == 0;
 
-    public static MonsterDefinition GetDefinition(GameConfiguration configuration, TowerSettings rules, int floor, int index)
+    public static MonsterDefinition GetDefinition(GameConfiguration configuration, TowerSettings rules, int floor)
     {
         var level = GetLevel(rules, floor);
         short number;
@@ -55,8 +58,8 @@ internal static class TowerMonsters
         }
         else
         {
-            var group = Common[(floor - 1) / 10 % Common.Length];
-            number = group[index % group.Length];
+            // The boss floors are skipped, so the common floors walk the list one by one.
+            number = Common[(floor - 1 - ((floor - 1) / rules.BossStep)) % Common.Length];
         }
 
         return Definitions.GetOrAdd((number, level, IsBoss(rules, floor) ? rules.BossHealthFactor : 1), key => Build(configuration, key.Number, key.Level, key.HealthFactor));

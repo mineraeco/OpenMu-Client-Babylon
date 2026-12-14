@@ -29,9 +29,6 @@ public sealed class TowerSettings
     /// <summary>How much more health a boss has than a common monster of its level.</summary>
     public int BossHealthFactor { get; set; } = 5;
 
-    /// <summary>The WCoin of a boss is its floor multiplied by this number.</summary>
-    public int BossWCoinPerFloor { get; set; } = 25;
-
     /// <summary>Every floor with this step gives a Talisman of Chaos Assembly instead of WCoin.</summary>
     public int TalismanStep { get; set; } = 50;
 
@@ -41,17 +38,52 @@ public sealed class TowerSettings
     /// <summary>The WCoin of a common floor which doesn't give jewels.</summary>
     public int FloorWCoin { get; set; } = 25;
 
-    /// <summary>The chance in percent that a common floor gives jewels instead of WCoin.</summary>
-    public int JewelPercent { get; set; } = 80;
+    /// <summary>
+    /// The prizes by floor, lowest first; the first tier whose <see cref="TowerRewardTier.UpToFloor"/> reaches the floor
+    /// counts, and the last one for every floor above (owner's rules of 14 December 2026).
+    /// </summary>
+    public List<TowerRewardTier> RewardTiers { get; set; } =
+    [
+        new(30, 10, [new(1, 70)]),
+        new(60, 15, [new(1, 65), new(10, 5)]),
+        new(90, 20, [new(1, 50), new(10, 15), new(20, 5)]),
+        new(0, 25, [new(1, 40), new(10, 15), new(20, 10), new(30, 5)]),
+    ];
 
-    /// <summary>How many jewels come, with the weight of each amount. The weights add up to <see cref="JewelPercent"/>, so each one is the chance of the floor.</summary>
-    public List<TowerJewelAmount> JewelAmounts { get; set; } = [new(1, 50), new(10, 15), new(20, 10), new(30, 5)];
+    public TowerRewardTier GetTier(int floor) => this.RewardTiers.FirstOrDefault(tier => floor <= tier.UpToFloor) ?? this.RewardTiers[^1];
 
     /// <summary>The jewels, Bless and Soul: the loose one and its packed item, whose level 0, 1 and 2 hold 10, 20 and 30.</summary>
     public List<TowerJewel> Jewels { get; set; } =
     [
         new(14, 13, 30), new(14, 14, 31),
     ];
+}
+
+/// <summary>The prizes of the floors up to <see cref="UpToFloor"/>.</summary>
+public sealed class TowerRewardTier
+{
+    public TowerRewardTier()
+    {
+    }
+
+    public TowerRewardTier(int upToFloor, int bossWCoinPerFloor, List<TowerJewelAmount> jewelAmounts)
+    {
+        this.UpToFloor = upToFloor;
+        this.BossWCoinPerFloor = bossWCoinPerFloor;
+        this.JewelAmounts = jewelAmounts;
+    }
+
+    /// <summary>The last floor of the tier; the last tier counts for every floor above.</summary>
+    public int UpToFloor { get; set; }
+
+    /// <summary>The WCoin of a boss is its floor multiplied by this number.</summary>
+    public int BossWCoinPerFloor { get; set; }
+
+    /// <summary>
+    /// How many jewels a common floor gives, with the chance in percent of each amount; the rest of 100 is
+    /// <see cref="TowerSettings.FloorWCoin"/>. 10, 20 and 30 come as a bundle.
+    /// </summary>
+    public List<TowerJewelAmount> JewelAmounts { get; set; } = [];
 }
 
 /// <summary>An amount of jewels and how often it comes.</summary>

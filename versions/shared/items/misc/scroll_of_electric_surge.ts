@@ -10,7 +10,7 @@ export default defineItem({
   Serial: 1,
   Opt: 1,
   Drop: 1,
-  ItemName: 'Scroll of Electric Surge',
+  ItemName: 'Scroll of Lightning Shock',
   Lvl: 93,
   ReqLvl: 0,
   Energy: 216,

@@ -211,7 +211,7 @@ internal sealed class TowerContext : MiniGameContext
         var area = new Model.MonsterSpawnArea
         {
             Id = Guid.NewGuid(),
-            MonsterDefinition = TowerMonsters.GetDefinition(this.GameContext.Configuration, this._rules, this.Floor, index),
+            MonsterDefinition = TowerMonsters.GetDefinition(this.GameContext.Configuration, this._rules, this.Floor),
             GameMap = this.Map.Definition,
             Quantity = 1,
             SpawnTrigger = SpawnTrigger.OnceAtEventStart,

@@ -26,12 +26,11 @@ internal sealed record TowerReward(int WCoin, IReadOnlyList<TowerRewardItem> Ite
         }
         else if (floor % rules.BossStep == 0)
         {
-            wcoin = rules.BossWCoinPerFloor * floor;
+            wcoin = rules.GetTier(floor).BossWCoinPerFloor * floor;
         }
-        else if (random.Next(100) < rules.JewelPercent)
+        else if (RollAmount(rules.GetTier(floor), random) is { } amount)
         {
             var jewel = rules.Jewels[random.Next(rules.Jewels.Count)];
-            var amount = RollAmount(rules, random);
             items.Add(amount >= 10
                 ? new TowerRewardItem(12, jewel.Packed, (byte)((amount / 10) - 1))
                 : new TowerRewardItem(jewel.Group, jewel.Number, 0));
@@ -58,10 +57,11 @@ internal sealed record TowerReward(int WCoin, IReadOnlyList<TowerRewardItem> Ite
         }
     }
 
-    private static int RollAmount(TowerSettings rules, Random random)
+    /// <summary>The jewels of a common floor, or null when the roll falls on the WCoin.</summary>
+    private static int? RollAmount(TowerRewardTier tier, Random random)
     {
-        var roll = random.Next(rules.JewelAmounts.Sum(entry => entry.Weight));
-        foreach (var entry in rules.JewelAmounts)
+        var roll = random.Next(100);
+        foreach (var entry in tier.JewelAmounts)
         {
             roll -= entry.Weight;
             if (roll < 0)
@@ -70,7 +70,7 @@ internal sealed record TowerReward(int WCoin, IReadOnlyList<TowerRewardItem> Ite
             }
         }
 
-        return 1;
+        return null;
     }
 
     // Only the last class of a line can wear the wing, but a character may get there before its class change.

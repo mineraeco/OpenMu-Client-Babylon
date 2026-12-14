@@ -120,7 +120,7 @@ public sealed class TowerPlugIn : IPlayerTalkToNpcPlugIn, ISupportCustomConfigur
         var floor = best + 1;
         var boss = TowerMonsters.IsBoss(rules, floor);
         var items = TowerReward.GetFixedItems(rules, floor, player.GameContext.Configuration, character.CharacterClass!).ToList();
-        var wcoin = items.Count > 0 ? 0 : boss ? rules.BossWCoinPerFloor * floor : rules.FloorWCoin;
+        var wcoin = items.Count > 0 ? 0 : boss ? rules.GetTier(floor).BossWCoinPerFloor * floor : rules.FloorWCoin;
         return new
         {
             inside = false,
