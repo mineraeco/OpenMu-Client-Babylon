@@ -5,6 +5,7 @@ import { SEASON_SIX_SPEED_LIMIT } from '@/controllers/anim/playSpeed';
 import { watchCharacterTotals, type CharacterTotals, type CharacterTotalKey } from '@/modules/hero/experienceRate';
 import { serverSetting } from '@/modules/servers/serverManifest';
 import { formatCombatPower } from '@/modules/hero/hunting';
+import { gensName, useGensWar } from '../events/gensWar';
 import { PlayerWindow } from '../_shared/playerWindow';
 import { MuWindows } from '@/controllers/interface/windowManager';
 import { isKey } from '@/controllers/interface/keyBindings';
@@ -462,6 +463,8 @@ export const CharacterInfo = observer(() => {
     if (community && playerData.name) return watchCharacterTotals(setTotals, open || walletOpen);
     setTotals(null);
   }, [open, walletOpen, community, playerData.name]);
+  /** MekkaMU: the character's gens, from the board of the gens war. */
+  const gens = useGensWar(community && open && !!playerData.name);
 
 
   // A run belongs to the open window: closing it is one of the stops, and it
@@ -751,7 +754,11 @@ export const CharacterInfo = observer(() => {
               <span title={t('master.level')}>ML {masterLevel()}</span>
               <span title={t('gm.param.resets')}>R {totals ? Math.trunc(totals.resets) : '–'}</span>
               {serverSetting('combatPowerRanking') && <span>CP {formatCombatPower(playerData.combatPower, i18n.language)}</span>}
-            </div></div>
+            </div>
+            {gens && <div className="player-identity-gens" data-gens={gens.me?.gens}>{gens.me
+              ? t('charInfo.gens', { gens: gensName(gens.me.gens), rank: gens.me.rank, contribution: gens.me.contribution.toLocaleString(i18n.language) })
+              : t('charInfo.noGens')}</div>}
+          </div>
         </div>
         <div className="character-columns">
         <section className="character-points" aria-label={t('gm.param.points')}>

@@ -26,6 +26,8 @@ export default {
   'charInfo.short.excellentRate': "Cop excel·lent",
   'charInfo.short.doubleDamage': "Dany doble",
   'charInfo.short.ignoreDefense': "Ignora defensa",
+  'charInfo.gens': "Gens {gens} · rang {rank} · {contribution}",
+  'charInfo.noGens': "Sense gens",
   'charInfo.speedAtCap': '{value} (màx.)',
   'stat.short.strength': 'FOR',
   'stat.short.agility': 'AGI',

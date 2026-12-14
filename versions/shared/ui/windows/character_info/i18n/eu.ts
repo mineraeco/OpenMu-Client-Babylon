@@ -26,6 +26,8 @@ export default {
   'charInfo.short.excellentRate': "Kolpe bikaina",
   'charInfo.short.doubleDamage': "Kalte bikoitza",
   'charInfo.short.ignoreDefense': "Defentsa baztertu",
+  'charInfo.gens': "Gens {gens} · maila {rank} · {contribution}",
+  'charInfo.noGens': "Gensik ez",
   'charInfo.speedAtCap': '{value} (geh.)',
   'stat.short.strength': 'IND',
   'stat.short.agility': 'ARI',

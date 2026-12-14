@@ -17,6 +17,7 @@ using MUnique.OpenMU.GameLogic.CashShop;
 using MUnique.OpenMU.GameLogic.MiniGames;
 using MUnique.OpenMU.GameLogic.Hunting.Achievements;
 using MUnique.OpenMU.GameLogic.Hunting.Coliseum;
+using MUnique.OpenMU.GameLogic.Hunting.GensWar;
 using MUnique.OpenMU.GameLogic.Hunting.Tower;
 
 /// <summary>Account-bound playtime actions and the monster levels from this channel's configuration.</summary>
@@ -27,7 +28,7 @@ internal static class HuntingPanel
     [
         18, 25, 38, 43, 44, 49, 53, 54, 59, 63, 66, 77, 78, 79, 80, 81, 82, 83, 135,
         161, 181, 189, 197, 267, 275, 295, 309, 338, 340, 349, 361, 362, 363, 364, 459,
-        504, 505, 506, 507, 508, 509, 510, 511, 520, 521, 522, 529, 530, 531,
+        504, 505, 506, 507, 508, 509, 510, 511, 520, 521, 522, 529, 530, 531, 561,
     ];
 
     public static async ValueTask HandleAsync(Player player, ReadOnlyMemory<byte> payload)
@@ -37,7 +38,7 @@ internal static class HuntingPanel
         Request? req;
         try { req = JsonSerializer.Deserialize<Request>(payload.Span, Json); }
         catch (JsonException) { return; }
-        if (req is null || (req.Op is not ("rewards" or "combatPower" or "towerEnter" or "coliseum" or "coliseumOpen" or "coliseumCancel" or "coliseumAccept" or "coliseumWatch") && player.PlayerState.CurrentState != PlayerState.EnteredWorld)) return;
+        if (req is null || (req.Op is not ("rewards" or "combatPower" or "gensWar" or "towerEnter" or "coliseum" or "coliseumOpen" or "coliseumCancel" or "coliseumAccept" or "coliseumWatch") && player.PlayerState.CurrentState != PlayerState.EnteredWorld)) return;
         object response;
         if (req.Op == "target")
         {
@@ -89,6 +90,11 @@ internal static class HuntingPanel
             var board = JsonNode.Parse((string)(await cmd.ExecuteScalarAsync().ConfigureAwait(false))!)!.AsObject();
             board["id"] = req.Id;
             response = board;
+        }
+        else if (req.Op == "gensWar")
+        {
+            var board = await GensWarPlugIn.BoardAsync(actor.Id).ConfigureAwait(false);
+            response = new { req.Id, gensWar = board };
         }
         else if (req.Op == "towerRanking")
         {

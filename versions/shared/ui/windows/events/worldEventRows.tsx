@@ -8,6 +8,7 @@ import { Social } from '@/modules/social/social';
 import { dueReminders, loadFavorites, type EventFavorites } from '@/modules/events/eventReminders';
 import { RailWindow } from '../../hud/community/railWindow';
 import { events } from '@/modules/events';
+import { GensWarBar, GensWarDetails, useGensWar } from './gensWar';
 import { featuredWorldEvents, remainingClock, serverClock, watchWorldSchedule, type WorldEventRow, type WorldSnapshot } from '@/modules/events/worldSchedule';
 
 const names: Record<string, string> = {
@@ -25,13 +26,16 @@ const entrances: Partial<Record<string, () => void>> = {
   ChaosCastle: () => events.askChaosCastleOpening(),
 };
 
+/** MekkaMU: the id of the gens war in the details pane; no event of the schedule has it. */
+const GENS_WAR = 'gensWar';
+
 /** MekkaMU: the width of the details pane, open next to the list after a click on an event. */
 const DETAILS_WIDTH = 260;
 
 /** MekkaMU: the window's three sections: events at set times, bosses, and events entered with a ticket or at an NPC. */
 type Section = 'timed' | 'bosses' | 'entry';
 const SECTIONS: readonly Section[] = ['timed', 'bosses', 'entry'];
-const BOSSES = /^(Kundun[1-7]|Erohim|Raklion)$/;
+const BOSSES = /^(Kundun[1-7]|Erohim|Medusa|Raklion)$/;
 const ENTRY = new Set(['Doppelganger', 'ImperialGuardian', 'LuckyCoins', 'GoldenArcher']);
 /** MekkaMU: ticket events with a cooldown after each game; a favorite is reminded before they reopen. */
 const COOLDOWN = new Set(['Doppelganger', 'ImperialGuardian']);
@@ -65,7 +69,7 @@ function order(row: WorldEventRow) {
 
 function status(row: WorldEventRow, schedule: WorldSnapshot, now: number) {
   switch (row.phase) {
-    case 'Active': return t(/^(Kundun[1-7]|Erohim)$/.test(row.id) ? 'worldEvents.alive' : 'worldEvents.active');
+    case 'Active': return t(/^(Kundun[1-7]|Erohim|Medusa)$/.test(row.id) ? 'worldEvents.alive' : 'worldEvents.active');
     case 'Open': return `${t('worldEvents.active')} · ${t('event.timerOpen')}`;
     case 'Eggs': return row.eggs != null && row.eggs > 0 ? t('worldEvents.eggsReady', { count: row.eggs }) : t('worldEvents.eggs');
     case 'Ticket': return t('worldEvents.ticket');
@@ -126,19 +130,23 @@ export const WorldEventRows = observer(function WorldEventRows({ scope, open, on
     LocalStorage.save(key, JSON.stringify(next));
     setFavorites(next);
   }, [schedule, now, key, watching, favorites]);
+  /** MekkaMU: the gens war shows over the list; a click on it opens its ranking in the details pane. */
+  const war = useGensWar(open);
   const preview = host && schedule && createPortal(featuredWorldEvents(schedule, now).map(row =>
     <div key={row.id}><strong>{names[row.id] ?? row.name}</strong><small>{status(row, schedule, now)}</small></div>
   ), host);
   if (!open) return preview;
+  const warChosen = selected === GENS_WAR && war !== null;
   const chosen = schedule?.rows.find(row => row.id === selected) ?? null;
-  const showDetails = details && chosen !== null;
+  const showDetails = details && (chosen !== null || warChosen);
   return <>{preview}<RailWindow id="community-events" title={t('gm.section.events')} onClose={onClose} extraWidth={showDetails ? DETAILS_WIDTH : 0}
     caption={schedule && <span className="event-server-clock">{t('worldEvents.serverTime')} <time>{serverClock(schedule, now)}</time></span>}>
     <div className="world-event-columns">
     <div className="world-event-main">
     <p className="event-reminder-hint"><span aria-hidden="true">☆</span> {t('worldEvents.remind')}
-      {chosen && !details && <button type="button" className="world-event-details-open" aria-expanded={false} aria-controls="world-event-details"
+      {(chosen || warChosen) && !details && <button type="button" className="world-event-details-open" aria-expanded={false} aria-controls="world-event-details"
         onClick={() => setDetails(true)}>{t('worldEvents.details')} ▸</button>}</p>
+    {war && <GensWarBar board={war} pressed={warChosen} onClick={() => { setSelected(GENS_WAR); setDetails(true); }} />}
     {!schedule?.rows.length ? <p className="world-event-message" role="status">
       {schedule ? t('worldEvents.none') : t('quest.waitingServer')}
     </p> : <div className="world-event-scroll" onWheel={e => e.stopPropagation()} tabIndex={0} aria-label={t('gm.section.events')}>
@@ -172,7 +180,14 @@ export const WorldEventRows = observer(function WorldEventRows({ scope, open, on
     })}
   </div>}
     </div>
-    {showDetails && schedule && <aside className="world-event-details" id="world-event-details" aria-label={t('worldEvents.details')}>
+    {showDetails && warChosen && <aside className="world-event-details" id="world-event-details" aria-label={t('worldEvents.details')}>
+      <header>
+        <h3>{t('gensWar.title')}</h3>
+        <button type="button" aria-label={t('worldEvents.details')} aria-expanded={true} aria-controls="world-event-details" onClick={() => setDetails(false)}>◂</button>
+      </header>
+      <GensWarDetails board={war} />
+    </aside>}
+    {showDetails && schedule && chosen && <aside className="world-event-details" id="world-event-details" aria-label={t('worldEvents.details')}>
       <header>
         <h3>{names[chosen.id] ?? chosen.name}</h3>
         <button type="button" aria-label={t('worldEvents.details')} aria-expanded={true} aria-controls="world-event-details" onClick={() => setDetails(false)}>◂</button>

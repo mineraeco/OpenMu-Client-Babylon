@@ -26,6 +26,8 @@ export default {
   'charInfo.short.excellentRate': "চমৎকার আঘাত",
   'charInfo.short.doubleDamage': "দ্বিগুণ ক্ষতি",
   'charInfo.short.ignoreDefense': "প্রতিরক্ষা উপেক্ষা",
+  'charInfo.gens': "জেন্স {gens} · র‍্যাঙ্ক {rank} · {contribution}",
+  'charInfo.noGens': "কোনো জেন্স নেই",
   'charInfo.speedAtCap': '{value} (সর্বোচ্চ)',
   'stat.short.strength': 'শক্তি',
   'stat.short.agility': 'ক্ষিপ্রতা',

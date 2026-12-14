@@ -26,6 +26,8 @@ export default {
   'charInfo.short.excellentRate': "Kiváló találat",
   'charInfo.short.doubleDamage': "Dupla sebzés",
   'charInfo.short.ignoreDefense': "Védelem átütése",
+  'charInfo.gens': "Gens {gens} · rang {rank} · {contribution}",
+  'charInfo.noGens': "Nincs gens",
   'charInfo.speedAtCap': '{value} (max.)',
   'stat.short.strength': 'ERŐ',
   'stat.short.agility': 'ÜGY',

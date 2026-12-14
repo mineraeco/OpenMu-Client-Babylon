@@ -48,6 +48,23 @@ export async function killRanking(board: KillBoard, weekly = false, party = fals
   const result = await ranking.request({ op: KILL_BOARD_OPS[board], weekly, party }) as unknown as KillLeaderboard;
   return { ranking: result.ranking, own: result.own ?? null };
 }
+/** One member in the ranking of its gens: by contribution, with the points won this week. */
+export type GensWarMember = { name: string; contribution: number; rank: number; place: number; week: number };
+type GensPoints = { duprian: number; vanert: number };
+/**
+ * The weekly war of the gens in Vulcanus (`mu_plugins.gens_war_board`): the points of this and the last week,
+ * the last week's winner (1 Duprian, 2 Vanert, 0 none) and its bonus, the character's membership and the ranking.
+ */
+export type GensWarBoard = {
+  weekEnds: string; week: GensPoints; lastWeek: GensPoints; winner: 0 | 1 | 2; members: GensPoints;
+  me: { gens: 1 | 2; contribution: number; rank: number; place: number; week: number } | null;
+  ranking: { duprian: GensWarMember[]; vanert: GensWarMember[] };
+  bonus: { experience: number; drop: number };
+};
+const gensWarBoard = moduleRequest<{ id: number; gensWar: GensWarBoard }>('Gens war', r => typeof r.gensWar?.week === 'object');
+export async function gensWar(): Promise<GensWarBoard> {
+  return (await gensWarBoard.request({ op: 'gensWar' })).gensWar;
+}
 const monsters = moduleRequest<{ id: number; target: MonsterHealth | null }>('Monster health', r => 'target' in r);
 const power = moduleRequest<{ id: number; cp: number | null }>('Combat power', r => r.cp === null || Number.isFinite(r.cp));
 
@@ -273,7 +290,7 @@ const titles = moduleRequest<{ id: number; titles: Record<string, ShownTitle> }>
 export async function characterTitles(names: readonly string[]): Promise<Record<string, ShownTitle>> {
   return (await titles.request({ op: 'titles', names: names.slice(0, 8) })).titles;
 }
-export function installHunting(api?: InProcessApi) { achievements.install(api); titles.install(api); towerEntry.install(api); coliseumRequests.install(api); coliseumBets.install(api); api?.onPacket(readTower); rewards.install(api); monsters.install(api); ranking.install(api); power.install(api); miniGame.install(api); spots.install(api); spotRoutes.install(api); favorites.install(api); }
+export function installHunting(api?: InProcessApi) { achievements.install(api); gensWarBoard.install(api); titles.install(api); towerEntry.install(api); coliseumRequests.install(api); coliseumBets.install(api); api?.onPacket(readTower); rewards.install(api); monsters.install(api); ranking.install(api); power.install(api); miniGame.install(api); spots.install(api); spotRoutes.install(api); favorites.install(api); }
 export async function miniGameStatus(): Promise<MiniGameStatus | null> {
   return (await miniGame.request({ op: 'miniGame' })).game;
 }

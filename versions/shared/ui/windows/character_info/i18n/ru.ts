@@ -26,6 +26,8 @@ export default {
   'charInfo.short.excellentRate': "Отличный удар",
   'charInfo.short.doubleDamage': "Двойной урон",
   'charInfo.short.ignoreDefense': "Игнор защиты",
+  'charInfo.gens': "Генс {gens} · ранг {rank} · {contribution}",
+  'charInfo.noGens': "Без генса",
   'charInfo.speedAtCap': '{value} (макс.)',
   'stat.short.strength': 'СИЛ',
   'stat.short.agility': 'ЛОВ',

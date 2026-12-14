@@ -26,6 +26,8 @@ export default {
   'charInfo.short.excellentRate': "Serangan excellent",
   'charInfo.short.doubleDamage': "Kerusakan ganda",
   'charInfo.short.ignoreDefense': "Abaikan pertahanan",
+  'charInfo.gens': "Gens {gens} · pangkat {rank} · {contribution}",
+  'charInfo.noGens': "Tanpa gens",
   'charInfo.speedAtCap': '{value} (maks.)',
   'stat.short.strength': 'KEK',
   'stat.short.agility': 'KEL',

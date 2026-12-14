@@ -26,6 +26,8 @@ export default {
   'charInfo.short.excellentRate': "Traf. doskonałe",
   'charInfo.short.doubleDamage': "Podwójne obrażenia",
   'charInfo.short.ignoreDefense': "Pominięcie obrony",
+  'charInfo.gens': "Gens {gens} · ranga {rank} · {contribution}",
+  'charInfo.noGens': "Brak gens",
   'charInfo.speedAtCap': '{value} (maks.)',
   'stat.short.strength': 'SIŁ',
   'stat.short.agility': 'ZRĘ',

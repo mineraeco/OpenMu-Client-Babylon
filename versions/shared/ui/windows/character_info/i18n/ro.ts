@@ -26,6 +26,8 @@ export default {
   'charInfo.short.excellentRate': "Lovitură excelentă",
   'charInfo.short.doubleDamage': "Daune duble",
   'charInfo.short.ignoreDefense': "Ignoră apărarea",
+  'charInfo.gens': "Gens {gens} · rang {rank} · {contribution}",
+  'charInfo.noGens': "Fără gens",
   'charInfo.speedAtCap': '{value} (max.)',
   'stat.short.strength': 'FOR',
   'stat.short.agility': 'AGI',

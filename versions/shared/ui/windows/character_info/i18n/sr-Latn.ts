@@ -26,6 +26,8 @@ export default {
   'charInfo.short.excellentRate': "Odličan udarac",
   'charInfo.short.doubleDamage': "Dvostruka šteta",
   'charInfo.short.ignoreDefense': "Ignoriši odbranu",
+  'charInfo.gens': "Gens {gens} · rang {rank} · {contribution}",
+  'charInfo.noGens': "Bez gensa",
   'charInfo.speedAtCap': '{value} (maks.)',
   'stat.short.strength': 'SNA',
   'stat.short.agility': 'SPR',

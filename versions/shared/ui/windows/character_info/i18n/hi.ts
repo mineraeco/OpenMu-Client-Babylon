@@ -26,6 +26,8 @@ export default {
   'charInfo.short.excellentRate': "उत्कृष्ट वार",
   'charInfo.short.doubleDamage': "दोगुना नुकसान",
   'charInfo.short.ignoreDefense': "रक्षा अनदेखी",
+  'charInfo.gens': "जेन्स {gens} · रैंक {rank} · {contribution}",
+  'charInfo.noGens': "कोई जेन्स नहीं",
   'charInfo.speedAtCap': '{value} (अधिकतम)',
   'stat.short.strength': 'शक्ति',
   'stat.short.agility': 'फुर्ती',

@@ -26,6 +26,8 @@ export default {
   'charInfo.short.excellentRate': "โจมตีเอ็กเซลเลนต์",
   'charInfo.short.doubleDamage': "ความเสียหายสองเท่า",
   'charInfo.short.ignoreDefense': "ข้ามการป้องกัน",
+  'charInfo.gens': "เจนส์ {gens} · ยศ {rank} · {contribution}",
+  'charInfo.noGens': "ไม่มีเจนส์",
   'charInfo.speedAtCap': '{value} (สูงสุด)',
   'stat.short.strength': 'STR',
   'stat.short.agility': 'AGI',

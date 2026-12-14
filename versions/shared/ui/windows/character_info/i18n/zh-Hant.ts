@@ -26,6 +26,8 @@ export default {
   'charInfo.short.excellentRate': "卓越一擊",
   'charInfo.short.doubleDamage': "雙倍傷害",
   'charInfo.short.ignoreDefense': "無視防禦",
+  'charInfo.gens': "家族 {gens} · 等級 {rank} · {contribution}",
+  'charInfo.noGens': "無家族",
   'charInfo.speedAtCap': '{value} (上限)',
   'stat.short.strength': '力量',
   'stat.short.agility': '敏捷',

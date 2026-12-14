@@ -26,6 +26,8 @@ export default {
   'charInfo.short.excellentRate': "Excellent hit",
   'charInfo.short.doubleDamage': "Dobleng pinsala",
   'charInfo.short.ignoreDefense': "Balewalain ang depensa",
+  'charInfo.gens': "Gens {gens} · ranggo {rank} · {contribution}",
+  'charInfo.noGens': "Walang gens",
   'charInfo.speedAtCap': '{value} (sagad)',
   'stat.short.strength': 'LKS',
   'stat.short.agility': 'LIK',

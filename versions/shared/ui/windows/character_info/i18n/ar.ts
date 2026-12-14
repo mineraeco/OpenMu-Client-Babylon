@@ -26,6 +26,8 @@ export default {
   'charInfo.short.excellentRate': "ضربة ممتازة",
   'charInfo.short.doubleDamage': "ضرر مضاعف",
   'charInfo.short.ignoreDefense': "تجاهل الدفاع",
+  'charInfo.gens': "الجنس {gens} · الرتبة {rank} · {contribution}",
+  'charInfo.noGens': "بلا جنس",
   'charInfo.speedAtCap': '{value} (الحد الأقصى)',
   'stat.short.strength': 'قوة',
   'stat.short.agility': 'رشاقة',

@@ -24,6 +24,8 @@ const en = {
   'charInfo.short.excellentRate': "Excellent hit",
   'charInfo.short.doubleDamage': "Double damage",
   'charInfo.short.ignoreDefense': "Ignore defense",
+  'charInfo.gens': "Gens {gens} · rank {rank} · {contribution}",
+  'charInfo.noGens': "No gens",
   'stat.short.strength': 'STR',
   'stat.short.agility': 'AGI',
   'stat.short.vitality': 'STA',

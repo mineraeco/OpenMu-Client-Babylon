@@ -394,3 +394,26 @@
   .spots-card-text b { overflow: hidden; color: #ecddb9; font-size: 12px; font-weight: normal; text-overflow: ellipsis; white-space: nowrap; }
   .spots-card button:not(.spots-star) { padding: 2px 10px; color: #ffdf98; }
 }
+// MekkaMU: the weekly gens war over the event list. The leader's bar crosses the middle line into the loser's side.
+.community-events {
+  .gens-war { display: flex; align-items: center; gap: 8px; margin: 6px 9px 2px; padding: 6px 8px; border: 1px solid #504733; border-radius: 4px; background: #ffffff08; }
+  .gens-war[aria-pressed=true] { background: #3a3326; }
+  .gens-war-name { flex: 0 0 64px; font-size: 12px; font-weight: bold; text-align: start; }
+  .gens-war-name[data-gens="2"] { text-align: end; }
+  .gens-war-name small { font-weight: normal; font-variant-numeric: tabular-nums; }
+  [data-gens="1"] { --gens: #e0b04f; }
+  [data-gens="2"] { --gens: #6fa6e8; }
+  .gens-war-name, .gens-war-ranking h4 { color: var(--gens); }
+  .gens-war-track { position: relative; display: flex; flex: 1; height: 10px; overflow: hidden; border-radius: 5px; background: #1b1a18; }
+  .gens-war-fill { height: 100%; background: var(--gens); opacity: .85; transition: width .6s ease; }
+  .gens-war-middle { position: absolute; inset-block: -2px; left: 50%; width: 2px; margin-left: -1px; background: #f4ead6; }
+  .gens-war-me { color: #ffdf98; }
+  .gens-war-rankings { display: flex; gap: 10px; }
+  .gens-war-ranking { flex: 1; min-width: 0;
+    h4 { margin: 4px 0; font-size: 12px; }
+    ol { margin: 0; padding: 0; list-style: none; }
+    li { display: grid; grid-template-columns: 1fr auto; padding: 3px 0; border-bottom: 1px solid #ceb98120; }
+    li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    li small { grid-column: 1 / -1; }
+  }
+}

@@ -50,6 +50,7 @@ public sealed class WorldEventsPacketPlugIn : IModulePacketPlugIn
                 await AddKundunAsync(rows, player.GameContext, 29, 338, 6).ConfigureAwait(false);
                 await AddKundunAsync(rows, player.GameContext, 36, 275, 7).ConfigureAwait(false);
                 await AddBossAsync(rows, player.GameContext, 31, 295, "Erohim", "Erohim · Land of Trials").ConfigureAwait(false);
+                await AddBossAsync(rows, player.GameContext, 56, 561, "Medusa", "Medusa · Swamp of Calmness").ConfigureAwait(false);
                 cache.Body = JsonSerializer.SerializeToUtf8Bytes(rows.Select(row => new
                 {
                     id = row.Key,

@@ -11,3 +11,5 @@ In the Refinery Tower, each Maya hand drops one random Ancient piece that suppor
 Selupan drops one Excellent socket item. Weapons have three to five empty sockets. Armor and shields have one to three. Luck and a second distinct Excellent option each have an independent 50% chance.
 
 Kato (Dual Berserker), the last boss of the Imperial Guardian on Wednesday and Saturday, drops the same Excellent socket item as Selupan, with the same defaults. Unlike the other bosses, it keeps its normal drops as well, so the Imperial Guardian jewels still drop.
+
+Medusa, the boss of the Swamp of Calmness, drops one Excellent socket item with Luck and two Excellent options. Only items with at least three sockets drop. An item that can have five sockets gets three (50%), four (35%) or five (15%); an armor piece that can have three gets one, two or three with the same chances.

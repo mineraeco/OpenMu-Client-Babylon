@@ -26,6 +26,8 @@ export default {
   'charInfo.short.excellentRate': "Colpo eccellente",
   'charInfo.short.doubleDamage': "Danno doppio",
   'charInfo.short.ignoreDefense': "Ignora difesa",
+  'charInfo.gens': "Gens {gens} · grado {rank} · {contribution}",
+  'charInfo.noGens': "Nessuna gens",
   'charInfo.speedAtCap': '{value} (max)',
   'stat.short.strength': 'FOR',
   'stat.short.agility': 'AGI',

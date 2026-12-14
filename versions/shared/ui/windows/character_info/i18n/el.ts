@@ -26,6 +26,8 @@ export default {
   'charInfo.short.excellentRate': "Άριστο χτύπημα",
   'charInfo.short.doubleDamage': "Διπλή ζημιά",
   'charInfo.short.ignoreDefense': "Αγνόηση άμυνας",
+  'charInfo.gens': "Gens {gens} · βαθμός {rank} · {contribution}",
+  'charInfo.noGens': "Χωρίς gens",
   'charInfo.speedAtCap': '{value} (μέγ.)',
   'stat.short.strength': 'ΔΥΝ',
   'stat.short.agility': 'ΕΥΚ',

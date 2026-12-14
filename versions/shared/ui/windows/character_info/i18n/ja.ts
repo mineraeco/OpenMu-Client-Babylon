@@ -26,6 +26,8 @@ export default {
   'charInfo.short.excellentRate': "EXダメージ率",
   'charInfo.short.doubleDamage': "ダブルダメージ率",
   'charInfo.short.ignoreDefense': "防御無視率",
+  'charInfo.gens': "ゲンス {gens} · ランク {rank} · {contribution}",
+  'charInfo.noGens': "ゲンスなし",
   'charInfo.speedAtCap': '{value} (最大)',
   'stat.short.strength': '力',
   'stat.short.agility': '敏',

@@ -26,6 +26,8 @@ export default {
   'charInfo.short.excellentRate': "Mükemmel vuruş",
   'charInfo.short.doubleDamage': "Çift hasar",
   'charInfo.short.ignoreDefense': "Savunmayı yok say",
+  'charInfo.gens': "Gens {gens} · rütbe {rank} · {contribution}",
+  'charInfo.noGens': "Gens yok",
   'charInfo.speedAtCap': '{value} (maks.)',
   'stat.short.strength': 'GÜÇ',
   'stat.short.agility': 'ÇEV',

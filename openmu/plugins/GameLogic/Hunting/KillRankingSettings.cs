@@ -13,7 +13,7 @@ public sealed class KillRankingSettings
         new(295, 8), new(459, 10), new(362, 3), new(363, 3), new(361, 10), new(349, 8),
         new(504, 3), new(505, 3), new(506, 3), new(507, 3), new(508, 3), new(509, 3), new(510, 3), new(511, 3),
         new(43, 1), new(78, 1), new(54, 1), new(53, 1), new(81, 2), new(83, 2), new(79, 2), new(80, 2), new(82, 2),
-        new(44, 2), new(135, 3),
+        new(44, 2), new(135, 3), new(561, 15),
     ];
 
     /// <summary>Gets the points for a kill of the monster on the map, or 0.</summary>

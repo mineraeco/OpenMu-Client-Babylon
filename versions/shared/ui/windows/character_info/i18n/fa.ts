@@ -26,6 +26,8 @@ export default {
   'charInfo.short.excellentRate': "ضربهٔ عالی",
   'charInfo.short.doubleDamage': "آسیب دوبرابر",
   'charInfo.short.ignoreDefense': "نادیده گرفتن دفاع",
+  'charInfo.gens': "گنس {gens} · رتبه {rank} · {contribution}",
+  'charInfo.noGens': "بدون گنس",
   'charInfo.speedAtCap': '{value} (حداکثر)',
   'stat.short.strength': 'قدرت',
   'stat.short.agility': 'چابکی',

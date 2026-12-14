@@ -26,6 +26,8 @@ export default {
   'charInfo.short.excellentRate': "عمدہ وار",
   'charInfo.short.doubleDamage': "دوگنا نقصان",
   'charInfo.short.ignoreDefense': "دفاع نظر انداز",
+  'charInfo.gens': "جنز {gens} · رینک {rank} · {contribution}",
+  'charInfo.noGens': "کوئی جنز نہیں",
   'charInfo.speedAtCap': '{value} (زیادہ سے زیادہ)',
   'stat.short.strength': 'طاقت',
   'stat.short.agility': 'پھرتی',

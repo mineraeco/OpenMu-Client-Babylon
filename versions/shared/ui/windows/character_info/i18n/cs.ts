@@ -26,6 +26,8 @@ export default {
   'charInfo.short.excellentRate': "Excelentní zásah",
   'charInfo.short.doubleDamage': "Dvojité poškození",
   'charInfo.short.ignoreDefense': "Ignorování obrany",
+  'charInfo.gens': "Gens {gens} · hodnost {rank} · {contribution}",
+  'charInfo.noGens': "Bez gens",
   'charInfo.speedAtCap': '{value} (max.)',
   'stat.short.strength': 'SÍL',
   'stat.short.agility': 'OBR',

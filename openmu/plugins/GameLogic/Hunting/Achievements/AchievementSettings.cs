@@ -48,6 +48,8 @@ public sealed class AchievementSettings
         Define("golden", AchievementKind.BossKills, [43, 53, 54, 78, 79, 80, 81, 82, 83], [50, 250, 1_000], Big, Title("goldDigger", health: 400)),
         Define("redDragon", AchievementKind.BossKills, [44], [10, 50, 150], Big, Title("dragonTamer", attack: 60)),
         Define("whiteWizard", AchievementKind.BossKills, [135], [10, 50, 150], Big, Title("wandSnatcher", defense: 60)),
+        // Medusa returns 8 hours after her death; her title is the strongest of a single boss (owner, 14 December 2026).
+        Define("medusa", AchievementKind.BossKills, [561], [5, 10, 25], Rare, Title("perseusHeir", attack: 1_000, defense: 1_000, health: 1_000)),
         Define("allBosses", AchievementKind.AllBosses, [], [1], [Star(0)], Title("bossOfBosses", attack: 1_500, defense: 500, health: 500, mana: 500)),
 
         Define("pk", AchievementKind.PlayerKills, [], [50, 100, 500], Medium, Title("cpfCanceler", attack: 500)),

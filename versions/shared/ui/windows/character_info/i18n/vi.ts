@@ -26,6 +26,8 @@ export default {
   'charInfo.short.excellentRate': "Hoàn hảo",
   'charInfo.short.doubleDamage': "Sát thương kép",
   'charInfo.short.ignoreDefense': "Bỏ qua phòng thủ",
+  'charInfo.gens': "Gens {gens} · cấp {rank} · {contribution}",
+  'charInfo.noGens': "Không có gens",
   'charInfo.speedAtCap': '{value} (tối đa)',
   'stat.short.strength': 'STR',
   'stat.short.agility': 'AGI',
