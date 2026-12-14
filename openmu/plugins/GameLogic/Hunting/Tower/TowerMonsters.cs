@@ -41,20 +41,22 @@ internal static class TowerMonsters
     private static readonly double[] Growth = [1, 3.5, 1.5, 1.5, 1.2, 1.5, 1.2];
 
     // The attribute cache of the game is keyed by the definition, so each one is built only once.
-    private static readonly ConcurrentDictionary<(short Number, int Level, int HealthFactor), MonsterDefinition> Definitions = new();
+    private static readonly ConcurrentDictionary<(short Number, int Level, int HealthPercent, int DamagePercent), MonsterDefinition> Definitions = new();
 
     public static int GetLevel(TowerSettings rules, int floor)
         => floor * (IsBoss(rules, floor) ? rules.BossLevelsPerFloor : rules.LevelsPerFloor);
 
     public static bool IsBoss(TowerSettings rules, int floor) => floor % rules.BossStep == 0;
 
-    public static MonsterDefinition GetDefinition(GameConfiguration configuration, TowerSettings rules, int floor)
+    /// <summary>The monster of a floor; a party's has more health (<paramref name="healthPercent"/> of the usual).</summary>
+    public static MonsterDefinition GetDefinition(GameConfiguration configuration, TowerSettings rules, int floor, int healthPercent = 100)
     {
         var level = GetLevel(rules, floor);
         short number;
         if (IsBoss(rules, floor))
         {
             number = Bosses[((floor / rules.BossStep) - 1) % Bosses.Length];
+            healthPercent *= rules.BossHealthFactor;
         }
         else
         {
@@ -62,8 +64,12 @@ internal static class TowerMonsters
             number = Common[(floor - 1 - ((floor - 1) / rules.BossStep)) % Common.Length];
         }
 
-        return Definitions.GetOrAdd((number, level, IsBoss(rules, floor) ? rules.BossHealthFactor : 1), key => Build(configuration, key.Number, key.Level, key.HealthFactor));
+        return Definitions.GetOrAdd((number, level, healthPercent, 100), key => Build(configuration, key));
     }
+
+    /// <summary>A trap of a room, which hits with a part of the damage of the floor's monsters.</summary>
+    public static MonsterDefinition GetTrap(GameConfiguration configuration, TowerSettings rules, int floor, short number)
+        => Definitions.GetOrAdd((number, GetLevel(rules, floor), 100, rules.TrapDamagePercent), key => Build(configuration, key));
 
     /// <summary>The health, damage, defense and rates of a common monster of the level, in the order of <see cref="Curve"/>.</summary>
     internal static double[] GetStats(int level)
@@ -85,8 +91,9 @@ internal static class TowerMonsters
         return from.Select((value, i) => value + ((to[i] - value) * part)).ToArray();
     }
 
-    private static MonsterDefinition Build(GameConfiguration configuration, short number, int level, int healthFactor)
+    private static MonsterDefinition Build(GameConfiguration configuration, (short Number, int Level, int HealthPercent, int DamagePercent) key)
     {
+        var (number, level, healthPercent, damagePercent) = key;
         var source = configuration.Monsters.First(monster => monster.Number == number);
         var stats = GetStats(level);
         var result = new Model.MonsterDefinition
@@ -101,7 +108,9 @@ internal static class TowerMonsters
             AttackDelay = source.AttackDelay,
             RespawnDelay = source.RespawnDelay,
             Attribute = source.Attribute,
-            ObjectKind = NpcObjectKind.Monster,
+            // A trap stays a trap, with its own way to attack.
+            ObjectKind = source.ObjectKind == NpcObjectKind.Trap ? NpcObjectKind.Trap : NpcObjectKind.Monster,
+            IntelligenceTypeName = source.IntelligenceTypeName,
             AttackSkill = source.AttackSkill,
             IsActive = true,
         };
@@ -112,9 +121,9 @@ internal static class TowerMonsters
         }
 
         Set(Stats.Level, level);
-        Set(Stats.MaximumHealth, Math.Min(stats[1] * healthFactor, 2_000_000_000));
-        Set(Stats.MinimumPhysBaseDmg, stats[2]);
-        Set(Stats.MaximumPhysBaseDmg, stats[3]);
+        Set(Stats.MaximumHealth, Math.Min(stats[1] * healthPercent / 100.0, 2_000_000_000));
+        Set(Stats.MinimumPhysBaseDmg, stats[2] * damagePercent / 100.0);
+        Set(Stats.MaximumPhysBaseDmg, stats[3] * damagePercent / 100.0);
         Set(Stats.DefenseBase, stats[4]);
         Set(Stats.AttackRatePvm, stats[5]);
         Set(Stats.DefenseRatePvm, stats[6]);

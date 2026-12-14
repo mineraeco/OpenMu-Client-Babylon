@@ -71,25 +71,30 @@ const GuildResults = observer(function GuildResults() {
   </>;
 });
 
-// The tower ranks by the highest cleared floor. The Coliseum by the wins, then fewer losses. PK counts the kills that raised the PK level. Bosses sum the points of the bosses where the character dealt the most damage.
+// The tower ranks by the highest cleared floor, the solo and the party tower apart. The Coliseum by the wins, then fewer losses. PK counts the kills that raised the PK level. Bosses sum the points of the bosses where the character dealt the most damage.
 const KillResults = observer(function KillResults({ board: kind }: { board: KillBoard }) {
   const [weekly, setWeekly] = useState(false);
+  const [party, setParty] = useState(false);
   const [board, setBoard] = useState<KillLeaderboard>();
   const [failed, setFailed] = useState(false);
   const [attempt, retry] = useState(0);
   useEffect(() => {
     let active = true;
     setBoard(undefined);
-    killRanking(kind, weekly).then(list => { if (active) setBoard(list); })
+    killRanking(kind, weekly, party).then(list => { if (active) setBoard(list); })
       .catch(() => { if (active) setFailed(true); });
     return () => { active = false; };
-  }, [kind, weekly, attempt]);
+  }, [kind, weekly, party, attempt]);
   const scoreLabel = { pk: t('ranking.kills'), boss: t('ranking.points'), tower: t('ranking.floor'), coliseum: t('ranking.wins') }[kind];
   const fights = kind === 'coliseum';
   return <>
     {kind !== 'tower' && <div className="ranking-classes" role="group" aria-label={kind === 'pk' ? t('ranking.pk') : t('ranking.bosses')}>
       <button type="button" aria-pressed={!weekly} onClick={() => setWeekly(false)}>{t('ranking.allTime')}</button>
       <button type="button" aria-pressed={weekly} onClick={() => setWeekly(true)}>{t('ranking.week')}</button>
+    </div>}
+    {kind === 'tower' && <div className="ranking-classes" role="group" aria-label={t('ranking.tower')}>
+      <button type="button" aria-pressed={!party} onClick={() => setParty(false)}>{t('event.towerSolo')}</button>
+      <button type="button" aria-pressed={party} onClick={() => setParty(true)}>{t('event.towerGroup')}</button>
     </div>}
     {failed ? <button onClick={() => { setFailed(false); retry(n => n + 1); }}>{t('vip.retry')}</button>
       : !board ? <p className="ranking-message" role="status">{t('common.loading')}</p> : <>

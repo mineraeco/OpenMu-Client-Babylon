@@ -40,9 +40,12 @@ const KILL_BOARD_OPS: Record<KillBoard, string> = { pk: 'pkRanking', boss: 'boss
 type FightCounts = { fights?: number; losses?: number; draws?: number };
 export type RankedKiller = { name: string; classNumber: CharacterClassNumber; score: number; kills: number; position: number } & FightCounts;
 export type KillLeaderboard = { ranking: RankedKiller[]; own: ({ overall: number; score: number; kills: number } & FightCounts) | null };
-/** PK kills that raised the PK level, or boss points of the top damage dealer (`mu_plugins.pk_leaderboard` / `boss_leaderboard`), all time or this week (from Monday). The tower board's score is the highest floor (`tower_leaderboard`), without a week. */
-export async function killRanking(board: KillBoard, weekly = false): Promise<KillLeaderboard> {
-  const result = await ranking.request({ op: KILL_BOARD_OPS[board], weekly }) as unknown as KillLeaderboard;
+/**
+ * PK kills that raised the PK level, or boss points of the top damage dealer (`mu_plugins.pk_leaderboard` / `boss_leaderboard`), all time or this week (from Monday).
+ * The tower board's score is the highest floor (`tower_leaderboard`), without a week: `party` picks the party tower's board.
+ */
+export async function killRanking(board: KillBoard, weekly = false, party = false): Promise<KillLeaderboard> {
+  const result = await ranking.request({ op: KILL_BOARD_OPS[board], weekly, party }) as unknown as KillLeaderboard;
   return { ranking: result.ranking, own: result.own ?? null };
 }
 const monsters = moduleRequest<{ id: number; target: MonsterHealth | null }>('Monster health', r => 'target' in r);
@@ -86,11 +89,20 @@ export async function setCharacterFavorite(kind: FavoriteKind, key: string, on: 
 }
 const miniGame = moduleRequest<{ id: number; game: MiniGameStatus | null }>('Mini game', r => 'game' in r);
 
-/** The infinite tower: the window's data from its NPC (`inside` false), or the visit's state (`openmu/plugins/GameLogic/Hunting/Tower`). */
-export type TowerEntrance = { inside: false; best: number; floor: number; level: number; boss: boolean; monsters: number; seconds: number; wcoin: number; /** The account already got the WCoin of this floor. */ paid: boolean; items: TowerItem[] };
+/**
+ * The infinite tower: the window's data from its NPC (`inside` false), or the visit's state (`openmu/plugins/GameLogic/Hunting/Tower`).
+ * The solo tower's entrance carries the party tower's in `party`: each tower has its own floors.
+ */
+export type TowerEntrance = { inside: false; best: number; floor: number; level: number; boss: boolean; monsters: number; seconds: number; wcoin: number; /** The account already got the WCoin of this floor. */ paid: boolean; items: TowerItem[]; party?: TowerEntrance | null };
+/** The rooms of the tower map, one picked at random for each floor after the first. */
+export type TowerRoom = 'hall' | 'swamp' | 'maze' | 'traps' | 'cross' | 'swampTraps';
 export type TowerItem = { group: number; number: number; level: number };
 export type TowerVisit = {
   inside: true;
+  /** The party tower; `members` are the players still in the visit. */
+  party?: boolean;
+  members?: number;
+  room?: TowerRoom;
   floor: number;
   phase: 'entrance' | 'fight' | 'cleared' | 'lost';
   level: number;
@@ -101,9 +113,9 @@ export type TowerVisit = {
 };
 export type TowerState = TowerEntrance | TowerVisit;
 const towerEntry = moduleRequest<{ id: number; refusal: string | null }>('Tower', r => 'refusal' in r);
-/** Asks to enter; the answer is null or why the hero can't. */
-export async function enterTowerRequest(): Promise<string | null> {
-  return (await towerEntry.request({ op: 'towerEnter' })).refusal;
+/** Asks to enter the solo or, as the party leader, the party tower; the answer is null or why the hero can't. */
+export async function enterTowerRequest(party = false): Promise<string | null> {
+  return (await towerEntry.request({ op: 'towerEnter', party })).refusal;
 }
 let onTower: ((state: TowerState) => void) | undefined;
 /** The server sends the tower's state by itself; the events module listens. */

@@ -29,6 +29,18 @@ public sealed class TowerSettings
     /// <summary>How much more health a boss has than a common monster of its level.</summary>
     public int BossHealthFactor { get; set; } = 5;
 
+    /// <summary>The damage of a room's trap, in percent of the damage of the floor's monsters.</summary>
+    public int TrapDamagePercent { get; set; } = 50;
+
+    /// <summary>In the party tower, the monsters a common floor gets for each member after the first.</summary>
+    public int PartyMonstersPerMember { get; set; } = 5;
+
+    /// <summary>In the party tower, the health in percent which each member after the first adds to the monsters.</summary>
+    public int PartyHealthPercentPerMember { get; set; } = 50;
+
+    /// <summary>How far, in tiles, the members of a party may stand from the Tower Keeper to enter with the group.</summary>
+    public int PartyEntryRange { get; set; } = 10;
+
     /// <summary>Every floor with this step gives a Talisman of Chaos Assembly instead of WCoin.</summary>
     public int TalismanStep { get; set; } = 50;
 

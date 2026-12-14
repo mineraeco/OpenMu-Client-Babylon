@@ -12,41 +12,44 @@ using MUnique.OpenMU.GameLogic.WaitingItems;
 using MUnique.OpenMU.Persistence;
 using Npgsql;
 
-/// <summary>The cleared floors of a character (`mu_plugins.tower_clear`).</summary>
+/// <summary>The cleared floors of a character (`mu_plugins.tower_clear`), apart for the solo and the party tower.</summary>
 internal static class TowerProgress
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
     /// <summary>Gets the highest cleared floor, or 0, and whether the account already got the WCoin of the next one.</summary>
-    public static async ValueTask<(int Best, bool Paid)> GetBestAsync(Guid character)
+    public static async ValueTask<(int Best, bool Paid)> GetBestAsync(Guid character, bool party)
     {
         await using var db = new NpgsqlConnection(PlaytimeRewardsPlugIn.ConnectionString.Value);
         await db.OpenAsync().ConfigureAwait(false);
-        await using var cmd = new NpgsqlCommand("SELECT best, mu_plugins.tower_paid(@actor, best + 1) FROM mu_plugins.tower_best(@actor) best", db);
+        await using var cmd = new NpgsqlCommand("SELECT best, mu_plugins.tower_paid(@actor, best + 1, @party) FROM mu_plugins.tower_best(@actor, @party) best", db);
         cmd.Parameters.AddWithValue("actor", character);
+        cmd.Parameters.AddWithValue("party", party);
         await using var reader = await cmd.ExecuteReaderAsync().ConfigureAwait(false);
         await reader.ReadAsync().ConfigureAwait(false);
         return (reader.GetInt32(0), reader.GetBoolean(1));
     }
 
-    public static async ValueTask<JsonObject> GetLeaderboardAsync(Guid character)
+    public static async ValueTask<JsonObject> GetLeaderboardAsync(Guid character, bool party)
     {
         await using var db = new NpgsqlConnection(PlaytimeRewardsPlugIn.ConnectionString.Value);
         await db.OpenAsync().ConfigureAwait(false);
-        await using var cmd = new NpgsqlCommand("SELECT mu_plugins.tower_leaderboard(@actor)::text", db);
+        await using var cmd = new NpgsqlCommand("SELECT mu_plugins.tower_leaderboard(@actor, @party)::text", db);
         cmd.Parameters.AddWithValue("actor", character);
+        cmd.Parameters.AddWithValue("party", party);
         return JsonNode.Parse((string)(await cmd.ExecuteScalarAsync().ConfigureAwait(false))!)!.AsObject();
     }
 
     /// <summary>Saves the clear and its reward in one step, then hands the reward over.</summary>
     /// <returns>What was really given: the account gets the WCoin of a floor only once. Null, when the floor isn't the next one of the character.</returns>
-    public static async ValueTask<TowerReward?> ClearAsync(Player player, Character character, int floor, TowerReward reward)
+    public static async ValueTask<TowerReward?> ClearAsync(Player player, Character character, int floor, TowerReward reward, bool party)
     {
         Guid[] queued;
         await using (var db = new NpgsqlConnection(PlaytimeRewardsPlugIn.ConnectionString.Value))
         {
             await db.OpenAsync().ConfigureAwait(false);
-            await using var cmd = new NpgsqlCommand("SELECT paid, queued FROM mu_plugins.tower_clear_floor(@actor,@floor,@wcoin,@items::jsonb)", db);
+            await using var cmd = new NpgsqlCommand("SELECT paid, queued FROM mu_plugins.tower_clear_floor(@actor,@floor,@wcoin,@items::jsonb,@party)", db);
+            cmd.Parameters.AddWithValue("party", party);
             cmd.Parameters.AddWithValue("actor", character.Id);
             cmd.Parameters.AddWithValue("floor", floor);
             cmd.Parameters.AddWithValue("wcoin", reward.WCoin);

@@ -47,10 +47,22 @@ export function closeTower(): void {
   runInAction(() => (state.entrance = null));
 }
 
-export async function enterTower(): Promise<void> {
-  const refusal = await enterTowerRequest().catch(() => 'failed');
+/** Why the server refused an entry, as the line the hero reads. */
+function refusalText(refusal: string): string {
+  switch (refusal) {
+    case 'party': return t('event.towerParty');
+    case 'noParty': return t('event.towerNoParty');
+    case 'notMaster': return t('event.towerNotMaster');
+    case 'partyAway': return t('event.towerPartyAway');
+    default: return t('event.towerRefused');
+  }
+}
+
+/** Enters the solo tower, or takes the party into the party tower. */
+export async function enterTower(party = false): Promise<void> {
+  const refusal = await enterTowerRequest(party).catch(() => 'failed');
   if (refusal === null) closeTower();
-  else addNotification(refusal === 'party' ? t('event.towerParty') : t('event.towerRefused'), 'error', MESSAGE_MS);
+  else addNotification(refusalText(refusal), 'error', MESSAGE_MS);
 }
 
 function receive(next: TowerState): void {

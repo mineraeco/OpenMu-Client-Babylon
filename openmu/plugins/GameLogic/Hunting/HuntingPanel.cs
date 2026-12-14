@@ -91,13 +91,13 @@ internal static class HuntingPanel
         }
         else if (req.Op == "towerRanking")
         {
-            var board = await TowerProgress.GetLeaderboardAsync(actor.Id).ConfigureAwait(false);
+            var board = await TowerProgress.GetLeaderboardAsync(actor.Id, req.Party).ConfigureAwait(false);
             board["id"] = req.Id;
             response = board;
         }
         else if (req.Op == "towerEnter")
         {
-            response = new { req.Id, refusal = await TowerPlugIn.EnterAsync(player).ConfigureAwait(false) };
+            response = new { req.Id, refusal = await TowerPlugIn.EnterAsync(player, req.Party).ConfigureAwait(false) };
         }
         else if (req.Op == "coliseumBet")
         {
@@ -253,5 +253,5 @@ internal static class HuntingPanel
         };
     }
 
-    private sealed record Request(int Id, string Op, int Milestone, string? Gem, ushort Target, List<byte>? Classes, bool Weekly, short Map, byte X, byte Y, string? Kind, string? Key, bool On, int Stake, string? Name, int Challenge, int Side);
+    private sealed record Request(int Id, string Op, int Milestone, string? Gem, ushort Target, List<byte>? Classes, bool Weekly, short Map, byte X, byte Y, string? Kind, string? Key, bool On, int Stake, string? Name, int Challenge, int Side, bool Party);
 }

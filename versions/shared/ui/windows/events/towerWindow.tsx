@@ -5,7 +5,7 @@ import { EVENT_TEXT } from '@/modules/events/recipes';
 import { enterTower, towerBanner, towerClock, towerEntrance } from '@/modules/events/tower';
 import { itemDisplayName } from '@/controllers/interface/itemTooltip';
 import { isPackedJewel } from '@/controllers/item_rules';
-import type { TowerItem, TowerVisit } from '@/modules/hero/hunting';
+import type { TowerEntrance, TowerItem, TowerRoom, TowerVisit } from '@/modules/hero/hunting';
 import { NpcPanel } from '../_shared/npcPanel';
 
 /** MekkaMU: the Tower Keeper's window and the clock shown inside the infinite tower (`src/modules/events/tower.ts`). */
@@ -22,18 +22,27 @@ function rewardLine(reward: NonNullable<TowerVisit['reward']>): string {
   return prizes.length > 0 ? `+ ${prizes.join(' · ')}` : t('event.towerPaid');
 }
 
-export const TowerCard = observer(() => {
-  const tower = towerEntrance();
-  if (!tower) return null;
-  return <NpcPanel id="tower-enter" width={320} height={270} title={t('event.towerTitle')} onClose={() => events.closeAll()}>
-    <h3>{t('event.towerNext', { floor: tower.floor })}</h3>
+/** One tower in the keeper's window: the next floor, its prize and the button to enter. */
+const TowerEntry = observer(({ tower, party }: { tower: TowerEntrance; party: boolean }) => {
+  return <section className="tower-entry">
+    <h3>{t(party ? 'event.towerGroup' : 'event.towerSolo')} · {t('event.towerNext', { floor: tower.floor })}</h3>
     <p>{tower.boss ? t('event.towerBoss', { level: tower.level }) : t('event.towerLevel', { count: tower.monsters, level: tower.level })}</p>
     <p className="npc-meta">
       {[...(tower.wcoin > 0 ? [t(tower.boss ? 'event.towerBossPrize' : 'event.towerPrize', { wcoin: tower.wcoin })] : []), ...tower.items.map(itemLine)].join(' · ')}
       {tower.paid && <><br />{t('event.towerPaid')}</>}
     </p>
+    {party && <p className="npc-meta">{t('event.towerGroupRules')}</p>}
+    <button type="button" onClick={() => void enterTower(party)}>{EVENT_TEXT.enter}</button>
+  </section>;
+});
+
+export const TowerCard = observer(() => {
+  const tower = towerEntrance();
+  if (!tower) return null;
+  return <NpcPanel id="tower-enter" width={340} height={tower.party ? 430 : 270} title={t('event.towerTitle')} onClose={() => events.closeAll()}>
     <p>{t('event.towerRules', { minutes: Math.round(tower.seconds / 60) })}</p>
-    <button type="button" onClick={() => void enterTower()}>{EVENT_TEXT.enter}</button>
+    <TowerEntry tower={tower} party={false} />
+    {tower.party && <TowerEntry tower={tower.party} party />}
   </NpcPanel>;
 });
 
@@ -52,6 +61,15 @@ function clock(seconds: number): string {
   return `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
+const ROOM_TEXT: Record<TowerRoom, () => string> = {
+  hall: () => t('event.towerRoomHall'),
+  swamp: () => t('event.towerRoomSwamp'),
+  maze: () => t('event.towerRoomMaze'),
+  traps: () => t('event.towerRoomTraps'),
+  cross: () => t('event.towerRoomCross'),
+  swampTraps: () => t('event.towerRoomSwampTraps'),
+};
+
 export const TowerClock = observer(() => {
   const tower = towerClock();
   if (!tower) return null;
@@ -64,11 +82,12 @@ export const TowerClock = observer(() => {
   }[visit.phase];
   return <aside className="kanturu-phase-clock tower-clock" aria-label={t('event.towerTitle')}>
     <header>
-      <strong>{t('event.towerFloor', { floor: visit.floor })}</strong>
+      <strong>{t('event.towerFloor', { floor: visit.floor })}{visit.room && ROOM_TEXT[visit.room] && ` · ${ROOM_TEXT[visit.room]()}`}</strong>
       {visit.phase === 'fight' && <time>{clock(seconds)}</time>}
     </header>
     <div>{text}</div>
     {visit.phase === 'cleared' && visit.reward && <div className="tower-clock-reward">{rewardLine(visit.reward)}</div>}
     {visit.phase === 'fight' && <small>{visit.boss ? t('event.towerBoss', { level: visit.level }) : `${t('common.level')} ${visit.level}`}</small>}
+    {visit.party && <small>{t('event.towerGroup')} · {visit.members ?? 1}</small>}
   </aside>;
 });
