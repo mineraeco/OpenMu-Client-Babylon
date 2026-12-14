@@ -3,7 +3,7 @@ import { t, type TextKey } from '../../i18n';
 export type GensAction = 'join' | 'leave' | 'reward';
 
 /** Highest result code of each gens answer which has its own text (`gens.<action>.<code>`). */
-const GENS_RESULT_COUNT: Record<GensAction, number> = { join: 7, leave: 3, reward: 4 };
+const GENS_RESULT_COUNT: Record<GensAction, number> = { join: 7, leave: 4, reward: 4 };
 
 /** The line for the answer of a gens steward; unknown codes keep the number, so they can be reported. */
 export function gensResultLine(action: GensAction, result: number): string {
