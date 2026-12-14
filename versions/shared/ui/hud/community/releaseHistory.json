@@ -1,5 +1,23 @@
 [
   {
+    "version": "alpha-1.4.14",
+    "publishedAt": "2026-12-14T18:55:00-03:00",
+    "notes": {
+      "pt": [
+        "Quem está em guild agora pode entrar na Gens Duprian ou Vanert. Antes o representante recusava todo membro de guild, até o líder.",
+        "Quando o representante da Gens recusa um pedido, ele agora diz o motivo em vez de mostrar só um número."
+      ],
+      "en": [
+        "Guild members can now join Gens Duprian or Vanert. Before, the steward refused every guild member, even the guild master.",
+        "When a gens steward refuses a request, it now says why instead of showing only a number."
+      ],
+      "es": [
+        "Los miembros de un gremio ahora pueden unirse al Gens Duprian o Vanert. Antes el representante rechazaba a todo miembro de gremio, incluso al líder.",
+        "Cuando el representante del Gens rechaza un pedido, ahora dice el motivo en lugar de mostrar solo un número."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.13",
     "publishedAt": "2026-12-14T19:15:00-03:00",
     "notes": {
