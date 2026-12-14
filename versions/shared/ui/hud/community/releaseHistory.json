@@ -1,5 +1,23 @@
 [
   {
+    "version": "alpha-1.4.10",
+    "publishedAt": "2026-12-14T13:55:00-03:00",
+    "notes": {
+      "pt": [
+        "Conquistas: a aba atualiza na hora em que você abre e a cada 5 segundos enquanto está aberta, então as kills aparecem sem trocar de personagem.",
+        "Conquistas com prêmio para resgatar ficam no topo da seção (e o mapa delas sobe na Caça). Depois de resgatar, voltam ao lugar."
+      ],
+      "en": [
+        "Achievements: the tab refreshes as soon as you open it and every 5 seconds while it stays open, so kills show up without switching characters.",
+        "Achievements with a prize to claim go to the top of their section (and their map moves up in Hunting). After claiming, they go back to their place."
+      ],
+      "es": [
+        "Logros: la pestaña se actualiza al abrirla y cada 5 segundos mientras está abierta, así las muertes aparecen sin cambiar de personaje.",
+        "Los logros con premio para reclamar van arriba de su sección (y su mapa sube en Caza). Después de reclamar, vuelven a su lugar."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.9",
     "publishedAt": "2026-12-14T13:30:00-03:00",
     "notes": {
