@@ -1,5 +1,29 @@
 [
   {
+    "version": "alpha-1.4.13",
+    "publishedAt": "2026-12-14T19:15:00-03:00",
+    "notes": {
+      "pt": [
+        "Medusa chegou ao Swamp of Calmness: nível 170, 2 bilhões de vida e volta 8 horas depois de morrer. Dropa um item Excellent com socket (3 a 5 sockets), Luck e 2 opções. Vale 15 pontos no ranking de chefes e tem a conquista Cria de Perseu (+1.000 ataque, defesa e vida).",
+        "Vulcanus: monstros 60 níveis acima (150 a 184). Cada 10 monstros mortos lá por um membro de Gens dão 1 ponto de contribuição.",
+        "Guerra semanal de Gens: os pontos ganhos em Vulcanus contam para a facção de segunda a domingo. A facção vencedora ganha +20% de XP e +10% de drop durante a semana seguinte. Placar e ranking na janela Eventos; a facção aparece na janela do personagem (C) e no nome dos jogadores.",
+        "Caixas da Gens agora dão pacotes de joias de 10, 20 ou 30 e menos zen."
+      ],
+      "en": [
+        "Medusa arrived in the Swamp of Calmness: level 170, 2 billion life, back 8 hours after her death. She drops an Excellent socket item (3 to 5 sockets) with Luck and 2 options. She is worth 15 boss ranking points and has the Perseus's Kid achievement (+1,000 attack, defense and life).",
+        "Vulcanus: monsters 60 levels higher (150 to 184). Every 10 monsters a gens member kills there give 1 contribution point.",
+        "Weekly gens war: the points won in Vulcanus count for the faction from Monday to Sunday. The winning faction gets +20% XP and +10% item drops during the next week. Score and ranking in the Events window; the faction shows in the character window (C) and on player names.",
+        "Gens cases now give jewel bundles of 10, 20 or 30 and less zen."
+      ],
+      "es": [
+        "Medusa llegó al Swamp of Calmness: nivel 170, 2 mil millones de vida y vuelve 8 horas después de morir. Suelta un objeto Excellent con socket (3 a 5 sockets), Suerte y 2 opciones. Vale 15 puntos en el ranking de jefes y tiene el logro Hijo de Perseo (+1.000 ataque, defensa y vida).",
+        "Vulcanus: monstruos 60 niveles más altos (150 a 184). Cada 10 monstruos que un miembro de Gens mata allí dan 1 punto de contribución.",
+        "Guerra semanal de Gens: los puntos ganados en Vulcanus cuentan para la facción de lunes a domingo. La facción ganadora recibe +20% de XP y +10% de drop durante la semana siguiente. Marcador y ranking en la ventana Eventos; la facción aparece en la ventana del personaje (C) y en el nombre de los jugadores.",
+        "Las cajas de Gens ahora dan paquetes de joyas de 10, 20 o 30 y menos zen."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.12",
     "publishedAt": "2026-12-14T15:40:00-03:00",
     "notes": {
