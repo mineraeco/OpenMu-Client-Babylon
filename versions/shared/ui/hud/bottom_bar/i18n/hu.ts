@@ -18,6 +18,8 @@ export default {
   'bottomBar.pet.random': 'Vél',
   'bottomBar.pet.owner': 'Gazda',
   'bottomBar.pet.target': 'Cél',
+  'bottomBar.pet.title': 'Holló parancs',
+  'bottomBar.pet.current': 'A holló ebben a módban van',
   'bottomBar.pet.needTarget': 'Előbb jelölj ki célpontot a hollónak',
   'exp.title': 'Tapasztalat',
   'bottomBar.menu': 'Menü',

@@ -20,6 +20,8 @@ export default {
   'bottomBar.pet.random': 'Alz',
   'bottomBar.pet.owner': 'Amo',
   'bottomBar.pet.target': 'Obj',
+  'bottomBar.pet.title': 'Orden del cuervo',
+  'bottomBar.pet.current': 'El cuervo está en este modo',
   'bottomBar.pet.needTarget': 'Elige antes un objetivo para el cuervo',
   'exp.title': 'Experiencia',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -18,6 +18,8 @@ export default {
   'bottomBar.pet.random': 'Acak',
   'bottomBar.pet.owner': 'Tuan',
   'bottomBar.pet.target': 'Tgt',
+  'bottomBar.pet.title': 'Perintah gagak',
+  'bottomBar.pet.current': 'Gagak sedang dalam mode ini',
   'bottomBar.pet.needTarget': 'Pilih sasaran untuk gagak terlebih dulu',
   'exp.title': 'Pengalaman',
   'bottomBar.menu': 'Menu',

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import { t, type TextKey } from '@/i18n';
 import { Pets } from '@/modules/pets';
@@ -9,6 +10,7 @@ import { InventoryConstants } from '@/core/inventoryConstants';
 import { PetCommandModeEnum } from '@versions/shared/packets/ClientToServerPackets';
 import { uiClick } from '@/controllers/sound/sfx';
 import { MuSpriteFrame } from '@/controllers/interface/components/mu_sprite';
+import { MuTipList, type TipLine } from '../../components/skill_tooltip';
 
 /**
  * `CNewUISkillList::RenderPetSkill` + `giPetManager::SendPetCommand`: the four
@@ -67,7 +69,8 @@ export function sendRavenCommand(mode: PetCommandModeEnum): void {
 }
 
 export const PetCommandBar = observer(({ community }: { community: boolean }) => {
-  if (!ravenEquipped()) return null;
+  // MekkaMU: the new bar shows the raven commands in the skill fan (`RavenFanBoxes`).
+  if (community || !ravenEquipped()) return null;
   const current = Pets.petMode;
 
   return (
@@ -97,4 +100,48 @@ export const PetCommandBar = observer(({ community }: { community: boolean }) =>
       ))}
     </>
   );
+});
+
+/** The hover summary of a raven command: what it does, and whether the raven is in it now. */
+function ravenTip(command: (typeof COMMANDS)[number], current: boolean): TipLine[] {
+  const lines: TipLine[] = [
+    { text: t('bottomBar.pet.title'), color: 'white', bold: true },
+    { text: t(command.tipKey), color: 'white' },
+  ];
+  if (current) lines.push({ text: t('bottomBar.pet.current'), color: 'blue' });
+  return lines;
+}
+
+/**
+ * MekkaMU: the four raven commands as boxes of the skill fan, after the skills, with a summary on hover. A click
+ * sends the command and closes the fan, like picking a skill.
+ */
+export const RavenFanBoxes = observer(({ position, width, height, onPick }: {
+  position(index: number): { left: number; top: number };
+  width: number;
+  height: number;
+  onPick(): void;
+}) => {
+  const [tip, setTip] = useState<{ index: number; x: number; y: number } | null>(null);
+  if (!ravenEquipped()) return null;
+  const current = Pets.petMode;
+  return <>
+    {COMMANDS.map((command, i) => <div
+      key={command.mode}
+      className={`pet-command fan${current === command.mode ? ' selected' : ''}`}
+      aria-label={t(command.tipKey)}
+      style={{ ...position(i), width, height }}
+      onPointerDown={e => e.stopPropagation()}
+      onPointerMove={e => setTip({ index: i, x: e.clientX, y: e.clientY })}
+      onPointerLeave={() => setTip(null)}
+      onClick={uiClick(() => {
+        setTip(null);
+        sendRavenCommand(command.mode);
+        onPick();
+      })}
+    >
+      <span>{t(command.labelKey)}</span>
+    </div>)}
+    {tip && <MuTipList lines={ravenTip(COMMANDS[tip.index], current === COMMANDS[tip.index].mode)} x={tip.x} y={tip.y} />}
+  </>;
 });

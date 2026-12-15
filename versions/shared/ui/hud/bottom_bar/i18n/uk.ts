@@ -18,6 +18,8 @@ export default {
   'bottomBar.pet.random': 'Вип',
   'bottomBar.pet.owner': 'Влс',
   'bottomBar.pet.target': 'Ціл',
+  'bottomBar.pet.title': 'Команда ворона',
+  'bottomBar.pet.current': 'Ворон у цьому режимі',
   'bottomBar.pet.needTarget': 'Спершу виберіть ціль для крука',
   'exp.title': 'Досвід',
   'bottomBar.menu': 'Меню',

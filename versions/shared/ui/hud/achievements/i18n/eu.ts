@@ -198,4 +198,5 @@ export default {
   "title.bountyHunter": "Sari Ehiztaria",
   "title.massExtinction": "Desagertze Masiboa",
   "title.monsterSlayer": "{monster} Hiltzailea",
+  "title.genocideOf": "{monster} {genocider}",
 } satisfies Partial<Record<keyof typeof en, string>>;

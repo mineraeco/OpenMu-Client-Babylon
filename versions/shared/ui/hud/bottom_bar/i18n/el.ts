@@ -18,6 +18,8 @@ export default {
   'bottomBar.pet.random': 'Τυχ',
   'bottomBar.pet.owner': 'Κατ',
   'bottomBar.pet.target': 'Στχ',
+  'bottomBar.pet.title': 'Εντολή κορακιού',
+  'bottomBar.pet.current': 'Το κοράκι είναι σε αυτή τη λειτουργία',
   'bottomBar.pet.needTarget': 'Επιλέξτε πρώτα έναν στόχο για το κοράκι',
   'exp.title': 'Εμπειρία',
   'bottomBar.menu': 'Μενού',

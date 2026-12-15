@@ -20,6 +20,8 @@ export default {
   'bottomBar.pet.random': 'Alé',
   'bottomBar.pet.owner': 'Mtr',
   'bottomBar.pet.target': 'Cib',
+  'bottomBar.pet.title': 'Ordre du corbeau',
+  'bottomBar.pet.current': 'Le corbeau est dans ce mode',
   'bottomBar.pet.needTarget': 'Choisissez d’abord une cible pour le corbeau',
   'exp.title': 'Expérience',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -18,6 +18,8 @@ export default {
   'bottomBar.pet.random': 'Aus',
   'bottomBar.pet.owner': 'Jab',
   'bottomBar.pet.target': 'Hel',
+  'bottomBar.pet.title': 'Belearen agindua',
+  'bottomBar.pet.current': 'Belea modu honetan dago',
   'bottomBar.pet.needTarget': 'Aukeratu lehenik helburu bat belearentzat',
   'exp.title': 'Esperientzia',
   'bottomBar.menu': 'Menua',

@@ -18,6 +18,8 @@ export default {
   'bottomBar.pet.random': 'Atz',
   'bottomBar.pet.owner': 'Amo',
   'bottomBar.pet.target': 'Obj',
+  'bottomBar.pet.title': 'Ordre del corb',
+  'bottomBar.pet.current': 'El corb és en aquest mode',
   'bottomBar.pet.needTarget': 'Primer selecciona un objectiu per al corb',
   'exp.title': 'Experiència',
   'bottomBar.menu': 'Menú',

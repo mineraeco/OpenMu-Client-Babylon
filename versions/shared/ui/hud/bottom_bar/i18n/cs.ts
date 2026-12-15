@@ -18,6 +18,8 @@ export default {
   'bottomBar.pet.random': 'Náh',
   'bottomBar.pet.owner': 'Pán',
   'bottomBar.pet.target': 'Cíl',
+  'bottomBar.pet.title': 'Příkaz havrana',
+  'bottomBar.pet.current': 'Havran je v tomto režimu',
   'bottomBar.pet.needTarget': 'Nejdřív vyber cíl pro havrana',
   'exp.title': 'Zkušenosti',
   'bottomBar.menu': 'Menu',

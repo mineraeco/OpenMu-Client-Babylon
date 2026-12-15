@@ -20,6 +20,8 @@ export default {
   'bottomBar.pet.random': 'Zuf',
   'bottomBar.pet.owner': 'Herr',
   'bottomBar.pet.target': 'Ziel',
+  'bottomBar.pet.title': 'Rabenbefehl',
+  'bottomBar.pet.current': 'Der Rabe ist in diesem Modus',
   'bottomBar.pet.needTarget': 'Wähle zuerst ein Ziel für den Raben',
   'exp.title': 'Erfahrung',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -19,6 +19,8 @@ export default {
   'bottomBar.pet.random': 'ランダム',
   'bottomBar.pet.owner': '主人',
   'bottomBar.pet.target': 'ターゲット',
+  'bottomBar.pet.title': 'レイヴンの命令',
+  'bottomBar.pet.current': 'レイヴンはこのモードです',
   'bottomBar.pet.needTarget': '先にカラスの対象を選んでください',
   'exp.title': '経験値',
 } satisfies Partial<Record<keyof typeof en, string>>;

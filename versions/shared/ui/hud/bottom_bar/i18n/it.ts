@@ -20,6 +20,8 @@ export default {
   'bottomBar.pet.random': 'Cas',
   'bottomBar.pet.owner': 'Pad',
   'bottomBar.pet.target': 'Ber',
+  'bottomBar.pet.title': 'Comando del corvo',
+  'bottomBar.pet.current': 'Il corvo è in questa modalità',
   'bottomBar.pet.needTarget': 'Scegli prima un bersaglio per il corvo',
   'exp.title': 'Esperienza',
 } satisfies Partial<Record<keyof typeof en, string>>;

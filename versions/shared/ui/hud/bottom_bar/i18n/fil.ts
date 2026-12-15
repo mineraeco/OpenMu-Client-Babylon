@@ -19,6 +19,8 @@ export default {
   'bottomBar.pet.random': 'Rnd',
   'bottomBar.pet.owner': 'Amo',
   'bottomBar.pet.target': 'Trg',
+  'bottomBar.pet.title': 'Utos sa uwak',
+  'bottomBar.pet.current': 'Nasa mode na ito ang uwak',
   'bottomBar.pet.needTarget': 'Pumili muna ng target para sa uwak',
   'exp.title': 'EXP',
 } satisfies Partial<Record<keyof typeof en, string>>;

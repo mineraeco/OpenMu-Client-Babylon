@@ -19,6 +19,8 @@ export default {
   'bottomBar.pet.random': 'بے ترتیب',
   'bottomBar.pet.owner': 'مالک',
   'bottomBar.pet.target': 'ہدف',
+  'bottomBar.pet.title': 'کوے کا حکم',
+  'bottomBar.pet.current': 'کوا اس موڈ میں ہے',
   'bottomBar.pet.needTarget': 'پہلے کوے کے لیے ہدف منتخب کریں',
   'exp.title': 'تجربہ',
 } satisfies Partial<Record<keyof typeof en, string>>;

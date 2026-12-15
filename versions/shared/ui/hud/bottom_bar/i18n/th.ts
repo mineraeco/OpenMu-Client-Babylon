@@ -19,6 +19,8 @@ export default {
   'bottomBar.pet.random': 'สุ่ม',
   'bottomBar.pet.owner': 'เจ้าของ',
   'bottomBar.pet.target': 'เป้าหมาย',
+  'bottomBar.pet.title': 'คำสั่งอีกา',
+  'bottomBar.pet.current': 'อีกาอยู่ในโหมดนี้',
   'bottomBar.pet.needTarget': 'เลือกเป้าหมายให้อีกาก่อน',
   'exp.title': 'ค่าประสบการณ์',
 } satisfies Partial<Record<keyof typeof en, string>>;

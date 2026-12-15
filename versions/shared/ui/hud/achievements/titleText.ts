@@ -14,5 +14,9 @@ export function monsterName(monster: number, fallback?: string | null): string {
  * monster title names the monster in the same language.
  */
 export function titleText(id: string, monster?: number | null): string {
+  // The Genocider (357) and the Genocider Warrior (556) are genocided by a Genocider (owner, 14 December 2026).
+  if (id === 'monsterSlayer' && (monster === 357 || monster === 556)) {
+    return t('title.genocideOf', { genocider: monsterName(357), monster: monsterName(monster) });
+  }
   return t(('title.' + id) as TextKey, { monster: monster == null ? '' : monsterName(monster) });
 }

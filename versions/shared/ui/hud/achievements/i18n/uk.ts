@@ -198,4 +198,5 @@ export default {
   "title.bountyHunter": "Мисливець за Головами",
   "title.massExtinction": "Масове Вимирання",
   "title.monsterSlayer": "Винищувач: {monster}",
+  "title.genocideOf": "{genocider}: {monster}",
 } satisfies Partial<Record<keyof typeof en, string>>;

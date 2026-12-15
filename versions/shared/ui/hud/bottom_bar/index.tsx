@@ -23,7 +23,7 @@ import {
 import { MuWindows } from '@/controllers/interface/windowManager';
 import { SkillIcon } from '../../components/skill_icon';
 import { MasterExpBar } from '../../windows/master_skills/masterExpBar';
-import { PetCommandBar } from './petCommands';
+import { PetCommandBar, RavenFanBoxes } from './petCommands';
 import {
   MAIN_FRAME_BUTTONS,
   MAIN_FRAME_WIDTH,
@@ -366,6 +366,13 @@ function fanPosition(count: number): { left: number; top: number } {
     left = CURRENT_SKILL_X - 12 * w + (count - 17) * w;
   }
   return { left, top };
+}
+
+/** MekkaMU: the raven commands sit together, in order, right of the fan's rightmost box on its first row. */
+function ravenFanPosition(boxes: number, index: number): { left: number; top: number } {
+  let right = CURRENT_SKILL_X;
+  for (let count = 0; count < Math.min(boxes, FAN_WRAP); count++) right = Math.max(right, fanPosition(count).left);
+  return { left: right + (index + 1) * SKILL_SLOT_WIDTH + 4, top: FAN_Y };
 }
 
 type SkillDrag = { number: number; x: number; y: number; moved: boolean; fromFan: boolean };
@@ -718,6 +725,14 @@ const SkillSlots = observer(() => {
           {boxArt(false)}
           <span>&times;</span>
         </div>
+      )}
+      {listOpen && community && (
+        <RavenFanBoxes
+          position={i => ravenFanPosition(fanSkills.length + (assignSlot >= 0 ? 1 : 0), i)}
+          width={SKILL_SLOT_WIDTH}
+          height={SKILL_SLOT_HEIGHT}
+          onPick={closeList}
+        />
       )}
       {dragging &&
         ALL_SLOTS.map((slot, i) => (

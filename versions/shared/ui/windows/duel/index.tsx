@@ -13,6 +13,8 @@ import {
   duelWatchWindow,
 } from '@/modules/events/duel';
 import { DUEL_CHANNELS } from '@/modules/events/duelRules';
+import { serverSetting } from '@/modules/servers/serverManifest';
+import { NpcPanel } from '../_shared/npcPanel';
 import { MuButton } from '@/controllers/interface/components/mu_button';
 import { MuSpriteFrame } from '@/controllers/interface/components/mu_sprite';
 import { MuItemWindow } from '@/controllers/interface/components/mu_window';
@@ -220,6 +222,25 @@ const DuelWatchWindow = observer(() => {
   if (!w.open) return null;
 
   const close = () => events.closeAll();
+
+  // MekkaMU: the Titus window in the panel look of the other NPC windows.
+  if (serverSetting('communityHud')) {
+    return <NpcPanel id="duel-watch" width={260} height={290} title={t('duel.watchTitle')} onClose={close}>
+      {Array.from({ length: DUEL_CHANNELS }, (_, i) => {
+        const channel = w.channels[i];
+        const joinable = !!channel && channel.running && channel.open;
+        return <div key={i} className="duel-watch-channel">
+          <div>
+            <h3>{t('duel.channel', { number: i + 1 })}</h3>
+            <p>{channel?.running
+              ? <>{channel.name1} <span className="duel-watch-vs">{t('duel.vs')}</span> {channel.name2}</>
+              : t('duel.emptyChannel')}</p>
+          </div>
+          <button type="button" disabled={!joinable} onClick={() => events.joinDuelChannel(i)}>{t('duel.join')}</button>
+        </div>;
+      })}
+    </NpcPanel>;
+  }
 
   return (
     <MuItemWindow id="duel-watch" className="duel-watch" label={t('duel.watchTitle')} onClose={close}>

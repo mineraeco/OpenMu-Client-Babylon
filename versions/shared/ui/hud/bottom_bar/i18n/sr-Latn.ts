@@ -18,6 +18,8 @@ export default {
   'bottomBar.pet.random': 'Nas',
   'bottomBar.pet.owner': 'Vla',
   'bottomBar.pet.target': 'Cilj',
+  'bottomBar.pet.title': 'Komanda gavrana',
+  'bottomBar.pet.current': 'Gavran je u ovom režimu',
   'bottomBar.pet.needTarget': 'Prvo izaberi metu za gavrana',
   'exp.title': 'Iskustvo',
   'bottomBar.menu': 'Meni',

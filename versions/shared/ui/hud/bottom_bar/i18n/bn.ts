@@ -18,6 +18,8 @@ export default {
   'bottomBar.pet.random': 'এলো',
   'bottomBar.pet.owner': 'মালিক',
   'bottomBar.pet.target': 'লক্ষ্য',
+  'bottomBar.pet.title': 'দাঁড়কাকের আদেশ',
+  'bottomBar.pet.current': 'দাঁড়কাক এই মোডে আছে',
   'bottomBar.pet.needTarget': 'আগে দাঁড়কাকের জন্য একটি লক্ষ্য নির্বাচন করুন',
   'exp.title': 'অভিজ্ঞতা',
   'bottomBar.menu': 'মেনু',

@@ -196,6 +196,7 @@ const en = {
   "title.bountyHunter": "Bounty Hunter",
   "title.massExtinction": "Mass Extinction",
   "title.monsterSlayer": "{monster} Slayer",
+  "title.genocideOf": "{monster} {genocider}",
 };
 
 export default en;

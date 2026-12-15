@@ -19,6 +19,8 @@ export default {
   'bottomBar.pet.random': 'شانسی',
   'bottomBar.pet.owner': 'صاحب',
   'bottomBar.pet.target': 'هدف',
+  'bottomBar.pet.title': 'فرمان کلاغ',
+  'bottomBar.pet.current': 'کلاغ در این حالت است',
   'bottomBar.pet.needTarget': 'نخست هدفی برای کلاغ انتخاب کنید',
   'exp.title': 'تجربه',
 } satisfies Partial<Record<keyof typeof en, string>>;

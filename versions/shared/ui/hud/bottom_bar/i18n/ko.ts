@@ -19,6 +19,8 @@ export default {
   'bottomBar.pet.random': '무작위',
   'bottomBar.pet.owner': '주인',
   'bottomBar.pet.target': '대상',
+  'bottomBar.pet.title': '까마귀 명령',
+  'bottomBar.pet.current': '까마귀가 이 모드입니다',
   'bottomBar.pet.needTarget': '먼저 까마귀의 대상을 지정하세요',
   'exp.title': '경험치',
 } satisfies Partial<Record<keyof typeof en, string>>;

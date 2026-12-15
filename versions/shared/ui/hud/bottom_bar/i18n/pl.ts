@@ -19,6 +19,8 @@ export default {
   'bottomBar.pet.random': 'Los',
   'bottomBar.pet.owner': 'Pan',
   'bottomBar.pet.target': 'Cel',
+  'bottomBar.pet.title': 'Rozkaz kruka',
+  'bottomBar.pet.current': 'Kruk jest w tym trybie',
   'bottomBar.pet.needTarget': 'Najpierw wybierz cel dla kruka',
   'exp.title': 'Doświadczenie',
 } satisfies Partial<Record<keyof typeof en, string>>;

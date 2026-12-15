@@ -20,6 +20,8 @@ export default {
   'bottomBar.pet.random': 'Слч',
   'bottomBar.pet.owner': 'Хзн',
   'bottomBar.pet.target': 'Цль',
+  'bottomBar.pet.title': 'Команда ворона',
+  'bottomBar.pet.current': 'Ворон в этом режиме',
   'bottomBar.pet.needTarget': 'Сначала выберите цель для ворона',
   'exp.title': 'Опыт',
 } satisfies Partial<Record<keyof typeof en, string>>;

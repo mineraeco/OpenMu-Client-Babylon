@@ -17,6 +17,8 @@ const en = {
   'bottomBar.pet.random': 'Rnd',
   'bottomBar.pet.owner': 'Own',
   'bottomBar.pet.target': 'Tgt',
+  'bottomBar.pet.title': 'Raven command',
+  'bottomBar.pet.current': 'The raven is in this mode',
   'bottomBar.pet.needTarget': 'Select a target for the raven first',
 
   'exp.title': 'Experience',

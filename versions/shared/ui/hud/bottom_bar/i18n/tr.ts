@@ -18,6 +18,8 @@ export default {
   'bottomBar.pet.random': 'Rst',
   'bottomBar.pet.owner': 'Shp',
   'bottomBar.pet.target': 'Hdf',
+  'bottomBar.pet.title': 'Kuzgun komutu',
+  'bottomBar.pet.current': 'Kuzgun bu modda',
   'bottomBar.pet.needTarget': 'Önce kuzgun için bir hedef seç',
   'exp.title': 'Deneyim',
   'bottomBar.menu': 'Menü',

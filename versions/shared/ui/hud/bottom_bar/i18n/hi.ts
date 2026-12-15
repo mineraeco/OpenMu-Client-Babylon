@@ -18,6 +18,8 @@ export default {
   'bottomBar.pet.random': 'रैंडम',
   'bottomBar.pet.owner': 'मालिक',
   'bottomBar.pet.target': 'लक्ष्य',
+  'bottomBar.pet.title': 'कौवे का आदेश',
+  'bottomBar.pet.current': 'कौवा इस मोड में है',
   'bottomBar.pet.needTarget': 'पहले कौवे के लिए एक लक्ष्य चुनें',
   'exp.title': 'अनुभव',
   'bottomBar.menu': 'मेनू',

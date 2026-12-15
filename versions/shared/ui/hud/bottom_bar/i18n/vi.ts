@@ -19,6 +19,8 @@ export default {
   'bottomBar.pet.random': 'NgN',
   'bottomBar.pet.owner': 'Chủ',
   'bottomBar.pet.target': 'MT',
+  'bottomBar.pet.title': 'Lệnh của quạ',
+  'bottomBar.pet.current': 'Quạ đang ở chế độ này',
   'bottomBar.pet.needTarget': 'Hãy chọn mục tiêu cho quạ trước',
   'exp.title': 'Kinh nghiệm',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -20,6 +20,8 @@ export default {
   'bottomBar.pet.random': 'Ale',
   'bottomBar.pet.owner': 'Stp',
   'bottomBar.pet.target': 'Țnt',
+  'bottomBar.pet.title': 'Comanda corbului',
+  'bottomBar.pet.current': 'Corbul este în acest mod',
   'bottomBar.pet.needTarget': 'Alege mai întâi o țintă pentru corb',
   'exp.title': 'Experiență',
 } satisfies Partial<Record<keyof typeof en, string>>;

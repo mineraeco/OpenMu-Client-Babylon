@@ -18,6 +18,8 @@ export default {
   'bottomBar.pet.random': 'عشوائي',
   'bottomBar.pet.owner': 'مالك',
   'bottomBar.pet.target': 'هدف',
+  'bottomBar.pet.title': 'أمر الغراب',
+  'bottomBar.pet.current': 'الغراب في هذا الوضع',
   'bottomBar.pet.needTarget': 'اختر هدفا للغراب أولا',
   'exp.title': 'الخبرة',
   'bottomBar.menu': 'القائمة',

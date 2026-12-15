@@ -19,6 +19,8 @@ export default {
   'bottomBar.pet.random': '随机',
   'bottomBar.pet.owner': '主人',
   'bottomBar.pet.target': '目标',
+  'bottomBar.pet.title': '乌鸦指令',
+  'bottomBar.pet.current': '乌鸦正处于此模式',
   'bottomBar.pet.needTarget': '请先为乌鸦选择目标',
   'exp.title': '经验',
 } satisfies Partial<Record<keyof typeof en, string>>;
