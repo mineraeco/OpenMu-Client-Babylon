@@ -75,6 +75,7 @@ export const SKILL_DEFINITIONS: readonly SkillDefinition[] = [
   {"num":34,"name":"Summon Dark Knight","classes":"AllElfs","damageType":"None","damage":0,"distance":0,"ag":0,"mana":200,"level":0,"energy":250,"type":"SummonMonster","target":"Explicit","range":0},
   {"num":35,"name":"Summon Bali","classes":"AllElfs","damageType":"None","damage":0,"distance":0,"ag":0,"mana":250,"level":0,"energy":260,"type":"SummonMonster","target":"Explicit","range":0},
   {"num":36,"name":"Summon Soldier","classes":"AllElfs","damageType":"None","damage":0,"distance":0,"ag":0,"mana":350,"level":0,"energy":280,"type":"SummonMonster","target":"Explicit","range":0},
+  {"num":37,"name":"Summon Splinter Wolf","classes":"AllElfs","damageType":"None","damage":0,"distance":0,"ag":0,"mana":400,"level":0,"energy":748,"type":"SummonMonster","target":"Explicit","range":0},
   {"num":38,"name":"Decay","classes":"SoulMasterAndGrandMaster","damageType":"Wizardry","damage":95,"distance":6,"ag":7,"mana":110,"level":0,"energy":953,"type":"AreaSkillAutomaticHits","target":"Explicit","range":0},
   {"num":39,"name":"Ice Storm","classes":"SoulMasterAndGrandMaster","damageType":"Wizardry","damage":80,"distance":6,"ag":5,"mana":100,"level":0,"energy":849,"type":"AreaSkillAutomaticHits","target":"Explicit","range":0},
   {"num":40,"name":"Nova","classes":"SoulMasterAndGrandMaster","damageType":"Wizardry","damage":0,"distance":6,"ag":0,"mana":0,"level":100,"energy":1052,"type":"DirectHit","target":"Explicit","range":0},

@@ -3,7 +3,7 @@ import goblin from '../goblin';
 import { SUMMONED_GOBLIN } from './type';
 
 /**
- * Ours (MekkaMU, `mekkamu-goblin.sql`): the Goblin the elf's Summon Goblin brings, with 1 billion health. The
+ * Ours (MekkaMU, `mekkamu-summons.sql`): the Goblin the elf's Summon Goblin brings, with 1 billion health. The
  * Goblin's body drawn black. The Goblins of the maps and of the events stay type 26.
  */
 export default defineMonster({

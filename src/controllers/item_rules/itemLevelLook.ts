@@ -71,11 +71,11 @@ WEAPON_OF_ARCHANGEL.forEach((look, lvl) => {
 
 /**
  * MekkaMU: the Orb of Summoning is one orb per creature by level (+0 Goblin to +6 Soldier, the
- * server's `SummonGoblin`..`SummonSoldier`), so each level takes the creature's name.
+ * server's `SummonGoblin`..`SummonSoldier`, and our +7 Splinter Wolf), so each level takes the creature's name.
  */
 const ORB_OF_SUMMONING: readonly TextKey[] = [
   'item.orbOfGoblin', 'item.orbOfStoneGolem', 'item.orbOfAssassin', 'item.orbOfEliteYeti',
-  'item.orbOfDarkKnight', 'item.orbOfBali', 'item.orbOfSoldier',
+  'item.orbOfDarkKnight', 'item.orbOfBali', 'item.orbOfSoldier', 'item.orbOfSplinterWolf',
 ];
 
 const SEED_SPHERE_FIRST = 100;

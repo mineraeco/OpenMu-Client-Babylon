@@ -20,6 +20,7 @@ Fairy Elf skills, one folder per skill. Rules for skill folders: [../readme.md](
 | `summon_dark_knight` | 34 | same as 30 |
 | `summon_bali` | 35 | same as 30 |
 | `summon_soldier` | 36 | same as 30 |
+| `summon_splinter_wolf` | 37 | same as 30 (ours: the Orb of Summoning +7, a blue Splinter Wolf) |
 | `starfall` | 46 | the arrow impact model as the shot (whatever the bow), then again where it lands |
 | `ice_arrow` | 51 | ice shards, smoke and an orbiting flame at the target; one arrow, the bow's own |
 | `penetration` | 52 | a gathering charge on a ring of sparks, then a piercing arrow (the bow's own) |

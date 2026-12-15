@@ -468,11 +468,11 @@ exports[`skill tables golden > skill 37 1`] = `
 {
   "clip": null,
   "delay": null,
-  "heroSound": null,
+  "heroSound": "Sound/sKnightDefense",
   "light": "0/0 12438107cd988e1a",
-  "sound": null,
+  "sound": "Sound/sKnightDefense",
   "stepIn": null,
-  "target": null,
+  "target": "self",
 }
 `;
 

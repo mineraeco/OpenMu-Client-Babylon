@@ -687,6 +687,11 @@ exports[`skill rules golden > cast clip and SwordCount per pose and context 1`] 
     "hash": "dda13c2d308db8f3",
     "sword": "70effb7bd5b146d0",
   },
+  "37": {
+    "clips": "PLAYER_FENRIR_ATTACK_MAGIC PLAYER_RIDE_SKILL PLAYER_SKILL_ELF1 PLAYER_SKILL_HAND1 PLAYER_SKILL_HAND2",
+    "hash": "dda13c2d308db8f3",
+    "sword": "70effb7bd5b146d0",
+  },
   "370": {
     "clips": "PLAYER_FENRIR_ATTACK_MAGIC PLAYER_RIDE_SKILL PLAYER_SKILL_ELF1 PLAYER_SKILL_HAND1 PLAYER_SKILL_HAND2",
     "hash": "dda13c2d308db8f3",
@@ -2005,7 +2010,7 @@ exports[`skill rules golden > master aliases 1`] = `
     "522": 64,
     "523": 238,
   },
-  "count": 231,
+  "count": 232,
   "look": {
     "150": 50,
     "326": 22,

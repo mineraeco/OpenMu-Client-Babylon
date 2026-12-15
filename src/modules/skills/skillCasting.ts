@@ -148,6 +148,9 @@ const SIEGE_FIRST = 67;
 const SIEGE_LAST = 72;
 /** `AT_SKILL_PLASMA_STORM_FENRIR`: the only skill on the command sheet. */
 const PLASMA_STORM = 76;
+/** Ours (MekkaMU): Summon Splinter Wolf, the Orb of Summoning +7. Its sheet cell is empty, so it shows Summon Soldier's. */
+const SUMMON_SPLINTER_WOLF = 37;
+const SUMMON_SOLDIER = 36;
 
 /** Sheet, and the greyed copy the original swaps in for `bCantSkill`. */
 const SHEETS = {
@@ -206,6 +209,7 @@ export function skillIconCell(
   if (num <= 0 || num >= MASTER_SKILL_FIRST) return null;
   const i = disabled ? 1 : 0;
   if (num === PLASMA_STORM) return cell(SHEETS.command[i], 4, 0);
+  if (num === SUMMON_SPLINTER_WOLF) return skillIconCell(SUMMON_SOLDIER, disabled);
   const special = SHEET2_CELLS[num];
   if (special) return cell(SHEETS.skill2[i], special[0], special[1]);
   if (num >= KILLING_BLOW) {

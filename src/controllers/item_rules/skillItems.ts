@@ -27,7 +27,8 @@ const SCROLL_GROUP = 15;
  */
 const ORB_OF_SUMMONING = 11;
 const SUMMON_FIRST_SKILL = 30;
-const SUMMON_LAST_SKILL = 36;
+/** MekkaMU: +7 teaches Summon Splinter Wolf (37). */
+const SUMMON_LAST_SKILL = 37;
 
 /** Group 12 index -> skill number. */
 const ORB_SKILLS: Readonly<Record<number, number>> = {

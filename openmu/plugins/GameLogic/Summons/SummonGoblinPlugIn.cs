@@ -11,7 +11,7 @@ using MUnique.OpenMU.GameLogic.PlayerActions.Skills;
 using MUnique.OpenMU.PlugIns;
 
 /// <summary>
-/// The elf's Summon Goblin (skill 30) summons a Goblin of its own (601, <c>mekkamu-goblin.sql</c>) with 1 billion
+/// The elf's Summon Goblin (skill 30) summons a Goblin of its own (601, <c>mekkamu-summons.sql</c>) with 1 billion
 /// health, which the client draws black. The Goblins of the maps and of the events keep the Goblin (26).
 /// Without that monster in the configuration, the skill summons the Goblin as before.
 /// </summary>

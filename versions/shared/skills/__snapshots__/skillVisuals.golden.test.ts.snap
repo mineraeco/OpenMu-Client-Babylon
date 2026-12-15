@@ -384,7 +384,7 @@ exports[`skill visuals golden trace > buff look 159 1`] = `"0 calls, 97d170e1550
 
 exports[`skill visuals golden trace > buff look 160 1`] = `"0 calls, 97d170e1550eee4a"`;
 
-exports[`skill visuals golden trace > keeps the number of rows 1`] = `231`;
+exports[`skill visuals golden trace > keeps the number of rows 1`] = `232`;
 
 exports[`skill visuals golden trace > skill 0 1`] = `"0/0 spawns, 2/2 lights, 9b72952ed88ddf60"`;
 
@@ -534,7 +534,7 @@ exports[`skill visuals golden trace > skill 36 1`] = `"244/244 spawns, 4/4 light
 
 exports[`skill visuals golden trace > skill 36 2`] = `"enhanced: same"`;
 
-exports[`skill visuals golden trace > skill 37 1`] = `"0/0 spawns, 2/2 lights, dcac6208f33201d4"`;
+exports[`skill visuals golden trace > skill 37 1`] = `"244/244 spawns, 4/4 lights, 63031ef71c5434e6"`;
 
 exports[`skill visuals golden trace > skill 37 2`] = `"enhanced: same"`;
 
