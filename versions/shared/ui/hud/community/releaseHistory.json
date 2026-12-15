@@ -1,5 +1,35 @@
 [
   {
+    "version": "alpha-1.4.16",
+    "publishedAt": "2026-12-14T23:10:00-03:00",
+    "notes": {
+      "pt": [
+        "Conquistas de monstros mais rápidas: fracos 500 / 2.500 / 5.000, médios 1.000 / 5.000 / 10.000, avançados 5.000 / 15.000 / 30.000. O que você já matou continua contando.",
+        "Na aba Caça, cada monstro aparece no mapa onde mais nasce: os de Kanturu agora ficam em Kanturu, não na Arena.",
+        "Os títulos de 3 estrelas do Genocida e do Guerreiro Genocida agora se chamam Genocida de Genocida e Genocida de Guerreiro Genocida.",
+        "Vulcanus abre com a câmera normal.",
+        "A janela de canais de duelo do Porteiro Titus ganhou o visual novo.",
+        "Os comandos do corvo saíram de cima da barra e ficam na barra de skills que abre no ◇, com um resumo ao passar o mouse."
+      ],
+      "en": [
+        "Faster monster achievements: weak 500 / 2,500 / 5,000, medium 1,000 / 5,000 / 10,000, advanced 5,000 / 15,000 / 30,000. Your earlier kills still count.",
+        "In the Hunting tab each monster is listed on the map where it spawns the most: the Kanturu monsters are now under Kanturu, not Arena.",
+        "The 3-star titles of the Genocider and the Genocider Warrior are now Genocider Genocider and Genocider Warrior Genocider.",
+        "Vulcanus opens with the normal camera.",
+        "Gatekeeper Titus's duel channel window has the new look.",
+        "The raven commands moved from above the bar into the skill fan that opens at ◇, with a summary on hover."
+      ],
+      "es": [
+        "Logros de monstruos más rápidos: débiles 500 / 2.500 / 5.000, medios 1.000 / 5.000 / 10.000, avanzados 5.000 / 15.000 / 30.000. Lo que ya mataste sigue contando.",
+        "En la pestaña Caza cada monstruo aparece en el mapa donde más nace: los de Kanturu ahora están en Kanturu, no en Arena.",
+        "Los títulos de 3 estrellas del Genocida y del Guerrero Genocida ahora son Genocida de Genocida y Genocida de Guerrero Genocida.",
+        "Vulcanus abre con la cámara normal.",
+        "La ventana de canales de duelo del Portero Titus tiene el aspecto nuevo.",
+        "Las órdenes del cuervo pasaron de encima de la barra a la barra de habilidades que se abre en ◇, con un resumen al pasar el ratón."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.15",
     "publishedAt": "2026-12-14T19:20:00-03:00",
     "notes": {
