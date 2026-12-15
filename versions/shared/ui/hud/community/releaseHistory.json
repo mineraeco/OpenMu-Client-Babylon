@@ -1,5 +1,23 @@
 [
   {
+    "version": "alpha-1.4.18",
+    "publishedAt": "2026-12-15T10:05:00-03:00",
+    "notes": {
+      "pt": [
+        "MU Helper não ataca mais invocações: nem a sua (o summon da elfa) nem a de outros jogadores. Era isso que prendia o helper na Arena.",
+        "Se o MU Helper ficar 8 segundos sem causar dano com monstro por perto, ele se reinicia sozinho, como se você desligasse e ligasse."
+      ],
+      "en": [
+        "MU Helper no longer attacks summons: neither yours (the elf's summon) nor other players'. That is what held the helper in the Arena.",
+        "If the MU Helper deals no damage for 8 seconds with monsters nearby, it restarts by itself, as if you switched it off and on."
+      ],
+      "es": [
+        "El MU Helper ya no ataca invocaciones: ni la tuya (la invocación de la elfa) ni la de otros jugadores. Eso trababa el helper en la Arena.",
+        "Si el MU Helper pasa 8 segundos sin causar daño con monstruos cerca, se reinicia solo, como si lo apagaras y encendieras."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.17",
     "publishedAt": "2026-12-15T02:45:00-03:00",
     "notes": {
