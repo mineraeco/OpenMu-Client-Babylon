@@ -1,5 +1,26 @@
 [
   {
+    "version": "alpha-1.4.17",
+    "publishedAt": "2026-12-15T02:45:00-03:00",
+    "notes": {
+      "pt": [
+        "Invocação da elfa: o Goblin agora é todo preto e tem 1 bilhão de vida. O Goblin dos mapas e dos eventos continua igual.",
+        "Novo Orb de Invocação +7 (Orb of Splinter Wolf): ensina Summon Splinter Wolf, que invoca o lobo de Kanturu pintado de azul. Pede 748 de energia e 400 de mana.",
+        "O Orb +7 cai em 0,1% dos monstros de nível 100 a 111, a mesma faixa do Crystal of Multi-Shot."
+      ],
+      "en": [
+        "Elf summon: the Goblin is now all black and has 1 billion health. The Goblins of the maps and events stay the same.",
+        "New Orb of Summoning +7 (Orb of Splinter Wolf): teaches Summon Splinter Wolf, which summons the Kanturu wolf painted blue. Needs 748 energy and 400 mana.",
+        "The +7 orb drops from 0.1% of the monsters of level 100 to 111, the same range as the Crystal of Multi-Shot."
+      ],
+      "es": [
+        "Invocación de la elfa: el Goblin ahora es todo negro y tiene 1.000 millones de vida. El Goblin de los mapas y eventos sigue igual.",
+        "Nuevo Orbe de Invocación +7 (Orb of Splinter Wolf): enseña Summon Splinter Wolf, que invoca al lobo de Kanturu pintado de azul. Pide 748 de energía y 400 de maná.",
+        "El orbe +7 cae en el 0,1% de los monstruos de nivel 100 a 111, la misma franja del Crystal of Multi-Shot."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.16",
     "publishedAt": "2026-12-14T23:10:00-03:00",
     "notes": {
