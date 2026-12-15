@@ -115,6 +115,14 @@ let strikeInPlace: Entity | null = null;
  * only a right click (which replaces the request) or switching the helper off and on freed it.
  */
 const STUCK_TICKS = 2 / TICK_SECONDS;
+/**
+ * MekkaMU: the helper's last resort. With monsters in its hunting range and no damage dealt for this
+ * long, some request or target of its own is held where none of the checks above sees it (players saw
+ * it in the Arena: standing in a pack, taking hits, until they switched the helper off and on). It then
+ * does what that switch does: it lets go of everything and starts over, keeping its regroup position.
+ */
+const IDLE_RESTART_MS = 8000;
+let idleSince = 0;
 let helperCast: World['castRequest'] = null;
 let helperCastSkill = 0;
 /** A buff or a heal that did not go out waits this long before the helper tries it again. */
@@ -159,6 +167,7 @@ function resetRuntime(): void {
   repairCooldown = 0;
   stopRequestCooldown = 0;
   moveReissueCooldown = 0;
+  idleSince = 0;
 }
 
 /**
@@ -682,6 +691,31 @@ function dropStalledRequest(world: World, hero: Hunter): void {
   helperCast = null;
 }
 
+/** Switches the helper off and on by itself when it hunts nothing with monsters in its range (`IDLE_RESTART_MS`). */
+function restartWhenIdle(world: World, hero: Hunter, config: MuHelperConfig): void {
+  const now = Date.now();
+  if (countTargetsNearby(world, hero, distanceByRange(config.huntingRange)) === 0) {
+    idleSince = 0;
+    return;
+  }
+  if (idleSince === 0) {
+    idleSince = now;
+    return;
+  }
+  if (now - Math.max(idleSince, MuHelper.lastHuntDamageAt ?? 0) < IDLE_RESTART_MS) return;
+  const anchor = originalPos;
+  const map = originMap;
+  resetRuntime();
+  originalPos = anchor;
+  originMap = map;
+  lastHeroTile = heroTile(hero);
+  world.castRequest = null;
+  world.castApproach = null;
+  world.attackTarget = null;
+  world.pickupTarget = null;
+  idleSince = now;
+}
+
 /** `CMuHelper::RepairEquipments` at the 50% durability line, throttled. */
 function repairEquipment(config: MuHelperConfig): void {
   if (!config.repairItem || repairCooldown > 0) return;
@@ -783,6 +817,7 @@ export function updateMuHelperLoop(world: World, dt: number): void {
   tickAccum = Math.min(tickAccum - TICK_SECONDS, TICK_SECONDS);
 
   try {
+    restartWhenIdle(world, hero, MuHelperState.config);
     dropStalledRequest(world, hero);
     work(world, hero, MuHelperState.config);
   } catch {

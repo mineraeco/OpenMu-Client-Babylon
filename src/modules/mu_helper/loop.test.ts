@@ -137,6 +137,23 @@ describe('updateMuHelperLoop', () => {
     } finally { h.stop(); }
   });
 
+  it('lets go of a request it cannot see through after 8 s without damage, as switching it off and on does', () => {
+    const h = hunt(24);
+    const now = vi.spyOn(Date, 'now').mockReturnValue(1_000_000);
+    try {
+      const held = { target: h.first, point: { x: 11, y: 10 } };
+      h.world.castRequest = held as unknown as World['castRequest'];
+      h.tick();
+      now.mockReturnValue(1_007_000);
+      h.tick();
+      expect(h.world.castRequest).toBe(held);
+      now.mockReturnValue(1_008_500);
+      h.tick();
+      expect(h.target()).toBe(h.first);
+      expect(h.world.castRequest).not.toBe(held);
+    } finally { now.mockRestore(); h.stop(); }
+  });
+
   const attackSkills = SKILL_DEFINITIONS.map(({ num }) => skillDefinition(num))
     .filter(def => def !== undefined)
     .filter(def => ['DirectHit', 'AreaSkillAutomaticHits', 'AreaSkillExplicitTarget'].includes(def.type)

@@ -83,9 +83,13 @@ export const MuHelper = new (class {
     return total;
   }
 
+  /** When the helper's run last dealt damage (its watchdog reads this, `loop.ts`). */
+  lastHuntDamageAt = 0;
+
   addDamage(value: number, now = Date.now()) {
     if (this.active) {
       this.damage += value;
+      this.lastHuntDamageAt = now;
       return;
     }
     if (now - this.lastHitAt > MANUAL_DPS_WINDOW_MS) this.fightStartedAt = now;
