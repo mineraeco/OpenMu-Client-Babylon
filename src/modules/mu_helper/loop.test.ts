@@ -125,6 +125,18 @@ describe('updateMuHelperLoop', () => {
       } finally { h.stop(); }
     });
 
+  it.each([[24], [0]])('never hunts a summoned monster, its own or another player\'s (attack %i)', skill => {
+    const h = hunt(skill);
+    try {
+      Object.assign(h.first, { summonedBy: 'someElf' });
+      h.tick();
+      expect(h.target() ?? null).toBeNull();
+      h.entities.push(h.other);
+      h.tick();
+      expect(h.target()).toBe(h.other);
+    } finally { h.stop(); }
+  });
+
   const attackSkills = SKILL_DEFINITIONS.map(({ num }) => skillDefinition(num))
     .filter(def => def !== undefined)
     .filter(def => ['DirectHit', 'AreaSkillAutomaticHits', 'AreaSkillExplicitTarget'].includes(def.type)

@@ -327,11 +327,20 @@ function findHealingPotionSlot(): number {
   return -1;
 }
 
+/**
+ * A monster the helper hunts. `CMuHelper` skips summoned monsters: its own summon walks beside the hero and was always
+ * the nearest target, so the helper swung at it, and another player's summon (an elf's in the Arena) held the helper
+ * the same way, with the server refusing the hits, until it stopped attacking.
+ */
+function isHuntable(world: World, e: Entity): boolean {
+  return e.summonedBy === undefined && isAttackableEntity(world, e);
+}
+
 function countTargetsNearby(world: World, hero: Entity, maxDistance: number): number {
   const from = heroTile(hero);
   let count = 0;
   for (const e of world.netObjsQuery.entities) {
-    if (!isAttackableEntity(world, e)) continue;
+    if (!isHuntable(world, e)) continue;
     if (tileDistance(from, entityTile(e)) <= maxDistance) count++;
   }
   return count;
@@ -527,7 +536,7 @@ function selectHuntTarget(world: World, hero: Hunter, huntDistance: number, skil
   let nearestDistance = Infinity;
 
   for (const mob of world.netObjsQuery.entities) {
-    if (mob.worldIndex !== world.mapIndex || !isAttackableEntity(world, mob)) continue;
+    if (mob.worldIndex !== world.mapIndex || !isHuntable(world, mob)) continue;
     const x = Math.trunc(mob.transform.pos.x);
     const y = Math.trunc(mob.transform.pos.z);
     if ((x - fromX) ** 2 + (y - fromY) ** 2 > huntDistance ** 2) continue;
