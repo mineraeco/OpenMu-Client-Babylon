@@ -20,10 +20,11 @@ public sealed class AchievementSettings
     /// <summary>The goals and prizes of the Spots monsters: weak, medium and advanced.</summary>
     public List<AchievementTier> MonsterTiers { get; set; } =
     [
-        // Set by the owner on 14 December 2026 (night): 1,000 kills took 30 minutes, so the old 125,000 would take months.
+        // Set by the owner on 14 December 2026 (night): the kills of each star add up (advanced 5,000 + 15,000 + 30,000),
+        // so the goals are the running totals. The kills never reset between the stars.
         new([500, 2_500, 5_000], [Star(Item(14, 13)), Star(30), Star(0)]),
-        new([1_000, 5_000, 10_000], [Star(Item(14, 14), Item(14, 13)), Star(60), Star(0)]),
-        new([5_000, 15_000, 30_000], [Star(Item(12, 30)), Star(150), Star(0)]),
+        new([1_000, 6_000, 16_000], [Star(Item(14, 14), Item(14, 13)), Star(60), Star(0)]),
+        new([5_000, 20_000, 50_000], [Star(Item(12, 30)), Star(150), Star(0)]),
     ];
 
     /// <summary>Every other achievement.</summary>
