@@ -136,6 +136,7 @@ internal static class AchievementCatalog
             .Select(a => new CatalogEntry(a.Id, a.Kind, a.Targets, a.Goals, a.Stars, a.Title, -1, -1, -1, null))
             .ToList();
         var tiers = settings.MonsterTiers;
+        var home = HomeMaps(configuration);
         foreach (var monster in HuntingSpots.Monsters(configuration).GroupBy(spot => spot.Monster))
         {
             var spots = monster.Select(spot => (spot.Map, Tier: TierOf(settings, spot.Map))).OrderBy(spot => spot.Tier).ToList();
@@ -153,13 +154,27 @@ internal static class AchievementCatalog
                 tiers[tier].Stars,
                 settings.MonsterTitle,
                 monster.Key,
-                spots[0].Map,
+                home.TryGetValue(monster.Key, out var homeMap) ? homeMap : spots[0].Map,
                 tier,
                 monster.First().Name));
         }
 
         return entries;
     }
+
+    /// <summary>
+    /// The map each monster is listed under: the one with most of its spawn areas, so that e.g. the monsters of
+    /// Kanturu with a Spot in the Arena are listed under Kanturu (owner, 14 December 2026).
+    /// </summary>
+    private static Dictionary<short, short> HomeMaps(GameConfiguration configuration)
+        => configuration.Maps
+            .SelectMany(map => map.MonsterSpawns
+                .Where(area => area.MonsterDefinition is not null)
+                .Select(area => (Monster: area.MonsterDefinition!.Number, Map: map.Number)))
+            .GroupBy(spawn => spawn.Monster)
+            .ToDictionary(
+                group => (short)group.Key,
+                group => group.GroupBy(spawn => spawn.Map).OrderByDescending(map => map.Count()).ThenBy(map => map.Key).First().Key);
 
     private static int TierOf(AchievementSettings settings, short map)
         => settings.WeakMaps.Contains(map) ? 0 : settings.MediumMaps.Contains(map) ? 1 : 2;

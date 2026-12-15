@@ -49,7 +49,7 @@ describe('the camera view across a warp', () => {
 
   it('opens a map that pins its own distance on its frame', () => {
     frame(['Insert']);
-    EventBus.emit('warpCompleted', { map: ENUM_WORLD.WD_63PK_FIELD });
+    EventBus.emit('warpCompleted', { map: ENUM_WORLD.WD_30BATTLECASTLE });
     frame();
     expect(camera.alpha).toBeCloseTo(DEFAULT_HEADING_DEG * RAD);
   });
@@ -65,13 +65,25 @@ describe('the camera view across a warp', () => {
     expect(camera.radius).toBeCloseTo(radius);
   });
 
-  it('goes back to the default frame when it leaves a map that pins its distance', () => {
+  it('keeps the view in Vulcanus, which pins no distance on MekkaMU', () => {
+    EventBus.emit('warpCompleted', { map: ENUM_WORLD.WD_2DEVIAS });
+    frame(['Insert']);
+    for (let i = 0; i < 200; i++) frame();
+    const radius = camera.radius;
     EventBus.emit('warpCompleted', { map: ENUM_WORLD.WD_63PK_FIELD });
+    for (let i = 0; i < 200; i++) frame();
+    expect(camera.alpha).toBeCloseTo(TURNED);
+    expect(camera.radius).toBeCloseTo(radius);
+  });
+
+  it('goes back to the default frame when it leaves a map that pins its distance', () => {
+    EventBus.emit('warpCompleted', { map: ENUM_WORLD.WD_30BATTLECASTLE });
     frame();
     const pinnedRadius = camera.radius;
     EventBus.emit('warpCompleted', { map: ENUM_WORLD.WD_3NORIA });
     for (let i = 0; i < 200; i++) frame();
-    expect(camera.radius).toBeLessThan(pinnedRadius);
+    // The Battle Castle pins a closer view than the default one.
+    expect(camera.radius).toBeGreaterThan(pinnedRadius);
     expect(cameraView.moved).toBe(false);
   });
 

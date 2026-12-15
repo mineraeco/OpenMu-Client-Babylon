@@ -1,6 +1,5 @@
 import type { CameraLayer } from './layer';
 import { battleCastleLayer } from './battleCastle';
-import { pkFieldLayer } from './pkField';
 
 /**
  * THE LIST - every map with a camera override, one line each. Maps not
@@ -9,5 +8,5 @@ import { pkFieldLayer } from './pkField';
  */
 export const CAMERA_LAYERS: readonly CameraLayer[] = [
   battleCastleLayer,
-  pkFieldLayer,
+  // No pkFieldLayer: Vulcanus (PK Field) opens on the normal camera on MekkaMU (owner, 14 December 2026).
 ];
