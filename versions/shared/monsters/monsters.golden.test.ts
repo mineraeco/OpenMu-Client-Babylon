@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createHash } from 'node:crypto';
-import { monsters } from './all';
+import { monsters as registry } from './all';
+import { SUMMONED_GOBLIN } from './summoned_goblin/type';
 
 /**
  * The monster folders are the old monsters.json (the original table), monsterHealth.json (the
@@ -11,6 +12,14 @@ import { monsters } from './all';
 const ROWS_HASH = '9f27833ef3e036ecbc74d0b71129ab60bc648a2ec2a8d791817865edb3061f07';
 const HEALTH_HASH = '5f2f7fd14493321a0ae38909609cc52af6c05f355a66d609118274cff2d16d55';
 const MODELS_HASH = 'd4dbddb3da1eb89d834162b963a9598fc8191ddb79f49e52d2f2e13cd1e6c811';
+
+/** Ours, not the original's: the MekkaMU summoned Goblin (a copy of the Goblin) stays out of the hashes. */
+const OURS = new Set([SUMMONED_GOBLIN]);
+const monsters = {
+  all: () => registry.all().filter(d => !OURS.has(d.Numb)),
+  get: (numb: number) => registry.get(numb),
+  maxHealth: (numb: number) => registry.maxHealth(numb),
+};
 
 const hash = (v: unknown) => createHash('sha256').update(JSON.stringify(v)).digest('hex');
 const sortedKeys = (o: object) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => (a < b ? -1 : 1)));
