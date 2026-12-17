@@ -1,5 +1,20 @@
 [
   {
+    "version": "alpha-1.4.19",
+    "publishedAt": "2026-12-17T00:50:00-03:00",
+    "notes": {
+      "pt": [
+        "Vulcanus mais cheio: 66 spots de caça ganharam 3 monstros a mais de cada tipo que já nasce neles, elites incluídos."
+      ],
+      "en": [
+        "Vulcanus is busier: 66 hunting spots got 3 more of every monster that already spawns there, elites included."
+      ],
+      "es": [
+        "Vulcanus más lleno: 66 spots de caza tienen 3 monstruos más de cada tipo que ya nace en ellos, élites incluidos."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.18",
     "publishedAt": "2026-12-15T10:05:00-03:00",
     "notes": {
