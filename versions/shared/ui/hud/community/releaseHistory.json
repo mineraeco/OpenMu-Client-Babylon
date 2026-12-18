@@ -1,5 +1,29 @@
 [
   {
+    "version": "alpha-1.4.20",
+    "publishedAt": "2026-12-18T16:20:00-03:00",
+    "notes": {
+      "pt": [
+        "Pontos para distribuir acima de 65.535 agora aparecem corretamente no cliente (após login, reset de atributos, level up e distribuição em lote).",
+        "Barracks of Balgass liberada pelo NPC Werewolf para quem já concluiu a 3ª quest.",
+        "Torre Infinita em party corrigida: o líder com a janela do Guardião aberta não é mais recusado ao iniciar a entrada.",
+        "Os 66 spots de Vulcanus agora aparecem na aba Spots com rota e navegação automática."
+      ],
+      "en": [
+        "Available stat points above 65,535 now display correctly in the client (on login, stat reset, level up, and bulk allocation).",
+        "Barracks of Balgass is now accessible through the Werewolf NPC after completing the 3rd quest.",
+        "Party Infinite Tower entry fixed: the party leader with the Keeper dialog open is no longer rejected when entering.",
+        "All 66 Vulcanus hunting spots now appear in the Spots menu with routing and auto-walk."
+      ],
+      "es": [
+        "Los puntos para distribuir por encima de 65.535 ahora se muestran correctamente en el cliente (al entrar, al resetear atributos, al subir de nivel y al repartir en lote).",
+        "Barracks of Balgass liberado en el NPC Werewolf para quien ya completó la 3ª quest.",
+        "Torre Infinita en party corregida: el líder con la ventana del Guardián abierta ya no es rechazado al entrar.",
+        "Los 66 spots de Vulcanus ahora aparecen en la pestaña Spots con ruta y caminata automática."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.19",
     "publishedAt": "2026-12-17T00:50:00-03:00",
     "notes": {

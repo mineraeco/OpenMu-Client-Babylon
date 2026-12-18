@@ -30,6 +30,7 @@ export type CharacterTotals = Record<CharacterTotalKey, number> & {
     excellentBonus: number;
   };
   wcoin?: number | null;
+  points?: number | null;
   maxAttackSpeed?: number | null;
   maxMagicSpeed?: number | null;
 };
@@ -49,6 +50,9 @@ export function watchCharacterTotals(update: (totals: CharacterTotals | null) =>
     if (typeof totals.wcoin === 'number' && Number.isSafeInteger(totals.wcoin) && totals.wcoin >= 0) {
       Hero.wcoin = totals.wcoin;
     }
+    if (typeof totals.points === 'number' && Number.isSafeInteger(totals.points) && totals.points >= 0) {
+      Hero.points = totals.points;
+    }
     if (typeof totals.maxAttackSpeed === 'number' && Number.isFinite(totals.maxAttackSpeed) && totals.maxAttackSpeed > 0) {
       Hero.maximumAttackSpeed = totals.maxAttackSpeed;
     }
@@ -64,6 +68,10 @@ export function watchCharacterTotals(update: (totals: CharacterTotals | null) =>
     bytes[4] = 1;
     api.sendPacket(bytes);
   };
+  EventBus.on('CharacterInformation', refresh);
+  EventBus.on('CharacterInformationExtended', refresh);
+  EventBus.on('CharacterLevelUpdate', refresh);
+  EventBus.on('CharacterLevelUpdateExtended', refresh);
   if (sheetOpen || Hero.maximumAttackSpeed == null || Hero.maximumMagicSpeed == null) refresh();
   if (sheetOpen) {
     EventBus.on('ItemMoved', refresh);
@@ -72,6 +80,10 @@ export function watchCharacterTotals(update: (totals: CharacterTotals | null) =>
   const timer = sheetOpen ? window.setInterval(refresh, 5000) : undefined;
   const stopMap = api.onMapChange(refresh);
   return () => {
+    EventBus.off('CharacterInformation', refresh);
+    EventBus.off('CharacterInformationExtended', refresh);
+    EventBus.off('CharacterLevelUpdate', refresh);
+    EventBus.off('CharacterLevelUpdateExtended', refresh);
     EventBus.off('ItemMoved', refresh);
     EventBus.off('ItemRemoved', refresh);
     window.clearInterval(timer);
@@ -185,6 +197,9 @@ export function requestStatPoints(stat: number, amount: number): Promise<number>
       if (reply?.id !== id || !Number.isInteger(reply.added)) return;
       clearTimeout(timeout);
       stop();
+      if (typeof reply.points === 'number' && Number.isSafeInteger(reply.points) && reply.points >= 0) {
+        Hero.points = reply.points;
+      }
       resolve(Math.max(0, reply.added));
     });
     const timeout = setTimeout(() => { stop(); reject(new Error('stat points request timed out')); }, 5000);

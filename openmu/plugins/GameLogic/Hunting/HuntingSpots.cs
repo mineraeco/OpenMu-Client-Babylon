@@ -17,7 +17,8 @@ using MUnique.OpenMU.Persistence;
 
 /// <summary>
 /// The server's own hunting spots for the Spots menu: the spawn areas of `deploy/browser-local/hunting-spots.sql`,
-/// told apart from the native ones by their id, md5('browser/hunting-spot/{map id}/{monster}/{x}/{y}').
+/// told apart from the native ones by their id, md5('browser/hunting-spot/{map id}/{monster}/{x}/{y}'), plus the
+/// Vulcanus spots of `deploy/browser-local/mekkamu-gens.sql` (`mekkamu/vulcanus-spot/{map id}/{monster}/{x}/{y}`).
 /// </summary>
 internal static class HuntingSpots
 {
@@ -93,7 +94,7 @@ internal static class HuntingSpots
 
     /// <summary>Each spot's monster and map, in the order of the Spots menu (the achievements of the Spots monsters).</summary>
     public static IEnumerable<(short Monster, short Map, LocalizedString Name)> Monsters(GameConfiguration configuration)
-        => Get(configuration).Select(spot => (spot.Monster, spot.Map, spot.Name));
+        => Get(configuration).Where(spot => spot.CountsForAchievements).Select(spot => (spot.Monster, spot.Map, spot.Name));
 
     private static IReadOnlyList<Spot> Get(GameConfiguration configuration)
     {
@@ -103,6 +104,7 @@ internal static class HuntingSpots
     private static IReadOnlyList<Spot> Find(GameConfiguration configuration)
     {
         var spots = new List<Spot>();
+        var vulcanusSpots = new Dictionary<(short Map, byte X, byte Y), Spot>();
         foreach (var map in configuration.Maps)
         {
             var mapId = map.GetId().ToString("D");
@@ -115,19 +117,35 @@ internal static class HuntingSpots
 
                 var x = (byte)(area.X1 + Radius);
                 var y = (byte)(area.Y1 + Radius);
-                var hash = MD5.HashData(Encoding.UTF8.GetBytes($"browser/hunting-spot/{mapId}/{monster.Number}/{x}/{y}"));
-                if (area.GetId() != Guid.ParseExact(Convert.ToHexString(hash), "N"))
+                var areaId = area.GetId();
+                var level = (int)(monster.Attributes.FirstOrDefault(a => a.AttributeDefinition == Stats.Level)?.Value ?? 0);
+                if (IsSpotId(areaId, "browser/hunting-spot", mapId, monster.Number, x, y))
                 {
-                    continue;
+                    spots.Add(new Spot(map.Number, x, y, monster.Number, monster.Designation, level, CountsForAchievements: true));
                 }
-
-                var level = monster.Attributes.FirstOrDefault(a => a.AttributeDefinition == Stats.Level)?.Value ?? 0;
-                spots.Add(new Spot(map.Number, x, y, monster.Number, monster.Designation, (int)level));
+                else if (IsSpotId(areaId, "mekkamu/vulcanus-spot", mapId, monster.Number, x, y))
+                {
+                    var key = (map.Number, x, y);
+                    var candidate = new Spot(map.Number, x, y, monster.Number, monster.Designation, level, CountsForAchievements: false);
+                    if (!vulcanusSpots.TryGetValue(key, out var existing)
+                        || candidate.Level > existing.Level
+                        || (candidate.Level == existing.Level && candidate.Monster > existing.Monster))
+                    {
+                        vulcanusSpots[key] = candidate;
+                    }
+                }
             }
         }
 
+        spots.AddRange(vulcanusSpots.Values);
         return spots.OrderBy(s => s.Map).ThenBy(s => s.Level).ThenBy(s => s.Monster).ThenBy(s => s.X).ThenBy(s => s.Y).ToList();
     }
 
-    private sealed record Spot(short Map, byte X, byte Y, short Monster, LocalizedString Name, int Level);
+    private static bool IsSpotId(Guid id, string prefix, string mapId, short monsterNumber, byte x, byte y)
+    {
+        var hash = MD5.HashData(Encoding.UTF8.GetBytes($"{prefix}/{mapId}/{monsterNumber}/{x}/{y}"));
+        return id == Guid.ParseExact(Convert.ToHexString(hash), "N");
+    }
+
+    private sealed record Spot(short Map, byte X, byte Y, short Monster, LocalizedString Name, int Level, bool CountsForAchievements);
 }

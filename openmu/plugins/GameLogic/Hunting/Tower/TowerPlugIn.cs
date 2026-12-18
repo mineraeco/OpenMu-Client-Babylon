@@ -103,7 +103,7 @@ public sealed class TowerPlugIn : IPlayerTalkToNpcPlugIn, IPlayerSpawnGateSelect
 
             players = group.PartyList.OfType<Player>().ToList();
             if (players.Any(member => member.CurrentMap != keeper.CurrentMap || member.GetDistanceTo(keeper) > rules.PartyEntryRange || !member.IsAlive
-                || member.CurrentMiniGame is not null || member.SelectedCharacter is null || member.PlayerState.CurrentState != PlayerState.EnteredWorld))
+                || member.CurrentMiniGame is not null || member.SelectedCharacter is null || (member != player && member.PlayerState.CurrentState != PlayerState.EnteredWorld)))
             {
                 return "partyAway";
             }

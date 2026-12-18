@@ -47,7 +47,7 @@ public sealed class HeroExperiencePacketPlugIn : IModulePacketPlugIn
                 ? BinaryPrimitives.ReadUInt16LittleEndian(payload.Span[6..])
                 : Math.Min(BinaryPrimitives.ReadUInt32LittleEndian(payload.Span[6..]), MaximumStatPointsPerRequest);
             var added = await AddStatPointsAsync(player, payload.Span[5], (int)amount).ConfigureAwait(false);
-            var answer = JsonSerializer.SerializeToUtf8Bytes(new { id = BinaryPrimitives.ReadUInt32LittleEndian(payload.Span), added });
+            var answer = JsonSerializer.SerializeToUtf8Bytes(new { id = BinaryPrimitives.ReadUInt32LittleEndian(payload.Span), added, points = Math.Max(0, player.SelectedCharacter.LevelUpPoints) });
             await player.InvokeViewPlugInAsync<IModulePacketViewPlugIn>(view => view.SendModulePacketAsync(this.Key, answer)).ConfigureAwait(false);
             return;
         }
@@ -154,6 +154,7 @@ public sealed class HeroExperiencePacketPlugIn : IModulePacketPlugIn
             {
                 resets = attributes[Stats.Resets],
                 wcoin = player.Account?.WCoinC,
+                points = Math.Max(0, player.SelectedCharacter.LevelUpPoints),
                 str = attributes[Stats.TotalStrength], agi = attributes[Stats.TotalAgility],
                 vit = attributes[Stats.TotalVitality], ene = attributes[Stats.TotalEnergy], cmd = attributes[Stats.TotalLeadership],
                 hp = attributes[Stats.MaximumHealth], mp = attributes[Stats.MaximumMana],
