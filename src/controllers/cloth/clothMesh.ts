@@ -264,7 +264,10 @@ export class ClothMesh {
     shadow.receiveShadows = false;
     shadow.alwaysSelectAsActiveMesh = true;
     shadow.doNotSyncBoundingInfo = true;
-    shadow.metadata = { SkipBoundingBox: true, shadowOriginNode: this.origin, shadowFromGround: false, shadowAlpha: 1 };
+    // An alpha-keyed cloth (the capes) cuts its shadow by its own texture, like the item shadows: untextured,
+    // the Rage Fighter's cape cast its whole 180 x 170 quad as a black square on the ground.
+    const diffuseTexture = this.mode === 'alpha' ? (source.material as StandardMaterial | null)?.diffuseTexture ?? undefined : undefined;
+    shadow.metadata = { SkipBoundingBox: true, shadowOriginNode: this.origin, shadowFromGround: false, shadowAlpha: 1, diffuseTexture };
     for (const layer of this.scene.effectLayers) {
       if (layer instanceof GlowLayer) layer.addExcludedMesh(shadow);
     }
