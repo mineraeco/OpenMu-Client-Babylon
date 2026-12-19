@@ -1,5 +1,20 @@
 [
   {
+    "version": "alpha-1.4.23",
+    "publishedAt": "2026-12-18T23:20:00-03:00",
+    "notes": {
+      "pt": [
+        "Capa da RF (e do Dark Lord): a sombra no chão não aparece mais como um quadrado preto em algumas posições."
+      ],
+      "en": [
+        "Rage Fighter (and Dark Lord) cape: its ground shadow no longer shows as a black square in some poses."
+      ],
+      "es": [
+        "Capa de la RF (y del Dark Lord): la sombra en el suelo ya no aparece como un cuadrado negro en algunas posiciones."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.22",
     "publishedAt": "2026-12-18T22:55:00-03:00",
     "notes": {
