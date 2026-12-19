@@ -31,11 +31,7 @@ export const ExpansionWindow = observer(function ExpansionWindow({ count, onMini
   const vaultOpen = Economy.vaultOpen;
   const characterOpen = MuWindows.isOpen('character_info');
   const [position, setPosition] = useState<{ left: number; top: number }>();
-  // MekkaMU: the unlocked rows always stand beside the bag and follow it when it is dragged, so they are never
-  // left somewhere below it and forgotten. A place the window was dragged to before is dropped.
-  useLayoutEffect(() => {
-    if (!anchored) MuWindows.resetPosition(id);
-  }, [anchored]);
+  // MekkaMU: until the player drags them somewhere else, the unlocked rows stand beside the bag and follow it.
   useLayoutEffect(() => {
     const bag = document.querySelector('.player-window.inventory');
     if (!bag || !anchored) return;

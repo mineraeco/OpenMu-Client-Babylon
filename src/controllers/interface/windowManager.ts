@@ -228,16 +228,6 @@ export const MuWindows = new (class _MuWindows {
     this.save();
   }
 
-  /** Forgets where the window was dragged to, so it goes back to its anchored place; the scale stays. */
-  resetPosition(id: string): void {
-    const current = this.placements[id];
-    if (!current || current.x === null) return;
-    runInAction(() => {
-      this.placements[id] = { ...current, x: null, y: null };
-    });
-    this.save();
-  }
-
   setScale(id: string, scale: number): void {
     const current = this.placement(id);
     // A viewport smaller than MIN_SCALE * size wins: fitting beats the floor.
