@@ -4,13 +4,16 @@
     "publishedAt": "2026-12-19T18:30:00-03:00",
     "notes": {
       "pt": [
-        "Cape of Overrule (RF): o quadrado preto atrás da capa foi corrigido de verdade; a capa e as tiras agora respeitam a transparência."
+        "Cape of Overrule (RF): o quadrado preto atrás da capa foi corrigido de verdade; a capa e as tiras agora respeitam a transparência.",
+        "Expansão do inventário: volta a poder ser arrastada para qualquer lugar; ela só começa ao lado da bolsa."
       ],
       "en": [
-        "Cape of Overrule (RF): the black square behind the cape is really fixed; the cape and its straps now keep their transparency."
+        "Cape of Overrule (RF): the black square behind the cape is really fixed; the cape and its straps now keep their transparency.",
+        "Inventory expansion: it can be dragged anywhere again; it only starts beside the bag."
       ],
       "es": [
-        "Cape of Overrule (RF): el cuadrado negro detrás de la capa quedó corregido de verdad; la capa y sus tiras ahora respetan la transparencia."
+        "Cape of Overrule (RF): el cuadrado negro detrás de la capa quedó corregido de verdad; la capa y sus tiras ahora respetan la transparencia.",
+        "Expansión del inventario: vuelve a poder arrastrarse a cualquier lugar; solo empieza al lado de la bolsa."
       ]
     }
   },
