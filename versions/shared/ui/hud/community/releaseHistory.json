@@ -1,5 +1,20 @@
 [
   {
+    "version": "alpha-1.4.24",
+    "publishedAt": "2026-12-19T18:30:00-03:00",
+    "notes": {
+      "pt": [
+        "Cape of Overrule (RF): o quadrado preto atrás da capa foi corrigido de verdade; a capa e as tiras agora respeitam a transparência."
+      ],
+      "en": [
+        "Cape of Overrule (RF): the black square behind the cape is really fixed; the cape and its straps now keep their transparency."
+      ],
+      "es": [
+        "Cape of Overrule (RF): el cuadrado negro detrás de la capa quedó corregido de verdad; la capa y sus tiras ahora respetan la transparencia."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.23",
     "publishedAt": "2026-12-18T23:20:00-03:00",
     "notes": {
