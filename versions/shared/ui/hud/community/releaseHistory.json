@@ -1,5 +1,20 @@
 [
   {
+    "version": "alpha-1.4.22",
+    "publishedAt": "2026-12-18T22:55:00-03:00",
+    "notes": {
+      "pt": [
+        "Party entre Gens: fora de Vulcanus, jogadores de Gens diferentes (ou sem Gens) podem formar party. Em Vulcanus a party só vale com a mesma Gens; quem entra em Vulcanus com alguém de outra Gens na party sai dela."
+      ],
+      "en": [
+        "Gens parties: outside Vulcanus, players of different gens (or none) can party. In Vulcanus a party needs the same gens; entering Vulcanus with someone of another gens in your party makes you leave it."
+      ],
+      "es": [
+        "Party entre Gens: fuera de Vulcanus, jugadores de Gens distintas (o sin Gens) pueden formar party. En Vulcanus la party solo vale con la misma Gens; quien entra a Vulcanus con alguien de otra Gens en la party sale de ella."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.21",
     "publishedAt": "2026-12-18T23:30:00-03:00",
     "notes": {
