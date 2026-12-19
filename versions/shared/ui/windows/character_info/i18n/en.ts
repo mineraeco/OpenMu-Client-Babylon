@@ -40,6 +40,7 @@ const en = {
   'charInfo.defense': 'Defense: {defense}',
   'charInfo.attackSpeed': 'Attack speed: {value}',
   'charInfo.speedAtCap': '{value} (max)',
+  'charInfo.speedWithBonus': '{value} ({points} + {bonus})',
   'charInfo.defenseRatePvp': 'Defense rate: {value}',
   'charInfo.defenseRatePvpBonus': 'Defense rate: {value} (+{bonus})',
   'charInfo.hp': 'HP: {current} / {max}',

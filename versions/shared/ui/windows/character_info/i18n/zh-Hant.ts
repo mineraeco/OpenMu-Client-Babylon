@@ -29,6 +29,7 @@ export default {
   'charInfo.gens': "家族 {gens} · 等級 {rank} · {contribution}",
   'charInfo.noGens': "無家族",
   'charInfo.speedAtCap': '{value} (上限)',
+  'charInfo.speedWithBonus': '{value} ({points} + {bonus})',
   'stat.short.strength': '力量',
   'stat.short.agility': '敏捷',
   'stat.short.vitality': '體力',

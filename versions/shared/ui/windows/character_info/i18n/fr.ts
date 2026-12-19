@@ -29,6 +29,7 @@ export default {
   'charInfo.gens': "Gens {gens} · rang {rank} · {contribution}",
   'charInfo.noGens': "Aucune gens",
   'charInfo.speedAtCap': '{value} (max.)',
+  'charInfo.speedWithBonus': '{value} ({points} + {bonus})',
   'stat.short.strength': 'FOR',
   'stat.short.agility': 'AGI',
   'stat.short.vitality': 'VIT',

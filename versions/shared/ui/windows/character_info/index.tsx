@@ -426,6 +426,17 @@ function displayedSpeed(value: number, maximum?: number | null): string {
   return maximum != null && value >= maximum ? t('charInfo.speedAtCap', { value: amount }) : amount;
 }
 
+/** MekkaMU: the agility part has the limit; the bonus of items and buffs goes past it and is shown apart. */
+function speedWithBonus(total: number, points: number, maximum?: number | null): string {
+  const bonus = Math.trunc(total) - Math.trunc(points);
+  if (bonus <= 0) return displayedSpeed(points, maximum);
+  return t('charInfo.speedWithBonus', {
+    value: Math.trunc(total).toLocaleString(i18n.language),
+    points: displayedSpeed(points, maximum),
+    bonus: bonus.toLocaleString(i18n.language),
+  });
+}
+
 const TotalStats = observer(function TotalStats({ values }: { values: CharacterTotals }) {
   const n = (key: CharacterTotalKey) => Math.trunc(values[key]).toLocaleString(i18n.language);
   return <div className="player-total-stats">
@@ -546,10 +557,12 @@ export const CharacterInfo = observer(() => {
     color: stats.petEvent === 'attackSpeed' ? TEXT_COLOR.event : eventColour('attackSpeed', buffs),
     text: t('charInfo.attackSpeed', {
       value: community
-        ? displayedSpeed(
-          totals?.speed ?? playerData.attackSpeed ?? Math.min(stats.attackSpeed, playerData.maximumAttackSpeed ?? SEASON_SIX_SPEED_LIMIT),
-          totals?.maxAttackSpeed ?? playerData.maximumAttackSpeed
-        )
+        ? (totals && typeof totals.speedPoints === 'number'
+          ? speedWithBonus(totals.speed, totals.speedPoints, totals.maxSpeedPoints)
+          : displayedSpeed(
+            totals?.speed ?? playerData.attackSpeed ?? Math.min(stats.attackSpeed, playerData.maximumAttackSpeed ?? SEASON_SIX_SPEED_LIMIT),
+            totals?.maxAttackSpeed ?? playerData.maximumAttackSpeed
+          ))
         : windowAttackSpeed(playerData.charClass, stats, { attack: playerData.attackSpeed, magic: playerData.magicSpeed }),
     }),
   });

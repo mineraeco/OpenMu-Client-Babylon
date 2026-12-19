@@ -29,6 +29,7 @@ export default {
   'charInfo.gens': "Gens {gens} · cấp {rank} · {contribution}",
   'charInfo.noGens': "Không có gens",
   'charInfo.speedAtCap': '{value} (tối đa)',
+  'charInfo.speedWithBonus': '{value} ({points} + {bonus})',
   'stat.short.strength': 'STR',
   'stat.short.agility': 'AGI',
   'stat.short.vitality': 'VIT',

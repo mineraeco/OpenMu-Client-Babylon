@@ -175,6 +175,7 @@ class ItemShopState {
     this.claimedExpansion = null;
     this.message = code === 0 ? 'marketplace.status.success'
       : action === 'buy' && code === 1 ? 'shop.lowBalance'
+      : action === 'buy' && code === 2 ? 'warn.inventoryFull'
       : action === 'claim' && code === 21 ? 'warn.inventoryFull' : 'marketplace.status.failed';
     this.refresh();
   }

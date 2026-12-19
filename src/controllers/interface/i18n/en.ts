@@ -242,6 +242,9 @@ const en = {
   'item.ring.skeleton': 'Transforms you into a skeleton',
   'item.ring.damage40': 'Damage, wizardry and curse +40',
   'item.ring.skeletonExp': 'With the Pet Skeleton: experience +30%',
+  'item.ring.panda': 'Transforms you into a panda',
+  'item.ring.damage30': 'Damage, wizardry and curse +30',
+  'item.ring.finalDamage30': 'Final damage +30',
 };
 
 export default en;

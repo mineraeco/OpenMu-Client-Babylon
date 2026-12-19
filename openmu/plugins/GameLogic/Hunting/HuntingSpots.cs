@@ -33,7 +33,7 @@ internal static class HuntingSpots
     /// <summary>The spots, sorted by map and monster level, with the map names in the player's language.</summary>
     public static object List(Player player)
     {
-        var spots = Get(player.GameContext.Configuration);
+        var spots = Get(player.GameContext.Configuration).Where(spot => spot.Listed).ToList();
         var maps = player.GameContext.Configuration.Maps
             .Where(map => spots.Any(spot => spot.Map == map.Number))
             .ToDictionary(map => map.Number.ToString(), map => map.Name.GetTranslation(player.Culture) ?? map.Name.ToString());
@@ -59,7 +59,7 @@ internal static class HuntingSpots
     /// </summary>
     public static async ValueTask<(bool Ok, int? Warp)> RouteAsync(Player player, short map, byte x, byte y)
     {
-        if (!Get(player.GameContext.Configuration).Any(spot => spot.Map == map && spot.X == x && spot.Y == y))
+        if (!Get(player.GameContext.Configuration).Any(spot => spot.Listed && spot.Map == map && spot.X == x && spot.Y == y))
         {
             return (false, null);
         }
@@ -105,6 +105,7 @@ internal static class HuntingSpots
     {
         var spots = new List<Spot>();
         var vulcanusSpots = new Dictionary<(short Map, byte X, byte Y), Spot>();
+        var counted = new HashSet<short>();
         foreach (var map in configuration.Maps)
         {
             var mapId = map.GetId().ToString("D");
@@ -126,6 +127,13 @@ internal static class HuntingSpots
                 else if (IsSpotId(areaId, "mekkamu/vulcanus-spot", mapId, monster.Number, x, y))
                 {
                     var key = (map.Number, x, y);
+                    // Each monster of the Vulcanus spots has its achievement (owner, 19 December 2026). The Spots
+                    // list shows one row per coordinate, the strongest monster; the others count without a row.
+                    if (counted.Add(monster.Number))
+                    {
+                        spots.Add(new Spot(map.Number, x, y, monster.Number, monster.Designation, level, CountsForAchievements: true, Listed: false));
+                    }
+
                     var candidate = new Spot(map.Number, x, y, monster.Number, monster.Designation, level, CountsForAchievements: false);
                     if (!vulcanusSpots.TryGetValue(key, out var existing)
                         || candidate.Level > existing.Level
@@ -147,5 +155,5 @@ internal static class HuntingSpots
         return id == Guid.ParseExact(Convert.ToHexString(hash), "N");
     }
 
-    private sealed record Spot(short Map, byte X, byte Y, short Monster, LocalizedString Name, int Level, bool CountsForAchievements);
+    private sealed record Spot(short Map, byte X, byte Y, short Monster, LocalizedString Name, int Level, bool CountsForAchievements, bool Listed = true);
 }

@@ -162,9 +162,14 @@ const Text = ({
 
 const NodeTip = observer(({ entry }: { entry: MasterTreeEntry }) => {
   // A child of the node, so its place is relative to the node.
-  const { left, top, up } = tipPlace(nodeOrigin(entry).y);
+  const origin = nodeOrigin(entry);
+  const { left, top, up } = tipPlace(origin.y);
+  const flipLeft = origin.x > SHEET_WIDTH - 240;
   return (
-    <div className={`master-tip${up ? ' master-tip-up' : ''}`} style={{ left, top }}>
+    <div
+      className={`master-tip${up ? ' master-tip-up' : ''}`}
+      style={flipLeft ? { right: 0, top } : { left, top }}
+    >
       {skills.masterSkillTooltip(entry).map((line, i) => (
         <div
           key={i}

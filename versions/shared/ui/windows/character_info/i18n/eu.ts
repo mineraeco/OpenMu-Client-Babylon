@@ -29,6 +29,7 @@ export default {
   'charInfo.gens': "Gens {gens} · maila {rank} · {contribution}",
   'charInfo.noGens': "Gensik ez",
   'charInfo.speedAtCap': '{value} (geh.)',
+  'charInfo.speedWithBonus': '{value} ({points} + {bonus})',
   'stat.short.strength': 'IND',
   'stat.short.agility': 'ARI',
   'stat.short.vitality': 'BIZ',

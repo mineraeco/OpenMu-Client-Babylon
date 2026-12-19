@@ -98,6 +98,8 @@ const RAVEN_ACTION_STAND = 2;
  */
 const CIRCLE_STAND = 50;
 const SEARCH_LENGTH = 300;
+/** `PickupItemAction.MaximumPickupDistance` of the server, in tiles. */
+const SERVER_PICKUP_TILES = 3;
 const SNAP_HOME = SEARCH_LENGTH * 3;
 const HOVER_SNAP = 50 * 50;
 const ORBIT_MS = 4000;
@@ -601,7 +603,16 @@ export const PetSystem: ISystemFactory = world => {
 
     switch (collect.state) {
       case 'move': {
-        if (!dropAlive(collect.target)) {
+        // MekkaMU: a pile it can't close in on, or one the hero asked for meanwhile (the MU helper), is given up
+        // after the errand's patience, as in 'get'. Without it the pet chased a pile until the pile was gone and
+        // collected nothing else in between.
+        if (
+          !dropAlive(collect.target) ||
+          (owner.localPlayer && collect.target.droppedItem?.pickupAsked) ||
+          Math.hypot(collect.x - at.x, collect.z - at.z) >= SEARCH_LENGTH * MU_UNIT ||
+          collect.since > ERRAND_PATIENCE
+        ) {
+          collect.target = null;
           collect.state = 'return';
           collect.since = 0;
           break;
@@ -649,8 +660,12 @@ export const PetSystem: ISystemFactory = world => {
 
         // Only the hero's own pet asks for the pile: the others are somebody
         // else's client's business (`&Hero->Object == obj->Owner`).
+        // MekkaMU: the server hands the hero only what lies within 3 tiles of him (PickupItemAction), so the pile is
+        // asked for once it is that near; before, the far ones came back as "Can't pick that up" and stayed on the
+        // ground, asked for. The MU helper walking to another drop doesn't hold the pet back anymore.
         const pile = collect.target;
-        if (owner.localPlayer && !world.pickupTarget && pile?.droppedItem && pile.netId !== undefined) {
+        const nearHero = Math.max(Math.abs(~~collect.x - ~~at.x), Math.abs(~~collect.z - ~~at.z)) <= SERVER_PICKUP_TILES;
+        if (owner.localPlayer && nearHero && world.pickupTarget !== pile && pile?.droppedItem && pile.netId !== undefined) {
           pile.droppedItem.pickupAsked = true;
           Drops.pickupItemRequest(pile.netId);
         }

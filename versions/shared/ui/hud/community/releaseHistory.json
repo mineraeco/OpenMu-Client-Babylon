@@ -1,5 +1,56 @@
 [
   {
+    "version": "alpha-1.4.21",
+    "publishedAt": "2026-12-18T23:30:00-03:00",
+    "notes": {
+      "pt": [
+        "Vulcanus mais forte: os monstros têm 4x vida, defesa, dano, ataque e defesa de antes.",
+        "Doppelganger: todos os monstros agora são nível 200, com os status subindo junto.",
+        "Conquistas: cada monstro dos spots de Vulcanus tem a sua conquista, e a coleção dos avançados passa a incluir Vulcanus.",
+        "Novos títulos por mapa: complete todos os monstros dos Spots de um mapa (3 estrelas) e ganhe o título do mapa, com +50 de ataque e defesa nos mapas básicos, +100 nos médios e +250 nos avançados.",
+        "A conquista de Zen conta só o Zen coletado de monstros (vender itens ao NPC não conta mais).",
+        "Loja WCoin: o item comprado vai direto para o inventário do personagem; sem espaço, a compra é recusada.",
+        "Sign of Lord pode ir para o baú e passar no trade.",
+        "A elfa não ataca mais o próprio summon com o clique, e pode usar os buffs nele.",
+        "Velocidade de ataque de itens e buffs passa do limite de 400 (o limite vale só para os pontos de agilidade); a janela C mostra pontos + bônus.",
+        "Itens com soquete e opção Harmony agora mostram as duas opções.",
+        "Panda: a coleta de Zen não trava mais com o MU Helper ligado. O Panda Ring mostra seus bônus.",
+        "Ir para spot: o personagem continua andando mesmo quando é atacado no caminho.",
+        "A expansão do inventário fica sempre ao lado da bolsa, e a dica da árvore master não corta mais."
+      ],
+      "en": [
+        "Stronger Vulcanus: monsters have 4x their former health, defense, damage, attack and defense rate.",
+        "Doppelganger: every monster is now level 200, with its stats raised to match.",
+        "Achievements: each monster of the Vulcanus spots has its own achievement, and the advanced collection now includes Vulcanus.",
+        "New map titles: get all Spots monsters of a map to 3 stars to earn the map's title, with +50 attack and defense on basic maps, +100 on medium and +250 on advanced ones.",
+        "The Zen achievement counts only Zen collected from monsters (selling items to NPCs no longer counts).",
+        "WCoin shop: what you buy goes straight into your character's inventory; without room, the purchase is refused.",
+        "The Sign of Lord can go into the vault and be traded.",
+        "The elf no longer hits her own summon with a click, and can buff it.",
+        "Attack speed from items and buffs goes past the limit of 400 (the limit is only for agility points); the C window shows points + bonus.",
+        "Socket items with a Harmony option now show both options.",
+        "Panda: Zen pickup no longer stalls with the MU Helper on. The Panda Ring shows its bonuses.",
+        "Go to spot: the character keeps walking even when attacked on the way.",
+        "The inventory expansion always sits beside the bag, and the master tree tooltip is no longer cut off."
+      ],
+      "es": [
+        "Vulcanus más fuerte: los monstruos tienen 4x la vida, defensa, daño, ataque y defensa de antes.",
+        "Doppelganger: todos los monstruos ahora son nivel 200, con sus atributos subiendo junto.",
+        "Logros: cada monstruo de los spots de Vulcanus tiene su logro, y la colección de avanzados incluye Vulcanus.",
+        "Nuevos títulos por mapa: lleva todos los monstruos de los Spots de un mapa a 3 estrellas y gana el título del mapa, con +50 de ataque y defensa en mapas básicos, +100 en medios y +250 en avanzados.",
+        "El logro de Zen cuenta solo el Zen recogido de monstruos (vender ítems al NPC ya no cuenta).",
+        "Tienda WCoin: lo que compras va directo al inventario del personaje; sin espacio, la compra se rechaza.",
+        "El Sign of Lord puede ir al baúl y pasar por trade.",
+        "La elfa ya no ataca a su propio summon con el clic, y puede darle buffs.",
+        "La velocidad de ataque de ítems y buffs pasa el límite de 400 (el límite es solo para los puntos de agilidad); la ventana C muestra puntos + bono.",
+        "Los ítems con socket y opción Harmony ahora muestran ambas opciones.",
+        "Panda: la recogida de Zen ya no se traba con el MU Helper activo. El Panda Ring muestra sus bonos.",
+        "Ir al spot: el personaje sigue caminando aunque lo ataquen en el camino.",
+        "La expansión del inventario queda siempre al lado de la bolsa, y la ayuda del árbol master ya no se corta."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.20",
     "publishedAt": "2026-12-18T16:20:00-03:00",
     "notes": {

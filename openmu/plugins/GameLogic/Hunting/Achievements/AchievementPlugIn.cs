@@ -19,8 +19,8 @@ using Npgsql;
 
 /// <summary>
 /// Counts what the achievements need and puts on the title of each character. Kills of the Spots monsters and of the
-/// mini-bosses count for every character which got experience from them, the Zen from monsters, merchants and item
-/// registrations; both wait in memory and are written every 20 seconds. Mini games and player kills are written at once.
+/// mini-bosses count for every character which got experience from them, and the Zen collected from monsters;
+/// both wait in memory and are written every 20 seconds. Mini games and player kills are written at once.
 /// Characters of the offline MU Helper and bots count nothing. Bosses, the tower and the Coliseum come from their own records.
 /// </summary>
 [PlugIn]

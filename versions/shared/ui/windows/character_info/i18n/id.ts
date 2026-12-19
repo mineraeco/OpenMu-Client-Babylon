@@ -29,6 +29,7 @@ export default {
   'charInfo.gens': "Gens {gens} · pangkat {rank} · {contribution}",
   'charInfo.noGens': "Tanpa gens",
   'charInfo.speedAtCap': '{value} (maks.)',
+  'charInfo.speedWithBonus': '{value} ({points} + {bonus})',
   'stat.short.strength': 'KEK',
   'stat.short.agility': 'KEL',
   'stat.short.vitality': 'VIT',

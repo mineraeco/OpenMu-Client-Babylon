@@ -29,6 +29,7 @@ export default {
   'charInfo.gens': "Генс {gens} · ранг {rank} · {contribution}",
   'charInfo.noGens': "Без генсу",
   'charInfo.speedAtCap': '{value} (макс.)',
+  'charInfo.speedWithBonus': '{value} ({points} + {bonus})',
   'stat.short.strength': 'СИЛ',
   'stat.short.agility': 'СПР',
   'stat.short.vitality': 'ВИТ',

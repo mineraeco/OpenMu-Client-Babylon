@@ -32,6 +32,10 @@ export type CharacterTotals = Record<CharacterTotalKey, number> & {
   wcoin?: number | null;
   points?: number | null;
   maxAttackSpeed?: number | null;
+  /** MekkaMU: the speed of the agility points alone (up to `maxSpeedPoints`); items and buffs add the rest. */
+  speedPoints?: number | null;
+  magicSpeedPoints?: number | null;
+  maxSpeedPoints?: number | null;
   maxMagicSpeed?: number | null;
 };
 

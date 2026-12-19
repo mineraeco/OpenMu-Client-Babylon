@@ -29,6 +29,7 @@ export default {
   'charInfo.gens': "گنس {gens} · رتبه {rank} · {contribution}",
   'charInfo.noGens': "بدون گنس",
   'charInfo.speedAtCap': '{value} (حداکثر)',
+  'charInfo.speedWithBonus': '{value} ({points} + {bonus})',
   'stat.short.strength': 'قدرت',
   'stat.short.agility': 'چابکی',
   'stat.short.vitality': 'سرزندگی',

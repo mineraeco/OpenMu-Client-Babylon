@@ -29,6 +29,7 @@ export default {
   'charInfo.gens': "เจนส์ {gens} · ยศ {rank} · {contribution}",
   'charInfo.noGens': "ไม่มีเจนส์",
   'charInfo.speedAtCap': '{value} (สูงสุด)',
+  'charInfo.speedWithBonus': '{value} ({points} + {bonus})',
   'stat.short.strength': 'STR',
   'stat.short.agility': 'AGI',
   'stat.short.vitality': 'VIT',

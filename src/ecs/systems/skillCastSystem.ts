@@ -35,6 +35,7 @@ import { beginTeleport, endTeleport, teleportBusy } from './teleportSystem';
 import { Social } from '../../modules/social/social';
 import {
   isAttackableEntity,
+  isOwnSummon,
   isAttackablePlayer,
   isOtherPlayer,
   reloadAmmo,
@@ -546,7 +547,9 @@ export const SkillCastSystem: ISystemFactory = world => {
 
       // Heal, Greater Damage / Defense, Soul Barrier: a monster or NPC selected cancels the cast
       // (`Attacking = -1`, ClassAttack.cpp:162-167, :1158).
-      if (castsOnPlayersOnly(def) && req.target?.npcType !== undefined) {
+      // Ours (MekkaMU): the hero's own summon takes them like a party member.
+      const ownSummon = !!req.target && castsOnPlayersOnly(def) && isOwnSummon(world, req.target);
+      if (castsOnPlayersOnly(def) && req.target?.npcType !== undefined && !ownSummon) {
         world.castRequest = null;
         return;
       }
@@ -558,7 +561,7 @@ export const SkillCastSystem: ISystemFactory = world => {
       let target: Entity | null = inPlace ? null : (req.target ?? null);
       if (
         target &&
-        !(isAttackableEntity(world, target) || (isPlayer(target) && target !== hero))
+        !(isAttackableEntity(world, target) || (isPlayer(target) && target !== hero) || ownSummon)
       ) {
         target = null;
       }

@@ -342,6 +342,8 @@ const PET_LINES: Readonly<Record<number, readonly PetLine[]>> = {
   106: [['item.pet.autoZen', 'blue'], ['item.pet.zen50', 'blue'], ['item.pet.defense50', 'blue']],
   // MekkaMU: the Skeleton Transformation Ring, as the server configures it.
   122: [['item.ring.skeleton', 'blue'], ['item.ring.damage40', 'blue'], ['item.ring.skeletonExp', 'blue']],
+  // MekkaMU: the Panda Transformation Ring, as the server configures it (Jewelery.cs: +30 damage and curse, Zen x1.5, +30 final damage).
+  76: [['item.ring.panda', 'blue'], ['item.ring.damage30', 'blue'], ['item.pet.zen50', 'blue'], ['item.ring.finalDamage30', 'blue']],
 };
 
 function petLines(out: Lines, def: ItemDef) {

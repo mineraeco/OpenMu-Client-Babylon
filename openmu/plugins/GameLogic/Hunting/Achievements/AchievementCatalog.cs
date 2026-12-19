@@ -88,7 +88,7 @@ internal static class AchievementCatalog
     }
 
     /// <summary>The progress of every achievement.</summary>
-    public static IReadOnlyList<AchievementProgress> Evaluate(IReadOnlyList<CatalogEntry> entries, AchievementCounts counts)
+    public static IReadOnlyList<AchievementProgress> Evaluate(IReadOnlyList<CatalogEntry> entries, AchievementCounts counts, short[]? collectionSkipsMaps = null)
     {
         var result = new List<AchievementProgress>(entries.Count);
         foreach (var entry in entries)
@@ -113,11 +113,19 @@ internal static class AchievementCatalog
         }
 
         // The collections read the others.
+        foreach (var entry in entries.Where(e => e.Kind == AchievementKind.MapCollection))
+        {
+            var members = result.Where(p => p.Entry.Monster >= 0 && p.Entry.Map == entry.Map).ToList();
+            var done = members.Count(p => p.Stars >= p.Goals.Length);
+            result.Add(new AchievementProgress(entry, done, [Math.Max(1, members.Count)], members.Count > 0 && done >= members.Count ? 1 : 0));
+        }
+
         foreach (var entry in entries.Where(e => e.Kind is AchievementKind.MonsterCollection or AchievementKind.AllBosses))
         {
             var members = entry.Kind == AchievementKind.AllBosses
                 ? result.Where(p => p.Entry.Kind == AchievementKind.BossKills).ToList()
-                : result.Where(p => p.Entry.Monster >= 0 && p.Entry.Tier == entry.Targets.ElementAtOrDefault(0)).ToList();
+                : result.Where(p => p.Entry.Monster >= 0 && p.Entry.Tier == entry.Targets.ElementAtOrDefault(0)
+                                    && collectionSkipsMaps?.Contains(p.Entry.Map) != true).ToList();
             var required = entry.Kind == AchievementKind.AllBosses ? int.MaxValue : entry.Targets.ElementAtOrDefault(1);
             var done = members.Count(p => p.Stars >= Math.Min(required, p.Goals.Length));
             long[] goals = [Math.Max(1, members.Count)];
@@ -157,6 +165,29 @@ internal static class AchievementCatalog
                 home.TryGetValue(monster.Key, out var homeMap) ? homeMap : spots[0].Map,
                 tier,
                 monster.First().Name));
+        }
+
+        foreach (var mapTitle in settings.MapTitles)
+        {
+            if (!entries.Any(e => e.Monster >= 0 && e.Map == mapTitle.Map)
+                || configuration.Maps.FirstOrDefault(m => m.Number == mapTitle.Map) is not { } map)
+            {
+                continue;
+            }
+
+            var tier = TierOf(settings, mapTitle.Map);
+            var bonus = settings.MapTitleBonus.Length == 0 ? 0 : settings.MapTitleBonus[Math.Min(tier, settings.MapTitleBonus.Length - 1)];
+            entries.Add(new CatalogEntry(
+                "map:" + mapTitle.Map,
+                AchievementKind.MapCollection,
+                [mapTitle.Map],
+                [1],
+                [new AchievementStar()],
+                new AchievementTitle { Id = mapTitle.Title, Attack = bonus, Defense = bonus },
+                -1,
+                mapTitle.Map,
+                tier,
+                map.Name));
         }
 
         return entries;

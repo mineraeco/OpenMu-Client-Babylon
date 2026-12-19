@@ -29,6 +29,7 @@ export default {
   'charInfo.gens': "Gens {gens} · ranggo {rank} · {contribution}",
   'charInfo.noGens': "Walang gens",
   'charInfo.speedAtCap': '{value} (sagad)',
+  'charInfo.speedWithBonus': '{value} ({points} + {bonus})',
   'stat.short.strength': 'LKS',
   'stat.short.agility': 'LIK',
   'stat.short.vitality': 'SIG',

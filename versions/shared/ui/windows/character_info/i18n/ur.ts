@@ -29,6 +29,7 @@ export default {
   'charInfo.gens': "جنز {gens} · رینک {rank} · {contribution}",
   'charInfo.noGens': "کوئی جنز نہیں",
   'charInfo.speedAtCap': '{value} (زیادہ سے زیادہ)',
+  'charInfo.speedWithBonus': '{value} ({points} + {bonus})',
   'stat.short.strength': 'طاقت',
   'stat.short.agility': 'پھرتی',
   'stat.short.vitality': 'صحت',

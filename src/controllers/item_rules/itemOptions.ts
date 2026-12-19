@@ -36,8 +36,9 @@ export function periodExpired(item: Item): boolean {
 
 /** The Jewel of Harmony option and its level, byte 6 of an item that is not a socket item. */
 export function harmonyOf(item: Item): { option: number; level: number } | null {
-  const byte = item.socketBonus ?? 0;
-  if (isSocketItem(item.group, item.num) || (byte & 0xf0) === 0) return null;
+  const socket = isSocketItem(item.group, item.num);
+  const byte = (socket ? item.harmony : item.socketBonus) ?? 0;
+  if ((byte & 0xf0) === 0) return null;
   return { option: byte >> 4, level: byte & 0x0f };
 }
 

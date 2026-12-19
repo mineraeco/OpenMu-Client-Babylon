@@ -29,6 +29,7 @@ export default {
   'charInfo.gens': "ゲンス {gens} · ランク {rank} · {contribution}",
   'charInfo.noGens': "ゲンスなし",
   'charInfo.speedAtCap': '{value} (最大)',
+  'charInfo.speedWithBonus': '{value} ({points} + {bonus})',
   'stat.short.strength': '力',
   'stat.short.agility': '敏',
   'stat.short.vitality': '体',

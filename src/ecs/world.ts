@@ -65,6 +65,8 @@ export type Item = {
   sockets?: number[];
   /** Byte 6: the Jewel of Harmony option (high nibble) and level, or a socket item's bonus option. */
   socketBonus?: number;
+  /** Ours (MekkaMU): the harmony byte of a socket item, which has its socket bonus elsewhere. */
+  harmony?: number;
   hasSkill?: boolean;
   /** Luck: +5% critical, +25% Jewel of Soul (byte 1, bit 2). */
   luck?: boolean;

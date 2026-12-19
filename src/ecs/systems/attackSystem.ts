@@ -127,6 +127,8 @@ export function isAttackableEntity(
   // A player-rig monster dies through `dying` / PLAYER_DIE1 instead.
   if (e.monsterAnimation?.action === MonsterActionType.Die || e.dying) return false;
   if (isNpcOrTrapType(e.npcType)) return false;
+  // Ours (MekkaMU): the hero's own summon is never a target of a click or an attack skill.
+  if (isOwnSummon(world, e)) return false;
 
   const player = world.playerEntity;
   if (player?.attributeSystem.isAboveZero('inSafeZone')) return false;
@@ -135,6 +137,15 @@ export function isAttackableEntity(
   if (isFlagInBinaryMask(flag, TWFlags.SafeZone)) return false;
 
   return true;
+}
+
+/** The monster the hero summoned (an elf's goblin or wolf): the ally buffs reach it, attacks don't. */
+export function isOwnSummon(
+  world: Parameters<ISystemFactory>[0],
+  e: Entity
+): boolean {
+  const name = world.playerEntity?.objectNameInWorld;
+  return e.summonedBy !== undefined && !!name && e.summonedBy === name && !e.objOutOfScope && !e.dying;
 }
 
 /**

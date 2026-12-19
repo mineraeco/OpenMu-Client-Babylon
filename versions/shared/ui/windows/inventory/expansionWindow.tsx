@@ -31,12 +31,24 @@ export const ExpansionWindow = observer(function ExpansionWindow({ count, onMini
   const vaultOpen = Economy.vaultOpen;
   const characterOpen = MuWindows.isOpen('character_info');
   const [position, setPosition] = useState<{ left: number; top: number }>();
+  // MekkaMU: the unlocked rows always stand beside the bag and follow it when it is dragged, so they are never
+  // left somewhere below it and forgotten. A place the window was dragged to before is dropped.
+  useLayoutEffect(() => {
+    if (!anchored) MuWindows.resetPosition(id);
+  }, [anchored]);
   useLayoutEffect(() => {
     const bag = document.querySelector('.player-window.inventory');
     if (!bag || !anchored) return;
-    const others = Array.from(document.querySelectorAll('.player-window.vault, .player-window.character-info, .player-window.personal-shop'))
-      .map(el => el.getBoundingClientRect());
-    setPosition(expansionPlacement(bag.getBoundingClientRect(), others, { width: width * scale, height: height * scale }, viewport));
+    const place = () => {
+      const others = Array.from(document.querySelectorAll('.player-window.vault, .player-window.character-info, .player-window.personal-shop'))
+        .map(el => el.getBoundingClientRect());
+      const next = expansionPlacement(bag.getBoundingClientRect(), others, { width: width * scale, height: height * scale }, viewport);
+      setPosition(old => old && old.left === next.left && old.top === next.top ? old : next);
+    };
+    place();
+    const moved = new MutationObserver(place);
+    moved.observe(bag, { attributes: true, attributeFilter: ['style', 'class'] });
+    return () => moved.disconnect();
   }, [anchored, viewport, scale, width, height, vaultOpen, characterOpen]);
   return <PlayerWindow id={id} community className="inventory-extension" width={width} height={height} column={1}
     label={t('inventory.extension')} onClose={onClose}

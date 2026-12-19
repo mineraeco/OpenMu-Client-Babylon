@@ -29,6 +29,7 @@ export default {
   'charInfo.gens': "Gens {gens} · rütbe {rank} · {contribution}",
   'charInfo.noGens': "Gens yok",
   'charInfo.speedAtCap': '{value} (maks.)',
+  'charInfo.speedWithBonus': '{value} ({points} + {bonus})',
   'stat.short.strength': 'GÜÇ',
   'stat.short.agility': 'ÇEV',
   'stat.short.vitality': 'CAN',

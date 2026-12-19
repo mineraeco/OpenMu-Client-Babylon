@@ -79,6 +79,39 @@ public sealed class AchievementSettings
         Define("advancedCollection", AchievementKind.MonsterCollection, [2, 2], [1], [Star(0)], Title("massExtinction", attack: 1_000, defense: 1_000)),
     ];
 
+    /// <summary>
+    /// The title for the hunting of a map (owner, 19 December 2026): every Spots monster listed under the map with all its
+    /// stars. Its attack and defense are <see cref="MapTitleBonus"/> of the map's tier.
+    /// </summary>
+    public List<AchievementMapTitle> MapTitles { get; set; } =
+    [
+        new(0, "lorenciaCleaner"),
+        new(1, "dungeonGravedigger"),
+        new(2, "deviasMelter"),
+        new(3, "noriaHunter"),
+        new(51, "elbelandRanger"),
+        new(4, "lostTowerExorcist"),
+        new(7, "atlansCorsair"),
+        new(8, "tarkanBedouin"),
+        new(10, "icarusPilot"),
+        new(33, "aidaLumberjack"),
+        new(6, "arenaGladiator"),
+        new(37, "kanturuScrapper"),
+        new(38, "refineryBreaker"),
+        new(56, "swampFrog"),
+        new(57, "raklionIcebreaker"),
+        new(63, "vulcanusFirefighter"),
+    ];
+
+    /// <summary>
+    /// The maps whose Spots monsters the weak, medium and advanced collections leave out. None: the Vulcanus
+    /// monsters count for the advanced collection too (owner, 19 December 2026, nobody had its title yet).
+    /// </summary>
+    public short[] CollectionSkipsMaps { get; set; } = [];
+
+    /// <summary>The attack and the defense of a map title, for weak, medium and advanced maps.</summary>
+    public int[] MapTitleBonus { get; set; } = [50, 100, 250];
+
     /// <summary>The WCoin and jewels a monster title of the Spots gives: none, it is only the name.</summary>
     public AchievementTitle MonsterTitle { get; set; } = Title("monsterSlayer");
 
@@ -116,7 +149,7 @@ public enum AchievementKind
     /// <summary>The highest floor of the infinite tower, solo or party.</summary>
     TowerFloor,
 
-    /// <summary>The Zen earned from monsters, merchants and item registrations.</summary>
+    /// <summary>The Zen collected from monsters (not from merchants, which could be bought back and sold again).</summary>
     Zen,
 
     /// <summary>Kills of the monsters in <see cref="AchievementDefinition.Targets"/> which gave the character experience.</summary>
@@ -142,6 +175,29 @@ public enum AchievementKind
 
     /// <summary>Jewels of the kind in <see cref="AchievementDefinition.Targets"/> picked up from monster drops or given by the server.</summary>
     Jewels,
+
+    /// <summary>The Spots monsters listed under a map (<see cref="AchievementSettings.MapTitles"/>) with all their stars.</summary>
+    MapCollection,
+}
+
+/// <summary>The title of a map's hunting.</summary>
+public sealed class AchievementMapTitle
+{
+    public AchievementMapTitle()
+    {
+    }
+
+    public AchievementMapTitle(short map, string title)
+    {
+        this.Map = map;
+        this.Title = title;
+    }
+
+    /// <summary>The map number.</summary>
+    public short Map { get; set; }
+
+    /// <summary>The identifier of the title, which the client translates. Never rename one.</summary>
+    public string Title { get; set; } = string.Empty;
 }
 
 /// <summary>One achievement.</summary>

@@ -149,7 +149,8 @@ export const ShopDialog = observer(() => {
     </header>
     <div className="shop-toolbar"><nav>
       <button aria-pressed={!storage} onClick={() => { setStorage(false); setConfirm(null); }}>{t('marketplace.tab.browse')}</button>
-      <button aria-pressed={storage} disabled={!ItemShop.allowed} onClick={() => { setStorage(true); setConfirm(null); ItemShop.refresh(); }}>{t('shop.storage')}</button>
+      {/* Purchases go straight to the character; the storage only shows what is still in it (gifts, older purchases). */}
+      {(storage || !!ItemShop.expectedStorageItems) && <button aria-pressed={storage} disabled={!ItemShop.allowed} onClick={() => { setStorage(true); setConfirm(null); ItemShop.refresh(); }}>{t('shop.storage')}</button>}
     </nav>
     {!storage && !confirm && <input type="search" value={query} aria-label={t('gm.spawn.searchItems')} placeholder={t('gm.spawn.searchItems')}
       onChange={e => { setQuery(e.target.value); setPage(1); }} />}</div>
@@ -168,7 +169,7 @@ export const ShopDialog = observer(() => {
           <ExpansionAvailability product={confirm.products[0]} />
           <strong>{confirm.price} {shopCurrencies()[confirm.pack.currency]}</strong>
           <div className="shop-confirm-actions"><button onClick={() => setConfirm(null)}>{t('common.cancel')}</button>
-          <button disabled={!ItemShop.allowed || !!ItemShop.pending || confirm.products.some(p => ItemShop.expansionLimit(p)?.remaining === 0)} onClick={() => { ItemShop.buy(confirm.pack, confirm.id); if (!ItemShop.expansionStock && confirm.products.some(p => p.group === 14 && (p.number === 162 || p.number === 163))) setStorage(true); setConfirm(null); }}>{t('marketplace.confirm')}</button></div>
+          <button disabled={!ItemShop.allowed || !!ItemShop.pending || confirm.products.some(p => ItemShop.expansionLimit(p)?.remaining === 0)} onClick={() => { ItemShop.buy(confirm.pack, confirm.id); setConfirm(null); }}>{t('marketplace.confirm')}</button></div>
         </div> : storage ? <StorageRows /> : <CatalogCards entries={filtered.slice((active - 1) * PAGE_SIZE, active * PAGE_SIZE)} onSelect={setConfirm} />}
       </div>
     </div>

@@ -65,7 +65,12 @@ export class ItemSerializer {
 
     target[5] = castToByte(item.group << 4);
 
-    target[6] = castToByte(item.socketBonus ?? 0);
+    if (item.harmony !== undefined && isSocketItem(item.group, item.num)) {
+      target[6] = castToByte(item.harmony);
+      if (item.socketBonus !== undefined && item.socketBonus < 0x0f) target[4] |= castToByte((item.socketBonus + 1) << 4);
+    } else {
+      target[6] = castToByte(item.socketBonus ?? 0);
+    }
 
     const sockets = item.sockets ?? [];
     const socketCount = item.socketCount ?? sockets.length;
@@ -117,7 +122,12 @@ const item: Item = {
     ReadAncientOption(array[4], item);
 
     // A socket item's byte 6 is its bonus option even at 0; OpenMU sends 0xFF for none (NewUIItemMng.cpp:249).
-    if (array[6] !== 0 || isSocketItem(itemGroup, itemNumber)) item.socketBonus = array[6];
+    // Ours (MekkaMU): a socket item with a harmony option has the harmony in byte 6 and its bonus, plus one,
+    // in the high nibble of byte 4 (0 there: no harmony, the old layout).
+    if (isSocketItem(itemGroup, itemNumber) && (array[4] & 0xf0) !== 0) {
+      item.harmony = array[6];
+      item.socketBonus = (array[4] >> 4) - 1;
+    } else if (array[6] !== 0 || isSocketItem(itemGroup, itemNumber)) item.socketBonus = array[6];
 
     // Bytes 7–11: socket slots; 0xFF = the item has no slot there.
     const sockets: number[] = [];

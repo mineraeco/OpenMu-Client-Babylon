@@ -240,4 +240,7 @@ export default {
   'item.ring.skeleton': 'Te transforma en esqueleto',
   'item.ring.damage40': 'Daño, magia y maldición +40',
   'item.ring.skeletonExp': 'Con la Mascota Esqueleto: experiencia +30%',
+  'item.ring.panda': 'Transforma al personaje en panda',
+  'item.ring.damage30': 'Daño, magia y maldición +30',
+  'item.ring.finalDamage30': 'Daño final +30',
 } satisfies Partial<Record<keyof typeof en, string>>;

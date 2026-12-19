@@ -29,6 +29,7 @@ export default {
   'charInfo.gens': "الجنس {gens} · الرتبة {rank} · {contribution}",
   'charInfo.noGens': "بلا جنس",
   'charInfo.speedAtCap': '{value} (الحد الأقصى)',
+  'charInfo.speedWithBonus': '{value} ({points} + {bonus})',
   'stat.short.strength': 'قوة',
   'stat.short.agility': 'رشاقة',
   'stat.short.vitality': 'حيوية',

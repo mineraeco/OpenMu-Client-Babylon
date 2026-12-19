@@ -96,9 +96,11 @@ export const SpotTravel = new class {
         }
         stalled = previous && distance(from, previous) === 0 ? stalled + 1 : 0;
         previous = from;
-        if (stalled >= 5) { fail(); return; }
-        // Walk once, and again when something stopped the hero on the way (a click, a monster in the path).
-        if (!walking || stalled === 2) {
+        // A monster hitting the hero stops the walk again and again on the way: only a hero stuck for
+        // about 15 seconds gives up.
+        if (stalled >= 20) { fail(); return; }
+        // Walk once, and again as soon as something stopped the hero on the way (a hit, a click, a monster in the path).
+        if (!walking || stalled >= 1) {
           const path = world.pathfinder.search(from, spot);
           const last = path.at(-1);
           if (!last || distance(last, spot) > 1) { fail(); return; }
@@ -108,7 +110,7 @@ export const SpotTravel = new class {
           move.sendToServer = true;
           walking = true;
         }
-        timer = setTimeout(() => void advance(), 1500);
+        timer = setTimeout(() => void advance(), 750);
       } catch { fail(); }
     };
     void advance();

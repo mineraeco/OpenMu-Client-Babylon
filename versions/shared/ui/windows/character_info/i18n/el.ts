@@ -29,6 +29,7 @@ export default {
   'charInfo.gens': "Gens {gens} · βαθμός {rank} · {contribution}",
   'charInfo.noGens': "Χωρίς gens",
   'charInfo.speedAtCap': '{value} (μέγ.)',
+  'charInfo.speedWithBonus': '{value} ({points} + {bonus})',
   'stat.short.strength': 'ΔΥΝ',
   'stat.short.agility': 'ΕΥΚ',
   'stat.short.vitality': 'ΖΩΤ',

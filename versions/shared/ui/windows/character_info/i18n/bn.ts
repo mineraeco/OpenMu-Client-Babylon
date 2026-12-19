@@ -29,6 +29,7 @@ export default {
   'charInfo.gens': "জেন্স {gens} · র‍্যাঙ্ক {rank} · {contribution}",
   'charInfo.noGens': "কোনো জেন্স নেই",
   'charInfo.speedAtCap': '{value} (সর্বোচ্চ)',
+  'charInfo.speedWithBonus': '{value} ({points} + {bonus})',
   'stat.short.strength': 'শক্তি',
   'stat.short.agility': 'ক্ষিপ্রতা',
   'stat.short.vitality': 'প্রাণ',

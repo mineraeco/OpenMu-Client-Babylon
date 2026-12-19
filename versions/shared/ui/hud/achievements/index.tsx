@@ -60,6 +60,10 @@ const JEWEL_ITEMS: Readonly<Record<string, readonly [number, number]>> = {
 function achievementName(achievement: Achievement): string {
   const jewel = achievement.kind === 'Jewels' ? JEWEL_ITEMS[achievement.id] : undefined;
   if (jewel) return itemName(jewel[0], jewel[1]);
+  // MekkaMU: the hunting of a whole map, listed first under its map.
+  if (achievement.kind === 'MapCollection' && achievement.map !== null) {
+    return t('ach.mapCollection', { map: spotMapName(achievement.map, achievement.name ?? undefined) });
+  }
   return achievement.monster !== null
     ? monsterName(achievement.monster, achievement.name)
     : t(('ach.' + achievement.id) as TextKey);
@@ -246,15 +250,16 @@ export const Achievements = observer(function Achievements({ achievements }: { a
         </li>;
       })}
     </ul> : section === 'hunting' ? <>
-      {bySection('hunting').filter(a => a.monster === null).length > 0 && <ul className="ach-list">
-        {bySection('hunting').filter(a => a.monster === null).map(a =>
+      {bySection('hunting').filter(a => a.monster === null && a.kind !== 'MapCollection').length > 0 && <ul className="ach-list">
+        {bySection('hunting').filter(a => a.monster === null && a.kind !== 'MapCollection').map(a =>
           <Row key={a.id} achievement={a} busy={busy} onClaim={star => void claim(a.id, star)} />)}
       </ul>}
       {[...huntingMaps.filter(map => bySection('hunting').some(a => a.map === map && claimable(a) > 0)),
         ...huntingMaps.filter(map => !bySection('hunting').some(a => a.map === map && claimable(a) > 0))].map(map =>
         <details key={map} className="ach-map" open={bySection('hunting').some(a => a.map === map && claimable(a) > 0)}>
           <summary>{spotMapName(map, board.maps[map])}</summary>
-          <ul className="ach-list">{bySection('hunting').filter(a => a.map === map).map(a =>
+          <ul className="ach-list">{bySection('hunting').filter(a => a.map === map)
+            .sort((a, b) => Number(b.kind === 'MapCollection') - Number(a.kind === 'MapCollection')).map(a =>
             <Row key={a.id} achievement={a} busy={busy} onClaim={star => void claim(a.id, star)} />)}</ul>
         </details>)}
     </> : <ul className="ach-list">

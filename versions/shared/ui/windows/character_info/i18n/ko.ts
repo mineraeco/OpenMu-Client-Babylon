@@ -29,6 +29,7 @@ export default {
   'charInfo.gens': "겐스 {gens} · 계급 {rank} · {contribution}",
   'charInfo.noGens': "겐스 없음",
   'charInfo.speedAtCap': '{value} (최대)',
+  'charInfo.speedWithBonus': '{value} ({points} + {bonus})',
   'stat.short.strength': '힘',
   'stat.short.agility': '민',
   'stat.short.vitality': '체',

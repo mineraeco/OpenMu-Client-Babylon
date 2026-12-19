@@ -29,6 +29,7 @@ export default {
   'charInfo.gens': "जेन्स {gens} · रैंक {rank} · {contribution}",
   'charInfo.noGens': "कोई जेन्स नहीं",
   'charInfo.speedAtCap': '{value} (अधिकतम)',
+  'charInfo.speedWithBonus': '{value} ({points} + {bonus})',
   'stat.short.strength': 'शक्ति',
   'stat.short.agility': 'फुर्ती',
   'stat.short.vitality': 'सहन',

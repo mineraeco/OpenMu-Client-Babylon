@@ -185,7 +185,7 @@ internal static class AchievementBoard
     /// <summary>The progress of every achievement; every earned title's bonus is put on the player on the way.</summary>
     private static IReadOnlyList<AchievementProgress> Evaluate(Player player, AchievementCounts counts)
     {
-        var progress = AchievementCatalog.Evaluate(AchievementCatalog.Get(player.GameContext.Configuration, AchievementPlugIn.Rules), counts);
+        var progress = AchievementCatalog.Evaluate(AchievementCatalog.Get(player.GameContext.Configuration, AchievementPlugIn.Rules), counts, AchievementPlugIn.Rules.CollectionSkipsMaps);
         AchievementTitles.UpdateBonus(player, progress);
         return progress;
     }

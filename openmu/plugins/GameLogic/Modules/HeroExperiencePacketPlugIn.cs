@@ -163,6 +163,9 @@ public sealed class HeroExperiencePacketPlugIn : IModulePacketPlugIn
                 wizMin = attributes[Stats.MinimumWizBaseDmg], wizMax = attributes[Stats.MaximumWizBaseDmg],
                 curseMin = attributes[Stats.MinimumCurseBaseDmg], curseMax = attributes[Stats.MaximumCurseBaseDmg],
                 speed = attributes[Stats.AttackSpeed], magicSpeed = attributes[Stats.MagicSpeed],
+                // MekkaMU (mekkamu-adjustments.sql): the share of the agility points, limited to 400; items and buffs add the rest.
+                speedPoints = SpeedOfPoints(player, AttackSpeedByAgility), magicSpeedPoints = SpeedOfPoints(player, MagicSpeedByAgility),
+                maxSpeedPoints = player.GameContext.Configuration.Attributes.FirstOrDefault(a => a.Id == AttackSpeedByAgility)?.MaximumValue,
                 maxAttackSpeed = player.GameContext.Configuration.Attributes.FirstOrDefault(a => a == Stats.AttackSpeed)?.MaximumValue,
                 maxMagicSpeed = player.GameContext.Configuration.Attributes.FirstOrDefault(a => a == Stats.MagicSpeed)?.MaximumValue,
                 attack = attributes[Stats.AttackRatePvm], attackPvp = attributes[Stats.AttackRatePvp],
@@ -214,6 +217,17 @@ public sealed class HeroExperiencePacketPlugIn : IModulePacketPlugIn
 
     /// <summary>The most points one request adds: the amount box of the character info window takes five digits.</summary>
     private const uint MaximumStatPointsPerRequest = 99999;
+
+    /// <summary>The attack speed of the agility points (mekkamu-adjustments.sql), limited to 400.</summary>
+    private static readonly Guid AttackSpeedByAgility = new("a5d0c3e1-7b2f-4c19-9e64-1f0d8a3b5c71");
+
+    /// <summary>The magic speed of the agility points (mekkamu-adjustments.sql), limited to 400.</summary>
+    private static readonly Guid MagicSpeedByAgility = new("b6e1d4f2-8c3a-4d2a-8f75-2a1e9b4c6d82");
+
+    private static float? SpeedOfPoints(Player player, Guid attributeId)
+        => player.GameContext.Configuration.Attributes.FirstOrDefault(a => a.Id == attributeId) is { } attribute
+            ? player.Attributes?[attribute]
+            : null;
 
     private static readonly PlayerActions.Character.IncreaseStatsAction IncreaseStats = new();
 
