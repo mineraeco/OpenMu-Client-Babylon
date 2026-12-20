@@ -151,7 +151,7 @@
 // Community HUD: the character bar and the create window's name form, in the
 // login panel's look (pages/access.less).
 .char-actions,
-.char-make-form {
+.char-create {
   box-sizing: border-box;
   pointer-events: auto;
   color: #eee7db;
@@ -228,7 +228,7 @@
 }
 
 .char-actions .char-actions-enter,
-.char-make-form .char-make-form-create {
+.char-create .char-make-form-create {
   min-width: 170px;
   font-size: 16px;
   border-color: #ebc77e;
@@ -236,7 +236,7 @@
   background: linear-gradient(#ebca8d, #c49a56);
 }
 .char-actions .char-actions-enter:hover:enabled,
-.char-make-form .char-make-form-create:hover:enabled {
+.char-create .char-make-form-create:hover:enabled {
   border-color: #ebc77e;
   background: #f1d397;
 }
@@ -261,17 +261,110 @@
   background: #432824;
 }
 
-// Room for the name form under the window.
-.char-make-win.is-modern {
-  transform: translate(-50%, calc(-50% - 75px));
+.char-create {
+  // The panel's color comes from the preview's shadow, which leaves the 3D model's box see-through.
+  background: none !important;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  display: grid;
+  gap: 12px;
+  width: min(760px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  overflow: auto;
+  padding: 16px 20px;
+
+  h2 {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    color: #f3d298;
+    font: bold 22px/1.2 Georgia, serif;
+  }
 }
 
-.char-make-form {
-  position: absolute;
-  left: 0;
+.char-create-body {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(260px, 1fr);
+  gap: 16px;
+}
+
+// The 3D model of the class is drawn into this box.
+.char-create-preview {
+  position: relative;
+  z-index: 0;
+  min-height: 300px;
+  border: 1px solid #4d4435;
+  border-radius: 6px;
+  box-shadow: 0 0 0 2000px #222120f2;
+  pointer-events: none;
+}
+
+.char-create-side {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.char-create-classes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+
+  button {
+    min-height: 34px;
+    padding: 4px 8px;
+    font-size: 13px;
+  }
+  button.is-selected {
+    border-color: #ebc77e;
+    color: #261e13;
+    background: linear-gradient(#ebca8d, #c49a56);
+  }
+}
+
+.char-create-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 4px 12px;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: #141619;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  dt {
+    color: #cdc0aa;
+  }
+  dd {
+    margin: 0;
+    color: #ffb400;
+    font-weight: bold;
+  }
+}
+
+.char-create-desc {
+  margin: 0;
+  color: #d6ccbb;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.char-create-name {
+  position: relative;
+  z-index: 1;
   display: grid;
   gap: 8px;
-  padding: 14px 18px;
+  padding-top: 12px;
+  border-top: 1px solid #4d4435;
 
   p {
     margin: 0;

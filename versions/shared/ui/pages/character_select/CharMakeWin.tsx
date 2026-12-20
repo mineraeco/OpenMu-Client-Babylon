@@ -199,9 +199,87 @@ export const CharMakeWin = observer(({ onClose, modern = false }: CharMakeWinPro
     DESC_ROW_MAX
   );
 
+  if (modern) {
+    // Community HUD: one panel with the class list, its stats and story, and the name.
+    return (
+      <div className="char-create" role="dialog" aria-label={t('characters.create')}>
+        <h2>{t('characters.create')}</h2>
+        <div className="char-create-body">
+          <div ref={previewRef} className="char-create-preview" />
+          <div className="char-create-side">
+            <div className="char-create-classes">
+              {CREATABLE_CLASSES.map(cls => {
+                const enabled = isUnlocked(cls.unlock) && offeredBy(cls, gameVersion.features);
+                return (
+                  <button
+                    key={cls.classType}
+                    type="button"
+                    className={cls.classType === selected.classType ? 'is-selected' : undefined}
+                    disabled={!enabled}
+                    onClick={uiClick(() => {
+                      CharSelect.newCharClass = cls.netClass;
+                    })}
+                  >
+                    {t(cls.nameKey)}
+                  </button>
+                );
+              })}
+            </div>
+            <dl className="char-create-stats">
+              {STAT_LABEL_KEYS.map((labelKey, i) => (
+                <div key={labelKey}>
+                  <dt>{t(labelKey)}</dt>
+                  <dd>{selected.stats[i]}</dd>
+                </div>
+              ))}
+              {isDarkLord && (
+                <div>
+                  <dt>{t(COMMAND_LABEL_KEY)}</dt>
+                  <dd>{COMMAND_VALUE}</dd>
+                </div>
+              )}
+            </dl>
+            <p className="char-create-desc">{t(selected.descriptionKey)}</p>
+          </div>
+        </div>
+        <div className="char-create-name">
+          <label className="char-make-form-field">
+            {t('characters.name')}
+            <input
+              type="text"
+              autoFocus
+              spellCheck={false}
+              autoComplete="off"
+              placeholder={t('characters.namePlaceholder')}
+              value={CharSelect.newCharName}
+              maxLength={NAME_MAX_LENGTH}
+              onChange={e => (CharSelect.newCharName = e.target.value)}
+            />
+          </label>
+          <p className={hasSpecialCharacters(CharSelect.newCharName) ? 'is-invalid' : undefined}>
+            {t('characters.nameRule', { min: NAME_MIN_LENGTH, max: NAME_MAX_LENGTH })}
+          </p>
+          <div className="char-make-form-buttons">
+            <button type="button" onClick={uiClick(onClose)}>
+              {t('common.cancel')}
+            </button>
+            <button
+              type="button"
+              className="char-make-form-create"
+              disabled={CharSelect.charCreationPending}
+              onClick={uiClick(onCreate)}
+            >
+              {t('characters.create')}
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div
-      className={modern ? 'char-make-win is-modern' : 'char-make-win'}
+      className="char-make-win"
       style={{ width: WIN_WIDTH, height: WIN_HEIGHT }}
     >
       {}
@@ -293,87 +371,51 @@ export const CharMakeWin = observer(({ onClose, modern = false }: CharMakeWinPro
         );
       })}
 
-      {modern ? (
-        <div className="char-make-form" style={{ top: WIN_HEIGHT + 8, width: WIN_WIDTH }}>
-          <label className="char-make-form-field">
-            {t('characters.name')}
-            <input
-              type="text"
-              autoFocus
-              spellCheck={false}
-              autoComplete="off"
-              placeholder={t('characters.namePlaceholder')}
-              value={CharSelect.newCharName}
-              maxLength={NAME_MAX_LENGTH}
-              onChange={e => (CharSelect.newCharName = e.target.value)}
-            />
-          </label>
-          <p className={hasSpecialCharacters(CharSelect.newCharName) ? 'is-invalid' : undefined}>
-            {t('characters.nameRule', { min: NAME_MIN_LENGTH, max: NAME_MAX_LENGTH })}
-          </p>
-          <div className="char-make-form-buttons">
-            <button type="button" onClick={uiClick(onClose)}>
-              {t('common.cancel')}
-            </button>
-            <button
-              type="button"
-              className="char-make-form-create"
-              disabled={CharSelect.charCreationPending}
-              onClick={uiClick(onCreate)}
-            >
-              {t('characters.create')}
-            </button>
-          </div>
-        </div>
-      ) : (
-        <>
-          {}
-          <MuSpriteFrame
-            file="cha_id.OZT"
-            width={INPUT_WIDTH}
-            height={INPUT_HEIGHT}
-            style={{ position: 'absolute', left: INPUT_X, top: INPUT_Y }}
-          >
-            <input
-              className="char-make-input"
-              type="text"
-              autoFocus
-              spellCheck={false}
-              value={CharSelect.newCharName}
-              maxLength={NAME_MAX_LENGTH}
-              onChange={e => (CharSelect.newCharName = e.target.value)}
-              style={{
-                left: INPUT_TEXT_X,
-                top: INPUT_TEXT_Y,
-                width: INPUT_TEXT_WIDTH,
-                height: INPUT_TEXT_HEIGHT,
-              }}
-            />
-          </MuSpriteFrame>
+      {}
+      <MuSpriteFrame
+        file="cha_id.OZT"
+        width={INPUT_WIDTH}
+        height={INPUT_HEIGHT}
+        style={{ position: 'absolute', left: INPUT_X, top: INPUT_Y }}
+      >
+        <input
+          className="char-make-input"
+          type="text"
+          autoFocus
+          spellCheck={false}
+          value={CharSelect.newCharName}
+          maxLength={NAME_MAX_LENGTH}
+          onChange={e => (CharSelect.newCharName = e.target.value)}
+          style={{
+            left: INPUT_TEXT_X,
+            top: INPUT_TEXT_Y,
+            width: INPUT_TEXT_WIDTH,
+            height: INPUT_TEXT_HEIGHT,
+          }}
+        />
+      </MuSpriteFrame>
 
-          <MuButton
-            file="message_ok_b_all.OZT"
-            width={ACTION_BTN_WIDTH}
-            height={ACTION_BTN_HEIGHT}
-            frames={ACTION_BTN_FRAMES}
-            color={TEXT_COLOR.brightGray}
-            activeColor={TEXT_COLOR.white}
-            disabled={CharSelect.charCreationPending}
-            onClick={onCreate}
-            style={{ position: 'absolute', left: OK_BTN_X, top: ACTION_BTN_Y }}
-          />
-          <MuButton
-            file="loding_cancel_b_all.OZT"
-            width={ACTION_BTN_WIDTH}
-            height={ACTION_BTN_HEIGHT}
-            frames={ACTION_BTN_FRAMES}
-            color={TEXT_COLOR.brightGray}
-            activeColor={TEXT_COLOR.white}
-            onClick={onClose}
-            style={{ position: 'absolute', left: CANCEL_BTN_X, top: ACTION_BTN_Y }}
-          />
-        </>
-      )}
+      <MuButton
+        file="message_ok_b_all.OZT"
+        width={ACTION_BTN_WIDTH}
+        height={ACTION_BTN_HEIGHT}
+        frames={ACTION_BTN_FRAMES}
+        color={TEXT_COLOR.brightGray}
+        activeColor={TEXT_COLOR.white}
+        disabled={CharSelect.charCreationPending}
+        onClick={onCreate}
+        style={{ position: 'absolute', left: OK_BTN_X, top: ACTION_BTN_Y }}
+      />
+      <MuButton
+        file="loding_cancel_b_all.OZT"
+        width={ACTION_BTN_WIDTH}
+        height={ACTION_BTN_HEIGHT}
+        frames={ACTION_BTN_FRAMES}
+        color={TEXT_COLOR.brightGray}
+        activeColor={TEXT_COLOR.white}
+        onClick={onClose}
+        style={{ position: 'absolute', left: CANCEL_BTN_X, top: ACTION_BTN_Y }}
+      />
 
       {}
       <div
