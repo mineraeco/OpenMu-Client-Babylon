@@ -22,5 +22,12 @@ export default {
   'bottomBar.pet.title': '乌鸦指令',
   'bottomBar.pet.current': '乌鸦正处于此模式',
   'bottomBar.pet.needTarget': '请先为乌鸦选择目标',
+  'bottomBar.summon.title': '召唤兽指令',
+  'bottomBar.summon.current': '召唤兽处于此模式',
+  'bottomBar.summon.needTarget': '请先为召唤兽选择目标',
+  'bottomBar.summon.normalTip': '普通：召唤兽跟随你，不攻击',
+  'bottomBar.summon.randomTip': '随机：攻击附近的任何目标',
+  'bottomBar.summon.ownerTip': '主人：攻击你攻击的目标',
+  'bottomBar.summon.targetTip': '目标：攻击你当前的目标直到其死亡',
   'exp.title': '经验',
 } satisfies Partial<Record<keyof typeof en, string>>;

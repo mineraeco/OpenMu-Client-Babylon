@@ -23,5 +23,12 @@ export default {
   'bottomBar.pet.title': 'Comando del corvo',
   'bottomBar.pet.current': 'Il corvo è in questa modalità',
   'bottomBar.pet.needTarget': 'Scegli prima un bersaglio per il corvo',
+  'bottomBar.summon.title': 'Comando dell\'evocazione',
+  'bottomBar.summon.current': 'L\'evocazione è in questa modalità',
+  'bottomBar.summon.needTarget': 'Scegli prima un bersaglio per l\'evocazione',
+  'bottomBar.summon.normalTip': 'Normale: l\'evocazione resta con te e non attacca',
+  'bottomBar.summon.randomTip': 'Casuale: attacca ciò che è vicino',
+  'bottomBar.summon.ownerTip': 'Padrone: attacca ciò che attacchi tu',
+  'bottomBar.summon.targetTip': 'Bersaglio: attacca il tuo bersaglio attuale finché non muore',
   'exp.title': 'Esperienza',
 } satisfies Partial<Record<keyof typeof en, string>>;

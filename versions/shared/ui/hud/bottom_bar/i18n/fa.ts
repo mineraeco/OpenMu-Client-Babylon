@@ -22,5 +22,12 @@ export default {
   'bottomBar.pet.title': 'فرمان کلاغ',
   'bottomBar.pet.current': 'کلاغ در این حالت است',
   'bottomBar.pet.needTarget': 'نخست هدفی برای کلاغ انتخاب کنید',
+  'bottomBar.summon.title': 'فرمان احضارشده',
+  'bottomBar.summon.current': 'احضارشده در این حالت است',
+  'bottomBar.summon.needTarget': 'اول برای احضارشده هدفی انتخاب کنید',
+  'bottomBar.summon.normalTip': 'عادی: احضارشده کنار شما می‌ماند و حمله نمی‌کند',
+  'bottomBar.summon.randomTip': 'تصادفی: به هر چیزی نزدیک حمله می‌کند',
+  'bottomBar.summon.ownerTip': 'صاحب: به چیزی که شما حمله می‌کنید حمله می‌کند',
+  'bottomBar.summon.targetTip': 'هدف: به هدف فعلی شما تا مرگش حمله می‌کند',
   'exp.title': 'تجربه',
 } satisfies Partial<Record<keyof typeof en, string>>;

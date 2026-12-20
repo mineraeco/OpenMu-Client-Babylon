@@ -22,5 +22,12 @@ export default {
   'bottomBar.pet.title': 'Lệnh của quạ',
   'bottomBar.pet.current': 'Quạ đang ở chế độ này',
   'bottomBar.pet.needTarget': 'Hãy chọn mục tiêu cho quạ trước',
+  'bottomBar.summon.title': 'Lệnh triệu hồi',
+  'bottomBar.summon.current': 'Triệu hồi đang ở chế độ này',
+  'bottomBar.summon.needTarget': 'Hãy chọn mục tiêu cho triệu hồi trước',
+  'bottomBar.summon.normalTip': 'Thường: triệu hồi ở cạnh bạn và không tấn công',
+  'bottomBar.summon.randomTip': 'Ngẫu nhiên: tấn công mọi thứ ở gần',
+  'bottomBar.summon.ownerTip': 'Chủ: tấn công thứ bạn tấn công',
+  'bottomBar.summon.targetTip': 'Mục tiêu: tấn công mục tiêu hiện tại của bạn đến khi nó chết',
   'exp.title': 'Kinh nghiệm',
 } satisfies Partial<Record<keyof typeof en, string>>;

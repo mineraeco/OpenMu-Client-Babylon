@@ -22,5 +22,12 @@ export default {
   'bottomBar.pet.title': 'کوے کا حکم',
   'bottomBar.pet.current': 'کوا اس موڈ میں ہے',
   'bottomBar.pet.needTarget': 'پہلے کوے کے لیے ہدف منتخب کریں',
+  'bottomBar.summon.title': 'طلب کردہ کا حکم',
+  'bottomBar.summon.current': 'طلب کردہ اس موڈ میں ہے',
+  'bottomBar.summon.needTarget': 'پہلے طلب کردہ کے لیے ہدف چنیں',
+  'bottomBar.summon.normalTip': 'عام: طلب کردہ آپ کے ساتھ رہتا ہے اور حملہ نہیں کرتا',
+  'bottomBar.summon.randomTip': 'بے ترتیب: قریب کی ہر چیز پر حملہ کرتا ہے',
+  'bottomBar.summon.ownerTip': 'مالک: جس پر آپ حملہ کریں اس پر حملہ کرتا ہے',
+  'bottomBar.summon.targetTip': 'ہدف: آپ کے موجودہ ہدف پر مرنے تک حملہ کرتا ہے',
   'exp.title': 'تجربہ',
 } satisfies Partial<Record<keyof typeof en, string>>;

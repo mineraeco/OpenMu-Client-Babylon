@@ -21,6 +21,13 @@ export default {
   'bottomBar.pet.title': 'Εντολή κορακιού',
   'bottomBar.pet.current': 'Το κοράκι είναι σε αυτή τη λειτουργία',
   'bottomBar.pet.needTarget': 'Επιλέξτε πρώτα έναν στόχο για το κοράκι',
+  'bottomBar.summon.title': 'Εντολή επίκλησης',
+  'bottomBar.summon.current': 'Η επίκληση είναι σε αυτή τη λειτουργία',
+  'bottomBar.summon.needTarget': 'Διάλεξε πρώτα στόχο για την επίκληση',
+  'bottomBar.summon.normalTip': 'Κανονικό: η επίκληση μένει μαζί σου και δεν επιτίθεται',
+  'bottomBar.summon.randomTip': 'Τυχαίο: επιτίθεται σε ό,τι είναι κοντά',
+  'bottomBar.summon.ownerTip': 'Αφέντης: επιτίθεται σε ό,τι επιτίθεσαι εσύ',
+  'bottomBar.summon.targetTip': 'Στόχος: επιτίθεται στον τρέχοντα στόχο σου μέχρι να πεθάνει',
   'exp.title': 'Εμπειρία',
   'bottomBar.menu': 'Μενού',
 } satisfies Partial<Record<keyof typeof en, string>>;

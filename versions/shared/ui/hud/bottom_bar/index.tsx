@@ -23,7 +23,7 @@ import {
 import { MuWindows } from '@/controllers/interface/windowManager';
 import { SkillIcon } from '../../components/skill_icon';
 import { MasterExpBar } from '../../windows/master_skills/masterExpBar';
-import { PetCommandBar, RavenFanBoxes } from './petCommands';
+import { PetCommandBar, RavenFanBoxes, SummonFanBoxes } from './petCommands';
 import {
   MAIN_FRAME_BUTTONS,
   MAIN_FRAME_WIDTH,
@@ -728,6 +728,14 @@ const SkillSlots = observer(() => {
       )}
       {listOpen && community && (
         <RavenFanBoxes
+          position={i => ravenFanPosition(fanSkills.length + (assignSlot >= 0 ? 1 : 0), i)}
+          width={SKILL_SLOT_WIDTH}
+          height={SKILL_SLOT_HEIGHT}
+          onPick={closeList}
+        />
+      )}
+      {listOpen && community && (
+        <SummonFanBoxes
           position={i => ravenFanPosition(fanSkills.length + (assignSlot >= 0 ? 1 : 0), i)}
           width={SKILL_SLOT_WIDTH}
           height={SKILL_SLOT_HEIGHT}

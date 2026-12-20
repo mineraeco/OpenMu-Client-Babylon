@@ -21,7 +21,7 @@ import { serverSetting } from '@/modules/servers/serverManifest';
 import { CommunityEvents } from '../../windows/events/eventTimers';
 import { MINIMAP_SLOT_HEIGHT, MINIMAP_SLOT_TOP } from '../../windows/events/layout';
 import { MuHelperButtons } from '../mu_helper_buttons';
-import { CharacterStatus, EquippedPetLife } from './characterStatus';
+import { CharacterStatus, EquippedPetLife, SummonLife } from './characterStatus';
 import { QuestTracker } from '../../windows/quests/tracker';
 import { ShopDialog } from './shop';
 import { SpotsMenu } from './spots';
@@ -62,7 +62,7 @@ const InWorldHud = observer(function InWorldHud({ scope }: { scope: string }) {
   const top = MINIMAP_SLOT_TOP + (GameOptions.minimapCorner ? (minimap + 6) * scale : 0);
   return <>
     <div className="community-top">
-      <div className="community-character-column"><CharacterStatus /><EquippedPetLife /><QuestTracker inline /></div>
+      <div className="community-character-column"><CharacterStatus /><EquippedPetLife /><SummonLife /><QuestTracker inline /></div>
       <div className="community-support">{moduleOn('mu_helper') && <MuHelperButtons inline />}<BuffBar inline /></div>
     </div>
     <aside className={collapsed ? 'community-rail is-collapsed' : 'community-rail'} style={{ top, maxHeight: `calc(100% - ${top + 8}px)` }} onPointerDown={e => e.stopPropagation()}>

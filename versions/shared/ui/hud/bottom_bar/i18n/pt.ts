@@ -23,5 +23,12 @@ export default {
   'bottomBar.pet.title': 'Comando do corvo',
   'bottomBar.pet.current': 'O corvo está neste modo',
   'bottomBar.pet.needTarget': 'Escolha antes um alvo para o corvo',
+  'bottomBar.summon.title': 'Comando da invocação',
+  'bottomBar.summon.current': 'A invocação está neste modo',
+  'bottomBar.summon.needTarget': 'Escolha antes um alvo para a invocação',
+  'bottomBar.summon.normalTip': 'Normal: a invocação fica com você e não ataca',
+  'bottomBar.summon.randomTip': 'Aleatório: ataca o que estiver por perto',
+  'bottomBar.summon.ownerTip': 'Dono: ataca o que você atacar',
+  'bottomBar.summon.targetTip': 'Alvo: ataca seu alvo atual até ele morrer',
   'exp.title': 'Experiência',
 } satisfies Partial<Record<keyof typeof en, string>>;

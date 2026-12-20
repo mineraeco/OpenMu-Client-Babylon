@@ -22,5 +22,12 @@ export default {
   'bottomBar.pet.title': 'レイヴンの命令',
   'bottomBar.pet.current': 'レイヴンはこのモードです',
   'bottomBar.pet.needTarget': '先にカラスの対象を選んでください',
+  'bottomBar.summon.title': '召喚獣への命令',
+  'bottomBar.summon.current': '召喚獣はこのモードです',
+  'bottomBar.summon.needTarget': '先に召喚獣のターゲットを選んでください',
+  'bottomBar.summon.normalTip': '通常：召喚獣はそばにいて攻撃しない',
+  'bottomBar.summon.randomTip': 'ランダム：近くの敵を攻撃する',
+  'bottomBar.summon.ownerTip': '主人：あなたが攻撃する相手を攻撃する',
+  'bottomBar.summon.targetTip': 'ターゲット：現在のターゲットを倒すまで攻撃する',
   'exp.title': '経験値',
 } satisfies Partial<Record<keyof typeof en, string>>;

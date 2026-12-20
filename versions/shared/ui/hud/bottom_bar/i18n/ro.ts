@@ -23,5 +23,12 @@ export default {
   'bottomBar.pet.title': 'Comanda corbului',
   'bottomBar.pet.current': 'Corbul este în acest mod',
   'bottomBar.pet.needTarget': 'Alege mai întâi o țintă pentru corb',
+  'bottomBar.summon.title': 'Comanda invocației',
+  'bottomBar.summon.current': 'Invocația este în acest mod',
+  'bottomBar.summon.needTarget': 'Alege mai întâi o țintă pentru invocație',
+  'bottomBar.summon.normalTip': 'Normal: invocația stă cu tine și nu atacă',
+  'bottomBar.summon.randomTip': 'Aleatoriu: atacă orice e aproape',
+  'bottomBar.summon.ownerTip': 'Stăpân: atacă ce ataci tu',
+  'bottomBar.summon.targetTip': 'Țintă: atacă ținta ta actuală până moare',
   'exp.title': 'Experiență',
 } satisfies Partial<Record<keyof typeof en, string>>;

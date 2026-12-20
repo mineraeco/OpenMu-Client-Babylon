@@ -22,5 +22,12 @@ export default {
   'bottomBar.pet.title': 'คำสั่งอีกา',
   'bottomBar.pet.current': 'อีกาอยู่ในโหมดนี้',
   'bottomBar.pet.needTarget': 'เลือกเป้าหมายให้อีกาก่อน',
+  'bottomBar.summon.title': 'คำสั่งของสัตว์อัญเชิญ',
+  'bottomBar.summon.current': 'สัตว์อัญเชิญอยู่ในโหมดนี้',
+  'bottomBar.summon.needTarget': 'เลือกเป้าหมายให้สัตว์อัญเชิญก่อน',
+  'bottomBar.summon.normalTip': 'ปกติ: สัตว์อัญเชิญอยู่กับคุณและไม่โจมตี',
+  'bottomBar.summon.randomTip': 'สุ่ม: โจมตีทุกอย่างที่อยู่ใกล้',
+  'bottomBar.summon.ownerTip': 'เจ้าของ: โจมตีสิ่งที่คุณโจมตี',
+  'bottomBar.summon.targetTip': 'เป้าหมาย: โจมตีเป้าหมายปัจจุบันของคุณจนกว่าจะตาย',
   'exp.title': 'ค่าประสบการณ์',
 } satisfies Partial<Record<keyof typeof en, string>>;

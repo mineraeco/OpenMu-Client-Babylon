@@ -22,5 +22,12 @@ export default {
   'bottomBar.pet.title': 'Utos sa uwak',
   'bottomBar.pet.current': 'Nasa mode na ito ang uwak',
   'bottomBar.pet.needTarget': 'Pumili muna ng target para sa uwak',
+  'bottomBar.summon.title': 'Utos sa ipinatawag',
+  'bottomBar.summon.current': 'Nasa mode na ito ang ipinatawag',
+  'bottomBar.summon.needTarget': 'Pumili muna ng target para sa ipinatawag',
+  'bottomBar.summon.normalTip': 'Normal: kasama mo ang ipinatawag at hindi umaatake',
+  'bottomBar.summon.randomTip': 'Random: inaatake ang anumang malapit',
+  'bottomBar.summon.ownerTip': 'May-ari: inaatake ang inaatake mo',
+  'bottomBar.summon.targetTip': 'Target: inaatake ang kasalukuyan mong target hanggang mamatay',
   'exp.title': 'EXP',
 } satisfies Partial<Record<keyof typeof en, string>>;

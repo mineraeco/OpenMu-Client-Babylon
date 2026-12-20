@@ -21,6 +21,13 @@ export default {
   'bottomBar.pet.title': 'Kuzgun komutu',
   'bottomBar.pet.current': 'Kuzgun bu modda',
   'bottomBar.pet.needTarget': 'Önce kuzgun için bir hedef seç',
+  'bottomBar.summon.title': 'Çağrı komutu',
+  'bottomBar.summon.current': 'Çağrı bu modda',
+  'bottomBar.summon.needTarget': 'Önce çağrı için bir hedef seç',
+  'bottomBar.summon.normalTip': 'Normal: çağrı yanında kalır ve saldırmaz',
+  'bottomBar.summon.randomTip': 'Rastgele: yakındaki her şeye saldırır',
+  'bottomBar.summon.ownerTip': 'Sahip: senin saldırdığına saldırır',
+  'bottomBar.summon.targetTip': 'Hedef: mevcut hedefine ölene kadar saldırır',
   'exp.title': 'Deneyim',
   'bottomBar.menu': 'Menü',
 } satisfies Partial<Record<keyof typeof en, string>>;

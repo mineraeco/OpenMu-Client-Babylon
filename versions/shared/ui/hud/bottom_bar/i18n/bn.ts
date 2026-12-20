@@ -21,6 +21,13 @@ export default {
   'bottomBar.pet.title': 'দাঁড়কাকের আদেশ',
   'bottomBar.pet.current': 'দাঁড়কাক এই মোডে আছে',
   'bottomBar.pet.needTarget': 'আগে দাঁড়কাকের জন্য একটি লক্ষ্য নির্বাচন করুন',
+  'bottomBar.summon.title': 'আহ্বানের আদেশ',
+  'bottomBar.summon.current': 'আহ্বান এই মোডে আছে',
+  'bottomBar.summon.needTarget': 'আগে আহ্বানের জন্য একটি লক্ষ্য বেছে নিন',
+  'bottomBar.summon.normalTip': 'সাধারণ: আহ্বান আপনার সাথে থাকে এবং আক্রমণ করে না',
+  'bottomBar.summon.randomTip': 'এলোমেলো: কাছের যেকোনো কিছুকে আক্রমণ করে',
+  'bottomBar.summon.ownerTip': 'মালিক: আপনি যাকে আক্রমণ করেন তাকে আক্রমণ করে',
+  'bottomBar.summon.targetTip': 'লক্ষ্য: আপনার বর্তমান লক্ষ্যকে মৃত্যু পর্যন্ত আক্রমণ করে',
   'exp.title': 'অভিজ্ঞতা',
   'bottomBar.menu': 'মেনু',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -8,6 +8,9 @@ import {
 } from '@versions/shared/packets/ClientToServerPackets';
 import { Session } from '../session';
 
+/** Ours (MekkaMU): the pet type with which `PetCommandRequest` / `PetMode` address the elf's summon. */
+export const SUMMON_PET_TYPE = 2 as PetTypeEnum;
+
 /** `PET_INFO` (`giPetManager::SetPetInfo`): what `PetInfoResponse` carries. */
 export type PetInfo = {
   /** `PetTypeEnum`: 0 Dark Raven, 1 Dark Horse. */
@@ -40,9 +43,16 @@ export const Pets = new (class {
   /** `PetMode`: the raven's target while in AttackTarget mode; 0xFFFF = none. */
   petTargetId = 0xffff;
 
+  /** `PetMode` of `SUMMON_PET_TYPE`: the summon's command mode, the raven's modes (MekkaMU). */
+  summonMode = PetCommandModeEnum.AttackRandom;
+
   setPetInfo(info: PetInfo) {
     this.petInfo = info;
     this.petInfoByPet = { ...this.petInfoByPet, [info.pet]: info };
+  }
+
+  setSummonMode(mode: number) {
+    this.summonMode = mode;
   }
 
   setPetMode(mode: number, targetId: number) {
@@ -69,10 +79,10 @@ export const Pets = new (class {
    * Raven in a command mode; `AttackTarget` carries the target's id,
    * everything else 0xFFFF. The server confirms with `PetMode`.
    */
-  sendPetCommand(mode: PetCommandModeEnum, targetId = 0xffff) {
+  sendPetCommand(mode: PetCommandModeEnum, targetId = 0xffff, pet = PetTypeEnum.DarkRaven) {
     if (Session.isOffline) return;
     const packet = PetCommandRequestPacket.createPacket();
-    packet.PetType = PetTypeEnum.DarkRaven;
+    packet.PetType = pet;
     packet.CommandMode = mode;
     packet.TargetId = mode === PetCommandModeEnum.AttackTarget ? targetId : 0xffff;
     Session.sendToGS(packet.buffer);
@@ -84,7 +94,9 @@ export const Pets = new (class {
       petInfoByPet: observable,
       petMode: observable,
       petTargetId: observable,
+      summonMode: observable,
       setPetInfo: action,
+      setSummonMode: action,
       setPetMode: action,
     });
   }

@@ -23,5 +23,12 @@ export default {
   'bottomBar.pet.title': 'Команда ворона',
   'bottomBar.pet.current': 'Ворон в этом режиме',
   'bottomBar.pet.needTarget': 'Сначала выберите цель для ворона',
+  'bottomBar.summon.title': 'Команда призыва',
+  'bottomBar.summon.current': 'Призванный в этом режиме',
+  'bottomBar.summon.needTarget': 'Сначала выберите цель для призванного',
+  'bottomBar.summon.normalTip': 'Обычный: призванный остаётся с вами и не атакует',
+  'bottomBar.summon.randomTip': 'Случайно: атакует всё рядом',
+  'bottomBar.summon.ownerTip': 'Хозяин: атакует то, что атакуете вы',
+  'bottomBar.summon.targetTip': 'Цель: атакует вашу текущую цель, пока она не умрёт',
   'exp.title': 'Опыт',
 } satisfies Partial<Record<keyof typeof en, string>>;

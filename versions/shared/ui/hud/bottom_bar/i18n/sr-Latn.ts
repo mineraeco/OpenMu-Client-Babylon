@@ -21,6 +21,13 @@ export default {
   'bottomBar.pet.title': 'Komanda gavrana',
   'bottomBar.pet.current': 'Gavran je u ovom režimu',
   'bottomBar.pet.needTarget': 'Prvo izaberi metu za gavrana',
+  'bottomBar.summon.title': 'Naredba prizvanom',
+  'bottomBar.summon.current': 'Prizvani je u ovom režimu',
+  'bottomBar.summon.needTarget': 'Prvo izaberi metu za prizvanog',
+  'bottomBar.summon.normalTip': 'Normalno: prizvani ostaje s tobom i ne napada',
+  'bottomBar.summon.randomTip': 'Nasumično: napada sve u blizini',
+  'bottomBar.summon.ownerTip': 'Vlasnik: napada ono što ti napadaš',
+  'bottomBar.summon.targetTip': 'Meta: napada tvoju trenutnu metu dok ne umre',
   'exp.title': 'Iskustvo',
   'bottomBar.menu': 'Meni',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -1,7 +1,7 @@
 import { COMBAT_BUS } from '@/controllers/sound/combatSounds';
 import { EventBus } from '@/core/eventBus';
 import { PetAttackPacket, PetAttackPetSkillTypeEnum, PetInfoResponsePacket, PetModePacket } from '@versions/shared/packets/ServerToClientPackets';
-import { Pets } from './state';
+import { Pets, SUMMON_PET_TYPE } from './state';
 import { Ecs } from '@/ecs/current';
 import { playSfx } from '@/controllers/sound/sfx';
 
@@ -25,7 +25,8 @@ export function installNet(): void {
   EventBus.on('PetMode', packet => {
     if (packet.byteLength < PetModePacket.Length!) return;
     const p = new PetModePacket(packet);
-    Pets.setPetMode(p.PetCommandMode, p.TargetId);
+    if (p.Pet === SUMMON_PET_TYPE) Pets.setSummonMode(p.PetCommandMode);
+    else Pets.setPetMode(p.PetCommandMode, p.TargetId);
   });
 
   /** A8 - `CSPetSystem::SetAttack` (:276/:280); sound only, at the owner. */

@@ -21,6 +21,13 @@ export default {
   'bottomBar.pet.title': 'Perintah gagak',
   'bottomBar.pet.current': 'Gagak sedang dalam mode ini',
   'bottomBar.pet.needTarget': 'Pilih sasaran untuk gagak terlebih dulu',
+  'bottomBar.summon.title': 'Perintah panggilan',
+  'bottomBar.summon.current': 'Panggilan dalam mode ini',
+  'bottomBar.summon.needTarget': 'Pilih dulu target untuk panggilan',
+  'bottomBar.summon.normalTip': 'Normal: panggilan tetap bersamamu dan tidak menyerang',
+  'bottomBar.summon.randomTip': 'Acak: menyerang apa saja di dekat',
+  'bottomBar.summon.ownerTip': 'Pemilik: menyerang apa yang kamu serang',
+  'bottomBar.summon.targetTip': 'Target: menyerang targetmu sekarang sampai mati',
   'exp.title': 'Pengalaman',
   'bottomBar.menu': 'Menu',
 } satisfies Partial<Record<keyof typeof en, string>>;

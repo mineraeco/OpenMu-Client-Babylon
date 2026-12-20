@@ -23,5 +23,12 @@ export default {
   'bottomBar.pet.title': 'Rabenbefehl',
   'bottomBar.pet.current': 'Der Rabe ist in diesem Modus',
   'bottomBar.pet.needTarget': 'Wähle zuerst ein Ziel für den Raben',
+  'bottomBar.summon.title': 'Befehl der Beschwörung',
+  'bottomBar.summon.current': 'Die Beschwörung ist in diesem Modus',
+  'bottomBar.summon.needTarget': 'Wähle zuerst ein Ziel für die Beschwörung',
+  'bottomBar.summon.normalTip': 'Normal: die Beschwörung bleibt bei dir und greift nicht an',
+  'bottomBar.summon.randomTip': 'Zufällig: greift alles in der Nähe an',
+  'bottomBar.summon.ownerTip': 'Besitzer: greift an, was du angreifst',
+  'bottomBar.summon.targetTip': 'Ziel: greift dein aktuelles Ziel an, bis es stirbt',
   'exp.title': 'Erfahrung',
 } satisfies Partial<Record<keyof typeof en, string>>;

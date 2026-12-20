@@ -22,5 +22,12 @@ export default {
   'bottomBar.pet.title': 'Rozkaz kruka',
   'bottomBar.pet.current': 'Kruk jest w tym trybie',
   'bottomBar.pet.needTarget': 'Najpierw wybierz cel dla kruka',
+  'bottomBar.summon.title': 'Rozkaz przywołańca',
+  'bottomBar.summon.current': 'Przywołaniec jest w tym trybie',
+  'bottomBar.summon.needTarget': 'Najpierw wybierz cel dla przywołańca',
+  'bottomBar.summon.normalTip': 'Normalny: przywołaniec zostaje przy tobie i nie atakuje',
+  'bottomBar.summon.randomTip': 'Losowy: atakuje wszystko w pobliżu',
+  'bottomBar.summon.ownerTip': 'Właściciel: atakuje to, co ty atakujesz',
+  'bottomBar.summon.targetTip': 'Cel: atakuje twój obecny cel, aż zginie',
   'exp.title': 'Doświadczenie',
 } satisfies Partial<Record<keyof typeof en, string>>;

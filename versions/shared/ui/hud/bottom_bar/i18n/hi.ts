@@ -21,6 +21,13 @@ export default {
   'bottomBar.pet.title': 'कौवे का आदेश',
   'bottomBar.pet.current': 'कौवा इस मोड में है',
   'bottomBar.pet.needTarget': 'पहले कौवे के लिए एक लक्ष्य चुनें',
+  'bottomBar.summon.title': 'आह्वान का आदेश',
+  'bottomBar.summon.current': 'आह्वान इस मोड में है',
+  'bottomBar.summon.needTarget': 'पहले आह्वान के लिए लक्ष्य चुनें',
+  'bottomBar.summon.normalTip': 'सामान्य: आह्वान आपके साथ रहता है और हमला नहीं करता',
+  'bottomBar.summon.randomTip': 'यादृच्छिक: पास की किसी भी चीज़ पर हमला करता है',
+  'bottomBar.summon.ownerTip': 'मालिक: जिस पर आप हमला करें उस पर हमला करता है',
+  'bottomBar.summon.targetTip': 'लक्ष्य: आपके मौजूदा लक्ष्य पर उसके मरने तक हमला करता है',
   'exp.title': 'अनुभव',
   'bottomBar.menu': 'मेनू',
 } satisfies Partial<Record<keyof typeof en, string>>;

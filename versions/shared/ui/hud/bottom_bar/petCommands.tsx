@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import { t, type TextKey } from '@/i18n';
-import { Pets } from '@/modules/pets';
+import { Pets, SUMMON_PET_TYPE, useOwnSummon } from '@/modules/pets';
 import { Hero } from '@/modules/hero';
 import { addNotification } from '@/modules/chat';
 import { Ecs } from '@/ecs/current';
@@ -55,17 +55,25 @@ function ravenEquipped(): boolean {
   return !!item && item.group === PET_GROUP && item.num === DARK_RAVEN_INDEX;
 }
 
+/** The hero's attack target for a Target command, or null after telling the player to pick one. */
+function commandTarget(mode: PetCommandModeEnum, needTargetKey: TextKey): number | null {
+  if (mode !== PetCommandModeEnum.AttackTarget) return NO_TARGET;
+  const target = Ecs.world?.attackTarget?.netId ?? NO_TARGET;
+  if (target !== NO_TARGET) return target;
+  addNotification(t(needTargetKey), 'error');
+  return null;
+}
+
 /** Shared with the pet info window's command boxes. */
 export function sendRavenCommand(mode: PetCommandModeEnum): void {
-  let target = NO_TARGET;
-  if (mode === PetCommandModeEnum.AttackTarget) {
-    target = Ecs.world?.attackTarget?.netId ?? NO_TARGET;
-    if (target === NO_TARGET) {
-      addNotification(t('bottomBar.pet.needTarget'), 'error');
-      return;
-    }
-  }
-  Pets.sendPetCommand(mode, target);
+  const target = commandTarget(mode, 'bottomBar.pet.needTarget');
+  if (target !== null) Pets.sendPetCommand(mode, target);
+}
+
+/** Ours (MekkaMU): the elf's summon takes the raven's four commands. */
+export function sendSummonCommand(mode: PetCommandModeEnum): void {
+  const target = commandTarget(mode, 'bottomBar.summon.needTarget');
+  if (target !== null) Pets.sendPetCommand(mode, target, SUMMON_PET_TYPE);
 }
 
 export const PetCommandBar = observer(({ community }: { community: boolean }) => {
@@ -102,46 +110,77 @@ export const PetCommandBar = observer(({ community }: { community: boolean }) =>
   );
 });
 
-/** The hover summary of a raven command: what it does, and whether the raven is in it now. */
-function ravenTip(command: (typeof COMMANDS)[number], current: boolean): TipLine[] {
+type CommandTexts = { titleKey: TextKey; currentKey: TextKey; tipKeys?: Record<number, TextKey> };
+
+/** The hover summary of a command: what it does, and whether the raven or summon is in it now. */
+function commandTip(command: (typeof COMMANDS)[number], current: boolean, texts: CommandTexts): TipLine[] {
   const lines: TipLine[] = [
-    { text: t('bottomBar.pet.title'), color: 'white', bold: true },
-    { text: t(command.tipKey), color: 'white' },
+    { text: t(texts.titleKey), color: 'white', bold: true },
+    { text: t(texts.tipKeys?.[command.mode] ?? command.tipKey), color: 'white' },
   ];
-  if (current) lines.push({ text: t('bottomBar.pet.current'), color: 'blue' });
+  if (current) lines.push({ text: t(texts.currentKey), color: 'blue' });
   return lines;
 }
 
-/**
- * MekkaMU: the four raven commands as boxes of the skill fan, after the skills, with a summary on hover. A click
- * sends the command and closes the fan, like picking a skill.
- */
-export const RavenFanBoxes = observer(({ position, width, height, onPick }: {
+type FanBoxesProps = {
   position(index: number): { left: number; top: number };
   width: number;
   height: number;
   onPick(): void;
+};
+
+/** The four commands as boxes of the skill fan, with a summary on hover; a click sends one and closes the fan. */
+const CommandFanBoxes = observer(({ position, width, height, onPick, current, send, texts }: FanBoxesProps & {
+  current: number;
+  send(mode: PetCommandModeEnum): void;
+  texts: CommandTexts;
 }) => {
   const [tip, setTip] = useState<{ index: number; x: number; y: number } | null>(null);
-  if (!ravenEquipped()) return null;
-  const current = Pets.petMode;
   return <>
     {COMMANDS.map((command, i) => <div
       key={command.mode}
       className={`pet-command fan${current === command.mode ? ' selected' : ''}`}
-      aria-label={t(command.tipKey)}
+      aria-label={t(texts.tipKeys?.[command.mode] ?? command.tipKey)}
       style={{ ...position(i), width, height }}
       onPointerDown={e => e.stopPropagation()}
       onPointerMove={e => setTip({ index: i, x: e.clientX, y: e.clientY })}
       onPointerLeave={() => setTip(null)}
       onClick={uiClick(() => {
         setTip(null);
-        sendRavenCommand(command.mode);
+        send(command.mode);
         onPick();
       })}
     >
       <span>{t(command.labelKey)}</span>
     </div>)}
-    {tip && <MuTipList lines={ravenTip(COMMANDS[tip.index], current === COMMANDS[tip.index].mode)} x={tip.x} y={tip.y} />}
+    {tip && <MuTipList
+      lines={commandTip(COMMANDS[tip.index], current === COMMANDS[tip.index].mode, texts)}
+      x={tip.x}
+      y={tip.y}
+    />}
   </>;
+});
+
+const RAVEN_TEXTS: CommandTexts = { titleKey: 'bottomBar.pet.title', currentKey: 'bottomBar.pet.current' };
+const SUMMON_TEXTS: CommandTexts = {
+  titleKey: 'bottomBar.summon.title',
+  currentKey: 'bottomBar.summon.current',
+  tipKeys: {
+    [PetCommandModeEnum.Normal]: 'bottomBar.summon.normalTip',
+    [PetCommandModeEnum.AttackRandom]: 'bottomBar.summon.randomTip',
+    [PetCommandModeEnum.AttackWithOwner]: 'bottomBar.summon.ownerTip',
+    [PetCommandModeEnum.AttackTarget]: 'bottomBar.summon.targetTip',
+  },
+};
+
+/** MekkaMU: the four raven commands as boxes of the skill fan, after the skills. */
+export const RavenFanBoxes = observer((props: FanBoxesProps) => {
+  if (!ravenEquipped()) return null;
+  return <CommandFanBoxes {...props} current={Pets.petMode} send={sendRavenCommand} texts={RAVEN_TEXTS} />;
+});
+
+/** MekkaMU: the same four commands for the elf's summon, while it is alive. */
+export const SummonFanBoxes = observer((props: FanBoxesProps) => {
+  if (!useOwnSummon()) return null;
+  return <CommandFanBoxes {...props} current={Pets.summonMode} send={sendSummonCommand} texts={SUMMON_TEXTS} />;
 });

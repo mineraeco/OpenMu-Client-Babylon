@@ -23,5 +23,12 @@ export default {
   'bottomBar.pet.title': 'Команда на гарвана',
   'bottomBar.pet.current': 'Гарванът е в този режим',
   'bottomBar.pet.needTarget': 'Първо избери цел за гарвана',
+  'bottomBar.summon.title': 'Команда на призования',
+  'bottomBar.summon.current': 'Призованият е в този режим',
+  'bottomBar.summon.needTarget': 'Първо избери цел за призования',
+  'bottomBar.summon.normalTip': 'Нормален: призованият остава с теб и не атакува',
+  'bottomBar.summon.randomTip': 'Случаен: атакува всичко наблизо',
+  'bottomBar.summon.ownerTip': 'Господар: атакува това, което атакуваш ти',
+  'bottomBar.summon.targetTip': 'Цел: атакува текущата ти цел, докато умре',
   'exp.title': 'Опит',
 } satisfies Partial<Record<keyof typeof en, string>>;

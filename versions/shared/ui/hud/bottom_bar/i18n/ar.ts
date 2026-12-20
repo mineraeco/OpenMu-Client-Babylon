@@ -21,6 +21,13 @@ export default {
   'bottomBar.pet.title': 'أمر الغراب',
   'bottomBar.pet.current': 'الغراب في هذا الوضع',
   'bottomBar.pet.needTarget': 'اختر هدفا للغراب أولا',
+  'bottomBar.summon.title': 'أمر المستدعى',
+  'bottomBar.summon.current': 'المستدعى في هذا الوضع',
+  'bottomBar.summon.needTarget': 'اختر هدفاً للمستدعى أولاً',
+  'bottomBar.summon.normalTip': 'عادي: يبقى المستدعى معك ولا يهاجم',
+  'bottomBar.summon.randomTip': 'عشوائي: يهاجم أي شيء قريب',
+  'bottomBar.summon.ownerTip': 'المالك: يهاجم ما تهاجمه',
+  'bottomBar.summon.targetTip': 'الهدف: يهاجم هدفك الحالي حتى يموت',
   'exp.title': 'الخبرة',
   'bottomBar.menu': 'القائمة',
 } satisfies Partial<Record<keyof typeof en, string>>;

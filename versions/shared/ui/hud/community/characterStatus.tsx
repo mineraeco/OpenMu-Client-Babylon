@@ -15,6 +15,8 @@ import { InventoryConstants } from '@/core/inventoryConstants';
 import { itemStats } from '@/controllers/item_rules';
 import { itemBaseName } from '@versions/shared/items/itemsDatabase';
 import { DARK_RAVEN, PET_GROUP } from '@versions/shared/items/petItems';
+import { useOwnSummon } from '@/modules/pets';
+import { targetHealth } from '@/modules/hero/hunting';
 import { HeroPortrait } from './heroPortrait';
 
 const Vital = observer(({ label, current, max, fraction }: {
@@ -38,6 +40,33 @@ export const EquippedPetLife = observer(function EquippedPetLife() {
       <progress aria-label={name} value={item.durability} max={maximum} />
     </div>;
   })}</>;
+});
+
+/** Ours (MekkaMU): the elf's live summon under the pets, its health read from the server each second. */
+export const SummonLife = observer(function SummonLife() {
+  const summon = useOwnSummon();
+  const [life, setLife] = useState<{ netId: number; hp: number; max: number } | null>(null);
+  const netId = summon?.netId;
+  useEffect(() => {
+    if (netId === undefined) return;
+    let active = true;
+    let timer: number;
+    const refresh = async () => {
+      try {
+        const mob = await targetHealth(netId);
+        if (active) setLife(mob ? { netId, hp: Math.max(0, mob.hp), max: mob.max } : null);
+      } catch { if (active) setLife(null); }
+      if (active) timer = window.setTimeout(refresh, 1000);
+    };
+    void refresh();
+    return () => { active = false; window.clearTimeout(timer); };
+  }, [netId]);
+  if (!summon) return null;
+  const known = life?.netId === summon.netId && life.max > 0 ? life : null;
+  return <div className="hero-pet-life">
+    <div><span>{summon.name}</span>{known && <b>{known.hp.toLocaleString(i18n.language)}/{known.max.toLocaleString(i18n.language)}</b>}</div>
+    <progress aria-label={summon.name} value={known?.hp ?? 1} max={known?.max ?? 1} />
+  </div>;
 });
 
 function readPerformance() {

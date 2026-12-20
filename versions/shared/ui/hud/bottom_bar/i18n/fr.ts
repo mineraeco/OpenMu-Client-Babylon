@@ -23,5 +23,12 @@ export default {
   'bottomBar.pet.title': 'Ordre du corbeau',
   'bottomBar.pet.current': 'Le corbeau est dans ce mode',
   'bottomBar.pet.needTarget': 'Choisissez d’abord une cible pour le corbeau',
+  'bottomBar.summon.title': 'Ordre de l\'invocation',
+  'bottomBar.summon.current': 'L\'invocation est dans ce mode',
+  'bottomBar.summon.needTarget': 'Choisissez d\'abord une cible pour l\'invocation',
+  'bottomBar.summon.normalTip': 'Normal : l\'invocation reste avec vous et n\'attaque pas',
+  'bottomBar.summon.randomTip': 'Aléatoire : attaque tout ce qui est proche',
+  'bottomBar.summon.ownerTip': 'Maître : attaque ce que vous attaquez',
+  'bottomBar.summon.targetTip': 'Cible : attaque votre cible actuelle jusqu\'à sa mort',
   'exp.title': 'Expérience',
 } satisfies Partial<Record<keyof typeof en, string>>;

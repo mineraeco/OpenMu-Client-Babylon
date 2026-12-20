@@ -22,5 +22,12 @@ export default {
   'bottomBar.pet.title': '까마귀 명령',
   'bottomBar.pet.current': '까마귀가 이 모드입니다',
   'bottomBar.pet.needTarget': '먼저 까마귀의 대상을 지정하세요',
+  'bottomBar.summon.title': '소환수 명령',
+  'bottomBar.summon.current': '소환수가 이 모드입니다',
+  'bottomBar.summon.needTarget': '먼저 소환수의 대상을 선택하세요',
+  'bottomBar.summon.normalTip': '기본: 소환수가 곁에 있고 공격하지 않습니다',
+  'bottomBar.summon.randomTip': '무작위: 근처의 적을 공격합니다',
+  'bottomBar.summon.ownerTip': '주인: 당신이 공격하는 대상을 공격합니다',
+  'bottomBar.summon.targetTip': '대상: 현재 대상을 죽을 때까지 공격합니다',
   'exp.title': '경험치',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -21,6 +21,13 @@ export default {
   'bottomBar.pet.title': 'Ordre del corb',
   'bottomBar.pet.current': 'El corb és en aquest mode',
   'bottomBar.pet.needTarget': 'Primer selecciona un objectiu per al corb',
+  'bottomBar.summon.title': 'Ordre de la invocació',
+  'bottomBar.summon.current': 'La invocació és en aquest mode',
+  'bottomBar.summon.needTarget': 'Tria abans un objectiu per a la invocació',
+  'bottomBar.summon.normalTip': 'Normal: la invocació es queda amb tu i no ataca',
+  'bottomBar.summon.randomTip': 'Aleatori: ataca el que tingui a prop',
+  'bottomBar.summon.ownerTip': 'Amo: ataca el que tu ataques',
+  'bottomBar.summon.targetTip': 'Objectiu: ataca el teu objectiu actual fins que mori',
   'exp.title': 'Experiència',
   'bottomBar.menu': 'Menú',
 } satisfies Partial<Record<keyof typeof en, string>>;

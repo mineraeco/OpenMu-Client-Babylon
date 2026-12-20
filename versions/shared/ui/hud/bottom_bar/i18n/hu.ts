@@ -21,6 +21,13 @@ export default {
   'bottomBar.pet.title': 'Holló parancs',
   'bottomBar.pet.current': 'A holló ebben a módban van',
   'bottomBar.pet.needTarget': 'Előbb jelölj ki célpontot a hollónak',
+  'bottomBar.summon.title': 'Idézett lény parancsa',
+  'bottomBar.summon.current': 'Az idézett lény ebben a módban van',
+  'bottomBar.summon.needTarget': 'Előbb válassz célpontot az idézett lénynek',
+  'bottomBar.summon.normalTip': 'Normál: az idézett lény veled marad és nem támad',
+  'bottomBar.summon.randomTip': 'Véletlen: bármit megtámad a közelben',
+  'bottomBar.summon.ownerTip': 'Gazda: azt támadja, amit te',
+  'bottomBar.summon.targetTip': 'Célpont: a jelenlegi célpontodat támadja, amíg meg nem hal',
   'exp.title': 'Tapasztalat',
   'bottomBar.menu': 'Menü',
 } satisfies Partial<Record<keyof typeof en, string>>;
