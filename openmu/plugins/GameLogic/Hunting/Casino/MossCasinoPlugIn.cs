@@ -71,19 +71,27 @@ public sealed class MossCasinoPlugIn : IPlayerTalkToNpcPlugIn, ISupportCustomCon
                 chance = prize.Weight * 100.0 / total,
             };
         });
-        var payload = JsonSerializer.SerializeToUtf8Bytes(new { casino = new { cost = rules.Cost, wcoin = account.WCoinC, characterClass = characterClass?.Number, prizes = table } }, Json);
+        var payload = JsonSerializer.SerializeToUtf8Bytes(new { casino = new { cost = rules.Cost, wcoin = account.WCoinC, characterClass = characterClass?.Number, batches = rules.BatchSizes, prizes = table } }, Json);
         await player.InvokeViewPlugInAsync<IModulePacketViewPlugIn>(view => view.SendModulePacketAsync("hero", payload)).ConfigureAwait(false);
     }
 
-    /// <summary>One spin: takes the cost, rolls a prize and hands it over.</summary>
-    /// <returns>The prize and the balance after it, or why the spin was refused.</returns>
-    internal static async ValueTask<object> SpinAsync(Player player)
+    /// <summary>
+    /// Spins <paramref name="count"/> times (1, 10, 50 or 100): each spin takes the cost, rolls a prize and hands it
+    /// over. A batch stops early when the coins run out or an item doesn't fit; the spins not made cost nothing.
+    /// </summary>
+    /// <returns>The prizes and the balance after them, or why no spin was made.</returns>
+    internal static async ValueTask<object> SpinAsync(Player player, int count)
     {
         var settings = rules;
         if (player.OpenedNpc is not { } moss || moss.Definition.Number != settings.NpcNumber
             || player.SelectedCharacter is not { } character || player.Account is not { } account || player.Inventory is not { } inventory)
         {
             return new { refusal = "npc" };
+        }
+
+        if (!settings.BatchSizes.Contains(count))
+        {
+            count = 1;
         }
 
         var gate = Spinning.GetValue(player, _ => new SemaphoreSlim(1, 1));
@@ -95,75 +103,105 @@ public sealed class MossCasinoPlugIn : IPlayerTalkToNpcPlugIn, ISupportCustomCon
         var released = false;
         try
         {
-            if (account.WCoinC < settings.Cost)
+            var total = Math.Max(1, settings.Prizes.Sum(p => Math.Max(0, p.Weight)));
+            var balance = account.WCoinC;
+            var items = new List<Item>();
+            var prizes = new List<object>();
+            string? stop = null;
+            for (var spin = 0; spin < count; spin++)
             {
-                return new { refusal = "wcoin", wcoin = account.WCoinC };
-            }
-
-            var prize = Roll(settings, Random.Shared.Next(Math.Max(1, settings.Prizes.Sum(p => Math.Max(0, p.Weight)))));
-            Item? item = null;
-            if (prize.Kind != MossCasinoPrizeKind.WCoin)
-            {
-                if (CreateItem(settings, prize, player.GameContext.Configuration, character.CharacterClass) is not { } temporary)
+                if (balance < settings.Cost)
                 {
-                    return new { refusal = "failed" };
+                    stop = "wcoin";
+                    break;
                 }
 
-                if (inventory.CheckInvSpace(temporary) is not { } slot)
+                var prize = Roll(settings, Random.Shared.Next(total));
+                Item? item = null;
+                if (prize.Kind != MossCasinoPrizeKind.WCoin)
                 {
-                    return new { refusal = "inventory" };
+                    if (CreateItem(settings, prize, player.GameContext.Configuration, character.CharacterClass) is not { } temporary)
+                    {
+                        stop = "failed";
+                        break;
+                    }
+
+                    if (inventory.CheckInvSpace(temporary) is not { } slot)
+                    {
+                        stop = "inventory";
+                        break;
+                    }
+
+                    item = temporary.MakePersistent(player.PersistenceContext);
+                    if (!await inventory.AddItemAsync(slot, item).ConfigureAwait(false))
+                    {
+                        player.PersistenceContext.Detach(item);
+                        stop = "inventory";
+                        break;
+                    }
                 }
 
-                item = temporary.MakePersistent(player.PersistenceContext);
-                if (!await inventory.AddItemAsync(slot, item).ConfigureAwait(false))
+                var wcoin = prize.Kind == MossCasinoPrizeKind.WCoin ? prize.Amount : 0;
+                var label = item?.Definition is { } definition ? $"{definition.Group}/{definition.Number}+{item.Level}" : $"{wcoin} WCoin";
+                bool charged;
+                try
                 {
-                    player.PersistenceContext.Detach(item);
-                    return new { refusal = "inventory" };
+                    charged = await MossCasinoRecords.SpinAsync(character.Id, settings.Cost, wcoin, label).ConfigureAwait(false);
                 }
-            }
+                catch (Exception ex)
+                {
+                    player.Logger.LogError(ex, "Moss casino: the spin of {character} could not be saved.", character.Name);
+                    charged = false;
+                }
 
-            var wcoin = prize.Kind == MossCasinoPrizeKind.WCoin ? prize.Amount : 0;
-            var label = item?.Definition is { } definition ? $"{definition.Group}/{definition.Number}+{item.Level}" : $"{wcoin} WCoin";
-            bool charged;
-            try
-            {
-                charged = await MossCasinoRecords.SpinAsync(character.Id, settings.Cost, wcoin, label).ConfigureAwait(false);
-            }
-            catch (Exception ex)
-            {
-                player.Logger.LogError(ex, "Moss casino: the spin of {character} could not be saved.", character.Name);
-                charged = false;
-            }
+                if (!charged)
+                {
+                    if (item is not null)
+                    {
+                        await inventory.RemoveItemAsync(item).ConfigureAwait(false);
+                        player.PersistenceContext.Detach(item);
+                    }
 
-            if (!charged)
-            {
+                    stop = "failed";
+                    break;
+                }
+
+                balance += wcoin - settings.Cost;
                 if (item is not null)
                 {
-                    await inventory.RemoveItemAsync(item).ConfigureAwait(false);
-                    player.PersistenceContext.Detach(item);
+                    items.Add(item);
                 }
 
-                return new { refusal = "failed" };
-            }
-
-            player.Logger.LogInformation("Moss casino: {character} won {prize}.", character.Name, label);
-
-            // The prize shows once the wheel of the client stopped on it; until then the next spin waits.
-            released = true;
-            _ = RevealAsync(player, item, gate, settings.RevealMilliseconds);
-            return new
-            {
-                refusal = (string?)null,
-                wcoin = account.WCoinC - settings.Cost + wcoin,
-                prize = new
+                prizes.Add(new
                 {
                     kind = prize.Kind.ToString(),
                     group = item?.Definition?.Group ?? 0,
                     number = item?.Definition?.Number ?? 0,
                     level = item?.Level ?? 0,
                     excellent = item?.ItemOptions.Count(link => link.ItemOption?.OptionType == ItemOptionTypes.Excellent) ?? 0,
+                    luck = item?.ItemOptions.Any(link => link.ItemOption?.OptionType == ItemOptionTypes.Luck) ?? false,
+                    sockets = item?.SocketCount ?? 0,
                     amount = wcoin,
-                },
+                });
+            }
+
+            if (prizes.Count == 0)
+            {
+                return new { refusal = stop ?? "failed", wcoin = account.WCoinC };
+            }
+
+            player.Logger.LogInformation("Moss casino: {character} made {spins} spins.", character.Name, prizes.Count);
+
+            // The prizes show once the wheel of the client stopped; a batch rolls a short wheel. Until then the next spin waits.
+            released = true;
+            _ = RevealAsync(player, items, gate, count > 1 ? settings.BatchRevealMilliseconds : settings.RevealMilliseconds);
+            return new
+            {
+                refusal = (string?)null,
+                stopped = stop,
+                wcoin = balance,
+                prize = prizes[0],
+                prizes,
             };
         }
         finally
@@ -176,15 +214,18 @@ public sealed class MossCasinoPlugIn : IPlayerTalkToNpcPlugIn, ISupportCustomCon
     }
 
     /// <summary>Shows the coins and the item of a spin after the wheel's time, then lets the next spin in.</summary>
-    private static async Task RevealAsync(Player player, Item? item, SemaphoreSlim gate, int delay)
+    private static async Task RevealAsync(Player player, IReadOnlyList<Item> items, SemaphoreSlim gate, int delay)
     {
         try
         {
             await Task.Delay(Math.Max(0, delay)).ConfigureAwait(false);
             await player.ApplyPendingCashShopCoinGrantsAsync().ConfigureAwait(false);
-            if (item is not null && player.Inventory?.Items.Contains(item) == true)
+            foreach (var item in items)
             {
-                await player.InvokeViewPlugInAsync<IItemAppearPlugIn>(p => p.ItemAppearAsync(item)).ConfigureAwait(false);
+                if (player.Inventory?.Items.Contains(item) == true)
+                {
+                    await player.InvokeViewPlugInAsync<IItemAppearPlugIn>(p => p.ItemAppearAsync(item)).ConfigureAwait(false);
+                }
             }
         }
         catch (Exception ex)
@@ -219,17 +260,42 @@ public sealed class MossCasinoPlugIn : IPlayerTalkToNpcPlugIn, ISupportCustomCon
             case MossCasinoPrizeKind.Jewel:
                 var jewel = settings.Jewels[Random.Shared.Next(settings.Jewels.Count)];
                 return Fixed(configuration, jewel.Group, jewel.Number, 0);
+            case MossCasinoPrizeKind.Bundle:
+                var bundle = settings.Bundles[Random.Shared.Next(settings.Bundles.Count)];
+                return Fixed(configuration, bundle.Group, bundle.Number, prize.Level);
             case MossCasinoPrizeKind.WeakExcellent:
             case MossCasinoPrizeKind.EndgameExcellent:
-                return Pool(settings, prize.Kind, configuration, characterClass) is { Length: > 0 } pool
-                    ? Excellent(pool[Random.Shared.Next(pool.Length)], ExcellentOptionCount(prize.Kind))
-                    : null;
+            case MossCasinoPrizeKind.SocketExcellent:
+                if (Pool(settings, prize.Kind, configuration, characterClass) is not { Length: > 0 } pool)
+                {
+                    return null;
+                }
+
+                var item = Excellent(pool[Random.Shared.Next(pool.Length)], ExcellentOptionCount(prize.Kind));
+                var luck = prize.Kind switch
+                {
+                    MossCasinoPrizeKind.SocketExcellent => true,
+                    MossCasinoPrizeKind.EndgameExcellent => Random.Shared.Next(100) < settings.EndgameLuckPercent,
+                    _ => false,
+                };
+                if (luck && item.Definition is { } definition
+                    && definition.PossibleItemOptions.SelectMany(group => group.PossibleOptions).FirstOrDefault(option => option.OptionType == ItemOptionTypes.Luck) is { } luckOption)
+                {
+                    item.ItemOptions.Add(new ItemOptionLink { ItemOption = luckOption });
+                }
+
+                if (prize.Kind == MossCasinoPrizeKind.SocketExcellent)
+                {
+                    item.SocketCount = Math.Min(5, item.Definition?.MaximumSockets ?? 0);
+                }
+
+                return item;
             default:
                 return Fixed(configuration, prize.Group, prize.Number, prize.Level);
         }
     }
 
-    private static int ExcellentOptionCount(MossCasinoPrizeKind kind) => kind == MossCasinoPrizeKind.EndgameExcellent ? 2 : 1;
+    private static int ExcellentOptionCount(MossCasinoPrizeKind kind) => kind is MossCasinoPrizeKind.EndgameExcellent or MossCasinoPrizeKind.SocketExcellent ? 2 : 1;
 
     /// <summary>
     /// The weapons, armor and shields an Excellent prize comes from: only those the character's class can wear (owner,
@@ -240,7 +306,8 @@ public sealed class MossCasinoPlugIn : IPlayerTalkToNpcPlugIn, ISupportCustomCon
         Func<ItemDefinition, bool>? inPool = kind switch
         {
             MossCasinoPrizeKind.WeakExcellent => def => def.DropLevel <= settings.JunkMaximumDropLevel,
-            MossCasinoPrizeKind.EndgameExcellent => def => def.Requirements.Any(req => req.Attribute == Stats.Level && req.MinimumValue == settings.EndgameRequiredLevel),
+            MossCasinoPrizeKind.EndgameExcellent => def => def.MaximumSockets == 0 && def.Requirements.Any(req => req.Attribute == Stats.Level && req.MinimumValue == settings.EndgameRequiredLevel),
+            MossCasinoPrizeKind.SocketExcellent => def => def.MaximumSockets >= 5,
             _ => null,
         };
         if (inPool is null)
@@ -249,7 +316,7 @@ public sealed class MossCasinoPlugIn : IPlayerTalkToNpcPlugIn, ISupportCustomCon
         }
 
         var options = ExcellentOptionCount(kind);
-        return configuration.Items.Where(def => def.IsActive && def.Group < 12 && def.MaximumSockets == 0 && inPool(def)
+        return configuration.Items.Where(def => def.IsActive && def.Group < 12 && (kind == MossCasinoPrizeKind.SocketExcellent || def.MaximumSockets == 0) && inPool(def)
             && (characterClass is null || def.QualifiedCharacters.Contains(characterClass))
             && ExcellentOptions(def).Count() >= options).ToArray();
     }

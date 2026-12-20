@@ -236,17 +236,18 @@ let onColiseum: ((state: ColiseumState) => void) | undefined;
 export function listenColiseum(listener: (state: ColiseumState) => void) { onColiseum = listener; }
 
 /** Moss's casino (`openmu/plugins/GameLogic/Hunting/Casino`): a prize of the table and its chance in percent. */
-export type CasinoPrizeKind = 'Item' | 'Jewel' | 'WCoin' | 'WeakExcellent' | 'EndgameExcellent';
+export type CasinoPrizeKind = 'Item' | 'Jewel' | 'WCoin' | 'WeakExcellent' | 'EndgameExcellent' | 'Bundle' | 'SocketExcellent';
 export type CasinoPrizeLine = { kind: CasinoPrizeKind; group: number; number: number; level: number; amount: number; chance: number };
 /** The window Moss opens: the cost of a spin, the account's WCoin and the table; the Excellent lines carry an item of the hero's class. */
-export type CasinoState = { cost: number; wcoin: number; characterClass?: number; prizes: CasinoPrizeLine[] };
+export type CasinoState = { cost: number; wcoin: number; characterClass?: number; batches?: number[]; prizes: CasinoPrizeLine[] };
 /** What a spin gave: the item (its excellent options counted) or the WCoin. */
-export type CasinoPrize = { kind: CasinoPrizeKind; group: number; number: number; level: number; excellent: number; amount: number };
-export type CasinoSpin = { refusal: string | null; wcoin?: number; prize?: CasinoPrize };
+export type CasinoPrize = { kind: CasinoPrizeKind; group: number; number: number; level: number; excellent: number; luck?: boolean; sockets?: number; amount: number };
+/** `prizes` holds every spin of a batch; `stopped` says why a batch ended early (`inventory`, `wcoin`). */
+export type CasinoSpin = { refusal: string | null; wcoin?: number; prize?: CasinoPrize; prizes?: CasinoPrize[]; stopped?: string | null };
 const casinoSpins = moduleRequest<{ id: number; casino: CasinoSpin }>('Casino', r => typeof r.casino === 'object' && r.casino !== null && 'refusal' in r.casino);
-/** One spin at Moss; the answer has the prize, or why it was refused. */
-export async function casinoSpinRequest(): Promise<CasinoSpin> {
-  return (await casinoSpins.request({ op: 'casinoSpin' })).casino;
+/** One spin at Moss, or a batch of them; the answer has the prizes, or why it was refused. */
+export async function casinoSpinRequest(count = 1): Promise<CasinoSpin> {
+  return (await casinoSpins.request({ op: 'casinoSpin', count })).casino;
 }
 let onCasino: ((state: CasinoState) => void) | undefined;
 export function listenCasino(listener: (state: CasinoState) => void) { onCasino = listener; }
@@ -256,7 +257,8 @@ function readTower(bytes: Uint8Array) {
   try { packet = JSON.parse(new TextDecoder().decode(bytes)); } catch { return; }
   if (packet?.tower && Number.isInteger(packet.tower.floor)) onTower?.(packet.tower);
   if (packet?.coliseum && typeof packet.coliseum === 'object') onColiseum?.(packet.coliseum);
-  if (packet?.casino && Array.isArray(packet.casino.prizes)) onCasino?.(packet.casino);
+  // The window's table has the cost; a spin's answer (which has its own prizes) is a request reply.
+  if (packet?.casino && typeof packet.casino.cost === 'number' && Array.isArray(packet.casino.prizes)) onCasino?.(packet.casino);
 }
 
 /** A star's prize: WCoin for the account and items as [group, number, level, count]. */

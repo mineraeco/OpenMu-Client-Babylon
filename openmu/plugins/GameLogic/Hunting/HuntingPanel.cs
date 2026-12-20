@@ -105,7 +105,7 @@ internal static class HuntingPanel
         }
         else if (req.Op == "casinoSpin")
         {
-            response = new { req.Id, casino = await MossCasinoPlugIn.SpinAsync(player).ConfigureAwait(false) };
+            response = new { req.Id, casino = await MossCasinoPlugIn.SpinAsync(player, req.Count).ConfigureAwait(false) };
         }
         else if (req.Op == "towerEnter")
         {
@@ -280,5 +280,5 @@ internal static class HuntingPanel
         };
     }
 
-    private sealed record Request(int Id, string Op, int Milestone, string? Gem, ushort Target, List<byte>? Classes, bool Weekly, short Map, byte X, byte Y, string? Kind, string? Key, bool On, int Stake, string? Name, int Challenge, int Side, bool Party, string? Achievement, int Star, List<string>? Names);
+    private sealed record Request(int Id, string Op, int Milestone, string? Gem, ushort Target, List<byte>? Classes, bool Weekly, short Map, byte X, byte Y, string? Kind, string? Key, bool On, int Stake, string? Name, int Challenge, int Side, bool Party, string? Achievement, int Star, List<string>? Names, int Count);
 }

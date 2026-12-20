@@ -5,7 +5,11 @@
 namespace MUnique.OpenMU.GameLogic.Hunting.Casino;
 
 /// <summary>The rules of Moss's casino, editable on the plugin in the admin panel.</summary>
-/// <remarks>The prize table is the owner's of 20 December 2026: 25 WCoin a spin, common junk and jewels, rare talismans and bundles.</remarks>
+/// <remarks>
+/// The prize table is the owner's of 20 December 2026: 25 WCoin a spin, rare talismans and bundles. The weak Excellent
+/// items filled the inventory, so 5 WCoin took their place the same day, and bundles of any jewel, 1,000 WCoin and an
+/// Excellent socket item rarer than the talisman of chaos assembly came in.
+/// </remarks>
 public sealed class MossCasinoSettings
 {
     /// <summary>Gets or sets the NPC which runs the casino: Moss the Merchant in Elbeland.</summary>
@@ -16,6 +20,12 @@ public sealed class MossCasinoSettings
 
     /// <summary>Gets or sets how long the client's wheel rolls: the prize shows in the inventory after it.</summary>
     public int RevealMilliseconds { get; set; } = 3400;
+
+    /// <summary>Gets or sets how long the short wheel of a batch rolls.</summary>
+    public int BatchRevealMilliseconds { get; set; } = 1400;
+
+    /// <summary>Gets or sets the spins a player may make at once.</summary>
+    public List<int> BatchSizes { get; set; } = [1, 10, 50, 100];
 
     /// <summary>Gets or sets the highest drop level of the weak Excellent items.</summary>
     public int JunkMaximumDropLevel { get; set; } = 40;
@@ -33,18 +43,32 @@ public sealed class MossCasinoSettings
         new() { Group = 14, Number = 22 },
     ];
 
-    /// <summary>Gets or sets the prizes, each with its weight in ten thousandths.</summary>
+    /// <summary>Gets or sets the packed jewels of the bundle prize: Bless, Soul, Life, Creation and Chaos.</summary>
+    public List<MossCasinoItem> Bundles { get; set; } =
+    [
+        new() { Group = 12, Number = 30 },
+        new() { Group = 12, Number = 31 },
+        new() { Group = 12, Number = 136 },
+        new() { Group = 12, Number = 137 },
+        new() { Group = 12, Number = 141 },
+    ];
+
+    /// <summary>Gets or sets the chance in percent that an endgame Excellent item comes with Luck.</summary>
+    public int EndgameLuckPercent { get; set; } = 50;
+
+    /// <summary>Gets or sets the prizes, each with its weight in hundred thousandths.</summary>
     public List<MossCasinoPrize> Prizes { get; set; } =
     [
-        new() { Kind = MossCasinoPrizeKind.WeakExcellent, Weight = 5200 },
-        new() { Kind = MossCasinoPrizeKind.Jewel, Weight = 3700 },
-        new() { Kind = MossCasinoPrizeKind.Item, Weight = 400, Group = 14, Number = 53 },
-        new() { Kind = MossCasinoPrizeKind.Item, Weight = 300, Group = 14, Number = 170 },
-        new() { Kind = MossCasinoPrizeKind.WCoin, Weight = 200, Amount = 100 },
-        new() { Kind = MossCasinoPrizeKind.Item, Weight = 75, Group = 12, Number = 30, Level = 2 },
-        new() { Kind = MossCasinoPrizeKind.Item, Weight = 75, Group = 12, Number = 31, Level = 2 },
-        new() { Kind = MossCasinoPrizeKind.EndgameExcellent, Weight = 40 },
-        new() { Kind = MossCasinoPrizeKind.Item, Weight = 10, Group = 14, Number = 96 },
+        new() { Kind = MossCasinoPrizeKind.WCoin, Weight = 51900, Amount = 5 },
+        new() { Kind = MossCasinoPrizeKind.Jewel, Weight = 37000 },
+        new() { Kind = MossCasinoPrizeKind.Item, Weight = 4000, Group = 14, Number = 53 },
+        new() { Kind = MossCasinoPrizeKind.Item, Weight = 3000, Group = 14, Number = 170 },
+        new() { Kind = MossCasinoPrizeKind.WCoin, Weight = 2000, Amount = 100 },
+        new() { Kind = MossCasinoPrizeKind.Bundle, Weight = 1500, Level = 2 },
+        new() { Kind = MossCasinoPrizeKind.EndgameExcellent, Weight = 400 },
+        new() { Kind = MossCasinoPrizeKind.Item, Weight = 100, Group = 14, Number = 96 },
+        new() { Kind = MossCasinoPrizeKind.WCoin, Weight = 50, Amount = 1000 },
+        new() { Kind = MossCasinoPrizeKind.SocketExcellent, Weight = 50 },
     ];
 }
 
@@ -63,8 +87,14 @@ public enum MossCasinoPrizeKind
     /// <summary>A low Excellent item with one option and without luck.</summary>
     WeakExcellent,
 
-    /// <summary>An endgame Excellent item with two options.</summary>
+    /// <summary>An endgame Excellent item with two options, with Luck at <see cref="MossCasinoSettings.EndgameLuckPercent"/>.</summary>
     EndgameExcellent,
+
+    /// <summary>One of <see cref="MossCasinoSettings.Bundles"/> at <see cref="MossCasinoPrize.Level"/>.</summary>
+    Bundle,
+
+    /// <summary>An Excellent socket item with two options, Luck and five sockets.</summary>
+    SocketExcellent,
 }
 
 /// <summary>One prize of the casino.</summary>

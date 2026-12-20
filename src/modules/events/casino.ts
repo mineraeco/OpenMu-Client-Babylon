@@ -1,6 +1,6 @@
 import { observable, runInAction } from 'mobx';
 import { t } from '../../i18n';
-import { casinoSpinRequest, listenCasino, type CasinoPrize, type CasinoState } from '../hero/hunting';
+import { casinoSpinRequest, listenCasino, type CasinoPrize, type CasinoSpin, type CasinoState } from '../hero/hunting';
 import type { EventLayer } from './layer';
 
 /**
@@ -10,13 +10,13 @@ import type { EventLayer } from './layer';
  */
 
 const state = observable(
-  { table: null as CasinoState | null, spinning: false, last: null as CasinoPrize | null, message: null as string | null },
+  { table: null as CasinoState | null, spinning: false, last: null as CasinoPrize[] | null, message: null as string | null },
   {},
   { deep: false }
 );
 
 /** Moss's window, or null when it is closed. */
-export function casinoState(): { table: CasinoState; spinning: boolean; last: CasinoPrize | null; message: string | null } | null {
+export function casinoState(): { table: CasinoState; spinning: boolean; last: CasinoPrize[] | null; message: string | null } | null {
   return state.table && { table: state.table, spinning: state.spinning, last: state.last, message: state.message };
 }
 
@@ -38,26 +38,27 @@ function refusalText(refusal: string): string {
   }
 }
 
-/** One spin; the prize or the refusal shows in the window. Returns the prize, for the wheel to land on. */
-export async function spinCasino(): Promise<CasinoPrize | null> {
+/** One spin or a batch; the prizes or the refusal show in the window. Returns the prizes, for the wheel. */
+export async function spinCasino(count = 1): Promise<CasinoPrize[] | null> {
   if (!state.table || state.spinning) return null;
   runInAction(() => {
     state.spinning = true;
     state.message = null;
   });
-  const answer = await casinoSpinRequest().catch(() => ({ refusal: 'failed' } as const));
+  const answer: CasinoSpin = await casinoSpinRequest(count).catch(() => ({ refusal: 'failed' }));
+  const prizes = answer.prizes ?? (answer.prize ? [answer.prize] : []);
   runInAction(() => {
     state.spinning = false;
-    if (state.table && typeof (answer as { wcoin?: number }).wcoin === 'number') {
-      state.table = { ...state.table, wcoin: (answer as { wcoin: number }).wcoin };
-    }
+    if (state.table && typeof answer.wcoin === 'number') state.table = { ...state.table, wcoin: answer.wcoin };
     if (answer.refusal) {
       state.message = refusalText(answer.refusal);
       return;
     }
-    state.last = 'prize' in answer ? answer.prize ?? null : null;
+    state.last = prizes;
+    // A batch that ended early says why, under its prizes.
+    if (answer.stopped) state.message = t('event.casinoStopped', { done: prizes.length, reason: refusalText(answer.stopped) });
   });
-  return answer.refusal ? null : state.last;
+  return answer.refusal ? null : prizes;
 }
 
 function receive(next: CasinoState): void {
