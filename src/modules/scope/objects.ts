@@ -1,5 +1,6 @@
 // Objects in the hero's view: building an NPC or monster, keeping one that entered mid-walk walking,
 // removing one, and the names drawn for players and summons. Other modules' handlers reuse them.
+import { SCENERY_NPCS } from '@versions/shared/monsters/bicho_guard/type';
 import { appearSound } from '@/controllers/sound/packetSounds';
 import { Entity, World } from '@/ecs/world';
 import { MonsterActionType } from '@versions/shared/objects/enum';
@@ -121,7 +122,8 @@ export function addNpcToScope(world: World, npc: ScopeNpc) {
     objectNameInWorld: owner
       ? summonDisplayName(npc.TypeNumber, owner)
       : monsterDisplayName(npc.TypeNumber, 'NPC'),
-    interactable: true,
+    // Scenery (the Bicheiro's guards) is drawn only: no name on hover, no click, no talk.
+    ...(SCENERY_NPCS.has(npc.TypeNumber) ? {} : { interactable: true as const }),
   });
 
   if (owner) world.addComponent(npcEntity, 'summonedBy', owner);
