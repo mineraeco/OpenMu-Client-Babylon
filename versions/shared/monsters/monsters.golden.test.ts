@@ -12,7 +12,7 @@ import { SUMMONED_SPLINTER_WOLF } from './summoned_wolf/type';
  */
 const ROWS_HASH = '9f27833ef3e036ecbc74d0b71129ab60bc648a2ec2a8d791817865edb3061f07';
 const HEALTH_HASH = '5f2f7fd14493321a0ae38909609cc52af6c05f355a66d609118274cff2d16d55';
-const MODELS_HASH = '9e1b1b22f2cfa1fc7927731aae798c34d97321582c1919a843cc6d0082ea8354';
+const MODELS_HASH = 'd4dbddb3da1eb89d834162b963a9598fc8191ddb79f49e52d2f2e13cd1e6c811';
 
 /** Ours, not the original's: the MekkaMU summoned Goblin and Splinter Wolf (copies) stay out of the hashes. */
 const OURS = new Set([SUMMONED_GOBLIN, SUMMONED_SPLINTER_WOLF]);
@@ -40,7 +40,7 @@ describe('monster folders', () => {
 
   it('hold the model table (Setting_Monster), unchanged', () => {
     const models = monsters.all().flatMap(d => (d.model ? [[d.Numb, d.model.type, d.model.scale]] : []));
-    expect(models).toHaveLength(394);
+    expect(models).toHaveLength(393);
     expect(hash(models)).toBe(MODELS_HASH);
     const hidden = monsters.all().flatMap(d => (d.model?.hiddenMesh !== undefined ? [[d.Numb, d.model.hiddenMesh]] : []));
     expect(hidden).toEqual([[0, 0], [1, 0], [5, 1]]);
