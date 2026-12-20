@@ -1,5 +1,32 @@
 [
   {
+    "version": "alpha-1.4.25",
+    "publishedAt": "2026-12-20T18:30:00-03:00",
+    "notes": {
+      "pt": [
+        "Jogo do Bicho: o Bicheiro fica no bar de Lorencia. Aposte WCoin em um dos 25 bichos do servidor, até 5.000 por conta por dia. O sorteio é todo dia às 22h (Brasília): sai um número de 00 a 99, e o bicho dele paga 15x a aposta.",
+        "Criação de personagem no painel novo: escolha a classe vendo o modelo, os atributos e a descrição, e digite o nome no mesmo lugar.",
+        "Cassino do Moss: rodadas de 1, 10, 50 ou 100 de uma vez (o lote para se o inventário encher ou o WCoin acabar). Novos prêmios: 5, 10 e 1.000 WCoin, bundle de 30 de qualquer joia, item Excellent 380 (50% de chance de Luck) e item Excellent socket (2 opções, Luck e 5 sockets). Saíram os itens Excellent fracos.",
+        "O Talisman of Luck mostra o nome no inventário, e o WCoin do inventário atualiza quando a roleta para.",
+        "Cape of Overrule (RF): não aparece mais uma segunda capa parada em cima do personagem, só a capa de pano."
+      ],
+      "en": [
+        "Jogo do Bicho: the Bicheiro is in the bar of Lorencia. Bet WCoin on one of the server's 25 animals, up to 5,000 per account a day. The draw is every day at 22:00 (Brasília): a number from 00 to 99 comes out, and its animal pays 15x the bet.",
+        "Character creation in the new panel: pick the class while seeing its model, stats and description, and type the name in the same place.",
+        "Moss's casino: spins of 1, 10, 50 or 100 at once (a batch stops when the inventory is full or the WCoin runs out). New prizes: 5, 10 and 1,000 WCoin, a bundle of 30 of any jewel, an Excellent 380 item (50% chance of Luck) and an Excellent socket item (2 options, Luck and 5 sockets). The weak Excellent items are gone.",
+        "The Talisman of Luck shows its name in the inventory, and the inventory's WCoin updates when the wheel stops.",
+        "Cape of Overrule (RF): no second, still cape over the character any more, only the cloth one."
+      ],
+      "es": [
+        "Jogo do Bicho: el Bichero está en el bar de Lorencia. Apuesta WCoin a uno de los 25 animales del servidor, hasta 5.000 por cuenta al día. El sorteo es todos los días a las 22:00 (Brasilia): sale un número del 00 al 99, y su animal paga 15x la apuesta.",
+        "Creación de personaje en el panel nuevo: elige la clase viendo su modelo, sus atributos y la descripción, y escribe el nombre en el mismo lugar.",
+        "Casino de Moss: tiradas de 1, 10, 50 o 100 a la vez (el lote se detiene si el inventario se llena o se acaba el WCoin). Premios nuevos: 5, 10 y 1.000 WCoin, un bundle de 30 de cualquier joya, un objeto Excellent 380 (50% de probabilidad de Luck) y un objeto Excellent socket (2 opciones, Luck y 5 sockets). Se quitaron los objetos Excellent débiles.",
+        "El Talisman of Luck muestra su nombre en el inventario, y el WCoin del inventario se actualiza cuando la ruleta se detiene.",
+        "Cape of Overrule (RF): ya no aparece una segunda capa quieta sobre el personaje, solo la de tela."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.24",
     "publishedAt": "2026-12-20T13:30:00-03:00",
     "notes": {
