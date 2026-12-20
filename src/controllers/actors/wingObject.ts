@@ -272,6 +272,10 @@ export class WingObject extends ModelObject {
   #applyPasses(): void {
     this.#passesOf = this.gltf;
     this.#passes = [];
+    if (this.gltf && this.spec?.hiddenMeshes) {
+      const meshes = this.gltf.mesh.getChildMeshes(false);
+      for (const index of this.spec.hiddenMeshes) meshes[index]?.setEnabled(false);
+    }
     const passes = this.spec?.passes;
     if (!passes || !this.gltf) return;
 

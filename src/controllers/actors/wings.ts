@@ -144,6 +144,11 @@ export type WingSpec = {
   readonly sprites?: readonly WingSprite[];
   readonly thunder?: WingThunder;
   readonly passes?: readonly WingMeshPass[];
+  /**
+   * Meshes of the model left undrawn: the Cape of Overrule's model carries a still cape and straps,
+   * which its cloth draws instead (`versions/shared/cloaks/cape_of_fighter.ts`), so they would show twice.
+   */
+  readonly hiddenMeshes?: readonly number[];
 };
 
 const PLAIN: WingSpec = { blendMesh: -1 };
@@ -263,7 +268,7 @@ const WINGS: Readonly<Record<number, WingSpec>> = {
   // The Rage Fighter's capes: Cape of Fighter is the cloth alone, Cape of Overrule a model on
   // bone 19 (ZzzCharacter.cpp:6708-6714) with cloth beside it (:9777-9824, `versions/shared/cloaks`).
   [CAPE_OF_FIGHTER]: { blendMesh: -1, clothOnly: true },
-  [CAPE_OF_OVERRULE]: { blendMesh: -1, cape: 'overrule' },
+  [CAPE_OF_OVERRULE]: { blendMesh: -1, cape: 'overrule', hiddenMeshes: [1, 2] },
 };
 
 const CAPES: Readonly<Record<number, WingSpec>> = {

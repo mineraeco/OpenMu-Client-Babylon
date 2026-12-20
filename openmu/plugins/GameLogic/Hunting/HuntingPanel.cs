@@ -109,7 +109,7 @@ internal static class HuntingPanel
         }
         else if (req.Op == "bichoBet")
         {
-            response = new { req.Id, bichoBet = await Bicho.BichoPlugIn.BetAsync(player, req.Count, req.Challenge, req.Stake).ConfigureAwait(false) };
+            response = new { req.Id, bichoBet = await Bicho.BichoPlugIn.BetAsync(player, req.Challenge, req.Stake).ConfigureAwait(false) };
         }
         else if (req.Op == "towerEnter")
         {

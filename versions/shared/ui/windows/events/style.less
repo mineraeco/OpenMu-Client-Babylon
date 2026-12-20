@@ -626,26 +626,47 @@
 .casino-message { color: #ffb7a1; font-weight: normal; font-size: 12px; }
 .casino-spins { display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: 6px; }
 
-/* MekkaMU: the Bicheiro's Jogo do Bicho: the last number, the bet and the history. */
-.bicho-clock { color: #f1cb85; }
-.bicho-last { margin: 6px 0; padding: 8px; border: 1px solid #8a704a; border-radius: 6px; background: #1c1b19; }
-.bicho-drawn { display: flex; align-items: baseline; gap: 10px; margin: 2px 0 4px; }
-.bicho-drawn b { color: #f3d298; font-size: 28px; letter-spacing: 3px; font-variant-numeric: tabular-nums; }
-.bicho-drawn span { color: #eee7db; font-size: 14px; }
-.bicho-winners { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 2px; }
-.bicho-winners li { display: flex; justify-content: space-between; gap: 8px; padding: 3px 6px; background: #211f1b; border-radius: 3px; font-size: 12px; }
-.bicho-winners b { color: #f3d298; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.bicho-form { display: grid; gap: 6px; margin-top: 6px; }
-.bicho-kinds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
-.bicho-kinds button { padding: 5px 2px; font-size: 12px; }
-.bicho-kinds button small { display: block; color: #d6ccbb; font-size: 10px; }
-.bicho-kinds button.active, .bicho-animals button.active { border-color: #f3d298; background: #e2b04a33; color: #f3d298; }
-.bicho-animals { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; max-height: 196px; overflow: auto; }
-.bicho-animals button { display: grid; gap: 1px; height: auto; min-height: 44px; padding: 3px 2px; text-align: center; align-content: center; }
-.bicho-animals b { font-size: 10px; line-height: 1.15; font-weight: normal; }
-.bicho-animals small { font-size: 9px; color: #b8ae9c; }
-.bicho-field { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
-.bicho-field input { width: 7rem; text-align: right; font-variant-numeric: tabular-nums; }
-.bicho-stakes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
-.bicho-stakes button { padding: 3px 0; font-size: 12px; }
-.bicho-place { padding: 7px; font-weight: bold; }
+/* MekkaMU: the Bicheiro's Jogo do Bicho, wide: the animals on the left, the draw and the bet on the right. */
+.bicho-layout { display: grid; grid-template-columns: minmax(0, 1fr) 248px; gap: 12px; align-items: start; }
+.bicho-rules { margin: 0 0 8px; font-size: 12px; line-height: 1.45; color: #d6ccbb; }
+.bicho-animals { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.bicho-animals button { display: grid; justify-items: center; gap: 2px; height: auto; min-height: 0; padding: 6px 3px 5px;
+  border: 1px solid #3a352d; border-radius: 6px; background: #1c1b19; text-align: center; cursor: pointer;
+  transition: border-color .12s, background .12s, transform .12s; }
+.bicho-animals button:hover:not(:disabled) { border-color: #8a704a; background: #24221e; transform: translateY(-1px); }
+.bicho-animals button.active { border-color: #f3d298; background: #3a2f1c; box-shadow: 0 0 0 1px #f3d29855, 0 0 12px #e2b04a33; }
+.bicho-animals button:disabled { cursor: default; opacity: .55; }
+.bicho-animals b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; font-weight: 600; color: #eee7db; }
+.bicho-animals button.active b { color: #f3d298; }
+.bicho-animals small { font-size: 9px; letter-spacing: .5px; color: #9a907f; font-variant-numeric: tabular-nums; }
+.bicho-head { display: block; border-radius: 50%; object-fit: cover; background: radial-gradient(circle at 50% 40%, #3b352c, #141311 72%);
+  box-shadow: inset 0 0 0 1px #5a4c35; }
+.bicho-side { display: grid; gap: 8px; }
+.bicho-clock { margin: 0; padding: 6px 8px; border-radius: 6px; background: #2b2417; color: #f1cb85; font-size: 12px; font-weight: 600; text-align: center; }
+.bicho-clock.closed { background: #2a1d1b; color: #ffb7a1; }
+.bicho-card { display: grid; gap: 6px; padding: 8px; border: 1px solid #3a352d; border-radius: 8px; background: #1c1b19; }
+.bicho-card > header, .bicho-card > summary { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: #b9a27a; }
+.bicho-card > summary { cursor: pointer; }
+.bicho-last { border-color: #8a704a; background: linear-gradient(180deg, #2a2418, #1c1b19); }
+.bicho-drawn { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 8px; }
+.bicho-drawn b { color: #f3d298; font-size: 30px; line-height: 1; letter-spacing: 2px; font-variant-numeric: tabular-nums; }
+.bicho-drawn span { display: grid; color: #eee7db; font-size: 13px; font-weight: 600; }
+.bicho-drawn small, .bicho-choice small { font-size: 10px; font-weight: normal; color: #9a907f; }
+.bicho-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-height: 92px; overflow: auto; }
+.bicho-lines li { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 3px 5px; border-radius: 4px; background: #24221e; font-size: 11px; }
+.bicho-lines li span { display: flex; align-items: center; gap: 5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bicho-lines li b { color: #f3d298; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bicho-lines li small { color: #9a907f; white-space: nowrap; }
+.bicho-quiet { margin: 0; font-size: 11px; color: #9a907f; }
+.bicho-choice { display: flex; align-items: center; gap: 8px; min-height: 40px; }
+.bicho-choice span:not(.bicho-quiet) { display: grid; color: #f3d298; font-size: 13px; }
+.bicho-field { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: #d6ccbb; }
+.bicho-field input { width: 6.5rem; text-align: right; font-variant-numeric: tabular-nums; }
+.bicho-stakes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; }
+.bicho-stakes button { padding: 3px 0; font-size: 11px; }
+.bicho-stakes button.active { border-color: #f3d298; color: #f3d298; }
+.bicho-prize { font-size: 12px; color: #8fd08f; font-weight: 600; }
+.bicho-place { padding: 8px; font-weight: bold; font-size: 13px; }
+.bicho-meter { height: 4px; border-radius: 2px; background: #2c2925; overflow: hidden; }
+.bicho-meter i { display: block; height: 100%; background: linear-gradient(90deg, #8a704a, #f3d298); }
+.bicho-status { text-align: center; color: #f1cb85; font-weight: bold; font-size: 12px; }

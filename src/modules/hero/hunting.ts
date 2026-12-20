@@ -252,26 +252,25 @@ export async function casinoSpinRequest(count = 1): Promise<CasinoSpin> {
 let onCasino: ((state: CasinoState) => void) | undefined;
 export function listenCasino(listener: (state: CasinoState) => void) { onCasino = listener; }
 
-/** The Jogo do Bicho (`openmu/plugins/GameLogic/Hunting/Bicho`): 1 the animal, 2 the last two digits, 3 the last three, 4 all four. */
-export type BichoKind = 1 | 2 | 3 | 4;
-export type BichoBet = { character: string; kind: BichoKind; guess: number; amount: number };
-export type BichoWinner = { character: string; kind: BichoKind; guess: number; prize: number };
+/** The Jogo do Bicho (`openmu/plugins/GameLogic/Hunting/Bicho`): bets on one of 25 animals (1 to 25), a number of 00 to 99 drawn a day. */
+export type BichoBet = { character: string; animal: number; amount: number };
+export type BichoWinner = { character: string; amount: number; prize: number };
 export type BichoDraw = { day: string; number: number; animal: number; staked: number; paid: number; winners: BichoWinner[] };
 /**
  * The Bicheiro's window: whether bets are open and the seconds until the draw (or until they open again at midnight),
- * the limits and pays of each kind, the 25 animals as monster numbers, the account's bets of the day and the last draws.
+ * the pay and limits, the 25 animals as monster numbers, the account's bets of the day and the last draws.
  */
 export type BichoState = {
-  open: boolean; seconds: number; drawHour: number; minimum: number; dailyLimit: number; kindLimits: number[]; pays: number[];
+  open: boolean; seconds: number; drawHour: number; minimum: number; dailyLimit: number; pay: number;
   animals: number[]; wcoin: number; spent: number; bets: BichoBet[]; draws: BichoDraw[];
 };
 /** A day's number, told to everyone: the prize is what the hero's account won on it. */
 export type BichoDrawNotice = { day: string; number: number; animal: number; monster: number; winners: number; prize: number };
 export type BichoBetAnswer = { refusal: string | null; state?: BichoState };
 const bichoBets = moduleRequest<{ id: number; bichoBet: BichoBetAnswer }>('Bicho', r => typeof r.bichoBet === 'object' && r.bichoBet !== null && 'refusal' in r.bichoBet);
-/** A bet at the Bicheiro; the answer has the window after it, or why it was refused. */
-export async function bichoBetRequest(kind: BichoKind, guess: number, amount: number): Promise<BichoBetAnswer> {
-  return (await bichoBets.request({ op: 'bichoBet', count: kind, challenge: guess, stake: amount })).bichoBet;
+/** A bet on an animal at the Bicheiro; the answer has the window after it, or why it was refused. */
+export async function bichoBetRequest(animal: number, amount: number): Promise<BichoBetAnswer> {
+  return (await bichoBets.request({ op: 'bichoBet', challenge: animal, stake: amount })).bichoBet;
 }
 let onBicho: ((state: BichoState) => void) | undefined;
 let onBichoDraw: ((draw: BichoDrawNotice) => void) | undefined;

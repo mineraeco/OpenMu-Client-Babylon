@@ -1,7 +1,7 @@
 import { observable, runInAction } from 'mobx';
 import { i18n, t } from '../../i18n';
 import { monsterDisplayName } from '@versions/shared/monsters/monstersDatabase';
-import { bichoBetRequest, listenBicho, type BichoDrawNotice, type BichoKind, type BichoState } from '../hero/hunting';
+import { bichoBetRequest, listenBicho, type BichoDrawNotice, type BichoState } from '../hero/hunting';
 import { Hero } from '../hero';
 import { Notices } from '../chat/notices';
 import { Social } from '../social/social';
@@ -9,7 +9,7 @@ import type { EventLayer } from './layer';
 
 /**
  * MekkaMU: the Jogo do Bicho. Talking to the Bicheiro in the bar of Lorencia opens the window (`hero/hunting.ts`);
- * a bet takes its WCoin at once, and the server draws the number every day and pays the winners.
+ * a bet on an animal takes its WCoin at once, and the server draws a number of 00 to 99 every day and pays its animal.
  * Read by `versions/shared/ui/windows/events/bichoWindow.tsx`.
  */
 
@@ -43,18 +43,12 @@ export function bichoDezenas(group: number): string[] {
   return [1, 2, 3, 4].map(step => String(((group - 1) * 4 + step) % 100).padStart(2, '0'));
 }
 
-/** How a guess reads: the animal's name, or the number with its digits. */
-export function bichoGuessText(table: Pick<BichoState, 'animals'>, kind: BichoKind, guess: number): string {
-  return kind === 1 ? bichoAnimalName(table, guess) : String(guess).padStart(kind, '0');
-}
-
 /** Why the server refused a bet, as the line the hero reads. */
 function refusalText(refusal: string, table: BichoState | null): string {
   switch (refusal) {
     case 'wcoin': return t('event.casinoNoWCoin');
     case 'closed': return t('event.bichoClosed');
     case 'limit': return t('event.bichoLimit', { limit: (table?.dailyLimit ?? 0).toLocaleString(i18n.language) });
-    case 'kindLimit': return t('event.bichoKindLimit');
     case 'amount': return t('event.bichoAmount', { minimum: table?.minimum ?? 0 });
     case 'guess': return t('event.bichoGuess');
     case 'npc': return t('event.bichoAway');
@@ -62,15 +56,15 @@ function refusalText(refusal: string, table: BichoState | null): string {
   }
 }
 
-/** Places a bet; the window shows the bet or why it was refused. True when it went through. */
-export async function placeBicho(kind: BichoKind, guess: number, amount: number): Promise<boolean> {
+/** Places a bet on an animal (1 to 25); the window shows the bet or why it was refused. True when it went through. */
+export async function placeBicho(animal: number, amount: number): Promise<boolean> {
   if (!state.table || state.betting) return false;
   runInAction(() => {
     state.betting = true;
     state.message = null;
     state.placed = false;
   });
-  const answer = await bichoBetRequest(kind, guess, amount).catch(() => ({ refusal: 'failed', state: undefined }));
+  const answer = await bichoBetRequest(animal, amount).catch(() => ({ refusal: 'failed', state: undefined }));
   runInAction(() => {
     state.betting = false;
     if (state.table && answer.state) state.table = answer.state;
@@ -91,7 +85,7 @@ function receive(next: BichoState): void {
 
 /** The day's number for everyone: the golden notice and a line in the log; a winner reads the prize too. */
 function drawn(draw: BichoDrawNotice): void {
-  const number = String(draw.number).padStart(4, '0');
+  const number = String(draw.number).padStart(2, '0');
   const animal = monsterDisplayName(draw.monster);
   const line = t('event.bichoDrawn', { number, animal, group: draw.animal });
   Notices.create(line);

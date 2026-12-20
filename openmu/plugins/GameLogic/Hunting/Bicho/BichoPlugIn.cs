@@ -18,8 +18,8 @@ using MUnique.OpenMU.Persistence;
 using MUnique.OpenMU.PlugIns;
 
 /// <summary>
-/// The Jogo do Bicho: the Bicheiro takes bets in WCoin on the animal or the last two, three or four digits of a number
-/// of 0000 to 9999, drawn every day at the draw hour. A winning bet pays a fixed multiple of itself, as in the real game.
+/// The Jogo do Bicho: the Bicheiro takes bets in WCoin on one of 25 animals; every day at the draw hour a number of 00 to
+/// 99 is drawn, whose animal wins. A winning bet pays a fixed multiple of itself, as in the real game.
 /// </summary>
 [PlugIn]
 [Guid("6b1d2f84-3c7e-4a90-b5d1-8e2f4c6a9d37")]
@@ -70,11 +70,10 @@ public sealed class BichoPlugIn : IPlayerTalkToNpcPlugIn, IPeriodicTaskPlugIn, I
 
     /// <summary>Places a bet of the hero at the Bicheiro.</summary>
     /// <param name="player">The player.</param>
-    /// <param name="kind">1 for the animal, 2 for the last two digits, 3 for the last three, 4 for all four.</param>
-    /// <param name="guess">The animal (1 to 25) or the number.</param>
+    /// <param name="animal">The animal, 1 to 25.</param>
     /// <param name="amount">The WCoin of the bet.</param>
     /// <returns>Why it was refused (null when it went through) and the window after it.</returns>
-    internal static async ValueTask<object> BetAsync(Player player, int kind, int guess, int amount)
+    internal static async ValueTask<object> BetAsync(Player player, int animal, int amount)
     {
         var settings = rules;
         if (player.OpenedNpc is not { } npc || npc.Definition.Number != settings.NpcNumber
@@ -91,7 +90,7 @@ public sealed class BichoPlugIn : IPlayerTalkToNpcPlugIn, IPeriodicTaskPlugIn, I
 
         try
         {
-            var refusal = await PlaceAsync(player, character, account, settings, kind, guess, amount).ConfigureAwait(false);
+            var refusal = await PlaceAsync(player, character, account, settings, animal, amount).ConfigureAwait(false);
             return new { refusal, state = await StateAsync(player).ConfigureAwait(false) };
         }
         catch (Exception ex)
@@ -149,15 +148,14 @@ public sealed class BichoPlugIn : IPlayerTalkToNpcPlugIn, IPeriodicTaskPlugIn, I
         return now.Hour < settings.DrawHour ? DateOnly.FromDateTime(now) : null;
     }
 
-    private static async ValueTask<string?> PlaceAsync(Player player, DataModel.Entities.Character character, DataModel.Entities.Account account, BichoSettings settings, int kind, int guess, int amount)
+    private static async ValueTask<string?> PlaceAsync(Player player, DataModel.Entities.Character character, DataModel.Entities.Account account, BichoSettings settings, int animal, int amount)
     {
         if (BettingDay(settings) is not { } day)
         {
             return "closed";
         }
 
-        var highest = kind switch { 1 => 25, 2 => 99, 3 => 999, 4 => 9999, _ => -1 };
-        if (highest < 0 || guess < (kind == 1 ? 1 : 0) || guess > highest)
+        if (animal < 1 || animal > 25)
         {
             return "guess";
         }
@@ -172,20 +170,18 @@ public sealed class BichoPlugIn : IPlayerTalkToNpcPlugIn, IPeriodicTaskPlugIn, I
             return "wcoin";
         }
 
-        var kindLimit = settings.KindLimits.ElementAtOrDefault(kind - 1);
-        var placed = await BichoRecords.BetAsync(character.Id, day, kind, guess, amount, settings.DailyLimit, kindLimit).ConfigureAwait(false);
+        var placed = await BichoRecords.BetAsync(character.Id, day, 1, animal, amount, settings.DailyLimit, 0).ConfigureAwait(false);
         switch (placed)
         {
             case BichoRecords.BetResult.DailyLimit:
-                return "limit";
             case BichoRecords.BetResult.KindLimit:
-                return "kindLimit";
+                return "limit";
             case BichoRecords.BetResult.Closed:
                 return "closed";
         }
 
         await player.ApplyPendingCashShopCoinGrantsAsync().ConfigureAwait(false);
-        player.Logger.LogInformation("Jogo do Bicho: {character} bet {amount} WCoin on {kind}/{guess}.", character.Name, amount, kind, guess);
+        player.Logger.LogInformation("Jogo do Bicho: {character} bet {amount} WCoin on animal {animal}.", character.Name, amount, animal);
         return null;
     }
 
@@ -207,12 +203,11 @@ public sealed class BichoPlugIn : IPlayerTalkToNpcPlugIn, IPeriodicTaskPlugIn, I
             drawHour = settings.DrawHour,
             minimum = settings.MinimumBet,
             dailyLimit = settings.DailyLimit,
-            kindLimits = settings.KindLimits,
-            pays = settings.Pays,
+            pay = settings.Pay,
             animals = settings.Animals,
             wcoin = account.WCoinC,
             spent = bets.Sum(bet => bet.Amount),
-            bets = bets.Select(bet => new { character = bet.Character, kind = bet.Kind, guess = bet.Guess, amount = bet.Amount }),
+            bets = bets.Select(bet => new { character = bet.Character, animal = bet.Guess, amount = bet.Amount }),
             draws = draws.Select(draw => new
             {
                 day = draw.Day.ToString("yyyy-MM-dd"),
@@ -220,7 +215,7 @@ public sealed class BichoPlugIn : IPlayerTalkToNpcPlugIn, IPeriodicTaskPlugIn, I
                 animal = AnimalOf(draw.Number),
                 staked = draw.Staked,
                 paid = draw.Paid,
-                winners = draw.Winners.Select(winner => new { character = winner.Character, kind = winner.Kind, guess = winner.Guess, prize = winner.Prize }),
+                winners = draw.Winners.Select(winner => new { character = winner.Character, amount = winner.Amount, prize = winner.Prize }),
             }),
         };
     }
@@ -228,14 +223,14 @@ public sealed class BichoPlugIn : IPlayerTalkToNpcPlugIn, IPeriodicTaskPlugIn, I
     /// <summary>Draws a day, pays its winners and tells every player the number; the winners also hear their prize.</summary>
     private static async ValueTask DrawAsync(GameContext gameContext, BichoSettings settings, DateOnly day)
     {
-        var number = RandomNumberGenerator.GetInt32(10000);
-        if (await BichoRecords.DrawAsync(day, number, settings.Pays).ConfigureAwait(false) is not { } winners)
+        var number = RandomNumberGenerator.GetInt32(100);
+        if (await BichoRecords.DrawAsync(day, number, [settings.Pay, 0, 0, 0]).ConfigureAwait(false) is not { } winners)
         {
             return;
         }
 
         gameContext.LoggerFactory.CreateLogger<BichoPlugIn>().LogInformation(
-            "Jogo do Bicho: {day} drew {number:0000}, {winners} winning bets paid {paid} WCoin.", day, number, winners.Count, winners.Sum(w => (long)w.Prize));
+            "Jogo do Bicho: {day} drew {number:00}, {winners} winning bets paid {paid} WCoin.", day, number, winners.Count, winners.Sum(w => (long)w.Prize));
         var prizes = winners.GroupBy(winner => winner.Account).ToDictionary(group => group.Key, group => group.Sum(winner => winner.Prize));
         await gameContext.ForEachPlayerAsync(async player =>
         {
