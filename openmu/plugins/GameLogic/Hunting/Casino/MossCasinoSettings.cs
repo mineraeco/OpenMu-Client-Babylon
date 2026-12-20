@@ -8,7 +8,8 @@ namespace MUnique.OpenMU.GameLogic.Hunting.Casino;
 /// <remarks>
 /// The prize table is the owner's of 20 December 2026: 25 WCoin a spin, rare talismans and bundles. The weak Excellent
 /// items filled the inventory, so 5 WCoin took their place the same day, and bundles of any jewel, 1,000 WCoin and an
-/// Excellent socket item rarer than the talisman of chaos assembly came in.
+/// Excellent socket item rarer than the talisman of chaos assembly came in. Later that day 10 WCoin came in, with fewer
+/// talismans of luck and Billion Coins and 1,000 WCoin less rare.
 /// </remarks>
 public sealed class MossCasinoSettings
 {
@@ -59,15 +60,16 @@ public sealed class MossCasinoSettings
     /// <summary>Gets or sets the prizes, each with its weight in hundred thousandths.</summary>
     public List<MossCasinoPrize> Prizes { get; set; } =
     [
-        new() { Kind = MossCasinoPrizeKind.WCoin, Weight = 51900, Amount = 5 },
-        new() { Kind = MossCasinoPrizeKind.Jewel, Weight = 37000 },
-        new() { Kind = MossCasinoPrizeKind.Item, Weight = 4000, Group = 14, Number = 53 },
-        new() { Kind = MossCasinoPrizeKind.Item, Weight = 3000, Group = 14, Number = 170 },
+        new() { Kind = MossCasinoPrizeKind.WCoin, Weight = 45000, Amount = 5 },
+        new() { Kind = MossCasinoPrizeKind.WCoin, Weight = 12000, Amount = 10 },
+        new() { Kind = MossCasinoPrizeKind.Jewel, Weight = 36000 },
         new() { Kind = MossCasinoPrizeKind.WCoin, Weight = 2000, Amount = 100 },
+        new() { Kind = MossCasinoPrizeKind.Item, Weight = 1500, Group = 14, Number = 53 },
         new() { Kind = MossCasinoPrizeKind.Bundle, Weight = 1500, Level = 2 },
+        new() { Kind = MossCasinoPrizeKind.Item, Weight = 1200, Group = 14, Number = 170 },
         new() { Kind = MossCasinoPrizeKind.EndgameExcellent, Weight = 400 },
+        new() { Kind = MossCasinoPrizeKind.WCoin, Weight = 250, Amount = 1000 },
         new() { Kind = MossCasinoPrizeKind.Item, Weight = 100, Group = 14, Number = 96 },
-        new() { Kind = MossCasinoPrizeKind.WCoin, Weight = 50, Amount = 1000 },
         new() { Kind = MossCasinoPrizeKind.SocketExcellent, Weight = 50 },
     ];
 }

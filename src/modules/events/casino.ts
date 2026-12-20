@@ -1,6 +1,7 @@
 import { observable, runInAction } from 'mobx';
 import { t } from '../../i18n';
 import { casinoSpinRequest, listenCasino, type CasinoPrize, type CasinoSpin, type CasinoState } from '../hero/hunting';
+import { Hero } from '../hero';
 import type { EventLayer } from './layer';
 
 /**
@@ -58,6 +59,11 @@ export async function spinCasino(count = 1): Promise<CasinoPrize[] | null> {
     // A batch that ended early says why, under its prizes.
     if (answer.stopped) state.message = t('event.casinoStopped', { done: prizes.length, reason: refusalText(answer.stopped) });
   });
+  // The inventory's WCoin follows once the wheel stopped, when the server shows the prizes too.
+  if (typeof answer.wcoin === 'number') {
+    const wcoin = answer.wcoin;
+    window.setTimeout(() => runInAction(() => (Hero.wcoin = wcoin)), prizes.length > 1 ? 1400 : 3400);
+  }
   return answer.refusal ? null : prizes;
 }
 
