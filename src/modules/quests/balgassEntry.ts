@@ -68,11 +68,9 @@ function canEnter(kind: BalgassEntryKind): boolean {
   if (devUnlocked) return true;
   const barracks = legacyQuestState(QUEST_BARRACKS);
   const refuge = legacyQuestState(QUEST_REFUGE);
-  if (kind === 'gatekeeper') return refuge === LegacyQuestState.InProgress;
-  return (
-    barracks === LegacyQuestState.InProgress ||
-    (barracks === LegacyQuestState.Finished && refuge === LegacyQuestState.InProgress)
-  );
+  // Ours (MekkaMU): who finished the quest of the map enters again (the server lets them, EnterQuestMapAction).
+  if (kind === 'gatekeeper') return refuge === LegacyQuestState.InProgress || refuge === LegacyQuestState.Finished;
+  return barracks === LegacyQuestState.InProgress || barracks === LegacyQuestState.Finished;
 }
 
 /** The box that is up, if any, and whether its OK is unlocked. */
