@@ -3,6 +3,7 @@ import { NpcPanel, NpcPrompt } from '../_shared/npcPanel';
 import { CastleSiegeWindow } from './castleSiegeWindow';
 import { DoppelgangerCard, DoppelgangerClock } from './doppelgangerWindow';
 import { TowerBanner, TowerCard, TowerClock } from './towerWindow';
+import { CasinoCard } from './casinoWindow';
 import { ColiseumBanner, ColiseumClock, ColiseumInvites, ColiseumWatchBanner, ColiseumWatchPanel } from './coliseumWindow';
 import { DevilSquareClock } from './devilSquareClock';
 import { ImperialGuardianCard, ImperialGuardianClock } from './imperialGuardianWindow';
@@ -916,6 +917,7 @@ export const EventWindows = observer(() => (
     <TowerCard />
     <TowerClock />
     <TowerBanner />
+    <CasinoCard />
     <ColiseumInvites />
     <ColiseumClock />
     <ColiseumWatchPanel />

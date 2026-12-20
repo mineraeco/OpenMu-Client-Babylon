@@ -13,6 +13,7 @@ import { kanturuLayer } from './kanturu';
 import { castleSiegeLayer } from './castleSiege';
 import { castleSeniorLayer } from './castleSenior';
 import { towerLayer } from './tower';
+import { casinoLayer } from './casino';
 import { coliseumLayer } from './coliseum';
 import { scheduleLayer } from './schedule';
 
@@ -39,6 +40,7 @@ export const EVENT_LAYERS: readonly EventLayer[] = [
   castleSiegeLayer, // the guardsman's registration window
   castleSeniorLayer, // the Senior's castle management and the Land of Trials guard
   towerLayer, // the infinite tower's window and clock
+  casinoLayer, // Moss's casino window
   coliseumLayer, // the Coliseum's challenges over the game, the fight's clock and the spectator's view
   scheduleLayer, // when the three events next open, for the HUD rows
 ];

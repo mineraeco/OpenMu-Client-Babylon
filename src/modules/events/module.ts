@@ -13,6 +13,7 @@ import { installCastleSiege } from './castleSiege';
 import { installDoppelganger } from './doppelganger';
 import { installCastleSenior } from './castleSenior';
 import { installTower } from './tower';
+import { installCasino } from './casino';
 import { installColiseum } from './coliseum';
 import { installRaklion } from './raklion';
 import { installImperialGuardian } from './imperialGuardian';
@@ -38,6 +39,7 @@ export default defineModule({
     installRaklion();
     installImperialGuardian();
     installTower();
+    installCasino();
     installColiseum();
   },
 });

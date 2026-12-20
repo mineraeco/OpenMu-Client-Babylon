@@ -235,11 +235,28 @@ export async function coliseumBetRequest(command: { op: 'coliseumBet'; challenge
 let onColiseum: ((state: ColiseumState) => void) | undefined;
 export function listenColiseum(listener: (state: ColiseumState) => void) { onColiseum = listener; }
 
+/** Moss's casino (`openmu/plugins/GameLogic/Hunting/Casino`): a prize of the table and its chance in percent. */
+export type CasinoPrizeKind = 'Item' | 'Jewel' | 'WCoin' | 'WeakExcellent' | 'EndgameExcellent';
+export type CasinoPrizeLine = { kind: CasinoPrizeKind; group: number; number: number; level: number; amount: number; chance: number };
+/** The window Moss opens: the cost of a spin, the account's WCoin and the table. */
+export type CasinoState = { cost: number; wcoin: number; prizes: CasinoPrizeLine[] };
+/** What a spin gave: the item (its excellent options counted) or the WCoin. */
+export type CasinoPrize = { kind: CasinoPrizeKind; group: number; number: number; level: number; excellent: number; amount: number };
+export type CasinoSpin = { refusal: string | null; wcoin?: number; prize?: CasinoPrize };
+const casinoSpins = moduleRequest<{ id: number; casino: CasinoSpin }>('Casino', r => typeof r.casino === 'object' && r.casino !== null && 'refusal' in r.casino);
+/** One spin at Moss; the answer has the prize, or why it was refused. */
+export async function casinoSpinRequest(): Promise<CasinoSpin> {
+  return (await casinoSpins.request({ op: 'casinoSpin' })).casino;
+}
+let onCasino: ((state: CasinoState) => void) | undefined;
+export function listenCasino(listener: (state: CasinoState) => void) { onCasino = listener; }
+
 function readTower(bytes: Uint8Array) {
-  let packet: { tower?: TowerState; coliseum?: ColiseumState };
+  let packet: { tower?: TowerState; coliseum?: ColiseumState; casino?: CasinoState };
   try { packet = JSON.parse(new TextDecoder().decode(bytes)); } catch { return; }
   if (packet?.tower && Number.isInteger(packet.tower.floor)) onTower?.(packet.tower);
   if (packet?.coliseum && typeof packet.coliseum === 'object') onColiseum?.(packet.coliseum);
+  if (packet?.casino && Array.isArray(packet.casino.prizes)) onCasino?.(packet.casino);
 }
 
 /** A star's prize: WCoin for the account and items as [group, number, level, count]. */
@@ -291,7 +308,7 @@ export async function characterTitles(names: readonly string[]): Promise<{ title
   const reply = await titles.request({ op: 'titles', names: names.slice(0, 8) });
   return { titles: reply.titles, gens: reply.gens ?? {} };
 }
-export function installHunting(api?: InProcessApi) { achievements.install(api); gensWarBoard.install(api); titles.install(api); towerEntry.install(api); coliseumRequests.install(api); coliseumBets.install(api); api?.onPacket(readTower); rewards.install(api); monsters.install(api); ranking.install(api); power.install(api); miniGame.install(api); spots.install(api); spotRoutes.install(api); favorites.install(api); }
+export function installHunting(api?: InProcessApi) { achievements.install(api); gensWarBoard.install(api); titles.install(api); towerEntry.install(api); coliseumRequests.install(api); coliseumBets.install(api); casinoSpins.install(api); api?.onPacket(readTower); rewards.install(api); monsters.install(api); ranking.install(api); power.install(api); miniGame.install(api); spots.install(api); spotRoutes.install(api); favorites.install(api); }
 export async function miniGameStatus(): Promise<MiniGameStatus | null> {
   return (await miniGame.request({ op: 'miniGame' })).game;
 }

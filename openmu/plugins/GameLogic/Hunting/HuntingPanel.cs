@@ -16,6 +16,7 @@ using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic.CashShop;
 using MUnique.OpenMU.GameLogic.MiniGames;
 using MUnique.OpenMU.GameLogic.Hunting.Achievements;
+using MUnique.OpenMU.GameLogic.Hunting.Casino;
 using MUnique.OpenMU.GameLogic.Hunting.Coliseum;
 using MUnique.OpenMU.GameLogic.Hunting.GensWar;
 using MUnique.OpenMU.GameLogic.Hunting.Tower;
@@ -38,7 +39,7 @@ internal static class HuntingPanel
         Request? req;
         try { req = JsonSerializer.Deserialize<Request>(payload.Span, Json); }
         catch (JsonException) { return; }
-        if (req is null || (req.Op is not ("rewards" or "combatPower" or "gensWar" or "towerEnter" or "coliseum" or "coliseumOpen" or "coliseumCancel" or "coliseumAccept" or "coliseumWatch") && player.PlayerState.CurrentState != PlayerState.EnteredWorld)) return;
+        if (req is null || (req.Op is not ("rewards" or "casinoSpin" or "combatPower" or "gensWar" or "towerEnter" or "coliseum" or "coliseumOpen" or "coliseumCancel" or "coliseumAccept" or "coliseumWatch") && player.PlayerState.CurrentState != PlayerState.EnteredWorld)) return;
         object response;
         if (req.Op == "target")
         {
@@ -101,6 +102,10 @@ internal static class HuntingPanel
             var board = await TowerProgress.GetLeaderboardAsync(actor.Id, req.Party).ConfigureAwait(false);
             board["id"] = req.Id;
             response = board;
+        }
+        else if (req.Op == "casinoSpin")
+        {
+            response = new { req.Id, casino = await MossCasinoPlugIn.SpinAsync(player).ConfigureAwait(false) };
         }
         else if (req.Op == "towerEnter")
         {
