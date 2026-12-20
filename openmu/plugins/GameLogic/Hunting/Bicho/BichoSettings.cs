@@ -35,7 +35,7 @@ public sealed class BichoSettings
     /// </summary>
     public List<short> Animals { get; set; } =
     [
-        3, 2, 0, 26, 27, 28, 12, 24, 19, 22, 5, 62, 41, 37, 11, 45, 46, 60, 69, 306, 353, 418, 419, 313, 457,
+        3, 2, 0, 26, 27, 28, 12, 24, 19, 22, 5, 62, 41, 37, 11, 45, 46, 60, 69, 306, 353, 418, 455, 313, 457,
     ];
 
     /// <summary>Gets or sets how many past draws the window lists.</summary>
