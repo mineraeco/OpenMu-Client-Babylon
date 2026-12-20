@@ -1,5 +1,6 @@
 // Objects in the hero's view: building an NPC or monster, keeping one that entered mid-walk walking,
 // removing one, and the names drawn for players and summons. Other modules' handlers reuse them.
+import { BICHEIRO } from '@versions/shared/monsters/bicheiro/type';
 import { appearSound } from '@/controllers/sound/packetSounds';
 import { Entity, World } from '@/ecs/world';
 import { MonsterActionType } from '@versions/shared/objects/enum';
@@ -90,6 +91,8 @@ export function addNpcToScope(world: World, npc: ScopeNpc) {
       ),
       rot: new Vector3(0, convertDirectionToAngle(npc.Rotation), 0),
       scale: npcSpawnScale(modelFactory, npc.TypeNumber, world.mapIndex),
+      // The Bicheiro stands between two tiles of the bar (owner): drawn half a tile further than his own.
+      ...(npc.TypeNumber === BICHEIRO && { posOffset: { x: 0, y: 0, z: 0.5 } }),
     },
     modelFactory,
     pathfinding: {
