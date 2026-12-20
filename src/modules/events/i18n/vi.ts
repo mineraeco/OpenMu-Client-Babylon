@@ -303,6 +303,7 @@ export default {
   'event.casinoTitle': 'Sòng bạc của Moss',
   'event.casinoRules': 'Mỗi lượt quay tốn {cost} WCoin và cho một phần thưởng trong bảng. Vật phẩm vào thẳng túi đồ.',
   'event.casinoBalance': 'WCoin của bạn: {wcoin}',
+  'event.casinoClass': 'Vòng quay của {class}: chỉ vật phẩm của lớp bạn',
   'event.casinoPrizes': 'Phần thưởng',
   'event.casinoSpin': 'Quay ({cost} WCoin)',
   'event.casinoSpinning': 'Đang quay...',

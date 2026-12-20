@@ -311,6 +311,7 @@ const en = {
   'event.casinoTitle': 'Moss\'s casino',
   'event.casinoRules': 'Each spin costs {cost} WCoin and gives one prize of the table. Items go straight into the inventory.',
   'event.casinoBalance': 'Your WCoin: {wcoin}',
+  'event.casinoClass': 'Wheel of the {class}: only items of your class',
   'event.casinoPrizes': 'Prizes',
   'event.casinoSpin': 'Spin ({cost} WCoin)',
   'event.casinoSpinning': 'Spinning...',

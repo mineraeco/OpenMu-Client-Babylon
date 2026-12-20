@@ -310,6 +310,7 @@ export default {
   'event.casinoTitle': 'Mossen kasinoa',
   'event.casinoRules': 'Itzuli bakoitzak {cost} WCoin balio du eta taulako sari bat ematen du. Objektua zuzenean inbentariora doa.',
   'event.casinoBalance': 'Zure WCoin: {wcoin}',
+  'event.casinoClass': '{class} erruleta: zure klaseko objektuak bakarrik',
   'event.casinoPrizes': 'Sariak',
   'event.casinoSpin': 'Biratu ({cost} WCoin)',
   'event.casinoSpinning': 'Biratzen...',

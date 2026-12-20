@@ -309,6 +309,7 @@ export default {
   'event.casinoTitle': 'Kasino Moss',
   'event.casinoRules': 'Setiap putaran seharga {cost} WCoin dan memberi satu hadiah dari tabel. Item langsung masuk ke inventaris.',
   'event.casinoBalance': 'WCoin kamu: {wcoin}',
+  'event.casinoClass': 'Roda {class}: hanya item kelasmu',
   'event.casinoPrizes': 'Hadiah',
   'event.casinoSpin': 'Putar ({cost} WCoin)',
   'event.casinoSpinning': 'Berputar...',

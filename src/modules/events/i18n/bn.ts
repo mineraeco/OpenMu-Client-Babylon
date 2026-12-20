@@ -307,6 +307,7 @@ export default {
   'event.casinoTitle': 'মসের ক্যাসিনো',
   'event.casinoRules': 'প্রতিটি ঘূর্ণনের দাম {cost} WCoin এবং তালিকা থেকে একটি পুরস্কার দেয়। জিনিসটি সরাসরি ইনভেন্টরিতে যায়।',
   'event.casinoBalance': 'আপনার WCoin: {wcoin}',
+  'event.casinoClass': '{class}-এর চাকা: শুধু আপনার ক্লাসের জিনিস',
   'event.casinoPrizes': 'পুরস্কার',
   'event.casinoSpin': 'ঘোরান ({cost} WCoin)',
   'event.casinoSpinning': 'ঘুরছে...',

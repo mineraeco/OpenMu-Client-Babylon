@@ -307,6 +307,7 @@ export default {
   'event.casinoTitle': 'Moss\'un kumarhanesi',
   'event.casinoRules': 'Her çevirme {cost} WCoin tutar ve tablodan bir ödül verir. Eşya doğrudan envantere gider.',
   'event.casinoBalance': 'WCoin\'in: {wcoin}',
+  'event.casinoClass': '{class} çarkı: yalnızca sınıfının eşyaları',
   'event.casinoPrizes': 'Ödüller',
   'event.casinoSpin': 'Çevir ({cost} WCoin)',
   'event.casinoSpinning': 'Dönüyor...',

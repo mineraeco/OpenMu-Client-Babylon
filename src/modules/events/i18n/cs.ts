@@ -305,6 +305,7 @@ export default {
   'event.casinoTitle': 'Mossovo kasino',
   'event.casinoRules': 'Každé zatočení stojí {cost} WCoin a dá cenu z tabulky. Předmět jde rovnou do inventáře.',
   'event.casinoBalance': 'Tvoje WCoin: {wcoin}',
+  'event.casinoClass': 'Kolo pro {class}: jen předměty tvé třídy',
   'event.casinoPrizes': 'Ceny',
   'event.casinoSpin': 'Zatočit ({cost} WCoin)',
   'event.casinoSpinning': 'Točí se...',

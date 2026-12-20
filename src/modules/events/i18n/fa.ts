@@ -306,6 +306,7 @@ export default {
   'event.casinoTitle': 'کازینوی ماس',
   'event.casinoRules': 'هر چرخش {cost} WCoin هزینه دارد و یک جایزه از جدول می‌دهد. آیتم مستقیم به کوله می‌رود.',
   'event.casinoBalance': 'WCoin شما: {wcoin}',
+  'event.casinoClass': 'چرخ {class}: فقط آیتم‌های کلاس شما',
   'event.casinoPrizes': 'جوایز',
   'event.casinoSpin': 'بچرخان ({cost} WCoin)',
   'event.casinoSpinning': 'در حال چرخش...',

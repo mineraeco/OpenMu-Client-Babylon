@@ -306,6 +306,7 @@ export default {
   'event.casinoTitle': 'Moss kaszinója',
   'event.casinoRules': 'Minden pörgetés {cost} WCoinba kerül, és egy nyereményt ad a táblázatból. A tárgy egyenesen a tárgylistába kerül.',
   'event.casinoBalance': 'WCoinod: {wcoin}',
+  'event.casinoClass': '{class} kereke: csak a kasztod tárgyai',
   'event.casinoPrizes': 'Nyeremények',
   'event.casinoSpin': 'Pörgetés ({cost} WCoin)',
   'event.casinoSpinning': 'Pörög...',

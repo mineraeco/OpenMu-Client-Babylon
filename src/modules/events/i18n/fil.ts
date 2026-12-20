@@ -310,6 +310,7 @@ export default {
   'event.casinoTitle': 'Casino ni Moss',
   'event.casinoRules': 'Bawat ikot ay {cost} WCoin at nagbibigay ng isang premyo mula sa talahanayan. Diretso sa inventory ang item.',
   'event.casinoBalance': 'Ang WCoin mo: {wcoin}',
+  'event.casinoClass': 'Gulong ng {class}: mga item lang ng klase mo',
   'event.casinoPrizes': 'Mga premyo',
   'event.casinoSpin': 'Iikot ({cost} WCoin)',
   'event.casinoSpinning': 'Umiikot...',

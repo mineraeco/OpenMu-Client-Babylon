@@ -307,6 +307,7 @@ export default {
   'event.casinoTitle': 'Cassino do Moss',
   'event.casinoRules': 'Cada rodada custa {cost} WCoin e dá um prêmio da tabela. O item vai direto para o inventário.',
   'event.casinoBalance': 'Seus WCoin: {wcoin}',
+  'event.casinoClass': 'Roleta do {class}: só itens da sua classe',
   'event.casinoPrizes': 'Prêmios',
   'event.casinoSpin': 'Girar ({cost} WCoin)',
   'event.casinoSpinning': 'Girando...',

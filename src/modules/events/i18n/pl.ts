@@ -305,6 +305,7 @@ export default {
   'event.casinoTitle': 'Kasyno Mossa',
   'event.casinoRules': 'Każdy obrót kosztuje {cost} WCoin i daje nagrodę z tabeli. Przedmiot trafia prosto do ekwipunku.',
   'event.casinoBalance': 'Twoje WCoin: {wcoin}',
+  'event.casinoClass': 'Koło klasy {class}: tylko przedmioty twojej klasy',
   'event.casinoPrizes': 'Nagrody',
   'event.casinoSpin': 'Zakręć ({cost} WCoin)',
   'event.casinoSpinning': 'Kręci się...',

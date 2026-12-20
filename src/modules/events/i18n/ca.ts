@@ -309,6 +309,7 @@ export default {
   'event.casinoTitle': 'Casino d\'en Moss',
   'event.casinoRules': 'Cada tirada costa {cost} WCoin i dona un premi de la taula. L\'objecte va directe a l\'inventari.',
   'event.casinoBalance': 'Els teus WCoin: {wcoin}',
+  'event.casinoClass': 'Ruleta de {class}: només objectes de la teva classe',
   'event.casinoPrizes': 'Premis',
   'event.casinoSpin': 'Girar ({cost} WCoin)',
   'event.casinoSpinning': 'Girant...',

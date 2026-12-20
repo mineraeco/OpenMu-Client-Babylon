@@ -310,6 +310,7 @@ export default {
   'event.casinoTitle': 'Cazinoul lui Moss',
   'event.casinoRules': 'Fiecare rotire costă {cost} WCoin și dă un premiu din tabel. Obiectul ajunge direct în inventar.',
   'event.casinoBalance': 'WCoin-ii tăi: {wcoin}',
+  'event.casinoClass': 'Ruleta pentru {class}: doar obiecte ale clasei tale',
   'event.casinoPrizes': 'Premii',
   'event.casinoSpin': 'Rotește ({cost} WCoin)',
   'event.casinoSpinning': 'Se rotește...',

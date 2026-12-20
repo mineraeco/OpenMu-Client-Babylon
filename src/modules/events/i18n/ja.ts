@@ -298,6 +298,7 @@ export default {
   'event.casinoTitle': 'モスのカジノ',
   'event.casinoRules': '1回のスピンは{cost} WCoinで、表から賞品が1つ当たります。アイテムはそのままインベントリに入ります。',
   'event.casinoBalance': '所持WCoin: {wcoin}',
+  'event.casinoClass': '{class}のルーレット: あなたのクラスのアイテムのみ',
   'event.casinoPrizes': '賞品',
   'event.casinoSpin': 'スピン ({cost} WCoin)',
   'event.casinoSpinning': '回転中...',

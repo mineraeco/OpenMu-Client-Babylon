@@ -55,16 +55,23 @@ public sealed class MossCasinoPlugIn : IPlayerTalkToNpcPlugIn, ISupportCustomCon
         eventArgs.HasBeenHandled = true;
         eventArgs.LeavesDialogOpen = true;
         var total = Math.Max(1, rules.Prizes.Sum(prize => Math.Max(0, prize.Weight)));
-        var table = rules.Prizes.Where(prize => prize.Weight > 0).Select(prize => new
+        var characterClass = player.SelectedCharacter?.CharacterClass;
+        var configuration = player.GameContext.Configuration;
+        var table = rules.Prizes.Where(prize => prize.Weight > 0).Select(prize =>
         {
-            kind = prize.Kind.ToString(),
-            group = prize.Group,
-            number = prize.Number,
-            level = prize.Level,
-            amount = prize.Amount,
-            chance = prize.Weight * 100.0 / total,
+            // The wheel shows an Excellent item which the character's class can wear.
+            var sample = Pool(rules, prize.Kind, configuration, characterClass) is { Length: > 0 } pool ? pool[Random.Shared.Next(pool.Length)] : null;
+            return new
+            {
+                kind = prize.Kind.ToString(),
+                group = sample?.Group ?? prize.Group,
+                number = sample?.Number ?? prize.Number,
+                level = prize.Level,
+                amount = prize.Amount,
+                chance = prize.Weight * 100.0 / total,
+            };
         });
-        var payload = JsonSerializer.SerializeToUtf8Bytes(new { casino = new { cost = rules.Cost, wcoin = account.WCoinC, prizes = table } }, Json);
+        var payload = JsonSerializer.SerializeToUtf8Bytes(new { casino = new { cost = rules.Cost, wcoin = account.WCoinC, characterClass = characterClass?.Number, prizes = table } }, Json);
         await player.InvokeViewPlugInAsync<IModulePacketViewPlugIn>(view => view.SendModulePacketAsync("hero", payload)).ConfigureAwait(false);
     }
 
@@ -85,6 +92,7 @@ public sealed class MossCasinoPlugIn : IPlayerTalkToNpcPlugIn, ISupportCustomCon
             return new { refusal = "busy" };
         }
 
+        var released = false;
         try
         {
             if (account.WCoinC < settings.Cost)
@@ -96,7 +104,7 @@ public sealed class MossCasinoPlugIn : IPlayerTalkToNpcPlugIn, ISupportCustomCon
             Item? item = null;
             if (prize.Kind != MossCasinoPrizeKind.WCoin)
             {
-                if (CreateItem(settings, prize, player.GameContext.Configuration) is not { } temporary)
+                if (CreateItem(settings, prize, player.GameContext.Configuration, character.CharacterClass) is not { } temporary)
                 {
                     return new { refusal = "failed" };
                 }
@@ -138,17 +146,15 @@ public sealed class MossCasinoPlugIn : IPlayerTalkToNpcPlugIn, ISupportCustomCon
                 return new { refusal = "failed" };
             }
 
-            await player.ApplyPendingCashShopCoinGrantsAsync().ConfigureAwait(false);
-            if (item is not null)
-            {
-                await player.InvokeViewPlugInAsync<IItemAppearPlugIn>(p => p.ItemAppearAsync(item)).ConfigureAwait(false);
-            }
-
             player.Logger.LogInformation("Moss casino: {character} won {prize}.", character.Name, label);
+
+            // The prize shows once the wheel of the client stopped on it; until then the next spin waits.
+            released = true;
+            _ = RevealAsync(player, item, gate, settings.RevealMilliseconds);
             return new
             {
                 refusal = (string?)null,
-                wcoin = account.WCoinC,
+                wcoin = account.WCoinC - settings.Cost + wcoin,
                 prize = new
                 {
                     kind = prize.Kind.ToString(),
@@ -159,6 +165,31 @@ public sealed class MossCasinoPlugIn : IPlayerTalkToNpcPlugIn, ISupportCustomCon
                     amount = wcoin,
                 },
             };
+        }
+        finally
+        {
+            if (!released)
+            {
+                gate.Release();
+            }
+        }
+    }
+
+    /// <summary>Shows the coins and the item of a spin after the wheel's time, then lets the next spin in.</summary>
+    private static async Task RevealAsync(Player player, Item? item, SemaphoreSlim gate, int delay)
+    {
+        try
+        {
+            await Task.Delay(Math.Max(0, delay)).ConfigureAwait(false);
+            await player.ApplyPendingCashShopCoinGrantsAsync().ConfigureAwait(false);
+            if (item is not null && player.Inventory?.Items.Contains(item) == true)
+            {
+                await player.InvokeViewPlugInAsync<IItemAppearPlugIn>(p => p.ItemAppearAsync(item)).ConfigureAwait(false);
+            }
+        }
+        catch (Exception ex)
+        {
+            player.Logger.LogError(ex, "Moss casino: the prize could not be shown.");
         }
         finally
         {
@@ -181,7 +212,7 @@ public sealed class MossCasinoPlugIn : IPlayerTalkToNpcPlugIn, ISupportCustomCon
         return settings.Prizes[0];
     }
 
-    private static TemporaryItem? CreateItem(MossCasinoSettings settings, MossCasinoPrize prize, GameConfiguration configuration)
+    private static TemporaryItem? CreateItem(MossCasinoSettings settings, MossCasinoPrize prize, GameConfiguration configuration, CharacterClass? characterClass)
     {
         switch (prize.Kind)
         {
@@ -189,12 +220,38 @@ public sealed class MossCasinoPlugIn : IPlayerTalkToNpcPlugIn, ISupportCustomCon
                 var jewel = settings.Jewels[Random.Shared.Next(settings.Jewels.Count)];
                 return Fixed(configuration, jewel.Group, jewel.Number, 0);
             case MossCasinoPrizeKind.WeakExcellent:
-                return Excellent(configuration, def => def.DropLevel <= settings.JunkMaximumDropLevel, 1);
             case MossCasinoPrizeKind.EndgameExcellent:
-                return Excellent(configuration, def => def.Requirements.Any(req => req.Attribute == Stats.Level && req.MinimumValue == settings.EndgameRequiredLevel), 2);
+                return Pool(settings, prize.Kind, configuration, characterClass) is { Length: > 0 } pool
+                    ? Excellent(pool[Random.Shared.Next(pool.Length)], ExcellentOptionCount(prize.Kind))
+                    : null;
             default:
                 return Fixed(configuration, prize.Group, prize.Number, prize.Level);
         }
+    }
+
+    private static int ExcellentOptionCount(MossCasinoPrizeKind kind) => kind == MossCasinoPrizeKind.EndgameExcellent ? 2 : 1;
+
+    /// <summary>
+    /// The weapons, armor and shields an Excellent prize comes from: only those the character's class can wear (owner,
+    /// 20 December 2026: a wheel for each class). Null for the other prizes.
+    /// </summary>
+    private static ItemDefinition[]? Pool(MossCasinoSettings settings, MossCasinoPrizeKind kind, GameConfiguration configuration, CharacterClass? characterClass)
+    {
+        Func<ItemDefinition, bool>? inPool = kind switch
+        {
+            MossCasinoPrizeKind.WeakExcellent => def => def.DropLevel <= settings.JunkMaximumDropLevel,
+            MossCasinoPrizeKind.EndgameExcellent => def => def.Requirements.Any(req => req.Attribute == Stats.Level && req.MinimumValue == settings.EndgameRequiredLevel),
+            _ => null,
+        };
+        if (inPool is null)
+        {
+            return null;
+        }
+
+        var options = ExcellentOptionCount(kind);
+        return configuration.Items.Where(def => def.IsActive && def.Group < 12 && def.MaximumSockets == 0 && inPool(def)
+            && (characterClass is null || def.QualifiedCharacters.Contains(characterClass))
+            && ExcellentOptions(def).Count() >= options).ToArray();
     }
 
     private static TemporaryItem? Fixed(GameConfiguration configuration, byte group, short number, byte level)
@@ -209,17 +266,10 @@ public sealed class MossCasinoPlugIn : IPlayerTalkToNpcPlugIn, ISupportCustomCon
         return item;
     }
 
-    /// <summary>A random Excellent weapon, armor or shield of the pool, at +0, without luck, skill or sockets.</summary>
-    private static TemporaryItem? Excellent(GameConfiguration configuration, Func<ItemDefinition, bool> inPool, int options)
+    /// <summary>An Excellent weapon, armor or shield at +0, without luck, skill or sockets.</summary>
+    private static TemporaryItem Excellent(ItemDefinition definition, int options)
     {
-        var pool = configuration.Items.Where(def => def.IsActive && def.Group < 12 && def.MaximumSockets == 0 && inPool(def)
-            && ExcellentOptions(def).Count() >= options).ToArray();
-        if (pool.Length == 0)
-        {
-            return null;
-        }
-
-        var item = new TemporaryItem { Definition = pool[Random.Shared.Next(pool.Length)] };
+        var item = new TemporaryItem { Definition = definition };
         var excellent = ExcellentOptions(item.Definition).ToArray();
         Random.Shared.Shuffle(excellent);
         foreach (var option in excellent.Take(options))

@@ -307,6 +307,7 @@ export default {
   'event.casinoTitle': 'Казиното на Мос',
   'event.casinoRules': 'Всяко завъртане струва {cost} WCoin и дава награда от таблицата. Предметът отива направо в инвентара.',
   'event.casinoBalance': 'Твоите WCoin: {wcoin}',
+  'event.casinoClass': 'Рулетка за {class}: само предмети за твоя клас',
   'event.casinoPrizes': 'Награди',
   'event.casinoSpin': 'Завърти ({cost} WCoin)',
   'event.casinoSpinning': 'Върти се...',

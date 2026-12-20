@@ -298,6 +298,7 @@ export default {
   'event.casinoTitle': '莫斯的赌场',
   'event.casinoRules': '每次转动花费 {cost} WCoin，从表中获得一个奖品。物品直接进入背包。',
   'event.casinoBalance': '你的 WCoin：{wcoin}',
+  'event.casinoClass': '{class}的轮盘：只出你职业的物品',
   'event.casinoPrizes': '奖品',
   'event.casinoSpin': '转动（{cost} WCoin）',
   'event.casinoSpinning': '转动中...',

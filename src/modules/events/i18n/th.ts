@@ -300,6 +300,7 @@ export default {
   'event.casinoTitle': 'คาสิโนของมอส',
   'event.casinoRules': 'หมุนแต่ละครั้งใช้ {cost} WCoin และได้รางวัลหนึ่งอย่างจากตาราง ไอเทมเข้ากระเป๋าทันที',
   'event.casinoBalance': 'WCoin ของคุณ: {wcoin}',
+  'event.casinoClass': 'วงล้อของ {class}: เฉพาะไอเทมของคลาสคุณ',
   'event.casinoPrizes': 'รางวัล',
   'event.casinoSpin': 'หมุน ({cost} WCoin)',
   'event.casinoSpinning': 'กำลังหมุน...',

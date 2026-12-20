@@ -238,8 +238,8 @@ export function listenColiseum(listener: (state: ColiseumState) => void) { onCol
 /** Moss's casino (`openmu/plugins/GameLogic/Hunting/Casino`): a prize of the table and its chance in percent. */
 export type CasinoPrizeKind = 'Item' | 'Jewel' | 'WCoin' | 'WeakExcellent' | 'EndgameExcellent';
 export type CasinoPrizeLine = { kind: CasinoPrizeKind; group: number; number: number; level: number; amount: number; chance: number };
-/** The window Moss opens: the cost of a spin, the account's WCoin and the table. */
-export type CasinoState = { cost: number; wcoin: number; prizes: CasinoPrizeLine[] };
+/** The window Moss opens: the cost of a spin, the account's WCoin and the table; the Excellent lines carry an item of the hero's class. */
+export type CasinoState = { cost: number; wcoin: number; characterClass?: number; prizes: CasinoPrizeLine[] };
 /** What a spin gave: the item (its excellent options counted) or the WCoin. */
 export type CasinoPrize = { kind: CasinoPrizeKind; group: number; number: number; level: number; excellent: number; amount: number };
 export type CasinoSpin = { refusal: string | null; wcoin?: number; prize?: CasinoPrize };

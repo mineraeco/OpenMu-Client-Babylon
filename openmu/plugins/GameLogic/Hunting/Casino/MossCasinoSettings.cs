@@ -14,6 +14,9 @@ public sealed class MossCasinoSettings
     /// <summary>Gets or sets the WCoin a spin costs.</summary>
     public int Cost { get; set; } = 25;
 
+    /// <summary>Gets or sets how long the client's wheel rolls: the prize shows in the inventory after it.</summary>
+    public int RevealMilliseconds { get; set; } = 3400;
+
     /// <summary>Gets or sets the highest drop level of the weak Excellent items.</summary>
     public int JunkMaximumDropLevel { get; set; } = 40;
 

@@ -305,6 +305,7 @@ export default {
   'event.casinoTitle': 'ماس کا کیسینو',
   'event.casinoRules': 'ہر گھماؤ کی قیمت {cost} WCoin ہے اور ٹیبل سے ایک انعام ملتا ہے۔ آئٹم سیدھا انوینٹری میں جاتا ہے۔',
   'event.casinoBalance': 'آپ کے WCoin: {wcoin}',
+  'event.casinoClass': '{class} کا پہیہ: صرف آپ کی کلاس کے آئٹم',
   'event.casinoPrizes': 'انعامات',
   'event.casinoSpin': 'گھمائیں ({cost} WCoin)',
   'event.casinoSpinning': 'گھوم رہا ہے...',

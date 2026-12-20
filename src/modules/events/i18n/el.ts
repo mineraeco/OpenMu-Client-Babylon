@@ -310,6 +310,7 @@ export default {
   'event.casinoTitle': 'Το καζίνο του Moss',
   'event.casinoRules': 'Κάθε γύρισμα κοστίζει {cost} WCoin και δίνει ένα έπαθλο του πίνακα. Το αντικείμενο πάει κατευθείαν στο σακίδιο.',
   'event.casinoBalance': 'Τα WCoin σου: {wcoin}',
+  'event.casinoClass': 'Τροχός για {class}: μόνο αντικείμενα της κλάσης σου',
   'event.casinoPrizes': 'Έπαθλα',
   'event.casinoSpin': 'Γύρισε ({cost} WCoin)',
   'event.casinoSpinning': 'Γυρίζει...',

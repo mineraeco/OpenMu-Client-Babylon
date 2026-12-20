@@ -298,6 +298,7 @@ export default {
   'event.casinoTitle': '모스의 카지노',
   'event.casinoRules': '한 번 돌릴 때 {cost} WCoin이 들고 표에서 상품 하나를 받습니다. 아이템은 바로 인벤토리로 들어갑니다.',
   'event.casinoBalance': '보유 WCoin: {wcoin}',
+  'event.casinoClass': '{class} 룰렛: 내 클래스 아이템만',
   'event.casinoPrizes': '상품',
   'event.casinoSpin': '돌리기 ({cost} WCoin)',
   'event.casinoSpinning': '돌리는 중...',

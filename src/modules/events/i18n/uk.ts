@@ -304,6 +304,7 @@ export default {
   'event.casinoTitle': 'Казино Мосса',
   'event.casinoRules': 'Кожне обертання коштує {cost} WCoin і дає приз із таблиці. Предмет одразу йде в інвентар.',
   'event.casinoBalance': 'Ваші WCoin: {wcoin}',
+  'event.casinoClass': 'Рулетка для {class}: лише предмети вашого класу',
   'event.casinoPrizes': 'Призи',
   'event.casinoSpin': 'Крутити ({cost} WCoin)',
   'event.casinoSpinning': 'Крутиться...',

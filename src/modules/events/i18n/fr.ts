@@ -314,6 +314,7 @@ export default {
   'event.casinoTitle': 'Casino de Moss',
   'event.casinoRules': 'Chaque tour coûte {cost} WCoin et donne un prix du tableau. L\'objet va directement dans l\'inventaire.',
   'event.casinoBalance': 'Vos WCoin : {wcoin}',
+  'event.casinoClass': 'Roue de {class} : seulement des objets de votre classe',
   'event.casinoPrizes': 'Prix',
   'event.casinoSpin': 'Tourner ({cost} WCoin)',
   'event.casinoSpinning': 'Ça tourne...',

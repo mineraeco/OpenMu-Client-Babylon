@@ -305,6 +305,7 @@ export default {
   'event.casinoTitle': 'Mosov kazino',
   'event.casinoRules': 'Svako okretanje košta {cost} WCoin i daje nagradu iz tabele. Predmet ide pravo u inventar.',
   'event.casinoBalance': 'Tvoji WCoin: {wcoin}',
+  'event.casinoClass': 'Točak za {class}: samo predmeti tvoje klase',
   'event.casinoPrizes': 'Nagrade',
   'event.casinoSpin': 'Okreni ({cost} WCoin)',
   'event.casinoSpinning': 'Okreće se...',

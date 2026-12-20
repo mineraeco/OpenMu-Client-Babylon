@@ -307,6 +307,7 @@ export default {
   'event.casinoTitle': 'Moss\' Casino',
   'event.casinoRules': 'Jede Runde kostet {cost} WCoin und gibt einen Preis der Tabelle. Gegenstände kommen direkt ins Inventar.',
   'event.casinoBalance': 'Deine WCoin: {wcoin}',
+  'event.casinoClass': 'Rad der Klasse {class}: nur Gegenstände deiner Klasse',
   'event.casinoPrizes': 'Preise',
   'event.casinoSpin': 'Drehen ({cost} WCoin)',
   'event.casinoSpinning': 'Dreht...',

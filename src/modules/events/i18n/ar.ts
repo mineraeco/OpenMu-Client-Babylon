@@ -304,6 +304,7 @@ export default {
   'event.casinoTitle': 'كازينو موس',
   'event.casinoRules': 'كل دورة تكلف {cost} WCoin وتمنح جائزة من الجدول. يذهب الغرض مباشرة إلى الحقيبة.',
   'event.casinoBalance': 'رصيدك من WCoin: {wcoin}',
+  'event.casinoClass': 'عجلة {class}: أغراض فئتك فقط',
   'event.casinoPrizes': 'الجوائز',
   'event.casinoSpin': 'أدر ({cost} WCoin)',
   'event.casinoSpinning': 'يدور...',

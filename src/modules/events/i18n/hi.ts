@@ -307,6 +307,7 @@ export default {
   'event.casinoTitle': 'मॉस का कैसीनो',
   'event.casinoRules': 'हर स्पिन की कीमत {cost} WCoin है और तालिका से एक इनाम मिलता है। आइटम सीधे इन्वेंटरी में जाता है।',
   'event.casinoBalance': 'आपके WCoin: {wcoin}',
+  'event.casinoClass': '{class} का पहिया: सिर्फ़ आपकी क्लास के आइटम',
   'event.casinoPrizes': 'इनाम',
   'event.casinoSpin': 'घुमाएं ({cost} WCoin)',
   'event.casinoSpinning': 'घूम रहा है...',

@@ -7,6 +7,8 @@ import { itemDisplayName } from '@/controllers/interface/itemTooltip';
 import { ItemIcon } from '@/controllers/interface/components/item_icon';
 import { isPackedJewel } from '@/controllers/item_rules';
 import type { CasinoPrize, CasinoPrizeLine } from '@/modules/hero/hunting';
+import { getClassName } from '@/modules/hero/characterStats';
+import type { CharacterClassNumber } from '@/core/types';
 import { NpcPanel } from '../_shared/npcPanel';
 
 /** MekkaMU: Moss's casino in Elbeland (`src/modules/events/casino.ts`): a wheel of the prizes and the table, folded. */
@@ -65,9 +67,10 @@ type Tile = { line: CasinoPrizeLine; prize?: CasinoPrize };
 const TileView = observer(function TileView({ tile }: { tile: Tile }) {
   const { line, prize } = tile;
   const stand = PICTURES[line.kind];
+  const own = line.group > 0 || line.number > 0;
   const picture = prize && prize.kind !== 'WCoin'
     ? { group: prize.group, number: prize.number, level: prize.level }
-    : line.kind === 'Item' ? { group: line.group, number: line.number, level: line.level }
+    : line.kind === 'Item' || (own && line.kind !== 'Jewel' && line.kind !== 'WCoin') ? { group: line.group, number: line.number, level: line.level }
       : stand && { ...stand, level: 0 };
   return <div className={`casino-tile ${rarity(line)}`}>
     {picture ? <ItemIcon item={{ group: picture.group, num: picture.number, lvl: picture.level }} /> : <strong>{line.amount}</strong>}
@@ -97,6 +100,8 @@ export const CasinoCard = observer(() => {
   const [tiles, setTiles] = useState<Tile[] | null>(null);
   const [offset, setOffset] = useState(0);
   const [rolling, setRolling] = useState(false);
+  // The balance before the spin, until the wheel stops: the coins move when the prize shows.
+  const [shownWcoin, setShownWcoin] = useState<number | null>(null);
   const reel = useRef<HTMLDivElement>(null);
   const prizes = casino?.table.prizes;
   const idle = useMemo(() => (prizes ? randomTiles(prizes, 8) : []), [prizes]);
@@ -105,6 +110,7 @@ export const CasinoCard = observer(() => {
   const shown = tiles ?? idle;
 
   const spin = async () => {
+    const before = table.wcoin;
     const prize = await spinCasino();
     if (!prize) return;
     const next = randomTiles(table.prizes, TILES);
@@ -113,16 +119,21 @@ export const CasinoCard = observer(() => {
     // Lands with the won tile under the marker, a little off its centre.
     const target = LANDING * TILE - width / 2 + TILE / 2 + (Math.random() - 0.5) * TILE * 0.6;
     setRolling(true);
+    setShownWcoin(before - table.cost);
     setOffset(0);
     setTiles(next);
     requestAnimationFrame(() => requestAnimationFrame(() => setOffset(target)));
-    window.setTimeout(() => setRolling(false), SPIN_MS + 100);
+    window.setTimeout(() => {
+      setRolling(false);
+      setShownWcoin(null);
+    }, SPIN_MS + 100);
   };
 
   const busy = spinning || rolling;
-  return <NpcPanel id="moss-casino" width={380} height={380} title={t('event.casinoTitle')} onClose={() => events.closeAll()}>
+  return <NpcPanel id="moss-casino" width={380} height={400} title={t('event.casinoTitle')} onClose={() => events.closeAll()}>
     <p>{t('event.casinoRules', { cost: table.cost })}</p>
-    <p className="npc-meta">{t('event.casinoBalance', { wcoin: table.wcoin.toLocaleString(i18n.language) })}</p>
+    {table.characterClass !== undefined && <p className="npc-meta">{t('event.casinoClass', { class: getClassName(table.characterClass as CharacterClassNumber) })}</p>}
+    <p className="npc-meta">{t('event.casinoBalance', { wcoin: (shownWcoin ?? table.wcoin).toLocaleString(i18n.language) })}</p>
     <div className="casino-wheel" ref={reel}>
       <div className="casino-strip" style={{
         transform: `translateX(${-offset}px)`,

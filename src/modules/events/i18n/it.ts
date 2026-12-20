@@ -310,6 +310,7 @@ export default {
   'event.casinoTitle': 'Casinò di Moss',
   'event.casinoRules': 'Ogni giro costa {cost} WCoin e dà un premio della tabella. L\'oggetto va direttamente nell\'inventario.',
   'event.casinoBalance': 'I tuoi WCoin: {wcoin}',
+  'event.casinoClass': 'Ruota di {class}: solo oggetti della tua classe',
   'event.casinoPrizes': 'Premi',
   'event.casinoSpin': 'Gira ({cost} WCoin)',
   'event.casinoSpinning': 'Gira...',
