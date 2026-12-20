@@ -8,6 +8,16 @@ export default {
   'characters.hint.select': 'নির্বাচন',
   'characters.hint.zoomIn': 'জুম ইন',
   'characters.hint.zoomOut': 'জুম আউট',
+  'characters.create': 'চরিত্র তৈরি করুন',
+  'characters.enter': 'খেলায় প্রবেশ করুন',
+  'characters.delete': 'মুছুন',
+  'characters.menu': 'মেনু',
+  'characters.slots': '{max} এর মধ্যে {count} চরিত্র',
+  'characters.pickHint': 'বেছে নিতে একটি চরিত্রে ক্লিক করুন',
+  'characters.none': 'আপনার এখনও কোনো চরিত্র নেই',
+  'characters.name': 'চরিত্রের নাম',
+  'characters.namePlaceholder': 'এখানে নাম লিখুন',
+  'characters.nameRule': '{min} থেকে {max} অক্ষর বা সংখ্যা, ফাঁকা ছাড়া',
   'class.desc.darkWizard':
     'জাদুকরদের রাজ্য, Arka-র বংশধর। শারীরিকভাবে দুর্বল হলেও বিপুল শক্তির অধিকারী এবং অবাধে আক্রমণাত্মক মন্ত্র প্রয়োগ করতে পারেন।',
   'class.desc.darkKnight':

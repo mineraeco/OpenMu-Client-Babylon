@@ -15,7 +15,9 @@ import { MuButton } from '@/controllers/interface/components/mu_button';
 import { MuSpriteFrame } from '@/controllers/interface/components/mu_sprite';
 import { MsgWindow } from '@/controllers/interface/components/msg_window';
 
+import { serverSetting } from '@/modules/servers/serverManifest';
 import { CharMakeWin } from './CharMakeWin';
+import { CharacterActions } from './CharacterActions';
 import {
   CharacterList,
   hasFreeSlot,
@@ -56,6 +58,16 @@ export const CharactersPage = observer(() => {
   const [selecting, setSelecting] = useState(false);
 
   useEventBus('CharacterCreationSuccessful', () => setCreating(false));
+
+  const modern = serverSetting('communityHud');
+  const loading = CharSelect.loadingCharactersList;
+  const count = CharSelect.charactersList.length;
+  // An account with no character goes straight to the create window, once
+  // this page's own list request has been answered.
+  const [listed, setListed] = useState(false);
+  useEffect(() => {
+    if (modern && listed && !loading && count === 0) setCreating(true);
+  }, [modern, listed, loading, count]);
 
   const selected = selectedCharacter(CharSelect.charactersList, CharSelect.focusedChar);
   const status = listStatus(
@@ -137,92 +149,114 @@ export const CharactersPage = observer(() => {
 
   return (
     <div className="characters-page">
-      <CharacterList source={CharSelect} look="lineup" onList={() => setSelecting(false)} />
+      <CharacterList
+        source={CharSelect}
+        look="lineup"
+        onList={() => {
+          setSelecting(false);
+          setListed(true);
+        }}
+      />
 
-      <div className="char-sel-bar" style={{ height: BTN_HEIGHT }}>
-        {}
-        <MuSpriteFrame
-          file="deco.OZT"
-          width={DECO_WIDTH}
-          height={DECO_HEIGHT}
-          style={{
-            position: 'absolute',
-            right: -DECO_OFFSET_X,
-            top: -DECO_OFFSET_Y,
-            pointerEvents: 'none',
-          }}
-        />
-
-        <MuButton
-          file="b_create.OZT"
-          width={BTN_WIDTH}
-          height={BTN_HEIGHT}
-          frames={{ ...CREATE_FRAMES, check: 3 }}
-          disabled={!hasFreeSlot(CharSelect.charactersList)}
-          onClick={() => setCreating(v => !v)}
-          style={{ position: 'absolute', left: 0, top: 0 }}
-        />
-        <MuButton
-          file="server_menu_b_all.OZT"
-          width={BTN_WIDTH}
-          height={BTN_HEIGHT}
-          frames={CREATE_FRAMES}
-          // `CSMW_BTN_MENU` shows `CSysMenuWin` (CharSelMainWin.cpp:227-230).
-          onClick={() => MuWindows.setOpen(PREGAME_MENU, true)}
-          style={{
-            position: 'absolute',
-            left: BTN_WIDTH + BTN_GAP,
-            top: 0,
-          }}
-        />
-
-        {!selected && (
-          <div
-            className="char-sel-status"
+      {modern ? (
+        !creating && (
+          <CharacterActions
+            selected={selected}
+            count={count}
+            loading={loading}
+            selecting={selecting}
+            onCreate={() => setCreating(true)}
+            onConnect={onConnect}
+            onDelete={onDelete}
+            onMenu={() => MuWindows.setOpen(PREGAME_MENU, true)}
+          />
+        )
+      ) : (
+        <div className="char-sel-bar" style={{ height: BTN_HEIGHT }}>
+          {}
+          <MuSpriteFrame
+            file="deco.OZT"
+            width={DECO_WIDTH}
+            height={DECO_HEIGHT}
             style={{
-              left: BTN_WIDTH * 2 + BTN_GAP + STATUS_GAP,
-              right: BTN_WIDTH * 2 + BTN_GAP + STATUS_GAP,
-              top: STATUS_OFFSET_Y,
-              height: STATUS_HEIGHT,
+              position: 'absolute',
+              right: -DECO_OFFSET_X,
+              top: -DECO_OFFSET_Y,
+              pointerEvents: 'none',
             }}
-          >
-            {status === 'loading'
-              ? t('characters.loading')
-              : status === 'select'
-                ? t('characters.select')
-                : null}
-          </div>
-        )}
+          />
 
-        <MuButton
-          file="b_connect.OZT"
-          width={BTN_WIDTH}
-          height={BTN_HEIGHT}
-          frames={{ ...CREATE_FRAMES, check: 3 }}
-          disabled={!selected || selecting}
-          onClick={onConnect}
-          style={{
-            position: 'absolute',
-            right: BTN_WIDTH + BTN_GAP,
-            top: 0,
-          }}
-        />
-        <MuButton
-          file="b_delete.OZT"
-          width={BTN_WIDTH}
-          height={BTN_HEIGHT}
-          frames={{ ...CREATE_FRAMES, check: 3 }}
-          disabled={!selected}
-          onClick={onDelete}
-          style={{ position: 'absolute', right: 0, top: 0 }}
-        />
-      </div>
+          <MuButton
+            file="b_create.OZT"
+            width={BTN_WIDTH}
+            height={BTN_HEIGHT}
+            frames={{ ...CREATE_FRAMES, check: 3 }}
+            disabled={!hasFreeSlot(CharSelect.charactersList)}
+            onClick={() => setCreating(v => !v)}
+            style={{ position: 'absolute', left: 0, top: 0 }}
+          />
+          <MuButton
+            file="server_menu_b_all.OZT"
+            width={BTN_WIDTH}
+            height={BTN_HEIGHT}
+            frames={CREATE_FRAMES}
+            // `CSMW_BTN_MENU` shows `CSysMenuWin` (CharSelMainWin.cpp:227-230).
+            onClick={() => MuWindows.setOpen(PREGAME_MENU, true)}
+            style={{
+              position: 'absolute',
+              left: BTN_WIDTH + BTN_GAP,
+              top: 0,
+            }}
+          />
+
+          {!selected && (
+            <div
+              className="char-sel-status"
+              style={{
+                left: BTN_WIDTH * 2 + BTN_GAP + STATUS_GAP,
+                right: BTN_WIDTH * 2 + BTN_GAP + STATUS_GAP,
+                top: STATUS_OFFSET_Y,
+                height: STATUS_HEIGHT,
+              }}
+            >
+              {status === 'loading'
+                ? t('characters.loading')
+                : status === 'select'
+                  ? t('characters.select')
+                  : null}
+            </div>
+          )}
+
+          <MuButton
+            file="b_connect.OZT"
+            width={BTN_WIDTH}
+            height={BTN_HEIGHT}
+            frames={{ ...CREATE_FRAMES, check: 3 }}
+            disabled={!selected || selecting}
+            onClick={onConnect}
+            style={{
+              position: 'absolute',
+              right: BTN_WIDTH + BTN_GAP,
+              top: 0,
+            }}
+          />
+          <MuButton
+            file="b_delete.OZT"
+            width={BTN_WIDTH}
+            height={BTN_HEIGHT}
+            frames={{ ...CREATE_FRAMES, check: 3 }}
+            disabled={!selected}
+            onClick={onDelete}
+            style={{ position: 'absolute', right: 0, top: 0 }}
+          />
+        </div>
+      )}
 
       {}
       <MsgWindow />
 
       {}
-      {creating && <CharMakeWin onClose={() => setCreating(false)} />}
+      {creating && <CharMakeWin modern={modern} onClose={() => setCreating(false)} />}
     </div>
   );
 });

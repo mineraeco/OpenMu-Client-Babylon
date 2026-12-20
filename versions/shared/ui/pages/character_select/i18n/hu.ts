@@ -8,6 +8,16 @@ export default {
   'characters.hint.select': 'Kiválasztás',
   'characters.hint.zoomIn': 'Nagyítás',
   'characters.hint.zoomOut': 'Kicsinyítés',
+  'characters.create': 'Karakter létrehozása',
+  'characters.enter': 'Belépés a játékba',
+  'characters.delete': 'Törlés',
+  'characters.menu': 'Menü',
+  'characters.slots': '{count} / {max} karakter',
+  'characters.pickHint': 'Kattints egy karakterre a kiválasztáshoz',
+  'characters.none': 'Még nincs karaktered',
+  'characters.name': 'Karakter neve',
+  'characters.namePlaceholder': 'Írd ide a nevet',
+  'characters.nameRule': '{min}-{max} betű vagy szám, szóköz nélkül',
   'class.desc.darkWizard':
     'A varázslók birodalmából, Arka leszármazottja. Teste gyenge, ám hatalmas erő lakozik benne, és szabadon uralja a támadó varázslatokat.',
   'class.desc.darkKnight':

@@ -8,6 +8,16 @@ export default {
   'characters.hint.select': 'Pilih',
   'characters.hint.zoomIn': 'Perbesar',
   'characters.hint.zoomOut': 'Perkecil',
+  'characters.create': 'Buat karakter',
+  'characters.enter': 'Masuk ke game',
+  'characters.delete': 'Hapus',
+  'characters.menu': 'Menu',
+  'characters.slots': '{count} dari {max} karakter',
+  'characters.pickHint': 'Klik karakter untuk memilihnya',
+  'characters.none': 'Kamu belum punya karakter',
+  'characters.name': 'Nama karakter',
+  'characters.namePlaceholder': 'Ketik nama di sini',
+  'characters.nameRule': '{min} sampai {max} huruf atau angka, tanpa spasi',
   'class.desc.darkWizard':
     'Kerajaan para penyihir, keturunan Arka. Fisiknya lemah, tetapi ia memiliki kekuatan luar biasa dan bebas menguasai mantra serangan.',
   'class.desc.darkKnight':

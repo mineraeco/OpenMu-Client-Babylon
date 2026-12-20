@@ -8,6 +8,16 @@ export default {
   'characters.hint.select': 'Selecciona',
   'characters.hint.zoomIn': 'Apropa',
   'characters.hint.zoomOut': 'Allunya',
+  'characters.create': 'Crear personatge',
+  'characters.enter': 'Entrar al joc',
+  'characters.delete': 'Esborrar',
+  'characters.menu': 'Menú',
+  'characters.slots': '{count} de {max} personatges',
+  'characters.pickHint': 'Fes clic en un personatge per triar-lo',
+  'characters.none': 'Encara no tens cap personatge',
+  'characters.name': 'Nom del personatge',
+  'characters.namePlaceholder': 'Escriu el nom aquí',
+  'characters.nameRule': 'De {min} a {max} lletres o números, sense espais',
   'class.desc.darkWizard':
     'Regne dels mags, descendents d\'Arka. Té una condició física inferior, però posseeix un poder enorme i llança encanteris d\'atac a voluntat.',
   'class.desc.darkKnight':

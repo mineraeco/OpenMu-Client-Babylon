@@ -8,6 +8,16 @@ export default {
   'characters.hint.select': 'Piliin',
   'characters.hint.zoomIn': 'Lapitan',
   'characters.hint.zoomOut': 'Layuan',
+  'characters.create': 'Gumawa ng karakter',
+  'characters.enter': 'Pumasok sa laro',
+  'characters.delete': 'Burahin',
+  'characters.menu': 'Menu',
+  'characters.slots': '{count} sa {max} karakter',
+  'characters.pickHint': 'I-click ang isang karakter para piliin',
+  'characters.none': 'Wala ka pang karakter',
+  'characters.name': 'Pangalan ng karakter',
+  'characters.namePlaceholder': 'I-type ang pangalan dito',
+  'characters.nameRule': '{min} hanggang {max} titik o numero, walang espasyo',
   'class.desc.darkWizard':
     'Kaharian ng mga salamangkero, inapo ng Arka. Mahina ang kanyang katawan ngunit napakalakas ng kanyang kapangyarihan at malaya niyang nauutusan ang mga mahikang pang-atake.',
   'class.desc.darkKnight':

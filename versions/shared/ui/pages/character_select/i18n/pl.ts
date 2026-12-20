@@ -8,6 +8,16 @@ export default {
   'characters.hint.select': 'Wybierz',
   'characters.hint.zoomIn': 'Przybliż',
   'characters.hint.zoomOut': 'Oddal',
+  'characters.create': 'Utwórz postać',
+  'characters.enter': 'Wejdź do gry',
+  'characters.delete': 'Usuń',
+  'characters.menu': 'Menu',
+  'characters.slots': '{count} z {max} postaci',
+  'characters.pickHint': 'Kliknij postać, aby ją wybrać',
+  'characters.none': 'Nie masz jeszcze postaci',
+  'characters.name': 'Nazwa postaci',
+  'characters.namePlaceholder': 'Wpisz tutaj nazwę',
+  'characters.nameRule': 'Od {min} do {max} liter lub cyfr, bez spacji',
   'class.desc.darkWizard':
     'Królestwo magów, potomek Arki. Ma słabą kondycję fizyczną, ale ogromną moc i swobodnie włada zaklęciami ataku.',
   'class.desc.darkKnight':

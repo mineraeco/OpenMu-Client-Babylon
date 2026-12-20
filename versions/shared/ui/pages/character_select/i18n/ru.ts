@@ -8,6 +8,16 @@ export default {
   'characters.hint.select': 'Выбрать',
   'characters.hint.zoomIn': 'Приблизить',
   'characters.hint.zoomOut': 'Отдалить',
+  'characters.create': 'Создать персонажа',
+  'characters.enter': 'Войти в игру',
+  'characters.delete': 'Удалить',
+  'characters.menu': 'Меню',
+  'characters.slots': '{count} из {max} персонажей',
+  'characters.pickHint': 'Нажмите на персонажа, чтобы выбрать его',
+  'characters.none': 'У вас ещё нет персонажа',
+  'characters.name': 'Имя персонажа',
+  'characters.namePlaceholder': 'Введите имя здесь',
+  'characters.nameRule': 'От {min} до {max} букв или цифр, без пробелов',
   'class.desc.darkWizard':
     'Королевство магов, потомок Арки. Слаб физически, но обладает огромной силой и свободно владеет атакующими заклинаниями.',
   'class.desc.darkKnight':

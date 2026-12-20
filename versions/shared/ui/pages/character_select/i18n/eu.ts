@@ -8,6 +8,16 @@ export default {
   'characters.hint.select': 'Aukeratu',
   'characters.hint.zoomIn': 'Hurbildu',
   'characters.hint.zoomOut': 'Urrundu',
+  'characters.create': 'Pertsonaia sortu',
+  'characters.enter': 'Jokoan sartu',
+  'characters.delete': 'Ezabatu',
+  'characters.menu': 'Menua',
+  'characters.slots': '{count} / {max} pertsonaia',
+  'characters.pickHint': 'Egin klik pertsonaia batean aukeratzeko',
+  'characters.none': 'Oraindik ez duzu pertsonaiarik',
+  'characters.name': 'Pertsonaiaren izena',
+  'characters.namePlaceholder': 'Idatzi izena hemen',
+  'characters.nameRule': '{min}-{max} letra edo zenbaki, hutsunerik gabe',
   'class.desc.darkWizard':
     'Magoen erresuma, Arkaren ondorengoa. Egoera fisiko ahula du, baina botere izugarria du eta eraso-sorginkeriak askatasunez erabiltzen ditu.',
   'class.desc.darkKnight':

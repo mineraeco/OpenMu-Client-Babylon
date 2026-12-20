@@ -8,6 +8,16 @@ export default {
   'characters.hint.select': 'Izaberi',
   'characters.hint.zoomIn': 'Približi',
   'characters.hint.zoomOut': 'Udalji',
+  'characters.create': 'Napravi lika',
+  'characters.enter': 'Uđi u igru',
+  'characters.delete': 'Obriši',
+  'characters.menu': 'Meni',
+  'characters.slots': '{count} od {max} likova',
+  'characters.pickHint': 'Klikni na lika da ga izabereš',
+  'characters.none': 'Još nemaš nijednog lika',
+  'characters.name': 'Ime lika',
+  'characters.namePlaceholder': 'Upiši ime ovde',
+  'characters.nameRule': 'Od {min} do {max} slova ili brojeva, bez razmaka',
   'class.desc.darkWizard':
     'Kraljevstvo čarobnjaka, potomak Arke. Fizički je slab, ali poseduje ogromnu moć i slobodno vlada napadačkim čarolijama.',
   'class.desc.darkKnight':

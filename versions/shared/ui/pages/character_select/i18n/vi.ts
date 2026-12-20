@@ -8,6 +8,16 @@ export default {
   'characters.hint.select': 'Chọn',
   'characters.hint.zoomIn': 'Phóng to',
   'characters.hint.zoomOut': 'Thu nhỏ',
+  'characters.create': 'Tạo nhân vật',
+  'characters.enter': 'Vào trò chơi',
+  'characters.delete': 'Xóa',
+  'characters.menu': 'Menu',
+  'characters.slots': '{count}/{max} nhân vật',
+  'characters.pickHint': 'Nhấp vào một nhân vật để chọn',
+  'characters.none': 'Bạn chưa có nhân vật nào',
+  'characters.name': 'Tên nhân vật',
+  'characters.namePlaceholder': 'Nhập tên tại đây',
+  'characters.nameRule': 'Từ {min} đến {max} chữ cái hoặc số, không có khoảng trắng',
   'class.desc.darkWizard':
     'Vương quốc của các pháp sư, hậu duệ của Arka. Thể chất yếu ớt nhưng sở hữu sức mạnh to lớn và có thể tự do điều khiển các phép tấn công.',
   'class.desc.darkKnight':

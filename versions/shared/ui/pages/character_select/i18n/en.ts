@@ -6,6 +6,16 @@ const en = {
   'characters.hint.select': 'Select',
   'characters.hint.zoomIn': 'Zoom in',
   'characters.hint.zoomOut': 'Zoom out',
+  'characters.create': 'Create character',
+  'characters.enter': 'Enter the game',
+  'characters.delete': 'Delete',
+  'characters.menu': 'Menu',
+  'characters.slots': '{count} of {max} characters',
+  'characters.pickHint': 'Click a character to pick it',
+  'characters.none': 'You have no character yet',
+  'characters.name': 'Character name',
+  'characters.namePlaceholder': 'Type the name here',
+  'characters.nameRule': '{min} to {max} letters or numbers, no spaces',
 
   // The blurb under each class on the creation screen (GlobalText 1705…).
   'class.desc.darkWizard':

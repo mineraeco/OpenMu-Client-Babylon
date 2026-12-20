@@ -8,6 +8,16 @@ export default {
   'characters.hint.select': 'Selectează',
   'characters.hint.zoomIn': 'Apropie',
   'characters.hint.zoomOut': 'Depărtează',
+  'characters.create': 'Creează personaj',
+  'characters.enter': 'Intră în joc',
+  'characters.delete': 'Șterge',
+  'characters.menu': 'Meniu',
+  'characters.slots': '{count} din {max} personaje',
+  'characters.pickHint': 'Apasă pe un personaj pentru a-l alege',
+  'characters.none': 'Nu ai încă niciun personaj',
+  'characters.name': 'Numele personajului',
+  'characters.namePlaceholder': 'Scrie numele aici',
+  'characters.nameRule': 'Între {min} și {max} litere sau cifre, fără spații',
   'class.desc.darkWizard':
     'Regatul magilor, urmaș al lui Arka. Are o condiție fizică slabă, dar o putere uriașă și mânuiește liber vrăjile de atac.',
   'class.desc.darkKnight':

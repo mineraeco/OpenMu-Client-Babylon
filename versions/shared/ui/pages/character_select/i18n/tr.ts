@@ -8,6 +8,16 @@ export default {
   'characters.hint.select': 'Seç',
   'characters.hint.zoomIn': 'Yakınlaştır',
   'characters.hint.zoomOut': 'Uzaklaştır',
+  'characters.create': 'Karakter oluştur',
+  'characters.enter': 'Oyuna gir',
+  'characters.delete': 'Sil',
+  'characters.menu': 'Menü',
+  'characters.slots': '{count} / {max} karakter',
+  'characters.pickHint': 'Seçmek için bir karaktere tıkla',
+  'characters.none': 'Henüz karakterin yok',
+  'characters.name': 'Karakter adı',
+  'characters.namePlaceholder': 'Adı buraya yaz',
+  'characters.nameRule': '{min}-{max} harf veya rakam, boşluksuz',
   'class.desc.darkWizard':
     'Büyücüler krallığı, Arka\'nın soyundan. Bedeni zayıftır ama muazzam bir güce sahiptir ve saldırı büyülerini dilediğince kullanır.',
   'class.desc.darkKnight':

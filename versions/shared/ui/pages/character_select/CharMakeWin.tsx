@@ -9,6 +9,7 @@ import { MsgBox } from '@/controllers/interface';
 import { Ecs } from '@/ecs/current';
 import { isReservedName } from '@/modules/servers/reservedNames';
 import { playUiSound } from '@/controllers/sound/sfx';
+import { uiClick } from '@/controllers/sound';
 import { MuButton } from '@/controllers/interface/components/mu_button';
 import { MuSpriteFrame } from '@/controllers/interface/components/mu_sprite';
 import { TEXT_COLOR } from '@/controllers/interface/components/mu_text';
@@ -70,6 +71,8 @@ import {
 
 type CharMakeWinProps = {
   onClose: () => void;
+  /** Community HUD: a labelled name field and text buttons under the window. */
+  modern?: boolean;
 };
 
 /**
@@ -98,7 +101,7 @@ function holdUntilReleased(code: string): void {
   window.addEventListener('blur', release);
 }
 
-export const CharMakeWin = observer(({ onClose }: CharMakeWinProps) => {
+export const CharMakeWin = observer(({ onClose, modern = false }: CharMakeWinProps) => {
   const selected =
     CREATABLE_CLASSES.find(c => c.netClass === CharSelect.newCharClass) ??
     CREATABLE_CLASSES[0];
@@ -198,7 +201,7 @@ export const CharMakeWin = observer(({ onClose }: CharMakeWinProps) => {
 
   return (
     <div
-      className="char-make-win"
+      className={modern ? 'char-make-win is-modern' : 'char-make-win'}
       style={{ width: WIN_WIDTH, height: WIN_HEIGHT }}
     >
       {}
@@ -290,51 +293,87 @@ export const CharMakeWin = observer(({ onClose }: CharMakeWinProps) => {
         );
       })}
 
-      {}
-      <MuSpriteFrame
-        file="cha_id.OZT"
-        width={INPUT_WIDTH}
-        height={INPUT_HEIGHT}
-        style={{ position: 'absolute', left: INPUT_X, top: INPUT_Y }}
-      >
-        <input
-          className="char-make-input"
-          type="text"
-          autoFocus
-          spellCheck={false}
-          value={CharSelect.newCharName}
-          maxLength={NAME_MAX_LENGTH}
-          onChange={e => (CharSelect.newCharName = e.target.value)}
-          style={{
-            left: INPUT_TEXT_X,
-            top: INPUT_TEXT_Y,
-            width: INPUT_TEXT_WIDTH,
-            height: INPUT_TEXT_HEIGHT,
-          }}
-        />
-      </MuSpriteFrame>
+      {modern ? (
+        <div className="char-make-form" style={{ top: WIN_HEIGHT + 8, width: WIN_WIDTH }}>
+          <label className="char-make-form-field">
+            {t('characters.name')}
+            <input
+              type="text"
+              autoFocus
+              spellCheck={false}
+              autoComplete="off"
+              placeholder={t('characters.namePlaceholder')}
+              value={CharSelect.newCharName}
+              maxLength={NAME_MAX_LENGTH}
+              onChange={e => (CharSelect.newCharName = e.target.value)}
+            />
+          </label>
+          <p className={hasSpecialCharacters(CharSelect.newCharName) ? 'is-invalid' : undefined}>
+            {t('characters.nameRule', { min: NAME_MIN_LENGTH, max: NAME_MAX_LENGTH })}
+          </p>
+          <div className="char-make-form-buttons">
+            <button type="button" onClick={uiClick(onClose)}>
+              {t('common.cancel')}
+            </button>
+            <button
+              type="button"
+              className="char-make-form-create"
+              disabled={CharSelect.charCreationPending}
+              onClick={uiClick(onCreate)}
+            >
+              {t('characters.create')}
+            </button>
+          </div>
+        </div>
+      ) : (
+        <>
+          {}
+          <MuSpriteFrame
+            file="cha_id.OZT"
+            width={INPUT_WIDTH}
+            height={INPUT_HEIGHT}
+            style={{ position: 'absolute', left: INPUT_X, top: INPUT_Y }}
+          >
+            <input
+              className="char-make-input"
+              type="text"
+              autoFocus
+              spellCheck={false}
+              value={CharSelect.newCharName}
+              maxLength={NAME_MAX_LENGTH}
+              onChange={e => (CharSelect.newCharName = e.target.value)}
+              style={{
+                left: INPUT_TEXT_X,
+                top: INPUT_TEXT_Y,
+                width: INPUT_TEXT_WIDTH,
+                height: INPUT_TEXT_HEIGHT,
+              }}
+            />
+          </MuSpriteFrame>
 
-      <MuButton
-        file="message_ok_b_all.OZT"
-        width={ACTION_BTN_WIDTH}
-        height={ACTION_BTN_HEIGHT}
-        frames={ACTION_BTN_FRAMES}
-        color={TEXT_COLOR.brightGray}
-        activeColor={TEXT_COLOR.white}
-        disabled={CharSelect.charCreationPending}
-        onClick={onCreate}
-        style={{ position: 'absolute', left: OK_BTN_X, top: ACTION_BTN_Y }}
-      />
-      <MuButton
-        file="loding_cancel_b_all.OZT"
-        width={ACTION_BTN_WIDTH}
-        height={ACTION_BTN_HEIGHT}
-        frames={ACTION_BTN_FRAMES}
-        color={TEXT_COLOR.brightGray}
-        activeColor={TEXT_COLOR.white}
-        onClick={onClose}
-        style={{ position: 'absolute', left: CANCEL_BTN_X, top: ACTION_BTN_Y }}
-      />
+          <MuButton
+            file="message_ok_b_all.OZT"
+            width={ACTION_BTN_WIDTH}
+            height={ACTION_BTN_HEIGHT}
+            frames={ACTION_BTN_FRAMES}
+            color={TEXT_COLOR.brightGray}
+            activeColor={TEXT_COLOR.white}
+            disabled={CharSelect.charCreationPending}
+            onClick={onCreate}
+            style={{ position: 'absolute', left: OK_BTN_X, top: ACTION_BTN_Y }}
+          />
+          <MuButton
+            file="loding_cancel_b_all.OZT"
+            width={ACTION_BTN_WIDTH}
+            height={ACTION_BTN_HEIGHT}
+            frames={ACTION_BTN_FRAMES}
+            color={TEXT_COLOR.brightGray}
+            activeColor={TEXT_COLOR.white}
+            onClick={onClose}
+            style={{ position: 'absolute', left: CANCEL_BTN_X, top: ACTION_BTN_Y }}
+          />
+        </>
+      )}
 
       {}
       <div

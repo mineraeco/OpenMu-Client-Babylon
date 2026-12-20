@@ -8,6 +8,16 @@ export default {
   'characters.hint.select': '선택',
   'characters.hint.zoomIn': '확대',
   'characters.hint.zoomOut': '축소',
+  'characters.create': '캐릭터 생성',
+  'characters.enter': '게임 입장',
+  'characters.delete': '삭제',
+  'characters.menu': '메뉴',
+  'characters.slots': '{count}/{max} 캐릭터',
+  'characters.pickHint': '캐릭터를 클릭해 선택하세요',
+  'characters.none': '아직 캐릭터가 없습니다',
+  'characters.name': '캐릭터 이름',
+  'characters.namePlaceholder': '여기에 이름을 입력하세요',
+  'characters.nameRule': '{min}~{max}자의 영문 또는 숫자, 공백 없음',
   'class.desc.darkWizard':
     '마법사의 왕국, 아르카의 후예. 신체 조건은 약하지만 막대한 힘을 지녔고 공격 마법을 자유자재로 다룬다.',
   'class.desc.darkKnight':

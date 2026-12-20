@@ -8,6 +8,16 @@ export default {
   'characters.hint.select': 'Επιλογή',
   'characters.hint.zoomIn': 'Μεγέθυνση',
   'characters.hint.zoomOut': 'Σμίκρυνση',
+  'characters.create': 'Δημιουργία χαρακτήρα',
+  'characters.enter': 'Είσοδος στο παιχνίδι',
+  'characters.delete': 'Διαγραφή',
+  'characters.menu': 'Μενού',
+  'characters.slots': '{count} από {max} χαρακτήρες',
+  'characters.pickHint': 'Κάνε κλικ σε έναν χαρακτήρα για να τον επιλέξεις',
+  'characters.none': 'Δεν έχεις ακόμα χαρακτήρα',
+  'characters.name': 'Όνομα χαρακτήρα',
+  'characters.namePlaceholder': 'Γράψε το όνομα εδώ',
+  'characters.nameRule': '{min} έως {max} γράμματα ή αριθμοί, χωρίς κενά',
   'class.desc.darkWizard':
     'Βασίλειο των μάγων, απόγονος της Arka. Σωματικά αδύναμος, αλλά με τεράστια δύναμη χειρίζεται ελεύθερα τα επιθετικά ξόρκια.',
   'class.desc.darkKnight':

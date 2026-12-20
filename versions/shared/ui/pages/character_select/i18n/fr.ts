@@ -8,6 +8,16 @@ export default {
   'characters.hint.select': 'Sélectionner',
   'characters.hint.zoomIn': 'Zoom avant',
   'characters.hint.zoomOut': 'Zoom arrière',
+  'characters.create': 'Créer un personnage',
+  'characters.enter': 'Entrer dans le jeu',
+  'characters.delete': 'Supprimer',
+  'characters.menu': 'Menu',
+  'characters.slots': '{count} sur {max} personnages',
+  'characters.pickHint': 'Cliquez sur un personnage pour le choisir',
+  'characters.none': 'Vous n\'avez pas encore de personnage',
+  'characters.name': 'Nom du personnage',
+  'characters.namePlaceholder': 'Tapez le nom ici',
+  'characters.nameRule': 'De {min} à {max} lettres ou chiffres, sans espaces',
   'class.desc.darkWizard':
     'Royaume des magiciens, descendant d’Arka. Sa condition physique est faible, mais sa puissance est immense et il manie librement les sorts d’attaque.',
   'class.desc.darkKnight':

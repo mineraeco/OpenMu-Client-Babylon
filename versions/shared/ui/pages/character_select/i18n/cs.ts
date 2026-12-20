@@ -8,6 +8,16 @@ export default {
   'characters.hint.select': 'Vybrat',
   'characters.hint.zoomIn': 'Přiblížit',
   'characters.hint.zoomOut': 'Oddálit',
+  'characters.create': 'Vytvořit postavu',
+  'characters.enter': 'Vstoupit do hry',
+  'characters.delete': 'Smazat',
+  'characters.menu': 'Menu',
+  'characters.slots': '{count} z {max} postav',
+  'characters.pickHint': 'Klikni na postavu a vyber ji',
+  'characters.none': 'Zatím nemáš žádnou postavu',
+  'characters.name': 'Jméno postavy',
+  'characters.namePlaceholder': 'Sem napiš jméno',
+  'characters.nameRule': '{min} až {max} písmen nebo číslic, bez mezer',
   'class.desc.darkWizard':
     'Království čarodějů, potomek Arky. Má slabší tělesnou kondici, ale obrovskou moc a volně ovládá útočná kouzla.',
   'class.desc.darkKnight':

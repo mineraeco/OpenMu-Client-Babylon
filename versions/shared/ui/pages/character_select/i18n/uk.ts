@@ -8,6 +8,16 @@ export default {
   'characters.hint.select': 'Вибрати',
   'characters.hint.zoomIn': 'Наблизити',
   'characters.hint.zoomOut': 'Віддалити',
+  'characters.create': 'Створити персонажа',
+  'characters.enter': 'Увійти в гру',
+  'characters.delete': 'Видалити',
+  'characters.menu': 'Меню',
+  'characters.slots': '{count} з {max} персонажів',
+  'characters.pickHint': 'Натисніть на персонажа, щоб вибрати його',
+  'characters.none': 'У вас ще немає персонажа',
+  'characters.name': 'Імʼя персонажа',
+  'characters.namePlaceholder': 'Введіть імʼя тут',
+  'characters.nameRule': 'Від {min} до {max} літер або цифр, без пробілів',
   'class.desc.darkWizard':
     'Королівство магів, нащадок Arka. Фізично слабкий, але має величезну силу й вільно володіє бойовими закляттями.',
   'class.desc.darkKnight':

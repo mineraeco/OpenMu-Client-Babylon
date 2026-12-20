@@ -8,6 +8,16 @@ export default {
   'characters.hint.select': 'เลือก',
   'characters.hint.zoomIn': 'ซูมเข้า',
   'characters.hint.zoomOut': 'ซูมออก',
+  'characters.create': 'สร้างตัวละคร',
+  'characters.enter': 'เข้าเกม',
+  'characters.delete': 'ลบ',
+  'characters.menu': 'เมนู',
+  'characters.slots': '{count} จาก {max} ตัวละคร',
+  'characters.pickHint': 'คลิกที่ตัวละครเพื่อเลือก',
+  'characters.none': 'คุณยังไม่มีตัวละคร',
+  'characters.name': 'ชื่อตัวละคร',
+  'characters.namePlaceholder': 'พิมพ์ชื่อที่นี่',
+  'characters.nameRule': 'ตัวอักษรหรือตัวเลข {min} ถึง {max} ตัว ไม่มีช่องว่าง',
   'class.desc.darkWizard':
     'อาณาจักรของนักเวทย์ ทายาทแห่งอาร์คา ร่างกายอ่อนแอแต่มีพลังมหาศาล และใช้เวทมนตร์โจมตีได้อย่างอิสระ',
   'class.desc.darkKnight':

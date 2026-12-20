@@ -8,6 +8,16 @@ export default {
   'characters.hint.select': 'اختيار',
   'characters.hint.zoomIn': 'تقريب',
   'characters.hint.zoomOut': 'تبعيد',
+  'characters.create': 'إنشاء شخصية',
+  'characters.enter': 'الدخول إلى اللعبة',
+  'characters.delete': 'حذف',
+  'characters.menu': 'القائمة',
+  'characters.slots': '{count} من {max} شخصيات',
+  'characters.pickHint': 'انقر على شخصية لاختيارها',
+  'characters.none': 'ليس لديك شخصية بعد',
+  'characters.name': 'اسم الشخصية',
+  'characters.namePlaceholder': 'اكتب الاسم هنا',
+  'characters.nameRule': 'من {min} إلى {max} حروف أو أرقام، بدون مسافات',
   'class.desc.darkWizard':
     'مملكة السحرة، من سلالة Arka. بنيته الجسدية ضعيفة، لكنه يملك قوة هائلة ويتحكم بتعاويذ الهجوم بحرية.',
   'class.desc.darkKnight':

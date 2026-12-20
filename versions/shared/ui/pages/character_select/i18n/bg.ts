@@ -8,6 +8,16 @@ export default {
   'characters.hint.select': 'Избери',
   'characters.hint.zoomIn': 'Приближи',
   'characters.hint.zoomOut': 'Отдалечи',
+  'characters.create': 'Създай герой',
+  'characters.enter': 'Влез в играта',
+  'characters.delete': 'Изтрий',
+  'characters.menu': 'Меню',
+  'characters.slots': '{count} от {max} героя',
+  'characters.pickHint': 'Кликни върху герой, за да го избереш',
+  'characters.none': 'Все още нямаш герой',
+  'characters.name': 'Име на героя',
+  'characters.namePlaceholder': 'Въведи името тук',
+  'characters.nameRule': 'От {min} до {max} букви или цифри, без интервали',
   'class.desc.darkWizard':
     'Кралството на магьосниците, наследник на Арка. Физически е слаб, но има огромна сила и владее свободно атакуващите заклинания.',
   'class.desc.darkKnight':

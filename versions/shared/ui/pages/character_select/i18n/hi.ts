@@ -8,6 +8,16 @@ export default {
   'characters.hint.select': 'चुनें',
   'characters.hint.zoomIn': 'ज़ूम इन',
   'characters.hint.zoomOut': 'ज़ूम आउट',
+  'characters.create': 'किरदार बनाएं',
+  'characters.enter': 'गेम में प्रवेश करें',
+  'characters.delete': 'हटाएं',
+  'characters.menu': 'मेनू',
+  'characters.slots': '{max} में से {count} किरदार',
+  'characters.pickHint': 'चुनने के लिए किसी किरदार पर क्लिक करें',
+  'characters.none': 'अभी आपका कोई किरदार नहीं है',
+  'characters.name': 'किरदार का नाम',
+  'characters.namePlaceholder': 'नाम यहां लिखें',
+  'characters.nameRule': '{min} से {max} अक्षर या अंक, बिना स्पेस',
   'class.desc.darkWizard':
     'जादूगरों का राज्य, Arka का वंशज। शरीर से कमज़ोर, पर अपार शक्ति का स्वामी जो आक्रमण मंत्रों को आसानी से चलाता है।',
   'class.desc.darkKnight':

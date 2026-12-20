@@ -8,6 +8,16 @@ export default {
   'characters.hint.select': 'منتخب کریں',
   'characters.hint.zoomIn': 'قریب کریں',
   'characters.hint.zoomOut': 'دور کریں',
+  'characters.create': 'کردار بنائیں',
+  'characters.enter': 'گیم میں داخل ہوں',
+  'characters.delete': 'حذف کریں',
+  'characters.menu': 'مینو',
+  'characters.slots': '{max} میں سے {count} کردار',
+  'characters.pickHint': 'منتخب کرنے کے لیے کسی کردار پر کلک کریں',
+  'characters.none': 'ابھی آپ کا کوئی کردار نہیں',
+  'characters.name': 'کردار کا نام',
+  'characters.namePlaceholder': 'نام یہاں لکھیں',
+  'characters.nameRule': '{min} سے {max} حروف یا اعداد، بغیر خالی جگہ',
   'class.desc.darkWizard':
     'جادوگروں کی سلطنت، Arka کی اولاد۔ جسمانی طور پر کمزور مگر بے پناہ طاقت کا مالک، اور حملہ آور منتر آزادی سے چلا سکتا ہے۔',
   'class.desc.darkKnight':

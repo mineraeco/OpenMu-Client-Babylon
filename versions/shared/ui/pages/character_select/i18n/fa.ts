@@ -8,6 +8,16 @@ export default {
   'characters.hint.select': 'انتخاب',
   'characters.hint.zoomIn': 'بزرگ‌نمایی',
   'characters.hint.zoomOut': 'کوچک‌نمایی',
+  'characters.create': 'ساخت شخصیت',
+  'characters.enter': 'ورود به بازی',
+  'characters.delete': 'حذف',
+  'characters.menu': 'منو',
+  'characters.slots': '{count} از {max} شخصیت',
+  'characters.pickHint': 'برای انتخاب روی یک شخصیت کلیک کنید',
+  'characters.none': 'هنوز شخصیتی ندارید',
+  'characters.name': 'نام شخصیت',
+  'characters.namePlaceholder': 'نام را اینجا بنویسید',
+  'characters.nameRule': '{min} تا {max} حرف یا عدد، بدون فاصله',
   'class.desc.darkWizard':
     'از پادشاهی جادوگران و از نوادگان Arka. توان بدنی کمی دارد اما نیرویی شگرف دارد و طلسم‌های تهاجمی را آزادانه به کار می‌گیرد.',
   'class.desc.darkKnight':

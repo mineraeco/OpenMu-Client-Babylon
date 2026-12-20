@@ -8,6 +8,16 @@ export default {
   'characters.hint.select': 'Seleziona',
   'characters.hint.zoomIn': 'Avvicina',
   'characters.hint.zoomOut': 'Allontana',
+  'characters.create': 'Crea personaggio',
+  'characters.enter': 'Entra nel gioco',
+  'characters.delete': 'Elimina',
+  'characters.menu': 'Menu',
+  'characters.slots': '{count} di {max} personaggi',
+  'characters.pickHint': 'Clicca su un personaggio per sceglierlo',
+  'characters.none': 'Non hai ancora un personaggio',
+  'characters.name': 'Nome del personaggio',
+  'characters.namePlaceholder': 'Scrivi qui il nome',
+  'characters.nameRule': 'Da {min} a {max} lettere o numeri, senza spazi',
   'class.desc.darkWizard':
     'Regno dei maghi, discendente di Arka. Ha una costituzione fisica scarsa ma un potere enorme, e usa liberamente gli incantesimi d’attacco.',
   'class.desc.darkKnight':

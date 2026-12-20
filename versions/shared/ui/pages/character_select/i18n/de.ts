@@ -8,6 +8,16 @@ export default {
   'characters.hint.select': 'Auswählen',
   'characters.hint.zoomIn': 'Heranzoomen',
   'characters.hint.zoomOut': 'Herauszoomen',
+  'characters.create': 'Charakter erstellen',
+  'characters.enter': 'Spiel betreten',
+  'characters.delete': 'Löschen',
+  'characters.menu': 'Menü',
+  'characters.slots': '{count} von {max} Charakteren',
+  'characters.pickHint': 'Klicke auf einen Charakter, um ihn zu wählen',
+  'characters.none': 'Du hast noch keinen Charakter',
+  'characters.name': 'Charaktername',
+  'characters.namePlaceholder': 'Namen hier eingeben',
+  'characters.nameRule': '{min} bis {max} Buchstaben oder Ziffern, ohne Leerzeichen',
   'class.desc.darkWizard':
     'Reich der Magier, Nachfahre von Arka. Körperlich unterlegen, aber von enormer Kraft; er beherrscht Angriffszauber mühelos.',
   'class.desc.darkKnight':

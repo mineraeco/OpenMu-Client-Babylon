@@ -8,6 +8,16 @@ export default {
   'characters.hint.select': '选择',
   'characters.hint.zoomIn': '拉近',
   'characters.hint.zoomOut': '拉远',
+  'characters.create': '创建角色',
+  'characters.enter': '进入游戏',
+  'characters.delete': '删除',
+  'characters.menu': '菜单',
+  'characters.slots': '{count}/{max} 个角色',
+  'characters.pickHint': '点击角色进行选择',
+  'characters.none': '你还没有角色',
+  'characters.name': '角色名称',
+  'characters.namePlaceholder': '在此输入名称',
+  'characters.nameRule': '{min} 到 {max} 个字母或数字，不含空格',
   'class.desc.darkWizard':
     '魔法师之国，阿卡的后裔。体质较弱，但拥有巨大的力量，能自如地驾驭攻击魔法。',
   'class.desc.darkKnight':

@@ -147,3 +147,171 @@
     gap: 3px;
   }
 }
+
+// Community HUD: the character bar and the create window's name form, in the
+// login panel's look (pages/access.less).
+.char-actions,
+.char-make-form {
+  box-sizing: border-box;
+  pointer-events: auto;
+  color: #eee7db;
+  font: 14px/1.3 'Trebuchet MS', sans-serif;
+  border: 1px solid #8a704a;
+  border-radius: 7px;
+  background: linear-gradient(140deg, #2c2a27f2, #1c1d20f2 58%, #181a1df2);
+  box-shadow: 0 14px 50px #0009;
+
+  button {
+    cursor: pointer;
+    font: inherit;
+    font-weight: bold;
+    min-height: 40px;
+    padding: 6px 18px;
+    border-radius: 4px;
+    border: 1px solid #79664a;
+    background: #242528;
+    color: #e3ceb0;
+  }
+  button:hover:enabled {
+    border-color: #bc995b;
+    background: #40372a;
+  }
+  button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  :is(input, button):focus-visible {
+    outline: 2px solid #e5c582;
+    outline-offset: 2px;
+  }
+}
+
+.char-actions {
+  position: absolute;
+  left: 50%;
+  bottom: 3vh;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 10px;
+  padding: 12px 16px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+}
+
+.char-actions-info {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 10px;
+  min-height: 20px;
+  color: #cdc0aa;
+  text-align: center;
+
+  strong {
+    color: #f3d298;
+    font: bold 18px/1.1 Georgia, serif;
+  }
+}
+
+.char-actions-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+
+  small {
+    display: block;
+    font-size: 11px;
+    font-weight: normal;
+    opacity: 0.8;
+  }
+}
+
+.char-actions .char-actions-enter,
+.char-make-form .char-make-form-create {
+  min-width: 170px;
+  font-size: 16px;
+  border-color: #ebc77e;
+  color: #261e13;
+  background: linear-gradient(#ebca8d, #c49a56);
+}
+.char-actions .char-actions-enter:hover:enabled,
+.char-make-form .char-make-form-create:hover:enabled {
+  border-color: #ebc77e;
+  background: #f1d397;
+}
+
+.char-actions .char-actions-create {
+  border-color: #6f8f55;
+  color: #d4f0bd;
+  background: #26301f;
+}
+.char-actions .char-actions-create:hover:enabled {
+  border-color: #9cc27a;
+  background: #34432a;
+}
+
+.char-actions .char-actions-delete {
+  border-color: #8f4a3e;
+  color: #ffb7a1;
+  background: #2e1f1d;
+}
+.char-actions .char-actions-delete:hover:enabled {
+  border-color: #c5685a;
+  background: #432824;
+}
+
+// Room for the name form under the window.
+.char-make-win.is-modern {
+  transform: translate(-50%, calc(-50% - 75px));
+}
+
+.char-make-form {
+  position: absolute;
+  left: 0;
+  display: grid;
+  gap: 8px;
+  padding: 14px 18px;
+
+  p {
+    margin: 0;
+    color: #cdc0aa;
+    font-size: 12px;
+
+    &.is-invalid {
+      color: #ffb7a1;
+    }
+  }
+}
+
+.char-make-form-field {
+  display: grid;
+  gap: 5px;
+  color: #f3d298;
+  font-weight: bold;
+  font-size: 15px;
+
+  input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 40px;
+    padding: 6px 10px;
+    border: 1px solid #b38d4f;
+    border-radius: 4px;
+    background: #141619;
+    color: #f4eee5;
+    font: inherit;
+    font-size: 17px;
+    user-select: text;
+  }
+  input::placeholder {
+    color: #8a8070;
+    font-weight: normal;
+  }
+}
+
+.char-make-form-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

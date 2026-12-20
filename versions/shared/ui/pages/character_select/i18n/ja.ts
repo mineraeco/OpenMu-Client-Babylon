@@ -8,6 +8,16 @@ export default {
   'characters.hint.select': '選択',
   'characters.hint.zoomIn': 'ズームイン',
   'characters.hint.zoomOut': 'ズームアウト',
+  'characters.create': 'キャラクター作成',
+  'characters.enter': 'ゲームに入る',
+  'characters.delete': '削除',
+  'characters.menu': 'メニュー',
+  'characters.slots': '{count}/{max} キャラクター',
+  'characters.pickHint': 'キャラクターをクリックして選択',
+  'characters.none': 'まだキャラクターがいません',
+  'characters.name': 'キャラクター名',
+  'characters.namePlaceholder': 'ここに名前を入力',
+  'characters.nameRule': '{min}〜{max}文字の英数字、スペースなし',
   'class.desc.darkWizard':
     '魔法使いの王国、アルカの末裔。体力には劣るが莫大な力を持ち、攻撃魔法を自在に操る。',
   'class.desc.darkKnight':
