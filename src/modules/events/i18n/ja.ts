@@ -334,7 +334,7 @@ export default {
   'event.casinoFailed': 'スピンできませんでした。もう一度試してください',
   'event.casinoJewel': 'ジュエル1個 (Bless, Soul, Life, Chaos, Creation)',
   'event.casinoWeak': '弱いExcellentアイテム (オプション1つ)',
-  'event.casinoEndgame': 'エンドゲームのExcellentアイテム (オプション2つ)',
+  'event.casinoEndgame': "Excellent 380 アイテム (オプション2つ)",
   'event.casinoBundle': '任意のジュエル30個のバンドル',
   'event.casinoSocket': 'Excellentソケットアイテム (オプション2つ、Luck、ソケット5つ)',
   'event.casinoExcellent': 'Excellent ({count})',

@@ -341,7 +341,7 @@ export default {
   'event.casinoFailed': 'گھماؤ نہیں ہوا، دوبارہ کوشش کریں',
   'event.casinoJewel': '1 جوہر (Bless، Soul، Life، Chaos یا Creation)',
   'event.casinoWeak': 'کمزور Excellent آئٹم (1 آپشن)',
-  'event.casinoEndgame': 'اینڈ گیم Excellent آئٹم (2 آپشن)',
+  'event.casinoEndgame': "Excellent 380 آئٹم (2 آپشن)",
   'event.casinoBundle': 'کسی بھی جوہر کا 30 کا بنڈل',
   'event.casinoSocket': 'ساکٹ والا Excellent آئٹم (2 آپشن، Luck، 5 ساکٹ)',
   'event.casinoExcellent': 'Excellent ({count})',

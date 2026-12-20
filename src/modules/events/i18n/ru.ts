@@ -340,7 +340,7 @@ export default {
   'event.casinoFailed': 'Вращение не удалось, попробуйте ещё раз',
   'event.casinoJewel': '1 камень (Bless, Soul, Life, Chaos или Creation)',
   'event.casinoWeak': 'Слабый предмет Excellent (1 опция)',
-  'event.casinoEndgame': 'Предмет Excellent конца игры (2 опции)',
+  'event.casinoEndgame': "Предмет Excellent 380 (2 опции)",
   'event.casinoBundle': 'Связка из 30 любых камней',
   'event.casinoSocket': 'Предмет Excellent с сокетами (2 опции, Luck, 5 сокетов)',
   'event.casinoExcellent': 'Excellent ({count})',

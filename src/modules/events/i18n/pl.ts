@@ -341,7 +341,7 @@ export default {
   'event.casinoFailed': 'Obrót się nie udał, spróbuj ponownie',
   'event.casinoJewel': '1 klejnot (Bless, Soul, Life, Chaos lub Creation)',
   'event.casinoWeak': 'Słaby przedmiot Excellent (1 opcja)',
-  'event.casinoEndgame': 'Przedmiot Excellent z końca gry (2 opcje)',
+  'event.casinoEndgame': "Przedmiot Excellent 380 (2 opcje)",
   'event.casinoBundle': 'Paczka 30 dowolnych klejnotów',
   'event.casinoSocket': 'Przedmiot Excellent z gniazdami (2 opcje, Luck, 5 gniazd)',
   'event.casinoExcellent': 'Excellent ({count})',

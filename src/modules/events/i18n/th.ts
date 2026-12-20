@@ -336,7 +336,7 @@ export default {
   'event.casinoFailed': 'การหมุนไม่สำเร็จ ลองอีกครั้ง',
   'event.casinoJewel': 'อัญมณี 1 ชิ้น (Bless, Soul, Life, Chaos หรือ Creation)',
   'event.casinoWeak': 'ไอเทม Excellent อ่อน (1 ออปชั่น)',
-  'event.casinoEndgame': 'ไอเทม Excellent ระดับท้ายเกม (2 ออปชั่น)',
+  'event.casinoEndgame': "ไอเทม Excellent 380 (2 ออปชั่น)",
   'event.casinoBundle': 'ชุดอัญมณีใดก็ได้ 30 ชิ้น',
   'event.casinoSocket': 'ไอเทม Excellent มีช่องซ็อกเก็ต (2 ออปชั่น, Luck, 5 ซ็อกเก็ต)',
   'event.casinoExcellent': 'Excellent ({count})',

@@ -346,7 +346,7 @@ export default {
   'event.casinoFailed': 'Hindi natuloy ang ikot, subukan ulit',
   'event.casinoJewel': '1 hiyas (Bless, Soul, Life, Chaos o Creation)',
   'event.casinoWeak': 'Mahinang Excellent item (1 opsyon)',
-  'event.casinoEndgame': 'Endgame Excellent item (2 opsyon)',
+  'event.casinoEndgame': "Excellent 380 item (2 opsyon)",
   'event.casinoBundle': 'Bundle ng 30 sa anumang hiyas',
   'event.casinoSocket': 'Excellent item na may socket (2 opsyon, Luck, 5 socket)',
   'event.casinoExcellent': 'Excellent ({count})',

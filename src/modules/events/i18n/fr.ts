@@ -350,7 +350,7 @@ export default {
   'event.casinoFailed': 'Le tour n\'a pas abouti, réessayez',
   'event.casinoJewel': '1 joyau (Bless, Soul, Life, Chaos ou Creation)',
   'event.casinoWeak': 'Objet Excellent faible (1 option)',
-  'event.casinoEndgame': 'Objet Excellent de fin de jeu (2 options)',
+  'event.casinoEndgame': "Objet Excellent 380 (2 options)",
   'event.casinoBundle': 'Lot de 30 d\'un joyau au hasard',
   'event.casinoSocket': 'Objet Excellent à sockets (2 options, Luck, 5 sockets)',
   'event.casinoExcellent': 'Excellent ({count})',

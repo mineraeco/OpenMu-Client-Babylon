@@ -333,7 +333,7 @@ export default {
   'event.casinoFailed': '轉動未完成，請重試',
   'event.casinoJewel': '1 顆寶石（Bless、Soul、Life、Chaos 或 Creation）',
   'event.casinoWeak': '普通卓越物品（1 條屬性）',
-  'event.casinoEndgame': '終局卓越物品（2 條屬性）',
+  'event.casinoEndgame': "卓越 380 物品（2 條屬性）",
   'event.casinoBundle': '任意寶石 30 個組合',
   'event.casinoSocket': '卓越鑲孔物品（2 條屬性、Luck、5 孔）',
   'event.casinoExcellent': '卓越（{count}）',

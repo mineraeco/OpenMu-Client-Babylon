@@ -343,7 +343,7 @@ export default {
   'event.casinoFailed': 'A rodada não foi feita, tente de novo',
   'event.casinoJewel': '1 joia (Bless, Soul, Life, Chaos ou Creation)',
   'event.casinoWeak': 'Item Excellent fraco (1 opção)',
-  'event.casinoEndgame': 'Item Excellent endgame (2 opções)',
+  'event.casinoEndgame': "Item Excellent 380 (2 opções)",
   'event.casinoBundle': 'Bundle de 30 de qualquer joia',
   'event.casinoSocket': 'Item Excellent socket (2 opções, Luck, 5 sockets)',
   'event.casinoExcellent': 'Excellent ({count})',

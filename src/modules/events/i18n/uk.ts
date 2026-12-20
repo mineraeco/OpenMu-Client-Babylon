@@ -340,7 +340,7 @@ export default {
   'event.casinoFailed': 'Обертання не вдалося, спробуйте ще раз',
   'event.casinoJewel': '1 камінь (Bless, Soul, Life, Chaos або Creation)',
   'event.casinoWeak': 'Слабкий предмет Excellent (1 опція)',
-  'event.casinoEndgame': 'Предмет Excellent кінця гри (2 опції)',
+  'event.casinoEndgame': "Предмет Excellent 380 (2 опції)",
   'event.casinoBundle': 'Зв’язка з 30 будь-яких каменів',
   'event.casinoSocket': 'Предмет Excellent із сокетами (2 опції, Luck, 5 сокетів)',
   'event.casinoExcellent': 'Excellent ({count})',

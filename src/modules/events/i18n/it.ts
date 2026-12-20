@@ -346,7 +346,7 @@ export default {
   'event.casinoFailed': 'Il giro non è andato, riprova',
   'event.casinoJewel': '1 gioiello (Bless, Soul, Life, Chaos o Creation)',
   'event.casinoWeak': 'Oggetto Excellent debole (1 opzione)',
-  'event.casinoEndgame': 'Oggetto Excellent endgame (2 opzioni)',
+  'event.casinoEndgame': "Oggetto Excellent 380 (2 opzioni)",
   'event.casinoBundle': 'Pacchetto da 30 di un gioiello qualsiasi',
   'event.casinoSocket': 'Oggetto Excellent con socket (2 opzioni, Luck, 5 socket)',
   'event.casinoExcellent': 'Excellent ({count})',

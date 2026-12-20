@@ -339,7 +339,7 @@ export default {
   'event.casinoFailed': 'Lượt quay không thành công, thử lại',
   'event.casinoJewel': '1 ngọc (Bless, Soul, Life, Chaos hoặc Creation)',
   'event.casinoWeak': 'Vật phẩm Excellent yếu (1 dòng)',
-  'event.casinoEndgame': 'Vật phẩm Excellent cuối game (2 dòng)',
+  'event.casinoEndgame': "Vật phẩm Excellent 380 (2 dòng)",
   'event.casinoBundle': 'Gói 30 viên ngọc bất kỳ',
   'event.casinoSocket': 'Vật phẩm Excellent có lỗ (2 dòng, Luck, 5 lỗ)',
   'event.casinoExcellent': 'Excellent ({count})',

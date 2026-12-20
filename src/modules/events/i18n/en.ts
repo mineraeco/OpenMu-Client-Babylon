@@ -347,7 +347,7 @@ const en = {
   'event.casinoFailed': 'The spin did not go through, try again',
   'event.casinoJewel': '1 jewel (Bless, Soul, Life, Chaos or Creation)',
   'event.casinoWeak': 'Weak Excellent item (1 option)',
-  'event.casinoEndgame': 'Endgame Excellent item (2 options)',
+  'event.casinoEndgame': "Excellent 380 item (2 options)",
   'event.casinoBundle': 'Bundle of 30 of any jewel',
   'event.casinoSocket': 'Excellent socket item (2 options, Luck, 5 sockets)',
   'event.casinoExcellent': 'Excellent ({count})',

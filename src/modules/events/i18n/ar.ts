@@ -340,7 +340,7 @@ export default {
   'event.casinoFailed': 'لم تتم الدورة، حاول مرة أخرى',
   'event.casinoJewel': 'جوهرة واحدة (Bless أو Soul أو Life أو Chaos أو Creation)',
   'event.casinoWeak': 'غرض Excellent ضعيف (خيار واحد)',
-  'event.casinoEndgame': 'غرض Excellent نهائي (خياران)',
+  'event.casinoEndgame': "غرض Excellent 380 (خياران)",
   'event.casinoBundle': 'حزمة من 30 من أي جوهرة',
   'event.casinoSocket': 'غرض Excellent بمقابس (خياران، Luck، 5 مقابس)',
   'event.casinoExcellent': 'Excellent ({count})',

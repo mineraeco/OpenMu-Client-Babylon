@@ -343,7 +343,7 @@ export default {
   'event.casinoFailed': 'स्पिन नहीं हुआ, फिर कोशिश करें',
   'event.casinoJewel': '1 रत्न (Bless, Soul, Life, Chaos या Creation)',
   'event.casinoWeak': 'कमज़ोर Excellent आइटम (1 विकल्प)',
-  'event.casinoEndgame': 'एंडगेम Excellent आइटम (2 विकल्प)',
+  'event.casinoEndgame': "Excellent 380 आइटम (2 विकल्प)",
   'event.casinoBundle': 'किसी भी रत्न का 30 का बंडल',
   'event.casinoSocket': 'सॉकेट वाला Excellent आइटम (2 विकल्प, Luck, 5 सॉकेट)',
   'event.casinoExcellent': 'Excellent ({count})',

@@ -341,7 +341,7 @@ export default {
   'event.casinoFailed': 'Okretanje nije uspelo, pokušaj ponovo',
   'event.casinoJewel': '1 dragulj (Bless, Soul, Life, Chaos ili Creation)',
   'event.casinoWeak': 'Slab Excellent predmet (1 opcija)',
-  'event.casinoEndgame': 'Excellent predmet za kraj igre (2 opcije)',
+  'event.casinoEndgame': "Excellent predmet 380 (2 opcije)",
   'event.casinoBundle': 'Paket od 30 bilo kog dragulja',
   'event.casinoSocket': 'Excellent predmet sa soketima (2 opcije, Luck, 5 soketa)',
   'event.casinoExcellent': 'Excellent ({count})',

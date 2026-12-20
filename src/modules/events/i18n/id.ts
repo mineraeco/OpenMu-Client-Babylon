@@ -345,7 +345,7 @@ export default {
   'event.casinoFailed': 'Putaran gagal, coba lagi',
   'event.casinoJewel': '1 permata (Bless, Soul, Life, Chaos atau Creation)',
   'event.casinoWeak': 'Item Excellent lemah (1 opsi)',
-  'event.casinoEndgame': 'Item Excellent endgame (2 opsi)',
+  'event.casinoEndgame': "Item Excellent 380 (2 opsi)",
   'event.casinoBundle': 'Paket 30 permata apa saja',
   'event.casinoSocket': 'Item Excellent soket (2 opsi, Luck, 5 soket)',
   'event.casinoExcellent': 'Excellent ({count})',

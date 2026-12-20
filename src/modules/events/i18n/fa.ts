@@ -342,7 +342,7 @@ export default {
   'event.casinoFailed': 'چرخش انجام نشد، دوباره امتحان کنید',
   'event.casinoJewel': '۱ جواهر (Bless، Soul، Life، Chaos یا Creation)',
   'event.casinoWeak': 'آیتم Excellent ضعیف (۱ گزینه)',
-  'event.casinoEndgame': 'آیتم Excellent پایانی (۲ گزینه)',
+  'event.casinoEndgame': "آیتم Excellent 380 (۲ گزینه)",
   'event.casinoBundle': 'بسته ۳۰تایی از هر جواهری',
   'event.casinoSocket': 'آیتم Excellent سوکت‌دار (۲ گزینه، Luck، ۵ سوکت)',
   'event.casinoExcellent': 'Excellent ({count})',

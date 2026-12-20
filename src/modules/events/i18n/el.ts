@@ -346,7 +346,7 @@ export default {
   'event.casinoFailed': 'Το γύρισμα δεν έγινε, δοκίμασε ξανά',
   'event.casinoJewel': '1 κόσμημα (Bless, Soul, Life, Chaos ή Creation)',
   'event.casinoWeak': 'Αδύναμο αντικείμενο Excellent (1 επιλογή)',
-  'event.casinoEndgame': 'Αντικείμενο Excellent τέλους (2 επιλογές)',
+  'event.casinoEndgame': "Αντικείμενο Excellent 380 (2 επιλογές)",
   'event.casinoBundle': 'Δέσμη 30 οποιουδήποτε κοσμήματος',
   'event.casinoSocket': 'Αντικείμενο Excellent με sockets (2 επιλογές, Luck, 5 sockets)',
   'event.casinoExcellent': 'Excellent ({count})',

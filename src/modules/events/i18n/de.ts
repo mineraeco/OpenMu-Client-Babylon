@@ -343,7 +343,7 @@ export default {
   'event.casinoFailed': 'Die Runde hat nicht geklappt, versuch es nochmal',
   'event.casinoJewel': '1 Juwel (Bless, Soul, Life, Chaos oder Creation)',
   'event.casinoWeak': 'Schwacher Excellent-Gegenstand (1 Option)',
-  'event.casinoEndgame': 'Endgame-Excellent-Gegenstand (2 Optionen)',
+  'event.casinoEndgame': "Excellent-380-Gegenstand (2 Optionen)",
   'event.casinoBundle': 'Bündel aus 30 beliebigen Juwelen',
   'event.casinoSocket': 'Excellent-Sockelgegenstand (2 Optionen, Luck, 5 Sockel)',
   'event.casinoExcellent': 'Excellent ({count})',

@@ -334,7 +334,7 @@ export default {
   'event.casinoFailed': '돌리기에 실패했습니다. 다시 시도하세요',
   'event.casinoJewel': '보석 1개 (Bless, Soul, Life, Chaos, Creation)',
   'event.casinoWeak': '약한 Excellent 아이템 (옵션 1개)',
-  'event.casinoEndgame': '엔드게임 Excellent 아이템 (옵션 2개)',
+  'event.casinoEndgame': "Excellent 380 아이템 (옵션 2개)",
   'event.casinoBundle': '아무 보석 30개 묶음',
   'event.casinoSocket': 'Excellent 소켓 아이템 (옵션 2개, Luck, 소켓 5개)',
   'event.casinoExcellent': 'Excellent ({count})',

@@ -343,7 +343,7 @@ export default {
   'event.casinoFailed': 'ঘূর্ণন হয়নি, আবার চেষ্টা করুন',
   'event.casinoJewel': '১টি রত্ন (Bless, Soul, Life, Chaos বা Creation)',
   'event.casinoWeak': 'দুর্বল Excellent জিনিস (১টি বিকল্প)',
-  'event.casinoEndgame': 'এন্ডগেম Excellent জিনিস (২টি বিকল্প)',
+  'event.casinoEndgame': "Excellent 380 জিনিস (২টি বিকল্প)",
   'event.casinoBundle': 'যেকোনো রত্নের ৩০টির বান্ডেল',
   'event.casinoSocket': 'সকেটযুক্ত Excellent জিনিস (২টি বিকল্প, Luck, ৫টি সকেট)',
   'event.casinoExcellent': 'Excellent ({count})',

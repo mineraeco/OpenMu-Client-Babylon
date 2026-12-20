@@ -334,7 +334,7 @@ export default {
   'event.casinoFailed': '转动未完成，请重试',
   'event.casinoJewel': '1 颗宝石（Bless、Soul、Life、Chaos 或 Creation）',
   'event.casinoWeak': '普通卓越物品（1 条属性）',
-  'event.casinoEndgame': '终局卓越物品（2 条属性）',
+  'event.casinoEndgame': "卓越 380 物品（2 条属性）",
   'event.casinoBundle': '任意宝石 30 个组合',
   'event.casinoSocket': '卓越镶孔物品（2 条属性、Luck、5 孔）',
   'event.casinoExcellent': '卓越（{count}）',

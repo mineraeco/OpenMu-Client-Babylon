@@ -343,7 +343,7 @@ export default {
   'event.casinoFailed': 'Завъртането не мина, опитай пак',
   'event.casinoJewel': '1 скъпоценен камък (Bless, Soul, Life, Chaos или Creation)',
   'event.casinoWeak': 'Слаб Excellent предмет (1 опция)',
-  'event.casinoEndgame': 'Excellent предмет за края на играта (2 опции)',
+  'event.casinoEndgame': "Excellent предмет 380 (2 опции)",
   'event.casinoBundle': 'Пакет от 30 от който и да е камък',
   'event.casinoSocket': 'Excellent предмет със сокети (2 опции, Luck, 5 сокета)',
   'event.casinoExcellent': 'Excellent ({count})',

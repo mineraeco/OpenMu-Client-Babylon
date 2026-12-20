@@ -341,7 +341,7 @@ export default {
   'event.casinoFailed': 'Zatočení se nepovedlo, zkus to znovu',
   'event.casinoJewel': '1 klenot (Bless, Soul, Life, Chaos nebo Creation)',
   'event.casinoWeak': 'Slabý předmět Excellent (1 možnost)',
-  'event.casinoEndgame': 'Předmět Excellent z konce hry (2 možnosti)',
+  'event.casinoEndgame': "Předmět Excellent 380 (2 možnosti)",
   'event.casinoBundle': 'Balík 30 libovolných klenotů',
   'event.casinoSocket': 'Předmět Excellent se sockety (2 možnosti, Luck, 5 socketů)',
   'event.casinoExcellent': 'Excellent ({count})',

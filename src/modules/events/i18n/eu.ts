@@ -346,7 +346,7 @@ export default {
   'event.casinoFailed': 'Itzulia ez da egin, saiatu berriro',
   'event.casinoJewel': 'Bitxi 1 (Bless, Soul, Life, Chaos edo Creation)',
   'event.casinoWeak': 'Excellent objektu ahula (aukera 1)',
-  'event.casinoEndgame': 'Amaierako Excellent objektua (2 aukera)',
+  'event.casinoEndgame': "Excellent 380 objektua (2 aukera)",
   'event.casinoBundle': 'Edozein bitxiren 30eko sorta',
   'event.casinoSocket': 'Excellent socket objektua (2 aukera, Luck, 5 socket)',
   'event.casinoExcellent': 'Excellent ({count})',

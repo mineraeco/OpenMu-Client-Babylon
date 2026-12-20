@@ -345,7 +345,7 @@ export default {
   'event.casinoFailed': 'La tirada no s\'ha fet, torna-ho a provar',
   'event.casinoJewel': '1 joia (Bless, Soul, Life, Chaos o Creation)',
   'event.casinoWeak': 'Objecte Excellent feble (1 opció)',
-  'event.casinoEndgame': 'Objecte Excellent final (2 opcions)',
+  'event.casinoEndgame': "Objecte Excellent 380 (2 opcions)",
   'event.casinoBundle': 'Paquet de 30 de qualsevol joia',
   'event.casinoSocket': 'Objecte Excellent amb sòcols (2 opcions, Luck, 5 sòcols)',
   'event.casinoExcellent': 'Excellent ({count})',

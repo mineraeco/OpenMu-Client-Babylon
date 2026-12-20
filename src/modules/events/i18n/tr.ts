@@ -343,7 +343,7 @@ export default {
   'event.casinoFailed': 'Çevirme olmadı, tekrar dene',
   'event.casinoJewel': '1 mücevher (Bless, Soul, Life, Chaos veya Creation)',
   'event.casinoWeak': 'Zayıf Excellent eşya (1 seçenek)',
-  'event.casinoEndgame': 'Oyun sonu Excellent eşya (2 seçenek)',
+  'event.casinoEndgame': "Excellent 380 eşya (2 seçenek)",
   'event.casinoBundle': 'Herhangi bir mücevherden 30\'lu paket',
   'event.casinoSocket': 'Soketli Excellent eşya (2 seçenek, Luck, 5 soket)',
   'event.casinoExcellent': 'Excellent ({count})',

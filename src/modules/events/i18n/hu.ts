@@ -342,7 +342,7 @@ export default {
   'event.casinoFailed': 'A pörgetés nem sikerült, próbáld újra',
   'event.casinoJewel': '1 ékkő (Bless, Soul, Life, Chaos vagy Creation)',
   'event.casinoWeak': 'Gyenge Excellent tárgy (1 opció)',
-  'event.casinoEndgame': 'Végjáték Excellent tárgy (2 opció)',
+  'event.casinoEndgame': "Excellent 380 tárgy (2 opció)",
   'event.casinoBundle': '30-as csomag bármely ékkőből',
   'event.casinoSocket': 'Excellent foglalatos tárgy (2 opció, Luck, 5 foglalat)',
   'event.casinoExcellent': 'Excellent ({count})',

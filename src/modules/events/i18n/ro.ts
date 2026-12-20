@@ -346,7 +346,7 @@ export default {
   'event.casinoFailed': 'Rotirea nu a reușit, încearcă din nou',
   'event.casinoJewel': '1 bijuterie (Bless, Soul, Life, Chaos sau Creation)',
   'event.casinoWeak': 'Obiect Excellent slab (1 opțiune)',
-  'event.casinoEndgame': 'Obiect Excellent de final (2 opțiuni)',
+  'event.casinoEndgame': "Obiect Excellent 380 (2 opțiuni)",
   'event.casinoBundle': 'Pachet de 30 din orice bijuterie',
   'event.casinoSocket': 'Obiect Excellent cu socketuri (2 opțiuni, Luck, 5 socketuri)',
   'event.casinoExcellent': 'Excellent ({count})',
