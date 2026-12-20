@@ -58,7 +58,7 @@ export type PetFollow = {
    * keep station.
    */
   readonly collects?: boolean;
-  /** Ours (MekkaMU): how many tiles from its owner it fetches zen, instead of the original 3 (the Panda: 6). */
+  /** Ours (MekkaMU): how many tiles from its owner it fetches zen, instead of the original 3 (all four collectors: 6). */
   readonly collectTiles?: number;
   /** `TurnAngle2(o->Angle[2], Angle, n)` - degrees per tick. */
   readonly turn: number;
@@ -248,6 +248,7 @@ const PETS: Readonly<Record<number, PetSpec>> = {
       stopAt: 10,
       flyRange: 10,
       collects: true,
+      collectTiles: 6,
       turn: 8,
       speedScale: 2.3,
     },
@@ -282,6 +283,7 @@ const PETS: Readonly<Record<number, PetSpec>> = {
       stopAt: 10 * 10,
       flyRange: 10,
       collects: true,
+      collectTiles: 6,
       turn: 8,
       speedScale: 2.3,
       idleSpeed: 0.35,
@@ -302,6 +304,7 @@ const PETS: Readonly<Record<number, PetSpec>> = {
       stopAt: 12 * 12,
       flyRange: 12,
       collects: true,
+      collectTiles: 6,
       turn: 8,
       speedScale: 2.3,
     },

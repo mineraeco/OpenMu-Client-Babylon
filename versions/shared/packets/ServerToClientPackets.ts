@@ -10441,7 +10441,7 @@ export class CharacterInformationExtendedPacket {
   static readonly Direction = 'ServerToClient';
   static readonly SentWhen = `After the character was selected by the player and entered the game.`;
   static readonly CausedReaction = `The characters enters the game world.`;
-  static readonly Length = 92;
+  static readonly Length = 93;
   static readonly LengthSize = 1;
   static readonly DataOffset = 2;
   static readonly Code = 0xF3;

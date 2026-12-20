@@ -114,7 +114,8 @@ public sealed class HeroExperiencePacketPlugIn : IModulePacketPlugIn
                 var percent = element.AggregateType == AggregateType.Multiplicate
                     || target == Stats.SoulBarrierReceiveDecrement || target == Stats.DamageReflection
                     || target == Stats.DefenseIgnoreChance || target == Stats.CriticalDamageChance
-                    || target == Stats.ExcellentDamageChance || target == Stats.DoubleDamageChance;
+                    || target == Stats.ExcellentDamageChance || target == Stats.DoubleDamageChance
+                    || target == Stats.SwellLifeHealthIncrease || target == Stats.SwellLifeManaIncrease;
                 if (element.AggregateType == AggregateType.Multiplicate)
                 {
                     values.Add((target, value - 1, percent, null));
