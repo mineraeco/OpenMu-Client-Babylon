@@ -38,9 +38,9 @@ function refusalText(refusal: string): string {
   }
 }
 
-/** One spin; the prize or the refusal shows in the window. */
-export async function spinCasino(): Promise<void> {
-  if (!state.table || state.spinning) return;
+/** One spin; the prize or the refusal shows in the window. Returns the prize, for the wheel to land on. */
+export async function spinCasino(): Promise<CasinoPrize | null> {
+  if (!state.table || state.spinning) return null;
   runInAction(() => {
     state.spinning = true;
     state.message = null;
@@ -57,6 +57,7 @@ export async function spinCasino(): Promise<void> {
     }
     state.last = 'prize' in answer ? answer.prize ?? null : null;
   });
+  return answer.refusal ? null : state.last;
 }
 
 function receive(next: CasinoState): void {

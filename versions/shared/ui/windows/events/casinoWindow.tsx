@@ -1,16 +1,28 @@
 import { observer } from 'mobx-react-lite';
+import { useMemo, useRef, useState } from 'react';
 import { i18n, t } from '@/i18n';
 import { events } from '@/modules/events';
 import { casinoState, spinCasino } from '@/modules/events/casino';
 import { itemDisplayName } from '@/controllers/interface/itemTooltip';
+import { ItemIcon } from '@/controllers/interface/components/item_icon';
 import { isPackedJewel } from '@/controllers/item_rules';
 import type { CasinoPrize, CasinoPrizeLine } from '@/modules/hero/hunting';
 import { NpcPanel } from '../_shared/npcPanel';
 
-/** MekkaMU: Moss's casino in Elbeland (`src/modules/events/casino.ts`). */
+/** MekkaMU: Moss's casino in Elbeland (`src/modules/events/casino.ts`): a wheel of the prizes and the table, folded. */
 
 /** The talismans by their full English names, as players know them (TCL, TCA). */
 const NAMES: Record<string, string> = { '14/53': 'Talisman of Luck', '14/96': 'Talisman of Chaos Assembly' };
+/** The pictures of the prizes which are no single item: a Bless for the jewel, armor for the Excellent items. */
+const PICTURES: Partial<Record<CasinoPrizeLine['kind'], { group: number; number: number }>> = {
+  Jewel: { group: 14, number: 13 },
+  WeakExcellent: { group: 8, number: 0 },
+  EndgameExcellent: { group: 0, number: 19 },
+};
+const TILE = 76;
+const TILES = 40;
+const LANDING = 34;
+const SPIN_MS = 3200;
 
 function itemName(group: number, number: number, level: number): string {
   const known = NAMES[`${group}/${number}`];
@@ -42,24 +54,97 @@ function chance(value: number): string {
   return `${value.toLocaleString(i18n.language, { maximumFractionDigits: value < 1 ? 1 : 0 })}%`;
 }
 
+/** The colour of a prize by how rare it is. */
+function rarity(line: CasinoPrizeLine): string {
+  return line.chance < 1 ? 'legendary' : line.chance < 5 ? 'rare' : 'common';
+}
+
+type Tile = { line: CasinoPrizeLine; prize?: CasinoPrize };
+
+/** A tile of the wheel: the item's picture or the WCoin, with a short name. */
+const TileView = observer(function TileView({ tile }: { tile: Tile }) {
+  const { line, prize } = tile;
+  const stand = PICTURES[line.kind];
+  const picture = prize && prize.kind !== 'WCoin'
+    ? { group: prize.group, number: prize.number, level: prize.level }
+    : line.kind === 'Item' ? { group: line.group, number: line.number, level: line.level }
+      : stand && { ...stand, level: 0 };
+  return <div className={`casino-tile ${rarity(line)}`}>
+    {picture ? <ItemIcon item={{ group: picture.group, num: picture.number, lvl: picture.level }} /> : <strong>{line.amount}</strong>}
+    <span>{line.kind === 'WCoin' ? 'WCoin' : lineName(line)}</span>
+  </div>;
+});
+
+/** The table line the prize came from. */
+function lineOf(lines: CasinoPrizeLine[], prize: CasinoPrize): CasinoPrizeLine {
+  return lines.find(line => line.kind === prize.kind && (line.kind !== 'Item' || (line.group === prize.group && line.number === prize.number)))
+    ?? lines[0];
+}
+
+/** Tiles drawn by the chances, so the wheel shows mostly what mostly comes out. */
+function randomTiles(lines: CasinoPrizeLine[], count: number): Tile[] {
+  const total = lines.reduce((sum, line) => sum + line.chance, 0);
+  return Array.from({ length: count }, (_, index) => {
+    // Every few tiles a rare one, so the wheel shows what can come out.
+    if (index % 5 === 3) return { line: lines[lines.length - 1 - (index % lines.length)] ?? lines[0] };
+    let roll = Math.random() * total;
+    return { line: lines.find(line => (roll -= line.chance) < 0) ?? lines[0] };
+  });
+}
+
 export const CasinoCard = observer(() => {
   const casino = casinoState();
+  const [tiles, setTiles] = useState<Tile[] | null>(null);
+  const [offset, setOffset] = useState(0);
+  const [rolling, setRolling] = useState(false);
+  const reel = useRef<HTMLDivElement>(null);
+  const prizes = casino?.table.prizes;
+  const idle = useMemo(() => (prizes ? randomTiles(prizes, 8) : []), [prizes]);
   if (!casino) return null;
   const { table, spinning, last, message } = casino;
-  const rare = (line: CasinoPrizeLine) => line.chance < 1;
-  return <NpcPanel id="moss-casino" width={360} height={470} title={t('event.casinoTitle')} onClose={() => events.closeAll()}>
+  const shown = tiles ?? idle;
+
+  const spin = async () => {
+    const prize = await spinCasino();
+    if (!prize) return;
+    const next = randomTiles(table.prizes, TILES);
+    next[LANDING] = { line: lineOf(table.prizes, prize), prize };
+    const width = reel.current?.clientWidth ?? TILE * 4;
+    // Lands with the won tile under the marker, a little off its centre.
+    const target = LANDING * TILE - width / 2 + TILE / 2 + (Math.random() - 0.5) * TILE * 0.6;
+    setRolling(true);
+    setOffset(0);
+    setTiles(next);
+    requestAnimationFrame(() => requestAnimationFrame(() => setOffset(target)));
+    window.setTimeout(() => setRolling(false), SPIN_MS + 100);
+  };
+
+  const busy = spinning || rolling;
+  return <NpcPanel id="moss-casino" width={380} height={380} title={t('event.casinoTitle')} onClose={() => events.closeAll()}>
     <p>{t('event.casinoRules', { cost: table.cost })}</p>
     <p className="npc-meta">{t('event.casinoBalance', { wcoin: table.wcoin.toLocaleString(i18n.language) })}</p>
-    <ul className="casino-table" aria-label={t('event.casinoPrizes')}>
-      {table.prizes.map((line, index) => <li key={index} className={rare(line) ? 'is-rare' : undefined}>
-        <span>{lineName(line)}</span><b>{chance(line.chance)}</b>
-      </li>)}
-    </ul>
-    <div className={spinning ? 'casino-result is-spinning' : 'casino-result'} role="status">
-      {spinning ? t('event.casinoSpinning') : message ?? (last ? t('event.casinoWon', { prize: prizeName(last) }) : '')}
+    <div className="casino-wheel" ref={reel}>
+      <div className="casino-strip" style={{
+        transform: `translateX(${-offset}px)`,
+        transition: rolling && offset > 0 ? `transform ${SPIN_MS}ms cubic-bezier(.12,.7,.2,1)` : 'none',
+      }}>
+        {shown.map((tile, index) => <TileView key={index} tile={tile} />)}
+      </div>
+      <i className="casino-marker" aria-hidden="true" />
     </div>
-    <button type="button" disabled={spinning || table.wcoin < table.cost} onClick={() => void spinCasino()}>
+    <div className="casino-result" role="status">
+      {busy ? t('event.casinoSpinning') : message ?? (last ? t('event.casinoWon', { prize: prizeName(last) }) : '')}
+    </div>
+    <button type="button" disabled={busy || table.wcoin < table.cost} onClick={() => void spin()}>
       {t('event.casinoSpin', { cost: table.cost })}
     </button>
+    <details className="casino-chances">
+      <summary>{t('event.casinoPrizes')}</summary>
+      <ul className="casino-table">
+        {table.prizes.map((line, index) => <li key={index} className={rarity(line)}>
+          <span>{lineName(line)}</span><b>{chance(line.chance)}</b>
+        </li>)}
+      </ul>
+    </details>
   </NpcPanel>;
 });
