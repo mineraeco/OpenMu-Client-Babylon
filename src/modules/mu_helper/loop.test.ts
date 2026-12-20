@@ -412,7 +412,11 @@ describe('updateMuHelperLoop', () => {
   });
 
   it('never casts a skill BuffTarget does not list', () => {
-    expect(buffTick(422, [])).toBe(false);
+    expect(buffTick(424, [])).toBe(false);
+  });
+
+  it('casts the Attack Increase Mastery, which the original list misses (MekkaMU)', () => {
+    expect(buffTick(422, [])).toBe(true);
   });
 
   /** One helper tick with a drop next to the hero: what it sends the hero to pick up. */

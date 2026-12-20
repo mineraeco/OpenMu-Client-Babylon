@@ -52,16 +52,17 @@ const DRAIN_LIFE_SKILLS = [462, 458, 214]; // Mastery, Strengthener, base
  * `CMuHelper::BuffTarget`'s switch (MuHelper.cpp:490-569), by skill number: the `eBuffState` that
  * shows the buff is up (entities carry the effect ids in `buffs`), whether the timer recast
  * overrides it, and whether it goes at the member or at the caster. Any other skill is no buff.
+ * Ours (MekkaMU): the Attack Increase Mastery (422) and the Berserker Proficiency (470), which the switch misses.
  */
 const BUFF_RULES: Readonly<Record<number, readonly [effect: number, timed: boolean, targeted: boolean]>> = {
-  28: [1, true, true], 420: [1, true, true], // Greater Damage
+  28: [1, true, true], 420: [1, true, true], 422: [1, true, true], // Greater Damage
   27: [2, true, true], 417: [2, true, true], 423: [2, true, true], // Greater Defense
   77: [6, false, false], 441: [6, false, false], // Infinity Arrow
   16: [4, true, true], 403: [4, true, true], 404: [4, true, true], // Soul Barrier
   48: [8, true, false], 356: [8, true, false], 360: [8, true, false], // Swell Life
   233: [82, false, false], 380: [82, false, false], 383: [82, false, false], // Expansion of Wizardry
   64: [5, false, false], 511: [5, false, false], 515: [5, false, false], 517: [5, false, false], // Critical Damage
-  218: [81, false, false], 469: [81, false, false], // Berserker
+  218: [81, false, false], 469: [81, false, false], 470: [81, false, false], // Berserker
   217: [71, false, true], // Damage Reflection
   266: [129, true, false], // the Rage Fighter's party buffs
   267: [130, true, false], 573: [130, true, false],
