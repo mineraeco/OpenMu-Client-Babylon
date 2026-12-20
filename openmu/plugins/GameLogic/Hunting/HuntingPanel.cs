@@ -39,7 +39,7 @@ internal static class HuntingPanel
         Request? req;
         try { req = JsonSerializer.Deserialize<Request>(payload.Span, Json); }
         catch (JsonException) { return; }
-        if (req is null || (req.Op is not ("rewards" or "casinoSpin" or "combatPower" or "gensWar" or "towerEnter" or "coliseum" or "coliseumOpen" or "coliseumCancel" or "coliseumAccept" or "coliseumWatch") && player.PlayerState.CurrentState != PlayerState.EnteredWorld)) return;
+        if (req is null || (req.Op is not ("rewards" or "casinoSpin" or "bichoBet" or "combatPower" or "gensWar" or "towerEnter" or "coliseum" or "coliseumOpen" or "coliseumCancel" or "coliseumAccept" or "coliseumWatch") && player.PlayerState.CurrentState != PlayerState.EnteredWorld)) return;
         object response;
         if (req.Op == "target")
         {
@@ -106,6 +106,10 @@ internal static class HuntingPanel
         else if (req.Op == "casinoSpin")
         {
             response = new { req.Id, casino = await MossCasinoPlugIn.SpinAsync(player, req.Count).ConfigureAwait(false) };
+        }
+        else if (req.Op == "bichoBet")
+        {
+            response = new { req.Id, bichoBet = await Bicho.BichoPlugIn.BetAsync(player, req.Count, req.Challenge, req.Stake).ConfigureAwait(false) };
         }
         else if (req.Op == "towerEnter")
         {

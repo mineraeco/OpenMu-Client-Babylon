@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto';
  * Moving NPC content must leave these hashes alone; update them on purpose.
  */
 const RESOLVE_HASH = 'f743adc34690f41e2baed072ae27914062f69975ecbef8f160fedb53a0fcb7ea';
-const TABLES_HASH = '6225479fd4d688a8fd6820d6d58efd8652597253f16bcc7f113cacc700dc5257';
+const TABLES_HASH = '29a5cf3eed135de74d22e94d9768165f04c474f98bd8137ecd81c2e40f8a64d0';
 
 const hash = (v: unknown) => createHash('sha256').update(JSON.stringify(v)).digest('hex');
 
@@ -44,7 +44,7 @@ describe('model resolution', () => {
     const m = await load();
     const tables = [m.NPC_MODEL_TABLE, m.GEARED_NPC_TABLE, m.TRANSFORMED_NPC_TABLE, m.TRAP_MODEL_TABLE, m.CHARACTER_SKIN_PARTS];
 
-    expect(tables.map(t => Object.keys(t).length)).toEqual([91, 13, 8, 6, 9]);
+    expect(tables.map(t => Object.keys(t).length)).toEqual([92, 13, 8, 6, 9]);
     expect(hash(tables)).toBe(TABLES_HASH);
   }, 120_000);
 });

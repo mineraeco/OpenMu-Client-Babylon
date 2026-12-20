@@ -5,4 +5,5 @@ import type en from './en';
 export default {
   'item.monsterFallback': 'मॉन्स्टर {type}',
   'item.towerKeeper': 'मीनार का रक्षक',
+  'item.bicheiro': 'Bicheiro',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -252,13 +252,43 @@ export async function casinoSpinRequest(count = 1): Promise<CasinoSpin> {
 let onCasino: ((state: CasinoState) => void) | undefined;
 export function listenCasino(listener: (state: CasinoState) => void) { onCasino = listener; }
 
+/** The Jogo do Bicho (`openmu/plugins/GameLogic/Hunting/Bicho`): 1 the animal, 2 the last two digits, 3 the last three, 4 all four. */
+export type BichoKind = 1 | 2 | 3 | 4;
+export type BichoBet = { character: string; kind: BichoKind; guess: number; amount: number };
+export type BichoWinner = { character: string; kind: BichoKind; guess: number; prize: number };
+export type BichoDraw = { day: string; number: number; animal: number; staked: number; paid: number; winners: BichoWinner[] };
+/**
+ * The Bicheiro's window: whether bets are open and the seconds until the draw (or until they open again at midnight),
+ * the limits and pays of each kind, the 25 animals as monster numbers, the account's bets of the day and the last draws.
+ */
+export type BichoState = {
+  open: boolean; seconds: number; drawHour: number; minimum: number; dailyLimit: number; kindLimits: number[]; pays: number[];
+  animals: number[]; wcoin: number; spent: number; bets: BichoBet[]; draws: BichoDraw[];
+};
+/** A day's number, told to everyone: the prize is what the hero's account won on it. */
+export type BichoDrawNotice = { day: string; number: number; animal: number; monster: number; winners: number; prize: number };
+export type BichoBetAnswer = { refusal: string | null; state?: BichoState };
+const bichoBets = moduleRequest<{ id: number; bichoBet: BichoBetAnswer }>('Bicho', r => typeof r.bichoBet === 'object' && r.bichoBet !== null && 'refusal' in r.bichoBet);
+/** A bet at the Bicheiro; the answer has the window after it, or why it was refused. */
+export async function bichoBetRequest(kind: BichoKind, guess: number, amount: number): Promise<BichoBetAnswer> {
+  return (await bichoBets.request({ op: 'bichoBet', count: kind, challenge: guess, stake: amount })).bichoBet;
+}
+let onBicho: ((state: BichoState) => void) | undefined;
+let onBichoDraw: ((draw: BichoDrawNotice) => void) | undefined;
+export function listenBicho(listener: (state: BichoState) => void, draw: (draw: BichoDrawNotice) => void) {
+  onBicho = listener;
+  onBichoDraw = draw;
+}
+
 function readTower(bytes: Uint8Array) {
-  let packet: { tower?: TowerState; coliseum?: ColiseumState; casino?: CasinoState };
+  let packet: { tower?: TowerState; coliseum?: ColiseumState; casino?: CasinoState; bicho?: BichoState; bichoDraw?: BichoDrawNotice };
   try { packet = JSON.parse(new TextDecoder().decode(bytes)); } catch { return; }
   if (packet?.tower && Number.isInteger(packet.tower.floor)) onTower?.(packet.tower);
   if (packet?.coliseum && typeof packet.coliseum === 'object') onColiseum?.(packet.coliseum);
   // The window's table has the cost; a spin's answer (which has its own prizes) is a request reply.
   if (packet?.casino && typeof packet.casino.cost === 'number' && Array.isArray(packet.casino.prizes)) onCasino?.(packet.casino);
+  if (packet?.bicho && Array.isArray(packet.bicho.animals)) onBicho?.(packet.bicho);
+  if (packet?.bichoDraw && Number.isInteger(packet.bichoDraw.number)) onBichoDraw?.(packet.bichoDraw);
 }
 
 /** A star's prize: WCoin for the account and items as [group, number, level, count]. */
@@ -310,7 +340,7 @@ export async function characterTitles(names: readonly string[]): Promise<{ title
   const reply = await titles.request({ op: 'titles', names: names.slice(0, 8) });
   return { titles: reply.titles, gens: reply.gens ?? {} };
 }
-export function installHunting(api?: InProcessApi) { achievements.install(api); gensWarBoard.install(api); titles.install(api); towerEntry.install(api); coliseumRequests.install(api); coliseumBets.install(api); casinoSpins.install(api); api?.onPacket(readTower); rewards.install(api); monsters.install(api); ranking.install(api); power.install(api); miniGame.install(api); spots.install(api); spotRoutes.install(api); favorites.install(api); }
+export function installHunting(api?: InProcessApi) { achievements.install(api); gensWarBoard.install(api); titles.install(api); towerEntry.install(api); coliseumRequests.install(api); coliseumBets.install(api); casinoSpins.install(api); bichoBets.install(api); api?.onPacket(readTower); rewards.install(api); monsters.install(api); ranking.install(api); power.install(api); miniGame.install(api); spots.install(api); spotRoutes.install(api); favorites.install(api); }
 export async function miniGameStatus(): Promise<MiniGameStatus | null> {
   return (await miniGame.request({ op: 'miniGame' })).game;
 }

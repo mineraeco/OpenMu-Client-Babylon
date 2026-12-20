@@ -14,6 +14,7 @@ import { installDoppelganger } from './doppelganger';
 import { installCastleSenior } from './castleSenior';
 import { installTower } from './tower';
 import { installCasino } from './casino';
+import { installBicho } from './bicho';
 import { installColiseum } from './coliseum';
 import { installRaklion } from './raklion';
 import { installImperialGuardian } from './imperialGuardian';
@@ -40,6 +41,7 @@ export default defineModule({
     installImperialGuardian();
     installTower();
     installCasino();
+    installBicho();
     installColiseum();
   },
 });

@@ -14,6 +14,7 @@ import { castleSiegeLayer } from './castleSiege';
 import { castleSeniorLayer } from './castleSenior';
 import { towerLayer } from './tower';
 import { casinoLayer } from './casino';
+import { bichoLayer } from './bicho';
 import { coliseumLayer } from './coliseum';
 import { scheduleLayer } from './schedule';
 
@@ -41,6 +42,7 @@ export const EVENT_LAYERS: readonly EventLayer[] = [
   castleSeniorLayer, // the Senior's castle management and the Land of Trials guard
   towerLayer, // the infinite tower's window and clock
   casinoLayer, // Moss's casino window
+  bichoLayer, // the Bicheiro's window
   coliseumLayer, // the Coliseum's challenges over the game, the fight's clock and the spectator's view
   scheduleLayer, // when the three events next open, for the HUD rows
 ];

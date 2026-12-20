@@ -4,6 +4,7 @@ import { CastleSiegeWindow } from './castleSiegeWindow';
 import { DoppelgangerCard, DoppelgangerClock } from './doppelgangerWindow';
 import { TowerBanner, TowerCard, TowerClock } from './towerWindow';
 import { CasinoCard } from './casinoWindow';
+import { BichoCard } from './bichoWindow';
 import { ColiseumBanner, ColiseumClock, ColiseumInvites, ColiseumWatchBanner, ColiseumWatchPanel } from './coliseumWindow';
 import { DevilSquareClock } from './devilSquareClock';
 import { ImperialGuardianCard, ImperialGuardianClock } from './imperialGuardianWindow';
@@ -918,6 +919,7 @@ export const EventWindows = observer(() => (
     <TowerClock />
     <TowerBanner />
     <CasinoCard />
+    <BichoCard />
     <ColiseumInvites />
     <ColiseumClock />
     <ColiseumWatchPanel />

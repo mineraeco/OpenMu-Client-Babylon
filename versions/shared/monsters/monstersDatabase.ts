@@ -4,6 +4,7 @@ import { t } from '@/i18n';
 import { monsters } from './all';
 import { SUMMONED_SPLINTER_WOLF } from './summoned_wolf/type';
 import { TOWER_KEEPER } from './tower_keeper/type';
+import { BICHEIRO } from './bicheiro/type';
 
 /** The monsters area's lookups over the monster folders (`<name>/index.ts`, one per type). */
 export const MonstersDatabase = {
@@ -22,6 +23,7 @@ export const MonstersDatabase = {
 export function monsterDisplayName(type: number, fallback?: string): string {
   // Ours: no pack and no original table names it.
   if (type === TOWER_KEEPER) return t('item.towerKeeper');
+  if (type === BICHEIRO) return t('item.bicheiro');
   // Ours: the summoned Splinter Wolf takes the Splinter Wolf's name.
   if (type === SUMMONED_SPLINTER_WOLF) return monsterDisplayName(351, fallback);
   return (

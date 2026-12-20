@@ -3,6 +3,7 @@
 const en = {
   'item.monsterFallback': 'Monster {type}',
   'item.towerKeeper': 'Tower Keeper',
+  'item.bicheiro': 'Bicheiro',
 };
 
 export default en;

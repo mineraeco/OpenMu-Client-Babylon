@@ -45,6 +45,7 @@ import {
 } from './imperialGuardian';
 import { closeTower, towerEntrance } from './tower';
 import { casinoState, closeCasino } from './casino';
+import { bichoState, closeBicho } from './bicho';
 import { closeGoldenArcher } from './goldenArcher';
 import { closeKanturu, kanturuDialog } from './kanturu';
 import { castleSiegeWindow, closeCastleSiege, openCastleSiege } from './castleSiege';
@@ -257,7 +258,8 @@ class Events {
       doppelgangerWindow().open ||
       imperialGuardianWindow().open ||
       towerEntrance() !== null ||
-      casinoState() !== null;
+      casinoState() !== null ||
+      bichoState() !== null;
     closeBloodCastle();
     closeDevilSquare();
     closeDuelWatch();
@@ -265,6 +267,7 @@ class Events {
     closeImperialGuardian();
     closeTower();
     closeCasino();
+    closeBicho();
     if (open) this.closeNpcTalk();
     return open;
   }
