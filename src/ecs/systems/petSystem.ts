@@ -574,7 +574,9 @@ export const PetSystem: ISystemFactory = world => {
   ): Chase | null {
     const at = owner.transform?.pos;
     if (!at) return null;
-    const reach = SEARCH_LENGTH * MU_UNIT;
+    // Ours (MekkaMU): a pet may fetch from further away (the Panda, 6 tiles); the server allows its owner the same.
+    const search = (follow.collectTiles ?? SERVER_PICKUP_TILES) * 100;
+    const searchReach = search * MU_UNIT;
     const collect = (state.collect ??= {
       state: 'stand',
       target: null,
@@ -586,7 +588,7 @@ export const PetSystem: ISystemFactory = world => {
     collect.since += dt;
 
     if (collect.state === 'stand') {
-      const found = findZen(owner, reach);
+      const found = findZen(owner, searchReach);
       if (!found) return null;
       collect.target = found;
       collect.x = found.transform!.pos.x;
@@ -609,7 +611,7 @@ export const PetSystem: ISystemFactory = world => {
         if (
           !dropAlive(collect.target) ||
           (owner.localPlayer && collect.target.droppedItem?.pickupAsked) ||
-          Math.hypot(collect.x - at.x, collect.z - at.z) >= SEARCH_LENGTH * MU_UNIT ||
+          Math.hypot(collect.x - at.x, collect.z - at.z) >= searchReach ||
           collect.since > ERRAND_PATIENCE
         ) {
           collect.target = null;
@@ -645,8 +647,8 @@ export const PetSystem: ISystemFactory = world => {
         const gone =
           !dropAlive(collect.target) ||
           (owner.localPlayer && collect.target.droppedItem?.pickupAsked) ||
-          Math.hypot(collect.x - at.x, collect.z - at.z) >= reach ||
-          away > SEARCH_LENGTH ||
+          Math.hypot(collect.x - at.x, collect.z - at.z) >= searchReach ||
+          away > search ||
           collect.since > ERRAND_PATIENCE;
         if (gone) {
           collect.target = null;
@@ -664,7 +666,7 @@ export const PetSystem: ISystemFactory = world => {
         // asked for once it is that near; before, the far ones came back as "Can't pick that up" and stayed on the
         // ground, asked for. The MU helper walking to another drop doesn't hold the pet back anymore.
         const pile = collect.target;
-        const nearHero = Math.max(Math.abs(~~collect.x - ~~at.x), Math.abs(~~collect.z - ~~at.z)) <= SERVER_PICKUP_TILES;
+        const nearHero = Math.max(Math.abs(~~collect.x - ~~at.x), Math.abs(~~collect.z - ~~at.z)) <= (follow.collectTiles ?? SERVER_PICKUP_TILES);
         if (owner.localPlayer && nearHero && world.pickupTarget !== pile && pile?.droppedItem && pile.netId !== undefined) {
           pile.droppedItem.pickupAsked = true;
           Drops.pickupItemRequest(pile.netId);
