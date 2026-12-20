@@ -1,17 +1,47 @@
 [
   {
     "version": "alpha-1.4.24",
-    "publishedAt": "2026-12-19T18:30:00-03:00",
+    "publishedAt": "2026-12-20T13:30:00-03:00",
     "notes": {
       "pt": [
+        "Nova tela de personagem: botões Criar personagem, Entrar no jogo e Excluir bem visíveis e um campo claro para o nome do personagem. Conta sem personagem abre direto na criação.",
+        "Invocações da elfa: as mesmas ordens do corvo do DL (Normal, Aleatório, Dono e Alvo) no leque de skills, e a vida da invocação aparece junto dos pets.",
+        "Cassino do Moss em Elbeland: roleta de prêmios da sua classe por 25 WCoin a rodada. O prêmio entra no inventário quando a roleta para.",
+        "Pets que coletam Zen (Rudolf, Panda, Unicorn e Skeleton) coletam a até 6 quadrados.",
+        "Vida, SD, mana e AG acima de 65.535 aparecem certos.",
+        "Cada atributo vai até 65.000 pontos, com aviso ao chegar no máximo.",
+        "Swell Life (árvore master): o Strengthener e o Proficiency agora aumentam o efeito do buff, e o buff mostra o aumento em %.",
+        "MU Helper: passa a usar o Attack Increase Mastery e o Berserker Proficiency, em você e na party.",
+        "Barracks e Refúgio de Balgass: quem já completou a quest entra de novo, inclusive sozinho.",
+        "Chefes mais fortes: Selupan (1 bilhão de vida), Kundun e as Illusions of Kundun.",
         "Cape of Overrule (RF): o quadrado preto atrás da capa foi corrigido de verdade; a capa e as tiras agora respeitam a transparência.",
         "Expansão do inventário: volta a poder ser arrastada para qualquer lugar; ela só começa ao lado da bolsa."
       ],
       "en": [
+        "New character screen: clear Create character, Enter the game and Delete buttons and a clear field for the character name. An account with no character opens straight on creation.",
+        "Elf summons: the Dark Lord raven's commands (Normal, Random, Owner and Target) in the skill fan, and the summon's life shows next to the pets.",
+        "Moss's casino in Elbeland: a prize wheel of your class for 25 WCoin a spin. The prize enters the inventory when the wheel stops.",
+        "Pets that collect Zen (Rudolf, Panda, Unicorn and Skeleton) collect it up to 6 tiles away.",
+        "Health, SD, mana and AG above 65,535 show right.",
+        "Each stat goes up to 65,000 points, with a message when it reaches the maximum.",
+        "Swell Life (master tree): the Strengthener and the Proficiency now raise the buff's effect, and the buff shows the increase in %.",
+        "MU Helper: it now casts the Attack Increase Mastery and the Berserker Proficiency, on you and on the party.",
+        "Barracks and Refuge of Balgass: who finished the quest enters again, alone too.",
+        "Stronger bosses: Selupan (1 billion health), Kundun and the Illusions of Kundun.",
         "Cape of Overrule (RF): the black square behind the cape is really fixed; the cape and its straps now keep their transparency.",
         "Inventory expansion: it can be dragged anywhere again; it only starts beside the bag."
       ],
       "es": [
+        "Nueva pantalla de personaje: botones Crear personaje, Entrar al juego y Eliminar bien visibles y un campo claro para el nombre del personaje. Una cuenta sin personaje abre directo en la creación.",
+        "Invocaciones de la elfa: las mismas órdenes del cuervo del DL (Normal, Al azar, Amo y Objetivo) en el abanico de habilidades, y la vida de la invocación aparece junto a las mascotas.",
+        "Casino de Moss en Elbeland: ruleta de premios de tu clase por 25 WCoin la tirada. El premio entra al inventario cuando la ruleta se detiene.",
+        "Las mascotas que recogen Zen (Rudolf, Panda, Unicorn y Skeleton) lo recogen hasta 6 casillas.",
+        "Vida, SD, maná y AG por encima de 65.535 se muestran bien.",
+        "Cada atributo llega hasta 65.000 puntos, con aviso al alcanzar el máximo.",
+        "Swell Life (árbol master): el Strengthener y el Proficiency ahora aumentan el efecto del buff, y el buff muestra el aumento en %.",
+        "MU Helper: ahora usa el Attack Increase Mastery y el Berserker Proficiency, en ti y en el grupo.",
+        "Barracks y Refugio de Balgass: quien ya completó la misión vuelve a entrar, también solo.",
+        "Jefes más fuertes: Selupan (1.000 millones de vida), Kundun y las Illusions of Kundun.",
         "Cape of Overrule (RF): el cuadrado negro detrás de la capa quedó corregido de verdad; la capa y sus tiras ahora respetan la transparencia.",
         "Expansión del inventario: vuelve a poder arrastrarse a cualquier lugar; solo empieza al lado de la bolsa."
       ]
