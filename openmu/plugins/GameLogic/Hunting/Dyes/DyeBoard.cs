@@ -11,8 +11,9 @@ using MUnique.OpenMU.Persistence;
 using Npgsql;
 
 /// <summary>
-/// MekkaMU: the dyes of wings and capes (owner, 21 December 2026). A colour bought in the WCoin shop is the account's for
-/// good (`mu_plugins.dye_owned`); each character picks the colour of its wings and its cape (`mu_plugins.dye_choice`),
+/// MekkaMU: the dyes of wings, capes and armour (owner, 21 December 2026). A colour bought in the WCoin shop is the account's
+/// for good (`mu_plugins.dye_owned`); each character picks the colour of its wings and cape, and apart from them the colour
+/// of its armour (`mu_plugins.dye_choice`),
 /// which every client paints. Colours: 1 red, 2 blue, 3 gold, 4 purple (not sold), 5 green, 6 pink, 7 white, 8 black; 0 is none.
 /// </summary>
 internal static class DyeBoard
@@ -23,19 +24,19 @@ internal static class DyeBoard
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
     // The choices by character name, all of them, read once: the table is small and only this server writes it.
-    private static ConcurrentDictionary<string, (int Wing, int Cape)>? choices;
+    private static ConcurrentDictionary<string, (int Wing, int Cape, int Armor)>? choices;
     private static readonly SemaphoreSlim Loading = new(1, 1);
 
-    /// <summary>The colours of the named characters which wear one, as [wing, cape].</summary>
+    /// <summary>The colours of the named characters which wear one, as [wing, cape, armour].</summary>
     public static async ValueTask<Dictionary<string, int[]>> DyesOfAsync(IEnumerable<string> names)
     {
         var all = await ChoicesAsync().ConfigureAwait(false);
         var result = new Dictionary<string, int[]>();
         foreach (var name in names)
         {
-            if (all.TryGetValue(name, out var choice) && (choice.Wing > 0 || choice.Cape > 0))
+            if (all.TryGetValue(name, out var choice) && (choice.Wing > 0 || choice.Cape > 0 || choice.Armor > 0))
             {
-                result[name] = [choice.Wing, choice.Cape];
+                result[name] = [choice.Wing, choice.Cape, choice.Armor];
             }
         }
 
@@ -47,11 +48,11 @@ internal static class DyeBoard
     {
         var owned = player.Account is { } account ? await OwnedAsync(account.GetId()).ConfigureAwait(false) : [];
         var all = await ChoicesAsync().ConfigureAwait(false);
-        var choice = player.SelectedCharacter is { } character && all.TryGetValue(character.Name, out var c) ? c : (0, 0);
-        return new { owned, wing = choice.Item1, cape = choice.Item2 };
+        (int Wing, int Cape, int Armor) choice = player.SelectedCharacter is { } character && all.TryGetValue(character.Name, out var c) ? c : (0, 0, 0);
+        return new { owned, wing = choice.Wing, cape = choice.Cape, armor = choice.Armor };
     }
 
-    /// <summary>Puts a colour on the wings or the cape of the hero (0 takes it off); everyone online hears it.</summary>
+    /// <summary>Puts a colour on the wings, the cape or the armour of the hero (0 takes it off); everyone online hears it.</summary>
     /// <returns>Why it was refused (null when it went through) and the wardrobe after it.</returns>
     public static async ValueTask<object> ChooseAsync(Player player, string? part, int colour)
     {
@@ -60,7 +61,7 @@ internal static class DyeBoard
             return new { refusal = "failed" };
         }
 
-        if ((part is not ("wing" or "cape" or "all")) || colour < 0 || colour > Colours)
+        if ((part is not ("wing" or "cape" or "all" or "armor")) || colour < 0 || colour > Colours)
         {
             return new { refusal = "failed", dyes = await StateAsync(player).ConfigureAwait(false) };
         }
@@ -71,24 +72,31 @@ internal static class DyeBoard
         }
 
         var all = await ChoicesAsync().ConfigureAwait(false);
-        var before = all.TryGetValue(character.Name, out var c) ? c : (0, 0);
+        (int Wing, int Cape, int Armor) before = all.TryGetValue(character.Name, out var c) ? c : (0, 0, 0);
         // The wardrobe puts one colour on the wings and the cape ("all", owner, 21 December 2026).
-        var after = part switch { "wing" => (colour, before.Item2), "cape" => (before.Item1, colour), _ => (colour, colour) };
+        var after = part switch
+        {
+            "wing" => (colour, before.Cape, before.Armor),
+            "cape" => (before.Wing, colour, before.Armor),
+            "armor" => (before.Wing, before.Cape, colour),
+            _ => (colour, colour, before.Armor),
+        };
         await using (var db = await OpenAsync().ConfigureAwait(false))
         {
             await using var cmd = new NpgsqlCommand(
                 """
-                INSERT INTO mu_plugins.dye_choice (character_id, wing, cape) VALUES (@character, @wing, @cape)
-                ON CONFLICT (character_id) DO UPDATE SET wing=excluded.wing, cape=excluded.cape
+                INSERT INTO mu_plugins.dye_choice (character_id, wing, cape, armor) VALUES (@character, @wing, @cape, @armor)
+                ON CONFLICT (character_id) DO UPDATE SET wing=excluded.wing, cape=excluded.cape, armor=excluded.armor
                 """, db);
             cmd.Parameters.AddWithValue("character", character.Id);
             cmd.Parameters.AddWithValue("wing", (short)after.Item1);
             cmd.Parameters.AddWithValue("cape", (short)after.Item2);
+            cmd.Parameters.AddWithValue("armor", (short)after.Item3);
             await cmd.ExecuteNonQueryAsync().ConfigureAwait(false);
         }
 
         all[character.Name] = after;
-        var payload = JsonSerializer.SerializeToUtf8Bytes(new { dyeChanged = new { name = character.Name, wing = after.Item1, cape = after.Item2 } }, Json);
+        var payload = JsonSerializer.SerializeToUtf8Bytes(new { dyeChanged = new { name = character.Name, wing = after.Item1, cape = after.Item2, armor = after.Item3 } }, Json);
         await player.GameContext.ForEachPlayerAsync(other =>
             other.InvokeViewPlugInAsync<IModulePacketViewPlugIn>(view => view.SendModulePacketAsync("hero", payload)).AsTask()).ConfigureAwait(false);
         return new { refusal = (string?)null, dyes = await StateAsync(player).ConfigureAwait(false) };
@@ -132,7 +140,7 @@ internal static class DyeBoard
         return owned;
     }
 
-    private static async ValueTask<ConcurrentDictionary<string, (int Wing, int Cape)>> ChoicesAsync()
+    private static async ValueTask<ConcurrentDictionary<string, (int Wing, int Cape, int Armor)>> ChoicesAsync()
     {
         if (choices is { } loaded)
         {
@@ -147,14 +155,14 @@ internal static class DyeBoard
                 return again;
             }
 
-            var all = new ConcurrentDictionary<string, (int Wing, int Cape)>();
+            var all = new ConcurrentDictionary<string, (int Wing, int Cape, int Armor)>();
             await using var db = await OpenAsync().ConfigureAwait(false);
             await using var cmd = new NpgsqlCommand(
-                """SELECT c."Name", d.wing, d.cape FROM mu_plugins.dye_choice d JOIN data."Character" c ON c."Id"=d.character_id""", db);
+                """SELECT c."Name", d.wing, d.cape, d.armor FROM mu_plugins.dye_choice d JOIN data."Character" c ON c."Id"=d.character_id""", db);
             await using var reader = await cmd.ExecuteReaderAsync().ConfigureAwait(false);
             while (await reader.ReadAsync().ConfigureAwait(false))
             {
-                all[reader.GetString(0)] = (reader.GetInt16(1), reader.GetInt16(2));
+                all[reader.GetString(0)] = (reader.GetInt16(1), reader.GetInt16(2), reader.GetInt16(3));
             }
 
             choices = all;

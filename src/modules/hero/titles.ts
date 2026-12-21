@@ -72,7 +72,7 @@ async function scan() {
           askedAt.set(name, Date.now());
           shown.set(name, reply.titles[name] ?? null);
           const dyes = reply.dyes[name];
-          setDyesOf(name, dyes?.[0] ?? 0, dyes?.[1] ?? 0);
+          setDyesOf(name, dyes?.[0] ?? 0, dyes?.[1] ?? 0, dyes?.[2] ?? 0);
           const member = reply.gens[name];
           if (member) gens.set(name, member);
           else gens.delete(name);

@@ -83,7 +83,12 @@ function clothSystem(world: World) {
     // MekkaMU: the dyes the wearer bought and picked in the wardrobe paint its cape and wings (`actors/dyes.ts`).
     const dyes = dyesOf(e.objectNameInWorld);
     set.setDye(dyes.cape);
-    if (isPlayerBody(model)) model.Wings.setDye(dyes.wing);
+    if (isPlayerBody(model)) {
+      model.Wings.setDye(dyes.wing);
+      const look = e.charAppearance;
+      model.setArmorDye(dyes.armor, [!!look?.helm, !!look?.armor, !!look?.pants, !!look?.gloves, !!look?.boots]);
+      pants?.setDye(look?.pants ? dyes.armor : 0);
+    }
     const buffs = e.buffs;
     const shown = model.Ready && !model.OutOfView && e.visibility?.state !== 'hidden' && !buffs?.has(CLOAKING);
     if (pants?.built) pants.shown = shown;

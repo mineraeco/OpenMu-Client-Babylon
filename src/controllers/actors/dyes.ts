@@ -1,5 +1,5 @@
 /**
- * MekkaMU: the dyes of wings and capes (owner, 21 December 2026), bought in the WCoin shop for the account and picked
+ * MekkaMU: the dyes of wings, capes and armour (owner, 21 December 2026), bought in the WCoin shop for the account and picked
  * in the wardrobe for each character (`openmu/plugins/GameLogic/Hunting/Dyes`). A dye paints the texel's light and
  * shade in its colour (`item_fx/itemMaterial.ts`, `cloth/clothMesh.ts`). Black is a dark grey: an additive wing would
  * vanish in true black, and it still looks plain on some of them (owner took it, 21 December 2026).
@@ -54,17 +54,17 @@ export function dyeSwatch(dye: number): string {
 }
 
 /** The dyes the characters in view wear, by name, as the server tells them (`modules/hero/dyes.ts` writes it). */
-const worn = new Map<string, { wing: number; cape: number }>();
-const NONE = { wing: 0, cape: 0 } as const;
+const worn = new Map<string, { wing: number; cape: number; armor: number }>();
+const NONE = { wing: 0, cape: 0, armor: 0 } as const;
 
 /** The dyes the named character wears; none for a name the server didn't tell. */
-export function dyesOf(name: string | undefined): { readonly wing: number; readonly cape: number } {
+export function dyesOf(name: string | undefined): { readonly wing: number; readonly cape: number; readonly armor: number } {
   return (name && worn.get(name.trimEnd())) || NONE;
 }
 
-/** Remembers what the named character wears (0 and 0 forgets it). */
-export function setDyesOf(name: string, wing: number, cape: number): void {
-  if (wing || cape) worn.set(name.trimEnd(), { wing, cape });
+/** Remembers what the named character wears (all 0 forgets it). The armour's colour is its own (owner, 21 December 2026). */
+export function setDyesOf(name: string, wing: number, cape: number, armor = 0): void {
+  if (wing || cape || armor) worn.set(name.trimEnd(), { wing, cape, armor });
   else worn.delete(name.trimEnd());
 }
 

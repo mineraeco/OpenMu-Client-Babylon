@@ -6,6 +6,7 @@ import {
   type TransformNode,
 } from '../render/babylon/exports';
 import { ModelObject } from '../render/modelObject';
+import { DYE_COLOURS } from './dyes';
 import { CharacterClassNumber, PlayerClass, getBaseClass } from '../../core/types';
 import { Entity, World, type Item } from '../../ecs/world';
 import { PlayerAction } from '@versions/shared/objects/enum';
@@ -573,6 +574,35 @@ export class PlayerObject extends ModelObject {
     this.Weapon2.ClassicShadow = body && !inSafeZone && !isBowOrCrossbow(weapon2);
   }
 
+  /** MekkaMU: the armour's dye (`actors/dyes.ts`) and, by part, whether the character wears an item there. */
+  #armorDye = 0;
+  #armorWorn: readonly boolean[] = [];
+  /** What each part was painted for: its model and its dye. */
+  readonly #dyedParts = new Map<ModelObject, { gltf: ModelObject['gltf']; dye: number }>();
+
+  /**
+   * MekkaMU: paints the armour the character wears (owner, 21 December 2026): helm, armour, pants, gloves and boots in
+   * the order of `worn`; a part with no item keeps the class's own look.
+   */
+  setArmorDye(dye: number, worn: readonly boolean[]): void {
+    this.#armorDye = dye;
+    this.#armorWorn = worn;
+  }
+
+  #paintArmor(): void {
+    const parts = [this.Helm, this.Armor, this.Pants, this.Gloves, this.Boots];
+    parts.forEach((part, i) => {
+      const gltf = part.gltf;
+      if (!gltf) return;
+      const dye = this.#armorWorn[i] ? this.#armorDye : 0;
+      const done = this.#dyedParts.get(part);
+      if (done && done.gltf === gltf && done.dye === dye) return;
+      this.#dyedParts.set(part, { gltf, dye });
+      const tint = DYE_COLOURS[dye];
+      for (const mesh of gltf.mesh.getChildMeshes(false)) (mesh.metadata ??= {}).tint = tint;
+    });
+  }
+
   Update(gameTime: World['gameTime']): void {
     super.Update(gameTime);
 
@@ -581,6 +611,7 @@ export class PlayerObject extends ModelObject {
       child.Update(gameTime);
     }
 
+    this.#paintArmor();
     if (this.GmMark.Ready) this.placeGmMark(gameTime);
   }
 
