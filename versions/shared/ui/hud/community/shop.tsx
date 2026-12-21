@@ -4,6 +4,7 @@ import { MuWindows } from '@/controllers/interface/windowManager';
 import { useWindowStackEntry } from '@/controllers/interface/components/mu_window';
 import { ItemIcon } from '@/controllers/interface/components/item_icon';
 import { helperBonusText } from '@/controllers/interface/itemTooltip';
+import { dyeSwatch } from '@/controllers/actors/dyes';
 import { i18n, t } from '@/i18n';
 import { serverSetting } from '@/modules/servers/serverManifest';
 import { ItemShop, currencies, type Product } from '@/modules/item_shop';
@@ -31,6 +32,10 @@ function details(product: Product): string {
 }
 
 const Thumbnail = observer(({ product }: { product?: Product }) => {
+  // MekkaMU: a Dye shows its colour.
+  if (product?.group === 14 && product.number === 250) {
+    return <div className="shop-thumb" aria-hidden="true"><i className="shop-dye" style={{ background: dyeSwatch(product.level) }} /></div>;
+  }
   return <div className="shop-thumb" aria-hidden="true">
     {product && product.group !== null && product.number !== null
       ? <ItemIcon item={{ group: product.group, num: product.number, lvl: itemLevel(product) }} />

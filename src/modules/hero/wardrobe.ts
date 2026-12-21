@@ -3,7 +3,8 @@
  * wears on its wings and its cape; the server tells everyone online when a character changes them
  * (`openmu/plugins/GameLogic/Hunting/Dyes`). Read by `versions/shared/ui/hud/community/wardrobe.tsx`.
  */
-import { observable, runInAction } from 'mobx';
+import { observable, reaction, runInAction } from 'mobx';
+import { ItemShop } from '@/modules/item_shop';
 import { setDyesOf } from '@/controllers/actors/dyes';
 import { Hero } from '.';
 import { dyeRequest, listenDyes, wardrobeRequest, type Wardrobe } from './hunting';
@@ -61,4 +62,8 @@ export async function chooseDye(part: 'wing' | 'cape', dye: number): Promise<voi
 /** Hears the dyes the characters online change; the hero module installs it. */
 export function installWardrobe(): void {
   listenDyes(change => setDyesOf(change.name, change.wing, change.cape));
+  // A colour bought while the wardrobe is open shows unlocked once the shop closes.
+  reaction(() => ItemShop.open, open => {
+    if (!open && state.open) void openWardrobe();
+  });
 }
