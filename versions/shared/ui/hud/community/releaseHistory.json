@@ -1,5 +1,32 @@
 [
   {
+    "version": "alpha-1.4.26",
+    "publishedAt": "2026-12-21T01:00:00-03:00",
+    "notes": {
+      "pt": [
+        "Loja WCoin: novos anéis de transformação com bônus. Elite Skeleton: dano, magia e maldição +40 e defesa +10%. Jack O'Lantern: dano, magia e maldição +40 e dano e magia +10%. Natal: dano, magia e maldição +30 e experiência +10%. Boneco de neve: dano, magia e maldição +30 e vida máxima +10%. O bônus aparece na loja e no inventário.",
+        "Loja WCoin: Fenrir preto (dano), azul (defesa) e dourado, por 7, 15 ou 30 dias. Ele vai para o depósito da loja; é só clicar em Receber.",
+        "Loja WCoin: todo item por tempo sai por 1, 7, 15 ou 30 dias. Preço por dia: anéis 150, pets 250, Fenrir preto e azul 300 e Fenrir dourado 350. O Talisman of Luck custa 150, e 5 saem por 750.",
+        "As espadas do MG com wizardry (Rune Blade, Dark Reign Blade, Explosion Blade e outras) mostram o aumento de wizardry.",
+        "O dano na tela passa de 65.535 e aparece inteiro."
+      ],
+      "en": [
+        "WCoin shop: new transformation rings with bonuses. Elite Skeleton: damage, wizardry and curse +40 and defense +10%. Jack O'Lantern: damage, wizardry and curse +40 and damage and wizardry +10%. Christmas: damage, wizardry and curse +30 and experience +10%. Snowman: damage, wizardry and curse +30 and maximum life +10%. The bonus shows in the shop and in the inventory.",
+        "WCoin shop: black (damage), blue (defense) and gold Fenrir, for 7, 15 or 30 days. It goes to the shop's storage; just click Receive.",
+        "WCoin shop: every item for a time comes for 1, 7, 15 or 30 days. Price per day: rings 150, pets 250, black and blue Fenrir 300 and gold Fenrir 350. The Talisman of Luck costs 150, and 5 cost 750.",
+        "The Magic Gladiator's swords with wizardry (Rune Blade, Dark Reign Blade, Explosion Blade and others) show their wizardry increase.",
+        "Damage on screen goes past 65,535 and shows whole."
+      ],
+      "es": [
+        "Tienda WCoin: nuevos anillos de transformación con bonificación. Elite Skeleton: daño, magia y maldición +40 y defensa +10%. Jack O'Lantern: daño, magia y maldición +40 y daño y magia +10%. Navidad: daño, magia y maldición +30 y experiencia +10%. Muñeco de nieve: daño, magia y maldición +30 y vida máxima +10%. La bonificación se ve en la tienda y en el inventario.",
+        "Tienda WCoin: Fenrir negro (daño), azul (defensa) y dorado, por 7, 15 o 30 días. Va al depósito de la tienda; basta con pulsar Recibir.",
+        "Tienda WCoin: todo objeto por tiempo sale por 1, 7, 15 o 30 días. Precio por día: anillos 150, mascotas 250, Fenrir negro y azul 300 y Fenrir dorado 350. El Talisman of Luck cuesta 150, y 5 cuestan 750.",
+        "Las espadas del Magic Gladiator con magia (Rune Blade, Dark Reign Blade, Explosion Blade y otras) muestran su aumento de magia.",
+        "El daño en pantalla pasa de 65.535 y se ve entero."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.25",
     "publishedAt": "2026-12-20T18:30:00-03:00",
     "notes": {
