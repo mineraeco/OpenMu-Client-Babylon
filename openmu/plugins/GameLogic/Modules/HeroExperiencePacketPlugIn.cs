@@ -208,6 +208,9 @@ public sealed class HeroExperiencePacketPlugIn : IModulePacketPlugIn
         // 360 with two class lines and a server rate of 100 becomes 364.
         var partyRate = serverRate * (player.CurrentMap?.Definition.ExpMultiplier ?? 1) * PartyClassBonus(player);
         effectiveRate += (float)partyRate;
+
+        // MekkaMU: the gens war bonus is a share of the server rate added the same way (GensWarPlugIn).
+        effectiveRate += (float)(serverRate * (player.CurrentMap?.Definition.ExpMultiplier ?? 1) * Hunting.GensWar.GensWarPlugIn.ExperienceShare(player));
         var reply = new byte[sizeof(uint) + (3 * sizeof(double))];
         payload.CopyTo(reply);
         BinaryPrimitives.WriteDoubleLittleEndian(reply.AsSpan(4), serverRate);

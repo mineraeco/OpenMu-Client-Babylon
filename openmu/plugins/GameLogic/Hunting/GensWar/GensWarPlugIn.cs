@@ -28,7 +28,7 @@ using Npgsql;
 [PlugIn]
 [Guid("e8a14c7b-3f62-4d95-b0e1-7c2a9d5f4b18")]
 [Display(Name = "MekkaMU gens war", Description = "Weekly war of the gens in Vulcanus: the points of each gens, the ranking, and the bonus of the last week's winner.")]
-public sealed class GensWarPlugIn : IGensContributionChangedPlugIn, IPlayerStateChangedPlugIn, IPeriodicTaskPlugIn,
+public sealed class GensWarPlugIn : IGensContributionChangedPlugIn, IPlayerStateChangedPlugIn, IPeriodicTaskPlugIn, IExperienceCalculationPlugIn,
     ISupportCustomConfiguration<GensWarSettings>, ISupportDefaultCustomConfiguration
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
@@ -133,6 +133,19 @@ public sealed class GensWarPlugIn : IGensContributionChangedPlugIn, IPlayerState
         return ValueTask.CompletedTask;
     }
 
+    /// <summary>
+    /// The winner's experience (owner, 21 December 2026): like the class bonus of a party, a flat share of the experience at
+    /// the server's rate, added on top whatever the VIP, Happy Hour and item bonuses are: 20% raises a rate of 100 by 20.
+    /// </summary>
+    public ValueTask CalculateExperienceAsync(Player player, ExperienceCalculationArgs args)
+    {
+        args.Experience += args.BaseExperience * ExperienceShare(player);
+        return ValueTask.CompletedTask;
+    }
+
+    /// <summary>The share of the server's rate the player's gens war bonus adds (0.2 for 20%), or 0 without it.</summary>
+    internal static double ExperienceShare(Player player) => Bonuses.ContainsKey(player) ? Math.Max(0, rules.ExperiencePercent) / 100.0 : 0;
+
     /// <summary>Reads the winner every minute, and gives or takes the bonus of the players whose gens changed.</summary>
     public async ValueTask ExecuteTaskAsync(GameContext gameContext)
     {
@@ -202,9 +215,9 @@ public sealed class GensWarPlugIn : IGensContributionChangedPlugIn, IPlayerState
             return true;
         }
 
+        // The experience is a flat share of the server's rate (CalculateExperienceAsync), like the party's class bonus.
         var elements = new (IElement Element, AttributeDefinition Attribute)[]
         {
-            (new ConstantElement(rules.ExperiencePercent / 100f, AggregateType.AddRaw), Stats.BonusExperienceRate),
             (new ConstantElement(rules.DropPercent / 100f, AggregateType.AddRaw), Stats.BonusItemDropRate),
         };
         foreach (var (element, attribute) in elements)
