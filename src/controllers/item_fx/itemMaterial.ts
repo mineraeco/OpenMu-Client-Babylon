@@ -561,9 +561,10 @@ const dyeSkinGlsl = (texel: string) => `
       float dyeCb = 0.5 - 0.168736 * ${texel}.r - 0.331264 * ${texel}.g + 0.5 * ${texel}.b;
       float dyeCr = 0.5 + 0.5 * ${texel}.r - 0.418688 * ${texel}.g - 0.081312 * ${texel}.b;
       float dyeY = dot(${texel}.rgb, vec3(0.299, 0.587, 0.114));
-      muDyeSkin = (1.0 - smoothstep(0.0, 0.03, abs(dyeCb - 0.40) - 0.09))
-        * (1.0 - smoothstep(0.0, 0.03, abs(dyeCr - 0.60) - 0.08))
-        * smoothstep(0.12, 0.2, dyeY);
+      // Narrow on purpose: pink and purple cloth (Cb above 0.47) is armour, not skin (owner, 21 December 2026).
+      muDyeSkin = (1.0 - smoothstep(0.0, 0.02, abs(dyeCb - 0.39) - 0.06))
+        * (1.0 - smoothstep(0.0, 0.02, abs(dyeCr - 0.59) - 0.06))
+        * smoothstep(0.15, 0.25, dyeY);
     }
 `;
 
@@ -580,14 +581,18 @@ ${dyeSkinGlsl('baseColor')}
 `;
 
 /**
- * MekkaMU: a dark dye on armour also darkens what the level and excellent passes add on top, or black armour shines in
- * its own colours (owner, 21 December 2026). `linear`: the PBR material works in linear light.
+ * MekkaMU: on armour the light the level and excellent passes add on top takes the dye too, or the art's own colour
+ * shows through it and mixes with the dye (a pink set in blue turned purple; owner, 21 December 2026). A colour keeps
+ * the final brightness and takes the dye's hue; a dark dye (black) darkens it. `linear`: the PBR material's light.
  */
-const armorDarkDyeGlsl = (color: string, linear: boolean) => `
-    if (muDye.a > 1.5 && max(max(muDye.r, muDye.g), muDye.b) < 1.0) {
-      float paintedLuma = dot(${color}.rgb, vec3(0.299, 0.587, 0.114));
-      vec3 dark = ${linear ? 'pow(muDye.rgb, vec3(2.2))' : 'muDye.rgb'};
-      ${color}.rgb = mix(${color}.rgb, paintedLuma * dark, 1.0 - muDyeSkin);
+const armorDyeGlsl = (color: string, linear: boolean) => `
+    if (muDye.a > 1.5) {
+      vec3 dyeRgb = ${linear ? 'pow(muDye.rgb, vec3(2.2))' : 'muDye.rgb'};
+      float finalLuma = dot(${color}.rgb, vec3(0.299, 0.587, 0.114));
+      vec3 painted = max(max(muDye.r, muDye.g), muDye.b) < 1.0
+        ? finalLuma * dyeRgb
+        : finalLuma * dyeRgb / max(dot(dyeRgb, vec3(0.299, 0.587, 0.114)), 0.001);
+      ${color}.rgb = mix(${color}.rgb, painted, 1.0 - muDyeSkin);
     }
 `;
 
@@ -1225,7 +1230,7 @@ ${DYE_GLSL}
     simpleMaterial.AddUniform(UV_MAP_UNIFORM, 'float', 0);
   }
 
-  simpleMaterial.Fragment_Before_FragColor(legacyPasses({ ...STANDARD_VARS, flat: flatLit }) + armorDarkDyeGlsl('color', false));
+  simpleMaterial.Fragment_Before_FragColor(legacyPasses({ ...STANDARD_VARS, flat: flatLit }) + armorDyeGlsl('color', false));
 
   // The sun response lands on `diffuseBase` before the UNCLAMP recompute
   // reads it; glow cards and flat-lit models take neither.
@@ -1392,7 +1397,7 @@ ${sunResponseGlsl('finalColor.rgb', 'surfaceAlbedo')}
     finalColor.rgb = muLightTint(finalColor.rgb, diffuseBase);
   `);
 
-  material.Fragment_Before_FragColor(legacyPasses(PBR_VARS) + armorDarkDyeGlsl('finalColor', true));
+  material.Fragment_Before_FragColor(legacyPasses(PBR_VARS) + armorDyeGlsl('finalColor', true));
 
   trackTime(scene, now => {
     material.onBindObservable.add(mesh => {
