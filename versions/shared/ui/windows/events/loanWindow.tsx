@@ -37,31 +37,39 @@ function closedText(loan: Loan): string {
   return t('event.loanStatusPending');
 }
 
+/** The badge of a loan: open, paid back or expired. */
+function stateText(loan: Loan, open: boolean): string {
+  if (open) return t('event.loanStateOpen');
+  return loan.state === 'repaid' ? t('event.loanStateRepaid') : t('event.loanStateExpired');
+}
+
 const LoanRow = observer(({ loan, table, busy, elapsed }: { loan: Loan; table: LoanState; busy: boolean; elapsed: number }) => {
   const left = loan.owed - loan.paid;
   const [amount, setAmount] = useState(() => Math.min(left, table.wcoin));
   useEffect(() => setAmount(Math.min(left, table.wcoin)), [left, table.wcoin]);
   const seconds = loan.seconds - elapsed;
   const open = loan.state === 'open' && seconds > 0;
+  const kind = open ? 'open' : loan.state;
   const ready = open && !busy && amount > 0 && amount <= left && amount <= table.wcoin;
-  return <li className={`loan-row ${open ? 'open' : loan.state}`}>
+  return <li className={`loan-row ${kind}`}>
     <header>
       <b>{number(loan.coins)} WCoin</b>
-      <small>{t('event.loanBorrowedOn', { date: when(loan.created), price: money(loan.cents) })}</small>
+      <span className={`loan-badge ${kind}`}>{stateText(loan, open)}</span>
     </header>
-    <div className="bicho-meter" aria-hidden="true"><i style={{ width: `${Math.min(1, loan.paid / loan.owed) * 100}%` }} /></div>
-    <div className="loan-numbers">
+    <small className="loan-meta">{t('event.loanBorrowedOn', { date: when(loan.created), price: money(loan.cents) })}</small>
+    <div className="loan-meter" aria-hidden="true"><i style={{ width: `${Math.min(1, loan.paid / loan.owed) * 100}%` }} /></div>
+    {open && <div className="loan-numbers">
       <span>{t('event.loanLeft', { left: number(left), owed: number(loan.owed) })}</span>
-      {open && <span className="loan-due">{t('event.loanDue', { time: clock(seconds) })}</span>}
-    </div>
+      <span className="loan-due">{t('event.loanDue', { time: clock(seconds) })}</span>
+    </div>}
     {open
       ? <div className="loan-pay">
         <input type="number" min={1} max={left} value={amount} aria-label={t('event.loanPayAmount')}
           onChange={event => setAmount(Math.max(0, Math.floor(Number(event.target.value) || 0)))} />
         <button type="button" disabled={!ready} onClick={() => void payLoan(loan.id, amount)}>{t('event.loanPay')}</button>
-        <button type="button" disabled={busy || left > table.wcoin} onClick={() => void payLoan(loan.id, left)}>{t('event.loanPayAll')}</button>
+        <button type="button" className="loan-primary" disabled={busy || left > table.wcoin} onClick={() => void payLoan(loan.id, left)}>{t('event.loanPayAll')}</button>
       </div>
-      : <p className={`bicho-quiet loan-closed ${loan.state}`}>{closedText(loan)}</p>}
+      : <p className={`loan-closed ${loan.state}`}>{closedText(loan)}</p>}
   </li>;
 });
 
@@ -83,40 +91,50 @@ export const LoanCard = observer(() => {
   const elapsed = (now - opened) / 1000;
   const valid = Number.isInteger(coins) && coins >= table.minimum && coins <= table.maximum;
   const price = coins * table.centsPerCoin;
+  const days = Math.round(table.hours / 24);
+  const dueBy = new Date(now + table.hours * 3600_000).toLocaleDateString(i18n.language, { day: '2-digit', month: '2-digit' });
 
-  return <NpcPanel id="loans" width={720} height={540} title={t('event.loanTitle')} onClose={() => events.closeAll()}>
+  return <NpcPanel id="loans" width={720} height={560} title={t('event.loanTitle')} onClose={() => events.closeAll()}>
+    <ol className="loan-steps">
+      <li><b>1</b><span>{t('event.loanStep1', { price: money(table.centsPerCoin), minimum: number(table.minimum) })}</span></li>
+      <li><b>2</b><span>{t('event.loanStep2', { interest: table.interest, days })}</span></li>
+      <li><b>3</b><span>{t('event.loanStep3')}</span></li>
+    </ol>
     <div className="loan-layout">
-      <section className="bicho-card loan-new">
-        <p className="bicho-rules">{t('event.loanRules', { price: money(table.centsPerCoin), minimum: number(table.minimum),
-          interest: table.interest, hours: table.hours })} {t('event.loanFee')} {t('event.loanExpiryRule')}</p>
+      <section className="loan-card loan-new">
         <header>{t('event.loanNew')}</header>
-        <label className="bicho-field">{t('event.loanCoins')}
+        <label className="loan-amount">
+          <span>{t('event.loanCoins')}</span>
           <input type="number" min={table.minimum} max={table.maximum} step={100} value={coins}
             onChange={event => setCoins(Math.max(0, Math.floor(Number(event.target.value) || 0)))} />
         </label>
-        <div className="bicho-stakes">
+        <div className="loan-chips">
           {AMOUNTS.filter(value => value >= table.minimum && value <= table.maximum).map(value => <button key={value} type="button"
             className={coins === value ? 'active' : undefined} onClick={() => setCoins(value)}>{number(value)}</button>)}
         </div>
         {valid
-          ? <div className="loan-terms">
-            <span>{t('event.loanPrice', { price: money(price) })}</span>
-            <span>{t('event.loanOwed', { owed: number(owedFor(coins, table.interest)), hours: table.hours })}</span>
-          </div>
-          : <p className="bicho-quiet">{t('event.loanLimits', { minimum: number(table.minimum), maximum: number(table.maximum) })}</p>}
-        <button type="button" className="bicho-place" disabled={!valid || busy} onClick={() => void borrow(coins)}>
+          ? <dl className="loan-summary">
+            <div><dt>{t('event.loanYouPay')}</dt><dd>{money(price)}</dd></div>
+            <div><dt>{t('event.loanYouGet')}</dt><dd>{number(coins)} WCoin</dd></div>
+            <div className="loan-summary-return"><dt>{t('event.loanYouReturn', { date: dueBy })}</dt><dd>{number(owedFor(coins, table.interest))} WCoin</dd></div>
+          </dl>
+          : <p className="loan-hint">{t('event.loanLimits', { minimum: number(table.minimum), maximum: number(table.maximum) })}</p>}
+        <button type="button" className="loan-primary loan-borrow" disabled={!valid || busy} onClick={() => void borrow(coins)}>
           {t('event.loanBorrow', { price: money(price) })}
         </button>
-        <div className="bicho-quiet">{t('event.casinoBalance', { wcoin: number(table.wcoin) })}</div>
-        {(done || message) && <div className="bicho-status" role="status">
+        {(done || message) && <div className="loan-status" role="status">
           {done && <div>{done}</div>}
           {message && <div className="casino-message">{message}</div>}
         </div>}
+        <p className="loan-hint">{t('event.loanExpiryNote')}</p>
       </section>
-      <section className="bicho-card loan-list">
-        <header>{t('event.loanMine')}</header>
+      <section className="loan-card loan-list">
+        <header>
+          <span>{t('event.loanMine')}</span>
+          <small>{t('event.casinoBalance', { wcoin: number(table.wcoin) })}</small>
+        </header>
         {table.loans.length === 0
-          ? <p className="bicho-quiet">{t('event.loanNone')}</p>
+          ? <p className="loan-empty">{t('event.loanNone')}</p>
           : <ul>{table.loans.map(loan => <LoanRow key={loan.id} loan={loan} table={table} busy={busy} elapsed={elapsed} />)}</ul>}
       </section>
     </div>
