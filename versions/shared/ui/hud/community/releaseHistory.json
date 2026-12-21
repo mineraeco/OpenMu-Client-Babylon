@@ -1,5 +1,29 @@
 [
   {
+    "version": "alpha-1.4.31",
+    "publishedAt": "2026-12-21T18:20:00-03:00",
+    "notes": {
+      "pt": [
+        "Torre Infinita: a janela do Guardião mostra a torre solo e a party lado a lado, com o andar em destaque, os monstros, o prêmio da primeira vitória e o botão Entrar.",
+        "Coliseu: janela reorganizada em cartões. Novo desafio com atalhos de aposta (de graça, 100, 500, 1.000), desafios abertos logo abaixo e as lutas com o placar grande; as regras completas abrem no botão Regras.",
+        "Gens: quem é da Gens que venceu a semana vê um G na barra de buffs (dourado Duprian, azul Vanert), com o bônus na dica.",
+        "Gens: o bônus de XP da vencedora agora funciona como o bônus de classe da party: 20% da taxa do servidor somados no final, sem multiplicar VIP, Happy Hour ou itens. O drop +10% continua igual."
+      ],
+      "en": [
+        "Infinite Tower: the Keeper's window shows the solo and party towers side by side, with the floor big, the monsters, the first-win prize and the Enter button.",
+        "Coliseum: the window is laid out in cards. A new challenge with stake shortcuts (free, 100, 500, 1,000), the open challenges right below and the fights with a big score; the full rules open under the Rules button.",
+        "Gens: members of the gens that won the week see a G in the buff bar (gold Duprian, blue Vanert), with the bonus in the tip.",
+        "Gens: the winner's XP bonus now works like the party class bonus: 20% of the server rate added at the end, without multiplying VIP, Happy Hour or items. The +10% drop stays the same."
+      ],
+      "es": [
+        "Torre Infinita: la ventana del Guardián muestra la torre solo y la de grupo lado a lado, con el piso destacado, los monstruos, el premio de la primera victoria y el botón Entrar.",
+        "Coliseo: la ventana se organiza en tarjetas. Nuevo desafío con atajos de apuesta (gratis, 100, 500, 1.000), los desafíos abiertos justo debajo y las luchas con el marcador grande; las reglas completas se abren en el botón Reglas.",
+        "Gens: los miembros de la Gens que ganó la semana ven una G en la barra de buffs (dorada Duprian, azul Vanert), con el bono en la ayuda.",
+        "Gens: el bono de XP de la ganadora ahora funciona como el bono de clase del grupo: 20% de la tasa del servidor sumado al final, sin multiplicar VIP, Happy Hour ni objetos. El +10% de caída sigue igual."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.30",
     "publishedAt": "2026-12-21T15:40:00-03:00",
     "notes": {
