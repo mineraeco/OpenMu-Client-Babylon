@@ -1,4 +1,4 @@
-import { DYE_COLOURS } from './dyes';
+import { DYE_COLOURS, isLightDye } from './dyes';
 import {
   Vector3,
   type AbstractMesh,
@@ -102,6 +102,8 @@ export class WingObject extends ModelObject {
   /** The sprite each held point draws, by point. */
   #heldDefs: WingSprite[] = [];
   #heldOf: ModelObject['gltf'] = null;
+  /** The held sprites were made for a light dye, without the dark smoke. */
+  #heldLight = false;
   #thunderNodes: TransformNode[] = [];
   #thunderDue = 0;
   #lastSeconds = -1;
@@ -150,6 +152,8 @@ export class WingObject extends ModelObject {
       this.#dyed = this.#dye;
       const tint = DYE_COLOURS[this.#dye];
       for (const mesh of this.gltf.mesh.getChildMeshes(false)) (mesh.metadata ??= {}).tint = tint;
+      // The dark smoke of a light dye's wings goes (Wing of Storm, owner, 21 December 2026).
+      if (this.#heldLight !== isLightDye(tint)) this.#heldOf = null;
     }
 
     const seconds = gameTime.TotalGameTime.TotalSeconds;
@@ -215,11 +219,13 @@ export class WingObject extends ModelObject {
     this.#heldOf = this.gltf;
     const root = this.gltf?.mesh;
     const spec = this.spec;
+    this.#heldLight = isLightDye(DYE_COLOURS[this.#dyed]);
     if (!root || !spec || (!spec.sprites && !spec.thunder)) return;
 
     const bones = bonesByIndex(root);
     const points: HeldPoint[] = [];
     for (const def of spec.sprites ?? []) {
+      if (this.#heldLight && def.blend === 'subtract') continue;
       for (const bone of def.bones) {
         const node = bones.get(bone);
         if (!node) continue;

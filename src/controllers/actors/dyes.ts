@@ -25,6 +25,11 @@ export const DYE_COLOURS: Readonly<Record<number, DyeColour>> = {
 export const DYE_LIFT_GLSL = `float dyeLift = clamp(min(min(muDye.r, muDye.g), muDye.b) - 1.0, 0.0, 1.0);
     dyeLuma = mix(dyeLuma, sqrt(dyeLuma), dyeLift);`;
 
+/** A dye brighter than the art (white): `DYE_LIFT_GLSL` lifts its shade, and the wings drop their dark smoke. */
+export function isLightDye(dye: DyeColour | undefined): boolean {
+  return !!dye && (dye.w ?? 1) > 1;
+}
+
 /** The dyes in the order the wardrobe shows them. */
 // Purple (4) looked like pink and isn't sold (owner, 21 December 2026).
 export const DYE_NUMBERS: readonly number[] = [1, 2, 3, 5, 6, 7, 8];
