@@ -127,6 +127,8 @@ export class ClothSkin {
   // The model draws it: no faces, light, world or shadow of its own (`Render` takes no colour).
   setWorld(): void {}
   setLight(): void {}
+  /** The model's own mesh: it takes the dye of the part it belongs to. */
+  setDye(): void {}
   show(): void {}
   dispose(): void {}
 }

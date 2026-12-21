@@ -417,3 +417,16 @@
     li small { grid-column: 1 / -1; }
   }
 }
+
+/* MekkaMU: the wardrobe: the colour of the wings and the cape. */
+.community-wardrobe .community-panel-body { display: grid; gap: 10px; }
+.wardrobe-intro { margin: 0; font-size: 12px; line-height: 1.45; color: #d6ccbb; }
+.wardrobe-row h3 { margin: 0 0 5px; font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: #b9a27a; }
+.wardrobe-swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.wardrobe-swatches button { display: grid; justify-items: center; gap: 3px; padding: 6px 2px; border: 1px solid #3a352d; border-radius: 6px; background: #1c1b19; font-size: 11px; color: #eee7db; cursor: pointer; }
+.wardrobe-swatches button.active { border-color: #f3d298; background: #3a2f1c; color: #f3d298; }
+.wardrobe-swatches button.locked { opacity: .6; }
+.wardrobe-swatch { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 1px #0008, 0 0 0 1px #5a4c35; font-size: 11px; font-style: normal; }
+.wardrobe-swatch.original { background: conic-gradient(#d24, #e93, #ee4, #4c6, #39e, #a4e, #d24); }
+.wardrobe-message { margin: 0; color: #ffb7a1; font-size: 12px; }
+.wardrobe-buy { justify-self: start; padding: 6px 12px; }

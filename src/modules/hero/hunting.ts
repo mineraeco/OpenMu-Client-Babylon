@@ -279,8 +279,25 @@ export function listenBicho(listener: (state: BichoState) => void, draw: (draw: 
   onBichoDraw = draw;
 }
 
+/** MekkaMU: the wardrobe (`openmu/plugins/GameLogic/Hunting/Dyes`): the account's dyes and the hero's choice. */
+export type Wardrobe = { owned: number[]; wing: number; cape: number };
+export type DyeChanged = { name: string; wing: number; cape: number };
+const wardrobeRequests = moduleRequest<{ id: number; dyes?: Wardrobe; dye?: { refusal: string | null; dyes?: Wardrobe } }>('Wardrobe', r => !!r.dyes || !!r.dye);
+/** The hero's wardrobe. */
+export async function wardrobeRequest(): Promise<Wardrobe> {
+  const reply = await wardrobeRequests.request({ op: 'dyes' });
+  return reply.dyes ?? { owned: [], wing: 0, cape: 0 };
+}
+/** Puts a dye on the hero's wings or cape (0 takes it off); the answer has why it was refused (null when it went through). */
+export async function dyeRequest(part: 'wing' | 'cape', dye: number): Promise<{ refusal: string | null; dyes?: Wardrobe }> {
+  const reply = await wardrobeRequests.request({ op: 'dye', kind: part, count: dye });
+  return reply.dye ?? { refusal: 'failed' };
+}
+let onDyeChanged: ((change: DyeChanged) => void) | undefined;
+export function listenDyes(listener: (change: DyeChanged) => void) { onDyeChanged = listener; }
+
 function readTower(bytes: Uint8Array) {
-  let packet: { tower?: TowerState; coliseum?: ColiseumState; casino?: CasinoState; bicho?: BichoState; bichoDraw?: BichoDrawNotice };
+  let packet: { tower?: TowerState; coliseum?: ColiseumState; casino?: CasinoState; bicho?: BichoState; bichoDraw?: BichoDrawNotice; dyeChanged?: DyeChanged };
   try { packet = JSON.parse(new TextDecoder().decode(bytes)); } catch { return; }
   if (packet?.tower && Number.isInteger(packet.tower.floor)) onTower?.(packet.tower);
   if (packet?.coliseum && typeof packet.coliseum === 'object') onColiseum?.(packet.coliseum);
@@ -288,6 +305,7 @@ function readTower(bytes: Uint8Array) {
   if (packet?.casino && typeof packet.casino.cost === 'number' && Array.isArray(packet.casino.prizes)) onCasino?.(packet.casino);
   if (packet?.bicho && Array.isArray(packet.bicho.animals)) onBicho?.(packet.bicho);
   if (packet?.bichoDraw && Number.isInteger(packet.bichoDraw.number)) onBichoDraw?.(packet.bichoDraw);
+  if (packet?.dyeChanged && typeof packet.dyeChanged.name === 'string') onDyeChanged?.(packet.dyeChanged);
 }
 
 /** A star's prize: WCoin for the account and items as [group, number, level, count]. */
@@ -333,13 +351,16 @@ export async function showAchievementTitle(achievement: string) {
 }
 /** The title another character shows: its id, and the monster's number for a Spots monster title. */
 export type ShownTitle = { title: string; monster: number | null };
-const titles = moduleRequest<{ id: number; titles: Record<string, ShownTitle>; gens?: Record<string, 1 | 2> }>('Titles', r => !!r.titles && typeof r.titles === 'object');
-/** The titles of the named online characters which show one, and the gens of those in one (at most 8 names a request). */
-export async function characterTitles(names: readonly string[]): Promise<{ titles: Record<string, ShownTitle>; gens: Record<string, 1 | 2> }> {
+const titles = moduleRequest<{ id: number; titles: Record<string, ShownTitle>; gens?: Record<string, 1 | 2>; dyes?: Record<string, [number, number]> }>('Titles', r => !!r.titles && typeof r.titles === 'object');
+/**
+ * The titles of the named online characters which show one, the gens of those in one and the dyes [wing, cape] of
+ * those which wear one (at most 8 names a request).
+ */
+export async function characterTitles(names: readonly string[]): Promise<{ titles: Record<string, ShownTitle>; gens: Record<string, 1 | 2>; dyes: Record<string, [number, number]> }> {
   const reply = await titles.request({ op: 'titles', names: names.slice(0, 8) });
-  return { titles: reply.titles, gens: reply.gens ?? {} };
+  return { titles: reply.titles, gens: reply.gens ?? {}, dyes: reply.dyes ?? {} };
 }
-export function installHunting(api?: InProcessApi) { achievements.install(api); gensWarBoard.install(api); titles.install(api); towerEntry.install(api); coliseumRequests.install(api); coliseumBets.install(api); casinoSpins.install(api); bichoBets.install(api); api?.onPacket(readTower); rewards.install(api); monsters.install(api); ranking.install(api); power.install(api); miniGame.install(api); spots.install(api); spotRoutes.install(api); favorites.install(api); }
+export function installHunting(api?: InProcessApi) { achievements.install(api); gensWarBoard.install(api); titles.install(api); towerEntry.install(api); coliseumRequests.install(api); coliseumBets.install(api); casinoSpins.install(api); bichoBets.install(api); wardrobeRequests.install(api); api?.onPacket(readTower); rewards.install(api); monsters.install(api); ranking.install(api); power.install(api); miniGame.install(api); spots.install(api); spotRoutes.install(api); favorites.install(api); }
 export async function miniGameStatus(): Promise<MiniGameStatus | null> {
   return (await miniGame.request({ op: 'miniGame' })).game;
 }

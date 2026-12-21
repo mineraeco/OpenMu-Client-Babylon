@@ -107,6 +107,14 @@ internal static class HuntingPanel
         {
             response = new { req.Id, casino = await MossCasinoPlugIn.SpinAsync(player, req.Count).ConfigureAwait(false) };
         }
+        else if (req.Op == "dyes")
+        {
+            response = new { req.Id, dyes = await Dyes.DyeBoard.StateAsync(player).ConfigureAwait(false) };
+        }
+        else if (req.Op == "dye")
+        {
+            response = new { req.Id, dye = await Dyes.DyeBoard.ChooseAsync(player, req.Kind, req.Count).ConfigureAwait(false) };
+        }
         else if (req.Op == "bichoBet")
         {
             response = new { req.Id, bichoBet = await Bicho.BichoPlugIn.BetAsync(player, req.Challenge, req.Stake).ConfigureAwait(false) };
@@ -170,7 +178,7 @@ internal static class HuntingPanel
         }
         else if (req.Op == "titles")
         {
-            response = new { req.Id, titles = AchievementBoard.Titles(player, req.Names ?? []), gens = GensWarPlugIn.GensOf(player, req.Names ?? []) };
+            response = new { req.Id, titles = AchievementBoard.Titles(player, req.Names ?? []), gens = GensWarPlugIn.GensOf(player, req.Names ?? []), dyes = await Dyes.DyeBoard.DyesOfAsync(req.Names ?? []).ConfigureAwait(false) };
         }
         else if (req.Op == "miniGame")
         {

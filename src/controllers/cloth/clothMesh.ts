@@ -1,6 +1,8 @@
+import { DYE_COLOURS, dyeColour } from '../actors/dyes';
 import {
   Color3,
   Constants,
+  CustomMaterial,
   GlowLayer,
   Material,
   Mesh,
@@ -60,16 +62,31 @@ export function lightSprite(k: number, hor: number, ver: number, lum: number, ou
   out.rotation = 0;
 }
 
-function clothMaterial(scene: Scene, texture: string, mode: DrawMode, light: Rgb): StandardMaterial {
+function clothMaterial(scene: Scene, texture: string, mode: DrawMode, light: Rgb, dye = 0): StandardMaterial {
   let byKey = materials.get(scene);
   if (!byKey) materials.set(scene, (byKey = new Map()));
-  const key = mode === 'pulse' ? `${texture}|pulse` : `${texture}|${mode}|${light[0]},${light[1]},${light[2]}`;
+  const colour = DYE_COLOURS[dye];
+  const key = `${mode === 'pulse' ? `${texture}|pulse` : `${texture}|${mode}|${light[0]},${light[1]},${light[2]}`}${colour ? `|dye${dye}` : ''}`;
   const cached = byKey.get(key);
   if (cached) return cached;
 
   // The faces carry `glColor` alone, no terrain light (RenderFace's vertex colour, :817-821): with the
   // lighting off the Standard fragment is `emissive x texel`.
-  const material = new StandardMaterial(`cloth:${key}`, scene);
+  // MekkaMU: a dye of the wardrobe paints the texel's light and shade in its colour (`actors/dyes.ts`).
+  let material: StandardMaterial;
+  if (colour) {
+    const dyed = new CustomMaterial(`cloth:${key}`, scene);
+    const [r, g, b] = dyeColour(colour);
+    dyed.AddUniform('muDye', 'vec4', null);
+    dyed.Fragment_Custom_Diffuse(`
+      float dyeLuma = dot(baseColor.rgb, vec3(0.299, 0.587, 0.114));
+      baseColor.rgb = clamp(dyeLuma * muDye.rgb, 0.0, 1.0);
+    `);
+    dyed.onBindObservable.add(() => dyed.getEffect()?.setFloat4('muDye', r, g, b, 1));
+    material = dyed;
+  } else {
+    material = new StandardMaterial(`cloth:${key}`, scene);
+  }
   material.disableLighting = true;
   material.diffuseColor = Color3.Black();
   material.specularColor = Color3.Black();
@@ -129,6 +146,8 @@ export class ClothMesh {
   private readonly positions: Float32Array;
   private readonly mode: DrawMode;
   private light: Rgb;
+  /** MekkaMU: the wearer's dye (`actors/dyes.ts`), 0 for none. */
+  private dye = 0;
   private shadow: Mesh | null = null;
   private shadowOn = false;
   private facesOn = false;
@@ -166,7 +185,7 @@ export class ClothMesh {
       data.indices = indices;
       const mesh = new Mesh(`cloth_${spec.front}`, scene);
       data.applyToMesh(mesh, true);
-      mesh.material = clothMaterial(scene, front ? spec.front : spec.back, this.mode, light);
+      mesh.material = clothMaterial(scene, front ? spec.front : spec.back, this.mode, light, this.dye);
       mesh.isPickable = false;
       mesh.receiveShadows = false;
       // The keyed and opaque cloth is matter: the cascades take it. An added one is light.
@@ -224,9 +243,20 @@ export class ClothMesh {
   setLight(light: Rgb): void {
     if (light[0] === this.light[0] && light[1] === this.light[1] && light[2] === this.light[2]) return;
     this.light = light;
+    this.rematerial();
+  }
+
+  /** MekkaMU: paints the cloth in a dye of the wardrobe (`actors/dyes.ts`), 0 for its own colours. */
+  setDye(dye: number): void {
+    if (dye === this.dye) return;
+    this.dye = dye;
+    this.rematerial();
+  }
+
+  private rematerial(): void {
     const same = this.faces.length === 1;
     for (let f = 0; f < this.faces.length; f++) {
-      this.faces[f].material = clothMaterial(this.scene, f === 0 || same ? this.spec.front : this.spec.back, this.mode, light);
+      this.faces[f].material = clothMaterial(this.scene, f === 0 || same ? this.spec.front : this.spec.back, this.mode, this.light, this.dye);
     }
   }
 

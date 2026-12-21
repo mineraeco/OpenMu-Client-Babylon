@@ -17,9 +17,9 @@ function shopCurrencies() {
 }
 const sectionsInOrder = Object.keys(sectionLabels) as ShopSection[];
 
-/** MekkaMU: the Horn of Fenrir's product level is its colour (1 black, 2 blue, 3 gold), not an item level. */
-const isFenrir = (product: Product) => product.group === 13 && product.number === 37;
-const itemLevel = (product: Product) => (isFenrir(product) ? 0 : product.level);
+/** MekkaMU: the product level of the Horn of Fenrir (1 black, 2 blue, 3 gold) and of the Dye (1 red to 7 white) is a colour. */
+const isColoured = (product: Product) => (product.group === 13 && product.number === 37) || (product.group === 14 && product.number === 250);
+const itemLevel = (product: Product) => (isColoured(product) ? 0 : product.level);
 
 function details(product: Product): string {
   const quantity = product.quantity > 1 ? `×${product.quantity}` : '';

@@ -29,6 +29,7 @@ interface ClothDraw {
   write(pos: Float64Array, toBone: Matrix): void;
   setWorld(world: Matrix): void;
   setLight(light: Rgb): void;
+  setDye(dye: number): void;
   show(faces: boolean, shadow: boolean): void;
   dispose(): void;
 }
@@ -80,6 +81,7 @@ export class ClothSet implements ClothAnchor {
 
   private readonly slots: (Worn | null)[] = [];
   private light: Rgb = [1, 1, 1];
+  private dye = 0;
   /** This frame's bone world matrices by MU bone index. */
   private readonly bones: (Matrix | null)[] = [];
   private ready = false;
@@ -139,6 +141,13 @@ export class ClothSet implements ClothAnchor {
     for (let s = 0; s < this.slots.length; s++) this.slots[s]?.mesh.setLight(light);
   }
 
+  /** MekkaMU: the wearer's dye of the wardrobe (`actors/dyes.ts`), on every cloth of the set. */
+  setDye(dye: number): void {
+    if (dye === this.dye) return;
+    this.dye = dye;
+    for (let s = 0; s < this.slots.length; s++) this.slots[s]?.mesh.setDye(dye);
+  }
+
   /** `DeleteCloth`: every cloth goes, the partner's too; the wearers' rule builds them anew. */
   drop(): void {
     this.clear();
@@ -190,6 +199,7 @@ export class ClothSet implements ClothAnchor {
     if (isGridSpec(spec) && spec.mesh === undefined) {
       cloth = new PhysicsCloth(spec);
       mesh = new ClothMesh(this.scene, spec, this.light, this.body.node);
+      mesh.setDye(this.dye);
     } else {
       const target = this.body.getMesh?.(spec.mesh as number);
       if (!(target instanceof Mesh)) return null;

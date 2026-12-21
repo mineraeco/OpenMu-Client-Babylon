@@ -1,0 +1,55 @@
+/**
+ * MekkaMU: the dyes of wings and capes (owner, 21 December 2026), bought in the WCoin shop for the account and picked
+ * in the wardrobe for each character (`openmu/plugins/GameLogic/Hunting/Dyes`). A dye paints the texel's light and
+ * shade in its colour (`item_fx/itemMaterial.ts`, `cloth/clothMesh.ts`). Black is left out: an additive wing would
+ * vanish.
+ */
+export type DyeColour = { readonly x: number; readonly y: number; readonly z: number; readonly w?: number };
+
+/** By number, as the server knows them: 1 red, 2 blue, 3 gold, 4 purple, 5 green, 6 pink, 7 white. */
+export const DYE_COLOURS: Readonly<Record<number, DyeColour>> = {
+  1: { x: 1, y: 0.15, z: 0.15 },
+  2: { x: 0.15, y: 0.45, z: 1 },
+  3: { x: 1, y: 0.75, z: 0.15 },
+  4: { x: 0.7, y: 0.2, z: 1 },
+  5: { x: 0.15, y: 1, z: 0.3 },
+  6: { x: 1, y: 0.35, z: 0.7 },
+  7: { x: 1, y: 1, z: 1, w: 1.9 },
+};
+
+/** The dyes in the order the wardrobe shows them. */
+export const DYE_NUMBERS: readonly number[] = [1, 2, 3, 4, 5, 6, 7];
+
+/** The dye as the colour of a texel of brightness 1: its own `w`, or scaled up to keep the texel's brightness. */
+export function dyeColour(dye: DyeColour): [number, number, number] {
+  const gain = dye.w ?? 1.25 / Math.max(0.05, 0.299 * dye.x + 0.587 * dye.y + 0.114 * dye.z);
+  return [dye.x * gain, dye.y * gain, dye.z * gain];
+}
+
+/** A swatch of the dye for the interface, as CSS. */
+export function dyeSwatch(dye: number): string {
+  const colour = DYE_COLOURS[dye];
+  if (!colour) return 'transparent';
+  const [r, g, b] = dyeColour(colour).map(v => Math.round(Math.min(1, v * 0.75) * 255));
+  return `rgb(${r}, ${g}, ${b})`;
+}
+
+/** The dyes the characters in view wear, by name, as the server tells them (`modules/hero/dyes.ts` writes it). */
+const worn = new Map<string, { wing: number; cape: number }>();
+const NONE = { wing: 0, cape: 0 } as const;
+
+/** The dyes the named character wears; none for a name the server didn't tell. */
+export function dyesOf(name: string | undefined): { readonly wing: number; readonly cape: number } {
+  return (name && worn.get(name.trimEnd())) || NONE;
+}
+
+/** Remembers what the named character wears (0 and 0 forgets it). */
+export function setDyesOf(name: string, wing: number, cape: number): void {
+  if (wing || cape) worn.set(name.trimEnd(), { wing, cape });
+  else worn.delete(name.trimEnd());
+}
+
+/** Forgets every character's dyes (a new connection). */
+export function clearDyes(): void {
+  worn.clear();
+}

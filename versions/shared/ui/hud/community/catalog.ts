@@ -65,6 +65,7 @@ function ownSection(product?: Product): ShopSection | undefined {
   if (TALISMANS.has(key)) return TALISMAN_SECTION;
   if (RINGS.has(key)) return 'Accessory';
   if (key === '13/37') return 'Pet';
+  if (key === '14/250') return 'Special';
   return undefined;
 }
 

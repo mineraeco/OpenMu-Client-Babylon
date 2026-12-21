@@ -4,6 +4,7 @@
  * time, and asks again for a name after a minute. A title change of the hero is asked for at once.
  */
 import { observable, runInAction } from 'mobx';
+import { clearDyes, setDyesOf } from '@/controllers/actors/dyes';
 import { Ecs } from '../../ecs/current';
 import { characterTitles, type ShownTitle } from './hunting';
 
@@ -70,6 +71,8 @@ async function scan() {
         for (const name of batch) {
           askedAt.set(name, Date.now());
           shown.set(name, reply.titles[name] ?? null);
+          const dyes = reply.dyes[name];
+          setDyesOf(name, dyes?.[0] ?? 0, dyes?.[1] ?? 0);
           const member = reply.gens[name];
           if (member) gens.set(name, member);
           else gens.delete(name);
@@ -88,6 +91,7 @@ export function installTitles() {
   if (timer !== undefined) clearInterval(timer);
   shown.clear();
   gens.clear();
+  clearDyes();
   askedAt.clear();
   setHeroTitleBonus(0, 0);
   timer = setInterval(() => void scan(), SCAN_SECONDS * 1000);

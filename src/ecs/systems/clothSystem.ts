@@ -1,4 +1,5 @@
 import { cloth, type ClothSet } from '../../controllers/cloth';
+import { dyesOf } from '../../controllers/actors/dyes';
 import { cloaksFor, type CloakWearer } from '../../controllers/actors/cloaks';
 import { heldWeapons } from '../../controllers/actors';
 import { inChaosCastle, inHellas } from '../../controllers/actors/locomotion';
@@ -79,6 +80,10 @@ function clothSystem(world: World) {
     set.undraw();
     pants?.undraw();
     set.setLight(cloaksFor(wearer, set, pants));
+    // MekkaMU: the dyes the wearer bought and picked in the wardrobe paint its cape and wings (`actors/dyes.ts`).
+    const dyes = dyesOf(e.objectNameInWorld);
+    set.setDye(dyes.cape);
+    if (isPlayerBody(model)) model.Wings.setDye(dyes.wing);
     const buffs = e.buffs;
     const shown = model.Ready && !model.OutOfView && e.visibility?.state !== 'hidden' && !buffs?.has(CLOAKING);
     if (pants?.built) pants.shown = shown;

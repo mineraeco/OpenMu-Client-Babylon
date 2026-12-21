@@ -1,3 +1,4 @@
+import { dyeColour, type DyeColour } from '../actors/dyes';
 import {
   CustomMaterial,
   PBRCustomMaterial,
@@ -543,6 +544,28 @@ const brightOverride = (withScroll: boolean) => `
     withScroll ? ` * ${BODY_LIGHT_UNIFORM}.rgb` : ''
   };
 `;
+
+/**
+ * MekkaMU dye (`metadata.tint`, set by the wings: `controllers/actors/dyes.ts`): the texel's light and shade painted in
+ * the dye's colour, so a red cape turns truly blue. `muDye.rgb` is the colour at the texel's brightness, `muDye.a` how
+ * much of it (0 for no dye).
+ */
+const DYE_GLSL = `
+  if (muDye.a > 0.0) {
+    float dyeLuma = dot(baseColor.rgb, vec3(0.299, 0.587, 0.114));
+    baseColor.rgb = mix(baseColor.rgb, clamp(dyeLuma * muDye.rgb, 0.0, 1.0), muDye.a);
+  }
+`;
+
+function bindDye(effect: Effect, mesh: AbstractMesh): void {
+  const tint = mesh.metadata?.tint as DyeColour | undefined;
+  if (!tint) {
+    effect.setFloat4('muDye', 1, 1, 1, 0);
+    return;
+  }
+  const [r, g, b] = dyeColour(tint);
+  effect.setFloat4('muDye', r, g, b, 1);
+}
 
 /**
  * Babylon's Standard fragment clamps the lighting sum before the texture
@@ -1133,6 +1156,7 @@ export function createItemMaterial(
   // Outside the Material UBO, so the per-mesh write below actually lands -
   // see bindBodyLight.
   simpleMaterial.AddUniform(BODY_LIGHT_UNIFORM, 'vec4', null);
+  simpleMaterial.AddUniform('muDye', 'vec4', null);
 
   if (!bright && !flatLit) addLitDefines(simpleMaterial, scene);
 
@@ -1159,6 +1183,7 @@ ${
         'DIFFUSE'
       ) + snowCapGlsl('baseColor')
 }
+${DYE_GLSL}
   `);
   if (withScroll) {
     simpleMaterial.AddUniform(UV_SCROLL_UNIFORM, 'vec2', null);
@@ -1183,6 +1208,7 @@ ${bright || flatLit ? '' : sunResponseGlsl('diffuseBase', '') + UNCLAMP}${
       bindItemEffect(effect, mesh, now());
 
       effect.setTexture('diffuseSampler', mesh.metadata!.diffuseTexture);
+      bindDye(effect, mesh);
 
       if (withScroll) {
         const scroll = mesh.metadata!.uvScroll as UvScroll | undefined;
@@ -1269,6 +1295,7 @@ export function createItemPbrMaterial(scene: Scene) {
 
   addItemUniforms(material, scene);
   material.AddUniform(BODY_LIGHT_UNIFORM, 'vec4', null);
+  material.AddUniform('muDye', 'vec4', null);
   material.AddUniform(DETAIL_UNIFORM, 'float', null);
   material.AddUniform('muEmissiveSampler', 'sampler2D', flat.black);
   for (const [name, type] of PBR_LOOKS_UNIFORMS) material.AddUniform(name, type, null);
@@ -1312,6 +1339,10 @@ export function createItemPbrMaterial(scene: Scene) {
     }
     alpha *= ${BODY_LIGHT_UNIFORM}.a;
 ${snowCapGlsl('surfaceAlbedo')}
+    if (muDye.a > 0.0) {
+      float dyeLuma = dot(surfaceAlbedo, vec3(0.2126, 0.7152, 0.0722));
+      surfaceAlbedo = mix(surfaceAlbedo, dyeLuma * pow(muDye.rgb, vec3(2.2)), muDye.a);
+    }
   `);
 
   material.Fragment_Custom_MetallicRoughness(PBR_LOOKS_METAL_GLSL);
@@ -1331,6 +1362,7 @@ ${sunResponseGlsl('finalColor.rgb', 'surfaceAlbedo')}
       if (!effect) return;
 
       const frame = bindItemEffect(effect, mesh, now());
+      bindDye(effect, mesh);
 
       const diffuse = mesh.metadata!.diffuseTexture as Texture;
       const maps = pbrMapsFor(diffuse, scene);

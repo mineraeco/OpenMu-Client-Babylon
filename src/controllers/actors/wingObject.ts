@@ -1,3 +1,4 @@
+import { DYE_COLOURS } from './dyes';
 import {
   Vector3,
   type AbstractMesh,
@@ -86,6 +87,11 @@ export class WingObject extends ModelObject {
    */
   ShadowBlendMeshCasts = true;
 
+  /** MekkaMU: the wearer's dye (`dyes.ts`), 0 for none, and what the meshes carry. */
+  #dye = 0;
+  #dyed = 0;
+  #dyedOf: ModelObject['gltf'] = null;
+
   #wake: BonedParticleEmitter | null = null;
   #passes: LivePass[] = [];
   #passesOf: ModelObject['gltf'] = null;
@@ -131,8 +137,20 @@ export class WingObject extends ModelObject {
     this.#dropHeld();
   }
 
+  /** MekkaMU: paints the wings in a dye of the wardrobe (`dyes.ts`), 0 for their own colours. */
+  setDye(dye: number): void {
+    this.#dye = dye;
+  }
+
   Update(gameTime: World['gameTime']): void {
     super.Update(gameTime);
+
+    if (this.gltf && (this.#dyedOf !== this.gltf || this.#dyed !== this.#dye)) {
+      this.#dyedOf = this.gltf;
+      this.#dyed = this.#dye;
+      const tint = DYE_COLOURS[this.#dye];
+      for (const mesh of this.gltf.mesh.getChildMeshes(false)) (mesh.metadata ??= {}).tint = tint;
+    }
 
     const seconds = gameTime.TotalGameTime.TotalSeconds;
     const dt = this.#lastSeconds < 0 ? 0 : Math.max(0, seconds - this.#lastSeconds);
