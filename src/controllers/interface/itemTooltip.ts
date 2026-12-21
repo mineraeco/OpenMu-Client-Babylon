@@ -346,7 +346,7 @@ const PET_LINES: Readonly<Record<number, readonly PetLine[]>> = {
   76: [['item.ring.panda', 'blue'], ['item.ring.damage30', 'blue'], ['item.pet.zen50', 'blue'], ['item.ring.finalDamage30', 'blue']],
   // MekkaMU: the event rings of the WCoin shop, as the server configures them (mekkamu-shop.sql, owner 21 December 2026).
   39: [['item.ring.eliteSkeleton', 'blue'], ['item.ring.damage40', 'blue'], ['item.ring.defense10', 'blue']],
-  40: [['item.ring.jack', 'blue'], ['item.ring.damage40', 'blue'], ['item.ring.finalDamage30', 'blue']],
+  40: [['item.ring.jack', 'blue'], ['item.ring.damage40', 'blue'], ['item.ring.damage10Percent', 'blue']],
   41: [['item.ring.christmas', 'blue'], ['item.ring.damage30', 'blue'], ['item.ring.exp10', 'blue']],
   68: [['item.ring.snowman', 'blue'], ['item.ring.damage30', 'blue'], ['item.ring.life10', 'blue']],
 };

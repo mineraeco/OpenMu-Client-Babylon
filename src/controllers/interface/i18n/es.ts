@@ -250,4 +250,5 @@ export default {
   'item.ring.defense10': "Defensa +10%",
   'item.ring.exp10': "Experiencia +10%",
   'item.ring.life10': "Vida máxima +10%",
+  'item.ring.damage10Percent': "Daño y magia +10%",
 } satisfies Partial<Record<keyof typeof en, string>>;

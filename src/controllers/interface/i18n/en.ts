@@ -252,6 +252,7 @@ const en = {
   'item.ring.defense10': "Defense +10%",
   'item.ring.exp10': "Experience +10%",
   'item.ring.life10': "Maximum life +10%",
+  'item.ring.damage10Percent': "Damage and wizardry +10%",
 };
 
 export default en;
