@@ -13,12 +13,13 @@ export const DYE_COLOURS: Readonly<Record<number, DyeColour>> = {
   3: { x: 1, y: 0.75, z: 0.15 },
   4: { x: 0.7, y: 0.2, z: 1 },
   5: { x: 0.15, y: 1, z: 0.3 },
-  6: { x: 1, y: 0.35, z: 0.7 },
+  6: { x: 1, y: 0.2, z: 0.5 },
   7: { x: 1, y: 1, z: 1, w: 1.9 },
 };
 
 /** The dyes in the order the wardrobe shows them. */
-export const DYE_NUMBERS: readonly number[] = [1, 2, 3, 4, 5, 6, 7];
+// Purple (4) looked like pink and isn't sold (owner, 21 December 2026).
+export const DYE_NUMBERS: readonly number[] = [1, 2, 3, 5, 6, 7];
 
 /** The dye as the colour of a texel of brightness 1: its own `w`, or scaled up to keep the texel's brightness. */
 export function dyeColour(dye: DyeColour): [number, number, number] {
