@@ -700,6 +700,16 @@ function equipmentLines(
       true,
       statDelta(stats.magicPower, worn?.magicPower)
     );
+  } else if (def.group === ItemGroup.Sword && def.magicPower > 0) {
+    // MekkaMU (owner): the Magic Gladiator's swords with wizardry (Rune Blade, Dark Reign Blade, Explosion Blade...)
+    // show it, as the staffs do.
+    out.blank();
+    out.add(
+      t('item.percentBonus', { label: t('item.wizardryIncrease'), value: stats.magicPower }),
+      'blue',
+      true,
+      statDelta(stats.magicPower, worn?.magicPower)
+    );
   } else if (isScepter(def) && def.magicPower) {
     out.blank();
     out.add(
