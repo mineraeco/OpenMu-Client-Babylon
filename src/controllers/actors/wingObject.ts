@@ -1,9 +1,11 @@
-import { DYE_COLOURS, isLightDye } from './dyes';
+import { DYE_COLOURS, isDarkDye, isLightDye } from './dyes';
 import {
   Vector3,
   type AbstractMesh,
   type Material,
   type Scene,
+  type StandardMaterial,
+  type Texture,
   type TransformNode,
 } from '../render/babylon/exports';
 import type { World } from '../../ecs/world';
@@ -19,7 +21,7 @@ import {
 } from '../fx/effectParticles';
 import { effects } from '../fx';
 import { TICK, darkCardGain, lightCardGain } from '../fx/core';
-import { spawnModel } from '../fx/model';
+import { spawnModel, subtractMaterial } from '../fx/model';
 import { MODEL, TEX } from '../fx/recipes';
 import {
   wingBone,
@@ -77,6 +79,10 @@ const WHITE_CHROME = {
  * membrane mesh (`o->BlendMesh`) and the per-bone sprite aura the 2nd/3rd
  * level wings trail (`RenderPartObjectEffect`, ZzzObject.cpp:9860-9925).
  */
+/** `Constants.ALPHA_ONEONE`: the blend of an additive card (`BlendState.ALPHA_ONEOE`). */
+const ADDITIVE = 6;
+/** How much a dark card's sheet covers: its brightness times this (`#darkenCards`). */
+const DARK_CARD_COVERAGE = 3;
 export class WingObject extends ModelObject {
   spec: WingSpec | null = null;
 
@@ -139,6 +145,42 @@ export class WingObject extends ModelObject {
     this.#dropHeld();
   }
 
+  /**
+   * MekkaMU: a dark dye on wings whose art is an additive card (Wing of Eternal, Illusion): black added is nothing,
+   * so the card is drawn black with its brightness as the coverage (`fx/model.ts`'s `subtractMaterial`), and the wing
+   * goes dark where it shone (owner, 21 December 2026).
+   * The glow passes are drawn solid (`#showSolid`); back to the card's own material without the dye.
+   */
+  #darkenCards(on: boolean): void {
+    const passTargets = new Set(this.#passes.map(live => live.target));
+    for (const mesh of this.gltf?.mesh.getChildMeshes(false) ?? []) {
+      const meta = (mesh.metadata ??= {});
+      if (!on) {
+        if (meta.darkCardFrom) {
+          mesh.material = meta.darkCardFrom;
+          meta.darkCardFrom = undefined;
+          meta.brightMesh = true;
+        }
+        continue;
+      }
+      if (meta.darkCardFrom || passTargets.has(mesh) || mesh.material?.alphaMode !== ADDITIVE) continue;
+      meta.darkCardFrom = mesh.material;
+      // Its own copy of the sheet, the coverage tripled: the card's soft glow is a full silhouette.
+      const sheet = (meta.diffuseTexture as Texture | undefined)?.clone() ?? null;
+      mesh.material = subtractMaterial(mesh.getScene(), sheet, this.#darkCards);
+      if (sheet) sheet.level = DARK_CARD_COVERAGE;
+      // Kept out of the glow mask, or the tone pass adds the sheet back (`fx/model.ts`).
+      meta.brightMesh = false;
+    }
+    if (!on) {
+      for (const material of this.#darkCards) material.dispose(false, true);
+      this.#darkCards.length = 0;
+    }
+  }
+
+  /** The black cards `#darkenCards` made, one per mesh: each holds its mesh's sheet. */
+  readonly #darkCards: StandardMaterial[] = [];
+
   /** MekkaMU: paints the wings in a dye of the wardrobe (`dyes.ts`), 0 for their own colours. */
   setDye(dye: number): void {
     this.#dye = dye;
@@ -152,6 +194,7 @@ export class WingObject extends ModelObject {
       this.#dyed = this.#dye;
       const tint = DYE_COLOURS[this.#dye];
       for (const mesh of this.gltf.mesh.getChildMeshes(false)) (mesh.metadata ??= {}).tint = tint;
+      this.#darkenCards(isDarkDye(tint));
       // The dark smoke of a light dye's wings goes (Wing of Storm, owner, 21 December 2026).
       if (this.#heldLight !== isLightDye(tint)) this.#heldOf = null;
     }
@@ -355,9 +398,11 @@ export class WingObject extends ModelObject {
       live.glow = target.material ?? undefined;
     }
     this.#auraShown = false;
+    this.#solidShown = false;
   }
 
   #auraShown = false;
+  #solidShown = false;
 
   /**
    * Under the wearer's aura (Ultra's outlaw) the glow passes go dark: a
@@ -379,6 +424,15 @@ export class WingObject extends ModelObject {
       const bone = this.gltf?.mesh.getChildMeshes(false)[pass.mesh];
       if (bone?.metadata) bone.metadata.auraBone = on;
     }
+  }
+
+  /**
+   * The glow passes drawn solid, in the wearer's light: under the aura, and in a dark dye (MekkaMU, owner,
+   * 21 December 2026), which an additive card can't show; an overlay copy is hidden.
+   */
+  #showSolid(on: boolean): void {
+    if (this.#solidShown === on) return;
+    this.#solidShown = on;
     for (const live of this.#passes) {
       const { target } = live;
       if (!target || !live.glow) continue;
@@ -410,6 +464,7 @@ export class WingObject extends ModelObject {
     const aura = this.rootObject.BodyShine.aura;
     const auraOn = !!aura && aura.x + aura.y + aura.z > 0;
     this.#showAura(auraOn);
+    this.#showSolid(auraOn || isDarkDye(DYE_COLOURS[this.#dyed]));
 
     // The passes are effect art authored for the original's display frame:
     // on the graded tiers the glow takes the map's level and the dark

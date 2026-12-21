@@ -30,6 +30,11 @@ export function isLightDye(dye: DyeColour | undefined): boolean {
   return !!dye && (dye.w ?? 1) > 1;
 }
 
+/** A dye darker than the art (black): additive wing art can't darken, so the wings draw it solid. */
+export function isDarkDye(dye: DyeColour | undefined): boolean {
+  return !!dye && (dye.w ?? 1) < 1;
+}
+
 /** The dyes in the order the wardrobe shows them. */
 // Purple (4) looked like pink and isn't sold (owner, 21 December 2026).
 export const DYE_NUMBERS: readonly number[] = [1, 2, 3, 5, 6, 7, 8];
