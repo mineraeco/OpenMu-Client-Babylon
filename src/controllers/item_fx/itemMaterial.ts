@@ -551,12 +551,44 @@ const brightOverride = (withScroll: boolean) => `
  * much of it (0 for no dye); a light dye lifts the shade too (`DYE_LIFT_GLSL`).
  */
 
+/**
+ * MekkaMU: on armour (`muDye.a` 2, `PlayerObject.setArmorDye`) the skin the art shows (Elf and Summoner sets bake it into
+ * the armour's texture) keeps its colour: a texel in the skin tones (YCbCr) is not painted (owner, 21 December 2026).
+ */
+const dyeSkinGlsl = (texel: string) => `
+    muDyeSkin = 0.0;
+    if (muDye.a > 1.5) {
+      float dyeCb = 0.5 - 0.168736 * ${texel}.r - 0.331264 * ${texel}.g + 0.5 * ${texel}.b;
+      float dyeCr = 0.5 + 0.5 * ${texel}.r - 0.418688 * ${texel}.g - 0.081312 * ${texel}.b;
+      float dyeY = dot(${texel}.rgb, vec3(0.299, 0.587, 0.114));
+      muDyeSkin = (1.0 - smoothstep(0.0, 0.03, abs(dyeCb - 0.40) - 0.09))
+        * (1.0 - smoothstep(0.0, 0.03, abs(dyeCr - 0.60) - 0.08))
+        * smoothstep(0.12, 0.2, dyeY);
+    }
+`;
+
+/** The skin share of the texel, set in the diffuse hook and read again after the passes: a global, so both see it. */
+const DYE_SKIN_DEFINITION = '\nfloat muDyeSkin = 0.0;\n';
+
 const DYE_GLSL = `
+${dyeSkinGlsl('baseColor')}
   if (muDye.a > 0.0) {
     float dyeLuma = dot(baseColor.rgb, vec3(0.299, 0.587, 0.114));
     ${DYE_LIFT_GLSL}
-    baseColor.rgb = mix(baseColor.rgb, clamp(dyeLuma * muDye.rgb, 0.0, 1.0), muDye.a);
+    baseColor.rgb = mix(baseColor.rgb, clamp(dyeLuma * muDye.rgb, 0.0, 1.0), min(muDye.a, 1.0) * (1.0 - muDyeSkin));
   }
+`;
+
+/**
+ * MekkaMU: a dark dye on armour also darkens what the level and excellent passes add on top, or black armour shines in
+ * its own colours (owner, 21 December 2026). `linear`: the PBR material works in linear light.
+ */
+const armorDarkDyeGlsl = (color: string, linear: boolean) => `
+    if (muDye.a > 1.5 && max(max(muDye.r, muDye.g), muDye.b) < 1.0) {
+      float paintedLuma = dot(${color}.rgb, vec3(0.299, 0.587, 0.114));
+      vec3 dark = ${linear ? 'pow(muDye.rgb, vec3(2.2))' : 'muDye.rgb'};
+      ${color}.rgb = mix(${color}.rgb, paintedLuma * dark, 1.0 - muDyeSkin);
+    }
 `;
 
 function bindDye(effect: Effect, mesh: AbstractMesh): void {
@@ -566,7 +598,7 @@ function bindDye(effect: Effect, mesh: AbstractMesh): void {
     return;
   }
   const [r, g, b] = dyeColour(tint);
-  effect.setFloat4('muDye', r, g, b, 1);
+  effect.setFloat4('muDye', r, g, b, tint.armor ? 2 : 1);
 }
 
 /**
@@ -1165,6 +1197,7 @@ export function createItemMaterial(
   addInstanceAttribute(simpleMaterial);
 
   simpleMaterial.Fragment_Definitions(
+    DYE_SKIN_DEFINITION +
     lightTintGlsl() +
       cloudFieldGlsl(false) +
       INSTANCE_FRAGMENT_DEFINITIONS +
@@ -1192,7 +1225,7 @@ ${DYE_GLSL}
     simpleMaterial.AddUniform(UV_MAP_UNIFORM, 'float', 0);
   }
 
-  simpleMaterial.Fragment_Before_FragColor(legacyPasses({ ...STANDARD_VARS, flat: flatLit }));
+  simpleMaterial.Fragment_Before_FragColor(legacyPasses({ ...STANDARD_VARS, flat: flatLit }) + armorDarkDyeGlsl('color', false));
 
   // The sun response lands on `diffuseBase` before the UNCLAMP recompute
   // reads it; glow cards and flat-lit models take neither.
@@ -1306,6 +1339,7 @@ export function createItemPbrMaterial(scene: Scene) {
   addInstanceAttribute(material);
 
   material.Fragment_Definitions(
+    DYE_SKIN_DEFINITION +
     BURLEY_PI_GLSL +
       lightTintGlsl() +
       cloudFieldGlsl(false) +
@@ -1341,10 +1375,11 @@ export function createItemPbrMaterial(scene: Scene) {
     }
     alpha *= ${BODY_LIGHT_UNIFORM}.a;
 ${snowCapGlsl('surfaceAlbedo')}
+${dyeSkinGlsl('pow(surfaceAlbedo, vec3(1.0 / 2.2))')}
     if (muDye.a > 0.0) {
       float dyeLuma = dot(surfaceAlbedo, vec3(0.2126, 0.7152, 0.0722));
       ${DYE_LIFT_GLSL}
-      surfaceAlbedo = mix(surfaceAlbedo, dyeLuma * pow(muDye.rgb, vec3(2.2)), muDye.a);
+      surfaceAlbedo = mix(surfaceAlbedo, dyeLuma * pow(muDye.rgb, vec3(2.2)), min(muDye.a, 1.0) * (1.0 - muDyeSkin));
     }
   `);
 
@@ -1357,7 +1392,7 @@ ${sunResponseGlsl('finalColor.rgb', 'surfaceAlbedo')}
     finalColor.rgb = muLightTint(finalColor.rgb, diffuseBase);
   `);
 
-  material.Fragment_Before_FragColor(legacyPasses(PBR_VARS));
+  material.Fragment_Before_FragColor(legacyPasses(PBR_VARS) + armorDarkDyeGlsl('finalColor', true));
 
   trackTime(scene, now => {
     material.onBindObservable.add(mesh => {

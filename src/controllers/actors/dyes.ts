@@ -4,7 +4,9 @@
  * shade in its colour (`item_fx/itemMaterial.ts`, `cloth/clothMesh.ts`). Black is a dark grey: an additive wing would
  * vanish in true black, and it still looks plain on some of them (owner took it, 21 December 2026).
  */
-export type DyeColour = { readonly x: number; readonly y: number; readonly z: number; readonly w?: number };
+export type DyeColour = { readonly x: number; readonly y: number; readonly z: number; readonly w?: number;
+  /** On armour: the skin the art shows keeps its colour, and a dark dye darkens the level shine too (`item_fx/itemMaterial.ts`). */
+  readonly armor?: boolean };
 
 /** By number, as the server knows them: 1 red, 2 blue, 3 gold, 4 purple, 5 green, 6 pink, 7 white, 8 black. */
 export const DYE_COLOURS: Readonly<Record<number, DyeColour>> = {
@@ -34,6 +36,11 @@ export function isLightDye(dye: DyeColour | undefined): boolean {
 export function isDarkDye(dye: DyeColour | undefined): boolean {
   return !!dye && (dye.w ?? 1) < 1;
 }
+
+/** The dyes as armour wears them (`DyeColour.armor`), by number. */
+export const ARMOR_DYE_COLOURS: Readonly<Record<number, DyeColour>> = Object.fromEntries(
+  Object.entries(DYE_COLOURS).map(([dye, colour]) => [dye, { ...colour, armor: true }])
+);
 
 /** The dyes in the order the wardrobe shows them. */
 // Purple (4) looked like pink and isn't sold (owner, 21 December 2026).

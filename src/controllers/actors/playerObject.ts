@@ -6,7 +6,7 @@ import {
   type TransformNode,
 } from '../render/babylon/exports';
 import { ModelObject } from '../render/modelObject';
-import { DYE_COLOURS } from './dyes';
+import { ARMOR_DYE_COLOURS } from './dyes';
 import { CharacterClassNumber, PlayerClass, getBaseClass } from '../../core/types';
 import { Entity, World, type Item } from '../../ecs/world';
 import { PlayerAction } from '@versions/shared/objects/enum';
@@ -590,16 +590,19 @@ export class PlayerObject extends ModelObject {
   }
 
   #paintArmor(): void {
-    const parts = [this.Helm, this.Armor, this.Pants, this.Gloves, this.Boots];
+    // A worn helm is drawn by HelmMask (the head stays in Helm); both follow the helm slot.
+    const parts = [this.HelmMask, this.Helm, this.Armor, this.Pants, this.Gloves, this.Boots];
+    const worn = [this.#armorWorn[0], ...this.#armorWorn];
     parts.forEach((part, i) => {
       const gltf = part.gltf;
       if (!gltf) return;
-      const dye = this.#armorWorn[i] ? this.#armorDye : 0;
+      const dye = worn[i] ? this.#armorDye : 0;
       const done = this.#dyedParts.get(part);
       if (done && done.gltf === gltf && done.dye === dye) return;
       this.#dyedParts.set(part, { gltf, dye });
-      const tint = DYE_COLOURS[dye];
-      for (const mesh of gltf.mesh.getChildMeshes(false)) (mesh.metadata ??= {}).tint = tint;
+      const tint = ARMOR_DYE_COLOURS[dye];
+      // The skin and hair meshes (`metadata.skinTexture`) are the character's, not the armour's.
+      for (const mesh of gltf.mesh.getChildMeshes(false)) (mesh.metadata ??= {}).tint = mesh.metadata.skinTexture === true ? undefined : tint;
     });
   }
 
