@@ -7,6 +7,8 @@ export const sectionLabels = {
   Equipment: 'shop.equipment', Accessory: 'marketplace.cat.accessories', Pet: 'marketplace.cat.pets',
   Potion: 'gm.itemGroup.potions', Ticket: 'shop.tickets', Buff: 'shop.buffs', Box: 'shop.boxes',
   Special: 'marketplace.cat.misc',
+  // MekkaMU: the dyes of the wings and capes.
+  Skin: 'wardrobe.shopSection',
 } satisfies Record<string, TextKey>;
 export type ShopSection = keyof typeof sectionLabels;
 export type PackageMetadata = { section?: ShopSection; description: string };
@@ -65,7 +67,7 @@ function ownSection(product?: Product): ShopSection | undefined {
   if (TALISMANS.has(key)) return TALISMAN_SECTION;
   if (RINGS.has(key)) return 'Accessory';
   if (key === '13/37') return 'Pet';
-  if (key === '14/250') return 'Special';
+  if (key === '14/250') return 'Skin';
   return undefined;
 }
 

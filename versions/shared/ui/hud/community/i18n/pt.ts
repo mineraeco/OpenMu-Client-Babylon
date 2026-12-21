@@ -142,6 +142,8 @@ export default {
   'ranking.draws': "Empates",
   'ranking.fights': "Lutas",
   'wardrobe.title': "Guarda-roupa",
+  'wardrobe.shopSection': "Skins",
+  'wardrobe.shopBenefit': "Pinta a asa e a capa do personagem nesta cor. Fica liberada para sempre em todos os personagens da conta: escolha no botão Skin do inventário.",
   'wardrobe.intro': "As cores compradas na Loja WCoin ficam liberadas para sempre, em todos os personagens da conta. A cor vale para a asa e a capa; todo mundo em volta vê.",
   'wardrobe.wings': "Asa e capa",
   'wardrobe.skin': "Skin",

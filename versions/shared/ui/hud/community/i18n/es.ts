@@ -142,6 +142,8 @@ export default {
   'ranking.draws': "Empates",
   'ranking.fights': "Peleas",
   'wardrobe.title': "Guardarropa",
+  'wardrobe.shopSection': "Skins",
+  'wardrobe.shopBenefit': "Pinta tus alas y tu capa de este color. Es tuyo para siempre, en todos los personajes de la cuenta: elígelo con el botón Skin del inventario.",
   'wardrobe.intro': "Los colores comprados en la tienda WCoin son tuyos para siempre, en todos los personajes de la cuenta. El color va en tus alas y tu capa; todos a tu alrededor lo ven.",
   'wardrobe.wings': "Alas y capa",
   'wardrobe.skin': "Skin",

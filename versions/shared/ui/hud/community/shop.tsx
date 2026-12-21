@@ -79,7 +79,8 @@ const ProductCard = observer(({ entry, onSelect }: { entry: CatalogEntry; onSele
   const offer = offers.find(o => o.id === priceId) ?? offers[0];
   const product = offer.products[0];
   // The packages the shop script doesn't describe (ours) show the bonus of their ring or pet.
-  const description = expansionDescription(offer) || helperBonusText(product.group, product.number);
+  const description = expansionDescription(offer) || helperBonusText(product.group, product.number)
+    || (product.group === 14 && product.number === 250 ? t('wardrobe.shopBenefit') : '');
   const label = <><Thumbnail product={product} /><span>{pack.name}</span></>;
   // MekkaMU: a colour the account has isn't sold again.
   const owned = product.group === 14 && product.number === 250 && ownedDyes().includes(product.level);

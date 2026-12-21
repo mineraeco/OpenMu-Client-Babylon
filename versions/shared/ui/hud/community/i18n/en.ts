@@ -140,6 +140,8 @@ const en = {
   'ranking.draws': "Draws",
   'ranking.fights': "Fights",
   'wardrobe.title': "Wardrobe",
+  'wardrobe.shopSection': "Skins",
+  'wardrobe.shopBenefit': "Paints your wings and your cape in this colour. It is yours for good, on every character of the account: pick it with the Skin button of the inventory.",
   'wardrobe.intro': "Colours bought in the WCoin shop are yours for good, on every character of the account. The colour goes on your wings and your cape; everyone around sees it.",
   'wardrobe.wings': "Wings and cape",
   'wardrobe.skin': "Skin",
