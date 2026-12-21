@@ -9,16 +9,17 @@ import { RailWindow } from './railWindow';
 
 const colourName = (dye: number) => t(`wardrobe.colour${dye}` as TextKey);
 
-const Row = observer(({ part, label }: { part: 'wing' | 'cape'; label: string }) => {
+const Row = observer(({ label }: { label: string }) => {
   const state = wardrobeState();
   const data = state?.data;
-  const current = data?.[part] ?? 0;
+  // One colour for the wings and the cape (owner, 21 December 2026).
+  const current = data?.wing || data?.cape || 0;
   const owned = new Set(data?.owned ?? []);
   return <div className="wardrobe-row" role="radiogroup" aria-label={label}>
     <h3>{label}</h3>
     <div className="wardrobe-swatches">
       <button type="button" role="radio" aria-checked={current === 0} className={current === 0 ? 'active' : undefined}
-        disabled={!data || state?.busy} onClick={() => void chooseDye(part, 0)}>
+        disabled={!data || state?.busy} onClick={() => void chooseDye(0)}>
         <i className="wardrobe-swatch original" aria-hidden="true" /><span>{t('wardrobe.none')}</span>
       </button>
       {DYE_NUMBERS.map(dye => {
@@ -26,7 +27,7 @@ const Row = observer(({ part, label }: { part: 'wing' | 'cape'; label: string })
         return <button key={dye} type="button" role="radio" aria-checked={current === dye}
           className={[current === dye ? 'active' : '', locked ? 'locked' : ''].join(' ').trim() || undefined}
           title={locked ? t('wardrobe.locked') : colourName(dye)} disabled={!data || state?.busy}
-          onClick={() => (locked ? ItemShop.open || ItemShop.toggle() : void chooseDye(part, dye))}>
+          onClick={() => (locked ? ItemShop.open || ItemShop.toggle() : void chooseDye(dye))}>
           <i className="wardrobe-swatch" style={{ background: dyeSwatch(dye) }} aria-hidden="true">{locked ? '🔒' : ''}</i>
           <span>{colourName(dye)}</span>
         </button>;
@@ -40,8 +41,7 @@ export const WardrobeMenu = observer(() => {
   if (!state) return null;
   return <RailWindow id="community-wardrobe" title={t('wardrobe.title')} onClose={closeWardrobe}>
     <p className="wardrobe-intro">{t('wardrobe.intro')}</p>
-    <Row part="wing" label={t('wardrobe.wings')} />
-    <Row part="cape" label={t('wardrobe.cape')} />
+    <Row label={t('wardrobe.wings')} />
     {state.refusal && <p className="wardrobe-message" role="status">{t('wardrobe.failed')}</p>}
     <button type="button" className="wardrobe-buy" onClick={() => ItemShop.open || ItemShop.toggle()}>{t('wardrobe.buy')}</button>
   </RailWindow>;

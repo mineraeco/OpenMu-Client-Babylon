@@ -60,7 +60,7 @@ internal static class DyeBoard
             return new { refusal = "failed" };
         }
 
-        if ((part is not ("wing" or "cape")) || colour < 0 || colour > Colours)
+        if ((part is not ("wing" or "cape" or "all")) || colour < 0 || colour > Colours)
         {
             return new { refusal = "failed", dyes = await StateAsync(player).ConfigureAwait(false) };
         }
@@ -72,7 +72,8 @@ internal static class DyeBoard
 
         var all = await ChoicesAsync().ConfigureAwait(false);
         var before = all.TryGetValue(character.Name, out var c) ? c : (0, 0);
-        var after = part == "wing" ? (colour, before.Item2) : (before.Item1, colour);
+        // The wardrobe puts one colour on the wings and the cape ("all", owner, 21 December 2026).
+        var after = part switch { "wing" => (colour, before.Item2), "cape" => (before.Item1, colour), _ => (colour, colour) };
         await using (var db = await OpenAsync().ConfigureAwait(false))
         {
             await using var cmd = new NpgsqlCommand(
@@ -91,6 +92,17 @@ internal static class DyeBoard
         await player.GameContext.ForEachPlayerAsync(other =>
             other.InvokeViewPlugInAsync<IModulePacketViewPlugIn>(view => view.SendModulePacketAsync("hero", payload)).AsTask()).ConfigureAwait(false);
         return new { refusal = (string?)null, dyes = await StateAsync(player).ConfigureAwait(false) };
+    }
+
+    /// <summary>Takes back a colour given by a purchase which could not be saved.</summary>
+    public static void Lock(Guid account, int colour)
+    {
+        using var db = new NpgsqlConnection(PlaytimeRewardsPlugIn.ConnectionString.Value);
+        db.Open();
+        using var cmd = new NpgsqlCommand("DELETE FROM mu_plugins.dye_owned WHERE account_id=@account AND dye=@dye", db);
+        cmd.Parameters.AddWithValue("account", account);
+        cmd.Parameters.AddWithValue("dye", (short)colour);
+        cmd.ExecuteNonQuery();
     }
 
     /// <summary>Gives the account a colour for good; false when it had it already.</summary>

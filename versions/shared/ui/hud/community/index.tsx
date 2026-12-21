@@ -26,7 +26,6 @@ import { QuestTracker } from '../../windows/quests/tracker';
 import { ShopDialog } from './shop';
 import { SpotsMenu } from './spots';
 import { WardrobeMenu } from './wardrobe';
-import { toggleWardrobe, wardrobeState } from '@/modules/hero/wardrobe';
 import { ColiseumMenu } from './coliseum';
 import { coliseumOpen, toggleColiseum } from '@/modules/events/coliseum';
 import { MINIMAP_COLLAPSED_HEIGHT } from '../minimap/corner';
@@ -80,8 +79,6 @@ const InWorldHud = observer(function InWorldHud({ scope }: { scope: string }) {
           if (marketSession.current.open) toggleMarketplace();
           ItemShop.toggle();
         }}><i aria-hidden="true">◇</i>{serverSetting('wcoinOnlyShop') ? `${t('shop.title')} WCoin` : t('bottomBar.itemShop')}</button>}
-        {rankingEnabled && <button className="rail-menu" type="button" aria-expanded={wardrobeState() !== null} aria-controls="community-wardrobe"
-          onClick={() => toggleWardrobe()}><i aria-hidden="true">✦</i>{t('wardrobe.title')}</button>}
         {rankingEnabled && <button className="rail-menu" type="button" aria-expanded={showSpots} aria-controls="community-spots"
           onClick={() => setSpots(open => !open)}><i aria-hidden="true">⌖</i>{t('spots.title')}</button>}
         {rankingEnabled && <button className="rail-menu" type="button" aria-expanded={coliseumOpen()} aria-controls="community-coliseum"

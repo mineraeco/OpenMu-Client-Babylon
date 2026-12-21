@@ -289,7 +289,7 @@ export async function wardrobeRequest(): Promise<Wardrobe> {
   return reply.dyes ?? { owned: [], wing: 0, cape: 0 };
 }
 /** Puts a dye on the hero's wings or cape (0 takes it off); the answer has why it was refused (null when it went through). */
-export async function dyeRequest(part: 'wing' | 'cape', dye: number): Promise<{ refusal: string | null; dyes?: Wardrobe }> {
+export async function dyeRequest(part: 'wing' | 'cape' | 'all', dye: number): Promise<{ refusal: string | null; dyes?: Wardrobe }> {
   const reply = await wardrobeRequests.request({ op: 'dye', kind: part, count: dye });
   return reply.dye ?? { refusal: 'failed' };
 }

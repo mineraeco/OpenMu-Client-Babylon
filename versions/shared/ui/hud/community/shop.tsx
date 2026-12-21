@@ -5,6 +5,7 @@ import { useWindowStackEntry } from '@/controllers/interface/components/mu_windo
 import { ItemIcon } from '@/controllers/interface/components/item_icon';
 import { helperBonusText } from '@/controllers/interface/itemTooltip';
 import { dyeSwatch } from '@/controllers/actors/dyes';
+import { ownedDyes } from '@/modules/hero/wardrobe';
 import { i18n, t } from '@/i18n';
 import { serverSetting } from '@/modules/servers/serverManifest';
 import { ItemShop, currencies, type Product } from '@/modules/item_shop';
@@ -80,6 +81,8 @@ const ProductCard = observer(({ entry, onSelect }: { entry: CatalogEntry; onSele
   // The packages the shop script doesn't describe (ours) show the bonus of their ring or pet.
   const description = expansionDescription(offer) || helperBonusText(product.group, product.number);
   const label = <><Thumbnail product={product} /><span>{pack.name}</span></>;
+  // MekkaMU: a colour the account has isn't sold again.
+  const owned = product.group === 14 && product.number === 250 && ownedDyes().includes(product.level);
   return <article className="shop-card">
     {description
       ? <details className="shop-details" name="shop-item-benefits">
@@ -95,8 +98,9 @@ const ProductCard = observer(({ entry, onSelect }: { entry: CatalogEntry; onSele
       </select>
       : <small>{pack.bundle ? offer.products.map(p => p.name).filter(Boolean).join(', ') : details(product)}</small>}
     <ExpansionAvailability product={product} />
+    {owned && <small className="shop-availability">{t('wardrobe.owned')}</small>}
     <div className="shop-card-action"><strong>{offer.price} <span>{shopCurrencies()[pack.currency]}</span></strong>
-      <button disabled={!ItemShop.allowed || !!ItemShop.pending || ItemShop.expansionLimit(product)?.remaining === 0} onClick={() => onSelect(offer)}>{t('marketplace.buy')}</button>
+      <button disabled={owned || !ItemShop.allowed || !!ItemShop.pending || ItemShop.expansionLimit(product)?.remaining === 0} onClick={() => onSelect(offer)}>{t('marketplace.buy')}</button>
     </div>
   </article>;
 });

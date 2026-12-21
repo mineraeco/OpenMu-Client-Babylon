@@ -32,6 +32,16 @@ export async function openWardrobe(): Promise<void> {
   });
 }
 
+/** The colours the account has, for the shop. Observable. */
+export function ownedDyes(): readonly number[] {
+  return state.data?.owned ?? [];
+}
+
+async function refreshOwned(): Promise<void> {
+  const data = await wardrobeRequest().catch(() => null);
+  if (data) runInAction(() => (state.data = data));
+}
+
 export function closeWardrobe(): void {
   runInAction(() => (state.open = false));
 }
@@ -41,14 +51,14 @@ export function toggleWardrobe(): void {
   else void openWardrobe();
 }
 
-/** Puts a dye on the hero's wings or cape, 0 for their own colours. */
-export async function chooseDye(part: 'wing' | 'cape', dye: number): Promise<void> {
+/** Puts a dye on the hero's wings and cape, 0 for their own colours. */
+export async function chooseDye(dye: number): Promise<void> {
   if (state.busy) return;
   runInAction(() => {
     state.busy = true;
     state.refusal = null;
   });
-  const answer = await dyeRequest(part, dye).catch(() => ({ refusal: 'failed', dyes: undefined }));
+  const answer = await dyeRequest('all', dye).catch(() => ({ refusal: 'failed', dyes: undefined }));
   runInAction(() => {
     state.busy = false;
     state.refusal = answer.refusal;
@@ -62,8 +72,10 @@ export async function chooseDye(part: 'wing' | 'cape', dye: number): Promise<voi
 /** Hears the dyes the characters online change; the hero module installs it. */
 export function installWardrobe(): void {
   listenDyes(change => setDyesOf(change.name, change.wing, change.cape));
-  // A colour bought while the wardrobe is open shows unlocked once the shop closes.
+  // A colour bought while the wardrobe is open shows unlocked once the shop closes; the shop knows the colours the
+  // account has, which it doesn't sell twice.
   reaction(() => ItemShop.open, open => {
     if (!open && state.open) void openWardrobe();
+    if (open) void refreshOwned();
   });
 }
