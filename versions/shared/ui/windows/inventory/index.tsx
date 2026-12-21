@@ -625,9 +625,9 @@ export const Inventory = observer(() => {
 
   const actions = [
     // MekkaMU: the community bar shows the repair as the hammer alone (owner, 21 December 2026).
-    { x: REPAIR_BUTTON_X, file: REPAIR_SPRITE, label: community ? '🔨' : t('shop.repair'), tooltip: t(REPAIR_TOOLTIP), disabled: !Merchant.canRepair, checked: Merchant.repairMode, onClick: () => Merchant.toggleRepairMode() },
-    { x: SHOP_BUTTON_X, file: SHOP_SPRITE, label: t(SHOP_TOOLTIP), tooltip: t(SHOP_TOOLTIP), checked: Economy.myShopOpen, onClick: () => Economy.toggleMyShop() },
-    { x: EXPAND_BUTTON_X, file: EXPAND_SPRITE, label: '+', tooltip: t(EXPAND_TOOLTIP), disabled: !community || Capacity.extensions >= InventoryConstants.MaximumNumberOfExtensions, onClick: () => { if (Economy.vaultOpen) Economy.closeVault(); ItemShop.openExpansion(162); } },
+    { x: REPAIR_BUTTON_X, file: REPAIR_SPRITE, label: community ? '🔨' : t('shop.repair'), className: 'inventory-repair', tooltip: t(REPAIR_TOOLTIP), disabled: !Merchant.canRepair, checked: Merchant.repairMode, onClick: () => Merchant.toggleRepairMode() },
+    { x: SHOP_BUTTON_X, file: SHOP_SPRITE, label: community ? <i className="inventory-shop-icon" aria-hidden="true" /> : t(SHOP_TOOLTIP), className: 'inventory-shop', tooltip: t(SHOP_TOOLTIP), checked: Economy.myShopOpen, onClick: () => Economy.toggleMyShop() },
+    { x: EXPAND_BUTTON_X, file: EXPAND_SPRITE, label: '+', className: 'inventory-expand', tooltip: t(EXPAND_TOOLTIP), disabled: !community || Capacity.extensions >= InventoryConstants.MaximumNumberOfExtensions, onClick: () => { if (Economy.vaultOpen) Economy.closeVault(); ItemShop.openExpansion(162); } },
   ];
 
   function closeInventory() {
@@ -695,9 +695,9 @@ export const Inventory = observer(() => {
           <span>WCoin<b>{playerData.wcoin?.toLocaleString(i18n.language) ?? '…'}</b></span>
         </div> : <div className="player-wallet"><span>{t('common.zen')}</span><b>{playerData.money.toLocaleString(i18n.language)}</b></div>}
         <footer className="player-window-actions" data-no-drag>
-          {actions.map(action => <button type="button" key={action.file} title={action.tooltip} aria-label={action.tooltip}
+          {actions.map(action => <button type="button" key={action.file} className={action.className} title={action.tooltip} aria-label={action.tooltip}
             aria-pressed={action.checked} disabled={action.disabled} onClick={uiClick(action.onClick)}>{action.label}</button>)}
-          {serverSetting('vipMembership') && <button type="button" title={t('wardrobe.title')} aria-label={t('wardrobe.title')}
+          {serverSetting('vipMembership') && <button type="button" className="inventory-skin" title={t('wardrobe.title')} aria-label={t('wardrobe.title')}
             aria-pressed={wardrobeState() !== null} onClick={uiClick(() => toggleWardrobe())}>{t('wardrobe.skin')}</button>}
         </footer>
       </> : <>

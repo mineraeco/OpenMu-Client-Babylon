@@ -103,6 +103,17 @@
     span:last-child b { color: #d9bdf0; }
   }
   .player-window-actions button:last-child { flex: 0 0 23px; }
+  /* MekkaMU: icons for repair and the personal shop, a narrow +, a wide Skin. */
+  .player-window-actions {
+    button.inventory-repair, button.inventory-shop { flex: 1; display: grid; place-items: center; font-size: 15px; line-height: 1; }
+    button.inventory-expand { flex: 0 0 26px; font-size: 13px; }
+    button.inventory-skin { flex: 1.4; font-size: 11px; }
+    /* The bag of the shop button of the dock. */
+    .inventory-shop-icon { position: relative; box-sizing: border-box; display: block; width: 15px; height: 12px; margin-top: 4px;
+      border: 1.5px solid; border-radius: 1px 1px 3px 3px; pointer-events: none; }
+    .inventory-shop-icon::before { content: ''; position: absolute; box-sizing: border-box; top: -6px; left: 3px; width: 7px; height: 7px;
+      border: 1.5px solid; border-bottom: 0; border-radius: 5px 5px 0 0; }
+  }
 }
 .player-command-list {
   position: absolute; inset: 40px 8px 8px; display: grid; grid-auto-rows: 1fr; gap: 2px;
