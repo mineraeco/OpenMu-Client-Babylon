@@ -78,4 +78,8 @@ export function installWardrobe(): void {
     if (!open && state.open) void openWardrobe();
     if (open) void refreshOwned();
   });
+  // A purchase moves the balance: a colour bought shows as the account's at once.
+  reaction(() => ItemShop.open && ItemShop.balances?.join(','), () => {
+    if (ItemShop.open) void refreshOwned();
+  });
 }

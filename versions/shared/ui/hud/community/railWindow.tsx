@@ -9,7 +9,7 @@ export const RailWindow = observer(function RailWindow({ id, title, caption, onC
   extraWidth?: number;
 }) {
   const width = (id === 'community-ranking' ? 495 : id === 'community-coliseum' ? 680 : id === 'community-spots' || id === 'community-wardrobe' ? 380 : 350) + extraWidth;
-  const height = id === 'community-ranking' ? 432 : id === 'community-spots' ? 440 : id === 'community-coliseum' ? 500 : id === 'community-wardrobe' ? 470 : 390;
+  const height = id === 'community-ranking' ? 432 : id === 'community-spots' ? 440 : id === 'community-coliseum' ? 500 : id === 'community-wardrobe' ? 340 : 390;
   const chrome = useWindowChrome(id, { width, height, onClose });
   const centered = chrome.anchored ? {
     left: `calc(50% - ${width * chrome.scale / 2}px)`,
