@@ -1,5 +1,20 @@
 [
   {
+    "version": "alpha-1.4.30",
+    "publishedAt": "2026-12-21T15:40:00-03:00",
+    "notes": {
+      "pt": [
+        "Clã Bancário: a janela do Emissário ficou mais clara. As regras viraram 3 passos curtos, o novo empréstimo mostra quanto você paga, quanto recebe e até quando devolve, e cada empréstimo tem uma etiqueta (Em aberto, Quitado ou Vencido)."
+      ],
+      "en": [
+        "Banking Clan: the Emissary's window is clearer. The rules are now 3 short steps, a new loan shows what you pay, what you get and when to pay back, and each loan has a badge (Open, Paid back or Expired)."
+      ],
+      "es": [
+        "Clan Bancario: la ventana del Emisario es más clara. Las reglas ahora son 3 pasos cortos, el nuevo préstamo muestra cuánto pagas, cuánto recibes y hasta cuándo devuelves, y cada préstamo tiene una etiqueta (Abierto, Saldado o Vencido)."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.29",
     "publishedAt": "2026-12-21T14:30:00-03:00",
     "notes": {
