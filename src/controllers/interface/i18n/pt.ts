@@ -244,4 +244,11 @@ export default {
   'item.ring.panda': 'Transforma o personagem em panda',
   'item.ring.damage30': 'Dano, magia e maldição +30',
   'item.ring.finalDamage30': 'Dano final +30',
+  'item.ring.eliteSkeleton': "Transforma o personagem em esqueleto de elite",
+  'item.ring.jack': "Transforma o personagem em Jack O'Lantern",
+  'item.ring.christmas': "Transforma o personagem em Papai Noel",
+  'item.ring.snowman': "Transforma o personagem em boneco de neve",
+  'item.ring.defense10': "Defesa +10%",
+  'item.ring.exp10': "Experiência +10%",
+  'item.ring.life10': "Vida máxima +10%",
 } satisfies Partial<Record<keyof typeof en, string>>;

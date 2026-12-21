@@ -245,6 +245,13 @@ const en = {
   'item.ring.panda': 'Transforms you into a panda',
   'item.ring.damage30': 'Damage, wizardry and curse +30',
   'item.ring.finalDamage30': 'Final damage +30',
+  'item.ring.eliteSkeleton': "Transforms you into an elite skeleton",
+  'item.ring.jack': "Transforms you into a Jack O'Lantern",
+  'item.ring.christmas': "Transforms you into Santa",
+  'item.ring.snowman': "Transforms you into a snowman",
+  'item.ring.defense10': "Defense +10%",
+  'item.ring.exp10': "Experience +10%",
+  'item.ring.life10': "Maximum life +10%",
 };
 
 export default en;

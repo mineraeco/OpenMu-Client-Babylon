@@ -3,6 +3,7 @@ import { observer } from 'mobx-react-lite';
 import { MuWindows } from '@/controllers/interface/windowManager';
 import { useWindowStackEntry } from '@/controllers/interface/components/mu_window';
 import { ItemIcon } from '@/controllers/interface/components/item_icon';
+import { helperBonusText } from '@/controllers/interface/itemTooltip';
 import { i18n, t } from '@/i18n';
 import { serverSetting } from '@/modules/servers/serverManifest';
 import { ItemShop, currencies, type Product } from '@/modules/item_shop';
@@ -71,7 +72,8 @@ const ProductCard = observer(({ entry, onSelect }: { entry: CatalogEntry; onSele
   const { pack, offers } = entry;
   const offer = offers.find(o => o.id === priceId) ?? offers[0];
   const product = offer.products[0];
-  const description = expansionDescription(offer);
+  // The packages the shop script doesn't describe (ours) show the bonus of their ring or pet.
+  const description = expansionDescription(offer) || helperBonusText(product.group, product.number);
   const label = <><Thumbnail product={product} /><span>{pack.name}</span></>;
   return <article className="shop-card">
     {description

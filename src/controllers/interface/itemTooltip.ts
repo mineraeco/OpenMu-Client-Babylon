@@ -344,7 +344,18 @@ const PET_LINES: Readonly<Record<number, readonly PetLine[]>> = {
   122: [['item.ring.skeleton', 'blue'], ['item.ring.damage40', 'blue'], ['item.ring.skeletonExp', 'blue']],
   // MekkaMU: the Panda Transformation Ring, as the server configures it (Jewelery.cs: +30 damage and curse, Zen x1.5, +30 final damage).
   76: [['item.ring.panda', 'blue'], ['item.ring.damage30', 'blue'], ['item.pet.zen50', 'blue'], ['item.ring.finalDamage30', 'blue']],
+  // MekkaMU: the event rings of the WCoin shop, as the server configures them (mekkamu-shop.sql, owner 21 December 2026).
+  39: [['item.ring.eliteSkeleton', 'blue'], ['item.ring.damage40', 'blue'], ['item.ring.defense10', 'blue']],
+  40: [['item.ring.jack', 'blue'], ['item.ring.damage40', 'blue'], ['item.ring.finalDamage30', 'blue']],
+  41: [['item.ring.christmas', 'blue'], ['item.ring.damage30', 'blue'], ['item.ring.exp10', 'blue']],
+  68: [['item.ring.snowman', 'blue'], ['item.ring.damage30', 'blue'], ['item.ring.life10', 'blue']],
 };
+
+/** The bonus lines of a pet or ring (group 13) in one sentence, for the WCoin shop's card; empty for other items. */
+export function helperBonusText(group: number | null, index: number | null): string {
+  if (group !== ItemGroup.Helper || index === null) return '';
+  return (PET_LINES[index] ?? []).map(([key]) => t(key)).join('. ');
+}
 
 function petLines(out: Lines, def: ItemDef) {
   if (def.group !== ItemGroup.Helper) return;
