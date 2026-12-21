@@ -16,19 +16,23 @@ function shopCurrencies() {
 }
 const sectionsInOrder = Object.keys(sectionLabels) as ShopSection[];
 
+/** MekkaMU: the Horn of Fenrir's product level is its colour (1 black, 2 blue, 3 gold), not an item level. */
+const isFenrir = (product: Product) => product.group === 13 && product.number === 37;
+const itemLevel = (product: Product) => (isFenrir(product) ? 0 : product.level);
+
 function details(product: Product): string {
   const quantity = product.quantity > 1 ? `×${product.quantity}` : '';
   const days = product.minutes % 1440 === 0;
   const duration = product.minutes ? new Intl.NumberFormat(i18n.language, {
     style: 'unit', unit: days ? 'day' : 'minute', unitDisplay: 'short',
   }).format(days ? product.minutes / 1440 : product.minutes) : '';
-  return [quantity, duration, product.level ? `+${product.level}` : ''].filter(Boolean).join(' · ');
+  return [quantity, duration, itemLevel(product) ? `+${itemLevel(product)}` : ''].filter(Boolean).join(' · ');
 }
 
 const Thumbnail = observer(({ product }: { product?: Product }) => {
   return <div className="shop-thumb" aria-hidden="true">
     {product && product.group !== null && product.number !== null
-      ? <ItemIcon item={{ group: product.group, num: product.number, lvl: product.level }} />
+      ? <ItemIcon item={{ group: product.group, num: product.number, lvl: itemLevel(product) }} />
       : <span>◇</span>}
   </div>;
 });
