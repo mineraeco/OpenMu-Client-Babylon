@@ -1,5 +1,32 @@
 [
   {
+    "version": "alpha-1.4.29",
+    "publishedAt": "2026-12-21T14:30:00-03:00",
+    "notes": {
+      "pt": [
+        "Clã Bancário: o Zyro agora é o Emissário do Clã Bancário e fica parado em Lorencia. Com ele você pega WCoin emprestado, a partir de 500 WCoin, a R$ 0,01 cada, pagando pela Stripe (cartão ou Pix).",
+        "Devolva ao Emissário os WCoin com 20% de juros em até 168 horas (7 dias), de uma vez ou em parcelas, e o pagamento é estornado automaticamente, menos a taxa da Stripe. Cada empréstimo tem o seu prazo.",
+        "Se o prazo acabar, o dinheiro fica com o servidor e o que você já pagou volta em WCoin, menos a parte dos juros. Exemplo: pegou 500 (devolve 600) e pagou 300; voltam 250.",
+        "Baú em abas: o baú agora tem até 5 abas, o principal e mais 4. Cada Vault Expansion Certificate da loja WCoin libera uma aba de 120 espaços, até 4 por conta. O zen do baú é um só, em todas as abas.",
+        "Quem já tinha a expansão do baú ganha a aba 2 com os itens da segunda metade, nos mesmos lugares."
+      ],
+      "en": [
+        "Banking Clan: Zyro is now the Emissary of the Banking Clan and stands still in Lorencia. He lends WCoin, from 500 WCoin, at R$ 0.01 each, paid through Stripe (card or Pix).",
+        "Bring the WCoin back to the Emissary with 20% interest within 168 hours (7 days), at once or in parts, and the payment is refunded automatically, less the Stripe fee. Each loan has its own time.",
+        "If the time runs out, the money stays with the server and what you paid back comes back in WCoin, less its share of the interest. Example: you took 500 (600 to pay) and paid 300; 250 come back.",
+        "Vault in tabs: the vault now has up to 5 tabs, the main one and 4 more. Each Vault Expansion Certificate of the WCoin shop unlocks a tab of 120 slots, up to 4 per account. The vault zen is one, shown in every tab.",
+        "Accounts that already had the vault expansion get tab 2 with the items of its second half, in the same places."
+      ],
+      "es": [
+        "Clan Bancario: Zyro ahora es el Emisario del Clan Bancario y se queda en Lorencia. Te presta WCoin, desde 500 WCoin, a R$ 0,01 cada uno, pagando por Stripe (tarjeta o Pix).",
+        "Devuélvele los WCoin al Emisario con un 20% de interés en 168 horas (7 días), de una vez o en partes, y el pago se reembolsa automáticamente, menos la comisión de Stripe. Cada préstamo tiene su propio plazo.",
+        "Si se acaba el plazo, el dinero queda para el servidor y lo que ya pagaste vuelve en WCoin, menos la parte de los intereses. Ejemplo: pediste 500 (devuelves 600) y pagaste 300; vuelven 250.",
+        "Baúl en pestañas: el baúl ahora tiene hasta 5 pestañas, la principal y 4 más. Cada Vault Expansion Certificate de la tienda WCoin libera una pestaña de 120 espacios, hasta 4 por cuenta. El zen del baúl es uno solo, en todas las pestañas.",
+        "Quien ya tenía la expansión del baúl recibe la pestaña 2 con los objetos de la segunda mitad, en los mismos lugares."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.28",
     "publishedAt": "2026-12-21T04:20:00-03:00",
     "notes": {
