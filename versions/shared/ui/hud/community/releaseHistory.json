@@ -1,5 +1,20 @@
 [
   {
+    "version": "alpha-1.4.27",
+    "publishedAt": "2026-12-21T01:00:00-03:00",
+    "notes": {
+      "pt": [
+        "Loja WCoin: todos os anéis ficam em Acessórios e o Fenrir em Pets, e as durações aparecem em ordem (1, 7, 15 e 30 dias)."
+      ],
+      "en": [
+        "WCoin shop: every ring is under Accessories and the Fenrir under Pets, and the durations show in order (1, 7, 15 and 30 days)."
+      ],
+      "es": [
+        "Tienda WCoin: todos los anillos están en Accesorios y el Fenrir en Mascotas, y las duraciones aparecen en orden (1, 7, 15 y 30 días)."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.26",
     "publishedAt": "2026-12-21T01:00:00-03:00",
     "notes": {

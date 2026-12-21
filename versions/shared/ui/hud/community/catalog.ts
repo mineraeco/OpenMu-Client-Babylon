@@ -53,8 +53,19 @@ export async function loadShopMetadata(script: string, language: string): Promis
 const TALISMANS = new Set(['14/53', '14/96', '13/69', '13/70']);
 const TALISMAN_SECTION: ShopSection = 'Special';
 
-function isTalisman(product?: Product): boolean {
-  return !!product && TALISMANS.has(`${product.group}/${product.number}`);
+/**
+ * MekkaMU (owner, 21 December 2026): every ring goes with the accessories, and the Fenrir with the pets. The script
+ * filed the Panda and Skeleton rings apart, and the rings it lacks fell back to Special.
+ */
+const RINGS = new Set(['13/20', '13/39', '13/40', '13/41', '13/68', '13/76', '13/107', '13/122']);
+
+function ownSection(product?: Product): ShopSection | undefined {
+  if (!product) return undefined;
+  const key = `${product.group}/${product.number}`;
+  if (TALISMANS.has(key)) return TALISMAN_SECTION;
+  if (RINGS.has(key)) return 'Accessory';
+  if (key === '13/37') return 'Pet';
+  return undefined;
 }
 
 function fallbackSection(product?: Product): ShopSection {
@@ -77,10 +88,12 @@ export function catalogEntries(packages: ShopPackage[], metadata: ReadonlyMap<nu
     if (!pack?.products.length || (wcoinOnly && pack.currency !== 0)) continue;
     const info = metadata.get(id);
     const description = info?.description ?? '';
+    // The shortest time and the smallest quantity first: a 15-day price added later still comes before the 30 days.
+    const products = [...pack.products].sort((a, b) => a.minutes - b.minutes || a.quantity - b.quantity || a.price - b.price);
     const offers = pack.bundle
       ? [{ description, pack, id: 0, price: pack.price, products: pack.products }]
-      : pack.products.map(product => ({ description, pack, id: product.id, price: product.price, products: [product] }));
-    const section = isTalisman(pack.products[0]) ? TALISMAN_SECTION : info?.section ?? fallbackSection(pack.products[0]);
+      : products.map(product => ({ description, pack, id: product.id, price: product.price, products: [product] }));
+    const section = ownSection(pack.products[0]) ?? info?.section ?? fallbackSection(pack.products[0]);
     entries.push({ pack, section, offers });
   }
   return entries;
