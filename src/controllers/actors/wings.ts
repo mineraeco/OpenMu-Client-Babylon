@@ -145,8 +145,8 @@ export type WingSpec = {
   readonly thunder?: WingThunder;
   readonly passes?: readonly WingMeshPass[];
   /**
-   * Meshes of the model left undrawn: the Cape of Overrule's model carries a still cape and straps,
-   * which its cloth draws instead (`versions/shared/cloaks/cape_of_fighter.ts`), so they would show twice.
+   * Meshes of the model left undrawn: the Cape of Overrule's and the Mantle of Monarch's models carry a still cape
+   * and straps, which their cloth draws instead (`versions/shared/cloaks`), so they would show twice.
    */
   readonly hiddenMeshes?: readonly number[];
 };
@@ -261,7 +261,7 @@ const WINGS: Readonly<Record<number, WingSpec>> = {
       },
     ],
   },
-  [CAPE_OF_EMPEROR]: { blendMesh: -1, cape: 'emperor' },
+  [CAPE_OF_EMPEROR]: { blendMesh: -1, cape: 'emperor', hiddenMeshes: [1, 2] },
   [WING_OF_CURSE]: PLAIN,
   [WINGS_OF_DESPAIR]: { blendMesh: -1, passes: [{ mesh: 1, kind: 'chrome' }] },
   [WING_OF_DIMENSION]: { blendMesh: -1, passes: [{ mesh: 1, kind: 'chrome' }] },
