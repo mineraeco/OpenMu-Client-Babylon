@@ -1,4 +1,4 @@
-import { dyeColour, type DyeColour } from '../actors/dyes';
+import { DYE_LIFT_GLSL, dyeColour, type DyeColour } from '../actors/dyes';
 import {
   CustomMaterial,
   PBRCustomMaterial,
@@ -548,11 +548,13 @@ const brightOverride = (withScroll: boolean) => `
 /**
  * MekkaMU dye (`metadata.tint`, set by the wings: `controllers/actors/dyes.ts`): the texel's light and shade painted in
  * the dye's colour, so a red cape turns truly blue. `muDye.rgb` is the colour at the texel's brightness, `muDye.a` how
- * much of it (0 for no dye).
+ * much of it (0 for no dye); a light dye lifts the shade too (`DYE_LIFT_GLSL`).
  */
+
 const DYE_GLSL = `
   if (muDye.a > 0.0) {
     float dyeLuma = dot(baseColor.rgb, vec3(0.299, 0.587, 0.114));
+    ${DYE_LIFT_GLSL}
     baseColor.rgb = mix(baseColor.rgb, clamp(dyeLuma * muDye.rgb, 0.0, 1.0), muDye.a);
   }
 `;
@@ -1341,6 +1343,7 @@ export function createItemPbrMaterial(scene: Scene) {
 ${snowCapGlsl('surfaceAlbedo')}
     if (muDye.a > 0.0) {
       float dyeLuma = dot(surfaceAlbedo, vec3(0.2126, 0.7152, 0.0722));
+      ${DYE_LIFT_GLSL}
       surfaceAlbedo = mix(surfaceAlbedo, dyeLuma * pow(muDye.rgb, vec3(2.2)), muDye.a);
     }
   `);

@@ -1,4 +1,4 @@
-import { DYE_COLOURS, dyeColour } from '../actors/dyes';
+import { DYE_COLOURS, DYE_LIFT_GLSL, dyeColour } from '../actors/dyes';
 import {
   Color3,
   Constants,
@@ -80,6 +80,7 @@ function clothMaterial(scene: Scene, texture: string, mode: DrawMode, light: Rgb
     dyed.AddUniform('muDye', 'vec4', null);
     dyed.Fragment_Custom_Diffuse(`
       float dyeLuma = dot(baseColor.rgb, vec3(0.299, 0.587, 0.114));
+      ${DYE_LIFT_GLSL}
       baseColor.rgb = clamp(dyeLuma * muDye.rgb, 0.0, 1.0);
     `);
     dyed.onBindObservable.add(() => dyed.getEffect()?.setFloat4('muDye', r, g, b, 1));

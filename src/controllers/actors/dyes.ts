@@ -18,6 +18,13 @@ export const DYE_COLOURS: Readonly<Record<number, DyeColour>> = {
   8: { x: 1, y: 1, z: 1, w: 0.3 },
 };
 
+/**
+ * GLSL after `dyeLuma`: a light dye (every channel of `muDye` above 1: white) lifts the shade too, so a dark wing turns
+ * white and not grey (owner, 21 December 2026); black stays black, so an additive wing keeps its clear ground.
+ */
+export const DYE_LIFT_GLSL = `float dyeLift = clamp(min(min(muDye.r, muDye.g), muDye.b) - 1.0, 0.0, 1.0);
+    dyeLuma = mix(dyeLuma, sqrt(dyeLuma), dyeLift);`;
+
 /** The dyes in the order the wardrobe shows them. */
 // Purple (4) looked like pink and isn't sold (owner, 21 December 2026).
 export const DYE_NUMBERS: readonly number[] = [1, 2, 3, 5, 6, 7, 8];
