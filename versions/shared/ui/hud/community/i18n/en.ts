@@ -157,6 +157,7 @@ const en = {
   'wardrobe.colour5': "Green",
   'wardrobe.colour6': "Pink",
   'wardrobe.colour7': "White",
+  'wardrobe.colour8': "Black",
 };
 
 export default en;

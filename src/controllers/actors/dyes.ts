@@ -1,12 +1,12 @@
 /**
  * MekkaMU: the dyes of wings and capes (owner, 21 December 2026), bought in the WCoin shop for the account and picked
  * in the wardrobe for each character (`openmu/plugins/GameLogic/Hunting/Dyes`). A dye paints the texel's light and
- * shade in its colour (`item_fx/itemMaterial.ts`, `cloth/clothMesh.ts`). Black is left out: an additive wing would
- * vanish.
+ * shade in its colour (`item_fx/itemMaterial.ts`, `cloth/clothMesh.ts`). Black is a dark grey: an additive wing would
+ * vanish in true black, and it still looks plain on some of them (owner took it, 21 December 2026).
  */
 export type DyeColour = { readonly x: number; readonly y: number; readonly z: number; readonly w?: number };
 
-/** By number, as the server knows them: 1 red, 2 blue, 3 gold, 4 purple, 5 green, 6 pink, 7 white. */
+/** By number, as the server knows them: 1 red, 2 blue, 3 gold, 4 purple, 5 green, 6 pink, 7 white, 8 black. */
 export const DYE_COLOURS: Readonly<Record<number, DyeColour>> = {
   1: { x: 1, y: 0.15, z: 0.15 },
   2: { x: 0.15, y: 0.45, z: 1 },
@@ -15,11 +15,12 @@ export const DYE_COLOURS: Readonly<Record<number, DyeColour>> = {
   5: { x: 0.15, y: 1, z: 0.3 },
   6: { x: 1, y: 0.2, z: 0.5 },
   7: { x: 1, y: 1, z: 1, w: 1.9 },
+  8: { x: 1, y: 1, z: 1, w: 0.3 },
 };
 
 /** The dyes in the order the wardrobe shows them. */
 // Purple (4) looked like pink and isn't sold (owner, 21 December 2026).
-export const DYE_NUMBERS: readonly number[] = [1, 2, 3, 5, 6, 7];
+export const DYE_NUMBERS: readonly number[] = [1, 2, 3, 5, 6, 7, 8];
 
 /** The dye as the colour of a texel of brightness 1: its own `w`, or scaled up to keep the texel's brightness. */
 export function dyeColour(dye: DyeColour): [number, number, number] {

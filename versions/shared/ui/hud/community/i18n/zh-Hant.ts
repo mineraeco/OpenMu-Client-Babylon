@@ -159,4 +159,5 @@ export default {
   'wardrobe.colour5': "Green",
   'wardrobe.colour6': "Pink",
   'wardrobe.colour7': "White",
+  'wardrobe.colour8': "Black",
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -13,12 +13,12 @@ using Npgsql;
 /// <summary>
 /// MekkaMU: the dyes of wings and capes (owner, 21 December 2026). A colour bought in the WCoin shop is the account's for
 /// good (`mu_plugins.dye_owned`); each character picks the colour of its wings and its cape (`mu_plugins.dye_choice`),
-/// which every client paints. Colours: 1 red, 2 blue, 3 gold, 4 purple, 5 green, 6 pink, 7 white; 0 is none.
+/// which every client paints. Colours: 1 red, 2 blue, 3 gold, 4 purple (not sold), 5 green, 6 pink, 7 white, 8 black; 0 is none.
 /// </summary>
 internal static class DyeBoard
 {
     /// <summary>The highest colour.</summary>
-    public const int Colours = 7;
+    public const int Colours = 8;
 
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
