@@ -1,6 +1,6 @@
 import { observable, runInAction } from 'mobx';
 import { i18n, t } from '../../i18n';
-import { listenLoans, loanPayRequest, type LoanArrived, type LoanState } from '../hero/hunting';
+import { listenLoans, loanPayRequest, type LoanArrived, type LoanExpired, type LoanState } from '../hero/hunting';
 import { loanCheckout } from '../marketplace/api';
 import { Hero } from '../hero';
 import { Notices } from '../chat/notices';
@@ -127,9 +127,20 @@ function arrived(loan: LoanArrived): void {
   });
 }
 
+/** A loan whose time ran out: the notice and a line in the log with what came back, and the balance. */
+function expired(loan: LoanExpired): void {
+  const line = t('event.loanExpiredNotice', { coins: loan.coins.toLocaleString(i18n.language), returned: loan.returned.toLocaleString(i18n.language) });
+  Notices.create(line);
+  Social.systemMessage(line);
+  runInAction(() => {
+    Hero.wcoin = loan.wcoin;
+    if (state.table) state.table = { ...state.table, wcoin: loan.wcoin };
+  });
+}
+
 /** Registers the Emissário's listeners; the events module installs them (module.ts). */
 export function installLoans(): void {
-  listenLoans(receive, arrived);
+  listenLoans(receive, arrived, expired);
 }
 
 export const loansLayer: EventLayer = {

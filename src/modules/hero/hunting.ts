@@ -286,11 +286,13 @@ export function listenBicho(listener: (state: BichoState) => void, draw: (draw: 
  */
 export type Loan = {
   id: string; coins: number; cents: number; owed: number; paid: number; created: string; due: string; seconds: number;
-  state: 'open' | 'repaid' | 'expired'; refund: 'none' | 'pending' | 'approved' | 'done' | 'failed'; refundCents: number | null;
+  state: 'open' | 'repaid' | 'expired'; refund: 'none' | 'pending' | 'approved' | 'done' | 'failed'; refundCents: number | null; returned: number;
 };
 export type LoanState = { centsPerCoin: number; minimum: number; maximum: number; interest: number; hours: number; wcoin: number; loans: Loan[] };
 /** A loan paid since: its WCoin are in the balance now. */
 export type LoanArrived = { coins: number; wcoin: number };
+/** A loan whose time ran out: what was paid of it, less the interest's share, is in the balance now. */
+export type LoanExpired = { coins: number; returned: number; wcoin: number };
 export type LoanPayAnswer = { refusal: string | null; state?: LoanState };
 const loanPayments = moduleRequest<{ id: number; loanPay: LoanPayAnswer }>('Loans', r => typeof r.loanPay === 'object' && r.loanPay !== null && 'refusal' in r.loanPay);
 /** Pays back part of a loan at the Emissário; the answer has the window after it, or why it was refused. */
@@ -299,9 +301,11 @@ export async function loanPayRequest(loan: string, amount: number): Promise<Loan
 }
 let onLoans: ((state: LoanState) => void) | undefined;
 let onLoanArrived: ((loan: LoanArrived) => void) | undefined;
-export function listenLoans(listener: (state: LoanState) => void, arrived: (loan: LoanArrived) => void) {
+let onLoanExpired: ((loan: LoanExpired) => void) | undefined;
+export function listenLoans(listener: (state: LoanState) => void, arrived: (loan: LoanArrived) => void, expired: (loan: LoanExpired) => void) {
   onLoans = listener;
   onLoanArrived = arrived;
+  onLoanExpired = expired;
 }
 
 /** MekkaMU: the wardrobe (`openmu/plugins/GameLogic/Hunting/Dyes`): the account's dyes and the hero's choice. */
@@ -322,7 +326,7 @@ let onDyeChanged: ((change: DyeChanged) => void) | undefined;
 export function listenDyes(listener: (change: DyeChanged) => void) { onDyeChanged = listener; }
 
 function readTower(bytes: Uint8Array) {
-  let packet: { tower?: TowerState; coliseum?: ColiseumState; casino?: CasinoState; bicho?: BichoState; bichoDraw?: BichoDrawNotice; dyeChanged?: DyeChanged; loans?: LoanState; loanArrived?: LoanArrived };
+  let packet: { tower?: TowerState; coliseum?: ColiseumState; casino?: CasinoState; bicho?: BichoState; bichoDraw?: BichoDrawNotice; dyeChanged?: DyeChanged; loans?: LoanState; loanArrived?: LoanArrived; loanExpired?: LoanExpired };
   try { packet = JSON.parse(new TextDecoder().decode(bytes)); } catch { return; }
   if (packet?.tower && Number.isInteger(packet.tower.floor)) onTower?.(packet.tower);
   if (packet?.coliseum && typeof packet.coliseum === 'object') onColiseum?.(packet.coliseum);
@@ -333,6 +337,7 @@ function readTower(bytes: Uint8Array) {
   if (packet?.dyeChanged && typeof packet.dyeChanged.name === 'string') onDyeChanged?.(packet.dyeChanged);
   if (packet?.loans && Array.isArray(packet.loans.loans)) onLoans?.(packet.loans);
   if (packet?.loanArrived && Number.isInteger(packet.loanArrived.coins)) onLoanArrived?.(packet.loanArrived);
+  if (packet?.loanExpired && Number.isInteger(packet.loanExpired.returned)) onLoanExpired?.(packet.loanExpired);
 }
 
 /** A star's prize: WCoin for the account and items as [group, number, level, count]. */

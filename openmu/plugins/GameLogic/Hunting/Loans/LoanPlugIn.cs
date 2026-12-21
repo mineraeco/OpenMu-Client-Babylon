@@ -103,7 +103,10 @@ public sealed class LoanPlugIn : IPlayerTalkToNpcPlugIn, IPeriodicTaskPlugIn, IS
         }
     }
 
-    /// <summary>Tells the players online here about their loans paid since; their WCoin arrive with it.</summary>
+    /// <summary>
+    /// Settles the loans whose time ran out, and tells the players online here about those and about their loans paid
+    /// since; the WCoin arrive with it. A player who is away gets them at the next login.
+    /// </summary>
     public async ValueTask ExecuteTaskAsync(GameContext gameContext)
     {
         if (!this._schedule.TryStartRun(gameContext, TimeSpan.FromSeconds(15)))
@@ -126,6 +129,19 @@ public sealed class LoanPlugIn : IPlayerTalkToNpcPlugIn, IPeriodicTaskPlugIn, IS
 
                 return Task.CompletedTask;
             }).ConfigureAwait(false);
+            foreach (var loan in await LoanRecords.ExpireAsync().ConfigureAwait(false))
+            {
+                gameContext.LoggerFactory.CreateLogger<LoanPlugIn>().LogInformation("WCoin loans: loan {loan} ran out; {returned} WCoin went back.", loan.Id, loan.Returned);
+                if (online.GetValueOrDefault(loan.Account) is not { } owner)
+                {
+                    continue;
+                }
+
+                await owner.ApplyPendingCashShopCoinGrantsAsync().ConfigureAwait(false);
+                var expired = JsonSerializer.SerializeToUtf8Bytes(new { loanExpired = new { coins = loan.Coins, returned = loan.Returned, wcoin = owner.Account!.WCoinC } }, Json);
+                await owner.InvokeViewPlugInAsync<IModulePacketViewPlugIn>(view => view.SendModulePacketAsync("hero", expired)).ConfigureAwait(false);
+            }
+
             if (online.Count == 0)
             {
                 return;
@@ -206,6 +222,7 @@ public sealed class LoanPlugIn : IPlayerTalkToNpcPlugIn, IPeriodicTaskPlugIn, IS
                 state = loan.RepaidAt is not null ? "repaid" : loan.DueAt <= now ? "expired" : "open",
                 refund = loan.RefundState,
                 refundCents = loan.RefundCents,
+                returned = loan.Returned ?? (int)((long)loan.Paid * loan.Coins / loan.Owed),
             }),
         };
     }

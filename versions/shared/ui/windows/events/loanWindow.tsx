@@ -29,7 +29,9 @@ function clock(seconds: number): string {
 
 /** The line under a loan that cannot be paid any more. */
 function closedText(loan: Loan): string {
-  if (loan.state === 'expired') return t('event.loanStatusExpired');
+  if (loan.state === 'expired') return loan.returned > 0
+    ? t('event.loanStatusReturned', { returned: number(loan.returned) })
+    : t('event.loanStatusExpired');
   if (loan.refund === 'done') return t('event.loanStatusDone', { price: money(loan.refundCents ?? 0) });
   if (loan.refund === 'failed') return t('event.loanStatusFailed');
   return t('event.loanStatusPending');
@@ -86,7 +88,7 @@ export const LoanCard = observer(() => {
     <div className="loan-layout">
       <section className="bicho-card loan-new">
         <p className="bicho-rules">{t('event.loanRules', { price: money(table.centsPerCoin), minimum: number(table.minimum),
-          interest: table.interest, hours: table.hours })} {t('event.loanFee')}</p>
+          interest: table.interest, hours: table.hours })} {t('event.loanFee')} {t('event.loanExpiryRule')}</p>
         <header>{t('event.loanNew')}</header>
         <label className="bicho-field">{t('event.loanCoins')}
           <input type="number" min={table.minimum} max={table.maximum} step={100} value={coins}

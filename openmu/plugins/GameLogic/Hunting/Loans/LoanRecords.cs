@@ -7,7 +7,10 @@ namespace MUnique.OpenMU.GameLogic.Hunting.Loans;
 using Npgsql;
 
 /// <summary>A loan of the account: what it lent, what is owed and paid back, until when, and the refund.</summary>
-internal sealed record Loan(Guid Id, int Coins, int Cents, int Owed, int Paid, DateTime CreatedAt, DateTime DueAt, DateTime? RepaidAt, string RefundState, int? RefundCents);
+internal sealed record Loan(Guid Id, int Coins, int Cents, int Owed, int Paid, DateTime CreatedAt, DateTime DueAt, DateTime? RepaidAt, string RefundState, int? RefundCents, int? Returned);
+
+/// <summary>A loan whose time ran out, with the WCoin given back of what was paid of it.</summary>
+internal sealed record ExpiredLoan(Guid Id, Guid Account, int Coins, int Returned);
 
 /// <summary>A loan which was paid and not yet told to its account.</summary>
 internal sealed record NewLoan(Guid Id, Guid Account, int Coins);
@@ -39,7 +42,7 @@ internal static class LoanRecords
     {
         await using var db = await OpenAsync().ConfigureAwait(false);
         await using var cmd = new NpgsqlCommand(
-            "SELECT id, coins, cents, owed, paid, created_at, due_at, repaid_at, refund_state, refund_cents FROM mu_plugins.wcoin_loan WHERE account_id=@account ORDER BY created_at DESC LIMIT @count", db);
+            "SELECT id, coins, cents, owed, paid, created_at, due_at, repaid_at, refund_state, refund_cents, returned FROM mu_plugins.wcoin_loan WHERE account_id=@account ORDER BY created_at DESC LIMIT @count", db);
         cmd.Parameters.AddWithValue("account", account);
         cmd.Parameters.AddWithValue("count", count);
         var loans = new List<Loan>();
@@ -48,7 +51,7 @@ internal static class LoanRecords
         {
             loans.Add(new Loan(
                 reader.GetGuid(0), reader.GetInt32(1), reader.GetInt32(2), reader.GetInt32(3), reader.GetInt32(4),
-                reader.GetDateTime(5), reader.GetDateTime(6), reader.IsDBNull(7) ? null : reader.GetDateTime(7), reader.GetString(8), reader.IsDBNull(9) ? null : reader.GetInt32(9)));
+                reader.GetDateTime(5), reader.GetDateTime(6), reader.IsDBNull(7) ? null : reader.GetDateTime(7), reader.GetString(8), reader.IsDBNull(9) ? null : reader.GetInt32(9), reader.IsDBNull(10) ? null : reader.GetInt32(10)));
         }
 
         return loans;
@@ -76,6 +79,21 @@ internal static class LoanRecords
         while (await reader.ReadAsync().ConfigureAwait(false))
         {
             loans.Add(new NewLoan(reader.GetGuid(0), reader.GetGuid(1), reader.GetInt32(2)));
+        }
+
+        return loans;
+    }
+
+    /// <summary>Settles the loans whose time ran out: what was paid of them, less the interest's share, goes back as coin grants.</summary>
+    public static async ValueTask<List<ExpiredLoan>> ExpireAsync()
+    {
+        await using var db = await OpenAsync().ConfigureAwait(false);
+        await using var cmd = new NpgsqlCommand("SELECT id, account_id, coins, returned FROM mu_plugins.loan_expire()", db);
+        var loans = new List<ExpiredLoan>();
+        await using var reader = await cmd.ExecuteReaderAsync().ConfigureAwait(false);
+        while (await reader.ReadAsync().ConfigureAwait(false))
+        {
+            loans.Add(new ExpiredLoan(reader.GetGuid(0), reader.GetGuid(1), reader.GetInt32(2), reader.GetInt32(3)));
         }
 
         return loans;
