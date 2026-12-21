@@ -13,4 +13,6 @@ export default {
   'vault.deposit': 'Déposer du Zen',
   'vault.withdraw': 'Retirer du Zen',
   'vault.pin': 'Code du coffre',
+  'vault.tab': "Coffre {tab}",
+  'vault.buyTab': "Achète un autre onglet de coffre dans la boutique WCoin",
 } satisfies Partial<Record<keyof typeof en, string>>;

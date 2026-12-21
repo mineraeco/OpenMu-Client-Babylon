@@ -13,4 +13,6 @@ export default {
   'vault.deposit': '젠 맡기기',
   'vault.withdraw': '젠 찾기',
   'vault.pin': '창고 비밀번호',
+  'vault.tab': "창고 {tab}",
+  'vault.buyTab': "WCoin 상점에서 창고 탭을 하나 더 구매",
 } satisfies Partial<Record<keyof typeof en, string>>;

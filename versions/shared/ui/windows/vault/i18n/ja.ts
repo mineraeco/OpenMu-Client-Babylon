@@ -13,4 +13,6 @@ export default {
   'vault.deposit': 'Zen を預ける',
   'vault.withdraw': 'Zen を引き出す',
   'vault.pin': '倉庫の暗証番号',
+  'vault.tab': "倉庫 {tab}",
+  'vault.buyTab': "WCoinショップで倉庫のタブを追加購入",
 } satisfies Partial<Record<keyof typeof en, string>>;

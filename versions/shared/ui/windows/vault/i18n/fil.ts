@@ -12,4 +12,6 @@ export default {
   'vault.deposit': 'Itago ang Zen',
   'vault.withdraw': 'Kunin ang Zen',
   'vault.pin': 'PIN ng bodega',
+  'vault.tab': "Baul {tab}",
+  'vault.buyTab': "Bumili ng isa pang tab ng baul sa WCoin shop",
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -13,4 +13,6 @@ export default {
   'vault.deposit': 'ฝากเซน',
   'vault.withdraw': 'ถอนเซน',
   'vault.pin': 'รหัสคลัง',
+  'vault.tab': "หีบ {tab}",
+  'vault.buyTab': "ซื้อแท็บหีบเพิ่มที่ร้าน WCoin",
 } satisfies Partial<Record<keyof typeof en, string>>;

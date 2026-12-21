@@ -13,4 +13,6 @@ export default {
   'vault.deposit': 'Zen einlagern',
   'vault.withdraw': 'Zen abheben',
   'vault.pin': 'Lager-PIN',
+  'vault.tab': "Truhe {tab}",
+  'vault.buyTab': "Kaufe im WCoin-Shop einen weiteren Truhen-Reiter",
 } satisfies Partial<Record<keyof typeof en, string>>;

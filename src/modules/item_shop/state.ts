@@ -1,5 +1,6 @@
 import { InventoryConstants } from '@/core/inventoryConstants';
 import { Capacity } from '@/modules/inventory/capacity';
+import { VaultTabs } from '@/modules/inventory/vaultTabs';
 import { makeAutoObservable, runInAction } from 'mobx';
 import { serverSetting } from '../servers/serverManifest';
 import { Session } from '../session';
@@ -37,7 +38,8 @@ class ItemShopState {
     const stock = this.expansionStock;
     if (!stock || product?.group !== 14) return null;
     if (product.number === 162) return { remaining: Math.max(0, stock.maximum - Capacity.extensions), maximum: stock.maximum, stored: false };
-    if (product.number === 163) return { remaining: Capacity.extendedVault || stock.vaultStored ? 0 : 1, maximum: 1, stored: stock.vaultStored };
+    // MekkaMU: a certificate is one more vault tab, up to four for the account (inventory/vaultTabs.ts).
+    if (product.number === 163) return { remaining: Math.max(0, VaultTabs.maximum - VaultTabs.owned), maximum: VaultTabs.maximum, stored: stock.vaultStored };
     return null;
   }
 
@@ -129,7 +131,11 @@ class ItemShopState {
     clearTimeout(this.timeout);
     this.pending = null;
     this.allowed = allowed;
-    if (allowed) this.refresh();
+    if (allowed) {
+      this.refresh();
+      // The vault tabs bound how many certificates the account may still buy.
+      void VaultTabs.refresh();
+    }
     else this.message = 'marketplace.status.failed';
   }
 
@@ -170,9 +176,10 @@ class ItemShopState {
     this.pending = null;
     if (action === 'claim' && code === 0 && !this.expansionStock) {
       if (this.claimedExpansion === 162) Capacity.setInventory(Capacity.extensions + 1);
-      if (this.claimedExpansion === 163) Capacity.setVault(true);
+      if (this.claimedExpansion === 163) void VaultTabs.refresh();
     }
     this.claimedExpansion = null;
+    if (code === 0) void VaultTabs.refresh();
     this.message = code === 0 ? 'marketplace.status.success'
       : action === 'buy' && code === 1 ? 'shop.lowBalance'
       : action === 'buy' && code === 2 ? 'warn.inventoryFull'

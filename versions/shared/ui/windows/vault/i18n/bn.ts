@@ -12,4 +12,6 @@ export default {
   'vault.deposit': 'Zen জমা দিন',
   'vault.withdraw': 'Zen তুলুন',
   'vault.pin': 'ভান্ডারের PIN',
+  'vault.tab': "সিন্দুক {tab}",
+  'vault.buyTab': "WCoin দোকান থেকে সিন্দুকের আরও একটি ট্যাব কেনো",
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -11,6 +11,8 @@ const en = {
   'vault.deposit': 'Store Zen',
   'vault.withdraw': 'Take Zen',
   'vault.pin': 'Vault pin',
+  'vault.tab': "Vault {tab}",
+  'vault.buyTab': "Buy another vault tab in the WCoin shop",
 };
 
 export default en;

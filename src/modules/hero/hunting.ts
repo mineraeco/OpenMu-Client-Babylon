@@ -308,6 +308,18 @@ export function listenLoans(listener: (state: LoanState) => void, arrived: (loan
   onLoanExpired = expired;
 }
 
+/** MekkaMU: the vault tabs of the account (`openmu/plugins/GameLogic/Hunting/Vault`); current is null while the vault is closed. */
+export type VaultTabsState = { owned: number; maximum: number; current: number | null };
+const vaultTabRequests = moduleRequest<{ id: number; vaultTabs: VaultTabsState; refusal?: string | null }>('Vault tabs', r => typeof r.vaultTabs?.owned === 'number');
+/** The account's vault tabs. */
+export async function vaultTabsRequest(): Promise<VaultTabsState> {
+  return (await vaultTabRequests.request({ op: 'vaultTabs' })).vaultTabs;
+}
+/** Shows another tab in the open vault (0 = the main one); the answer has the tabs after it. */
+export async function vaultTabRequest(tab: number): Promise<{ vaultTabs: VaultTabsState; refusal?: string | null }> {
+  return vaultTabRequests.request({ op: 'vaultTab', count: tab });
+}
+
 /** MekkaMU: the wardrobe (`openmu/plugins/GameLogic/Hunting/Dyes`): the account's dyes and the hero's choice. */
 export type Wardrobe = { owned: number[]; wing: number; cape: number };
 export type DyeChanged = { name: string; wing: number; cape: number };
@@ -392,7 +404,7 @@ export async function characterTitles(names: readonly string[]): Promise<{ title
   const reply = await titles.request({ op: 'titles', names: names.slice(0, 8) });
   return { titles: reply.titles, gens: reply.gens ?? {}, dyes: reply.dyes ?? {} };
 }
-export function installHunting(api?: InProcessApi) { achievements.install(api); gensWarBoard.install(api); titles.install(api); towerEntry.install(api); coliseumRequests.install(api); coliseumBets.install(api); casinoSpins.install(api); bichoBets.install(api); loanPayments.install(api); wardrobeRequests.install(api); api?.onPacket(readTower); rewards.install(api); monsters.install(api); ranking.install(api); power.install(api); miniGame.install(api); spots.install(api); spotRoutes.install(api); favorites.install(api); }
+export function installHunting(api?: InProcessApi) { achievements.install(api); gensWarBoard.install(api); titles.install(api); towerEntry.install(api); coliseumRequests.install(api); coliseumBets.install(api); casinoSpins.install(api); bichoBets.install(api); loanPayments.install(api); vaultTabRequests.install(api); wardrobeRequests.install(api); api?.onPacket(readTower); rewards.install(api); monsters.install(api); ranking.install(api); power.install(api); miniGame.install(api); spots.install(api); spotRoutes.install(api); favorites.install(api); }
 export async function miniGameStatus(): Promise<MiniGameStatus | null> {
   return (await miniGame.request({ op: 'miniGame' })).game;
 }

@@ -12,4 +12,6 @@ export default {
   'vault.deposit': 'Zen جمع کریں',
   'vault.withdraw': 'Zen نکالیں',
   'vault.pin': 'تجوری PIN',
+  'vault.tab': "صندوق {tab}",
+  'vault.buyTab': "WCoin دکان سے صندوق کا ایک اور ٹیب خریدو",
 } satisfies Partial<Record<keyof typeof en, string>>;

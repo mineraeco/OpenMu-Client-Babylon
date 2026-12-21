@@ -5,6 +5,7 @@ vi.mock('../session', () => ({ Session: { sendToGS: vi.fn() } }));
 vi.mock('../servers/serverServices', () => ({ marketApiUrl: () => '/api/market' }));
 import { Session } from '../session';
 import { ItemShop, type ShopPackage } from './state';
+import { VaultTabs } from '../inventory/vaultTabs';
 
 const pack: ShopPackage = { id: 96, name: 'Elite Healing Potion', currency: 0, price: 20, bundle: false, products: [] };
 
@@ -48,7 +49,11 @@ describe('native shop settlement', () => {
     const backpack = { ...pack, products: [product] };
     ItemShop.setExpansions(Uint8Array.of(4, 4, 0, 1));
     expect(ItemShop.expansionLimit(product)).toMatchObject({ remaining: 0, maximum: 4 });
-    expect(ItemShop.expansionLimit({ ...product, number: 163 })).toMatchObject({ remaining: 0, maximum: 1, stored: true });
+    // MekkaMU: the vault certificate is a vault tab, four for the account (inventory/vaultTabs.ts).
+    VaultTabs.owned = 4;
+    expect(ItemShop.expansionLimit({ ...product, number: 163 })).toMatchObject({ remaining: 0, maximum: 4, stored: true });
+    VaultTabs.owned = 1;
+    expect(ItemShop.expansionLimit({ ...product, number: 163 })).toMatchObject({ remaining: 3, maximum: 4 });
     ItemShop.buy(backpack, product.id);
     expect(ItemShop.pending).toBeNull();
     ItemShop.reset();

@@ -12,4 +12,6 @@ export default {
   'vault.deposit': 'Zen yatır',
   'vault.withdraw': 'Zen çek',
   'vault.pin': 'Depo şifresi',
+  'vault.tab': "Sandık {tab}",
+  'vault.buyTab': "WCoin mağazasından bir sandık sekmesi daha al",
 } satisfies Partial<Record<keyof typeof en, string>>;

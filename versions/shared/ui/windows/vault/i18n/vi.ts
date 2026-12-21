@@ -12,4 +12,6 @@ export default {
   'vault.deposit': 'Gửi Zen',
   'vault.withdraw': 'Rút Zen',
   'vault.pin': 'Mã PIN nhà kho',
+  'vault.tab': "Rương {tab}",
+  'vault.buyTab': "Mua thêm một thẻ rương ở cửa hàng WCoin",
 } satisfies Partial<Record<keyof typeof en, string>>;

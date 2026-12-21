@@ -12,4 +12,6 @@ export default {
   'vault.deposit': 'Zen berakása',
   'vault.withdraw': 'Zen kivétele',
   'vault.pin': 'Raktár-PIN',
+  'vault.tab': "{tab}. láda",
+  'vault.buyTab': "Vegyél még egy ládafület a WCoin boltban",
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -12,4 +12,6 @@ export default {
   'vault.deposit': 'سپردن Zen',
   'vault.withdraw': 'برداشت Zen',
   'vault.pin': 'رمز انبار',
+  'vault.tab': "صندوق {tab}",
+  'vault.buyTab': "یک زبانهٔ دیگر صندوق را از فروشگاه WCoin بخر",
 } satisfies Partial<Record<keyof typeof en, string>>;

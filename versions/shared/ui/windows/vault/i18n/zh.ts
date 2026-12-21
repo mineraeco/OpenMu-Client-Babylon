@@ -13,4 +13,6 @@ export default {
   'vault.deposit': '存入金币',
   'vault.withdraw': '取出金币',
   'vault.pin': '仓库密码',
+  'vault.tab': "仓库 {tab}",
+  'vault.buyTab': "在WCoin商店再买一个仓库标签",
 } satisfies Partial<Record<keyof typeof en, string>>;

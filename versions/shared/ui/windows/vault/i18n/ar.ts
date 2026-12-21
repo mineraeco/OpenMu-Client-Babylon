@@ -12,4 +12,6 @@ export default {
   'vault.deposit': 'إيداع Zen',
   'vault.withdraw': 'سحب Zen',
   'vault.pin': 'رمز الخزنة',
+  'vault.tab': "الصندوق {tab}",
+  'vault.buyTab': "اشترِ تبويب صندوق آخر من متجر WCoin",
 } satisfies Partial<Record<keyof typeof en, string>>;

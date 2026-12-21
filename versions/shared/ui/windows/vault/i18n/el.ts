@@ -12,4 +12,6 @@ export default {
   'vault.deposit': 'Κατάθεση Zen',
   'vault.withdraw': 'Ανάληψη Zen',
   'vault.pin': 'PIN αποθήκης',
+  'vault.tab': "Μπαούλο {tab}",
+  'vault.buyTab': "Αγόρασε άλλη μία καρτέλα μπαούλου στο κατάστημα WCoin",
 } satisfies Partial<Record<keyof typeof en, string>>;

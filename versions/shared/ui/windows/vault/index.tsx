@@ -1,5 +1,7 @@
 import { ItemShop } from '@/modules/item_shop';
 import { Capacity } from '@/modules/inventory/capacity';
+import { VaultTabs } from '@/modules/inventory/vaultTabs';
+import { useEffect } from 'react';
 import { MuWindows } from '@/controllers/interface/windowManager';
 import './style.less';
 import { masterLevel } from '@/modules/skills/masterLevel';
@@ -73,8 +75,11 @@ const WINDOW_ID = 'vault';
  */
 export const Vault = observer(() => {
   const search = useItemSearch();
+  const open = Economy.vaultOpen;
+  // MekkaMU: the server opens the main vault; the tabs come with it (inventory/vaultTabs.ts).
+  useEffect(() => { if (open) void VaultTabs.refresh(); }, [open]);
 
-  if (!Economy.vaultOpen) return null;
+  if (!open) return null;
 
   const picked = Bag.pickedItem;
   const banned = !!picked && isVaultBanned(picked.item);
@@ -113,7 +118,7 @@ export const Vault = observer(() => {
     <PlayerWindow
       community={community}
       width={COMMUNITY_VAULT_WIDTH}
-      height={community ? 400 : 460}
+      height={community ? 426 : 460}
       pair={MuWindows.isOpen('inventory') ? { other: 'inventory', side: 'left' } : undefined}
       id={WINDOW_ID}
       className="vault"
@@ -158,8 +163,17 @@ export const Vault = observer(() => {
 
       </>}
 
-      {/* MekkaMU: the 15 rows show whole; only the extended vault (30 rows) scrolls. */}
-      <div data-no-drag style={{ position: 'absolute', left: community ? 'var(--vault-items-left)' : GRID_X, top: community ? 76 : GRID_Y, width: COLUMNS * 20 + 12, height: ROWS * 20 + (community ? 4 : 0), overflowY: Capacity.extendedVault ? 'auto' : 'hidden', overflowX: 'hidden', scrollbarWidth: 'thin' }}>
+      {/* MekkaMU: the main vault and the tabs bought in the WCoin shop, five in all; a locked one opens the shop. */}
+      {community && <div className="vault-tabs" role="tablist" aria-label={t(TITLE)} data-no-drag>
+        {Array.from({ length: VaultTabs.maximum + 1 }, (_, tab) => tab <= VaultTabs.owned
+          ? <button key={tab} type="button" role="tab" aria-selected={(VaultTabs.current ?? 0) === tab} disabled={VaultTabs.busy}
+            title={t('vault.tab', { tab: tab + 1 })} onClick={() => void VaultTabs.show(tab)}>{tab + 1}</button>
+          : <button key={tab} type="button" className="locked" title={t('vault.buyTab')}
+            onClick={() => { Economy.closeVault(); ItemShop.openExpansion(163); }}>+</button>)}
+      </div>}
+
+      {/* MekkaMU: every tab has its 15 rows, shown whole. */}
+      <div data-no-drag style={{ position: 'absolute', left: community ? 'var(--vault-items-left)' : GRID_X, top: community ? 102 : GRID_Y, width: COLUMNS * 20 + 12, height: ROWS * 20 + (community ? 4 : 0), overflowY: 'hidden', overflowX: 'hidden', scrollbarWidth: 'thin' }}>
       <div style={{ position: 'relative', height: Capacity.vaultRows * 20 }}>
       <ItemGrid
         frame={!community}
@@ -195,7 +209,7 @@ export const Vault = observer(() => {
           <button type="button" onClick={() => Economy.openPrompt({ kind: pinPrompt })}>{t('prompt.pin')}</button>
         </div>
         <button type="button" title={t('vault.depositJewelsHint')} onClick={depositJewels}>{t('vault.depositJewels')}</button>
-        {!Capacity.extendedVault && <button type="button" onClick={() => { Economy.closeVault(); ItemShop.openExpansion(163); }}>{t('inventory.expand')}</button>}
+        {VaultTabs.owned < VaultTabs.maximum && <button type="button" onClick={() => { Economy.closeVault(); ItemShop.openExpansion(163); }}>{t('inventory.expand')}</button>}
       </aside> : <>
         <MuSpriteFrame
           file={MONEY_SPRITE}

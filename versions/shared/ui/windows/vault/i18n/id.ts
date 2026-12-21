@@ -12,4 +12,6 @@ export default {
   'vault.deposit': 'Simpan Zen',
   'vault.withdraw': 'Ambil Zen',
   'vault.pin': 'PIN gudang',
+  'vault.tab': "Gudang {tab}",
+  'vault.buyTab': "Beli satu tab gudang lagi di toko WCoin",
 } satisfies Partial<Record<keyof typeof en, string>>;

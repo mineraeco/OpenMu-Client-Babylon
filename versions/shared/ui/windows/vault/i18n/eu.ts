@@ -12,4 +12,6 @@ export default {
   'vault.deposit': 'Gorde Zen',
   'vault.withdraw': 'Atera Zen',
   'vault.pin': 'Biltegiaren PINa',
+  'vault.tab': "{tab}. kutxa",
+  'vault.buyTab': "Erosi kutxaren beste fitxa bat WCoin dendan",
 } satisfies Partial<Record<keyof typeof en, string>>;

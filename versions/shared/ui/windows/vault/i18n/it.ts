@@ -13,4 +13,6 @@ export default {
   'vault.deposit': 'Deposita Zen',
   'vault.withdraw': 'Preleva Zen',
   'vault.pin': 'PIN del deposito',
+  'vault.tab': "Baule {tab}",
+  'vault.buyTab': "Compra un'altra scheda del baule nel negozio WCoin",
 } satisfies Partial<Record<keyof typeof en, string>>;

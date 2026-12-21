@@ -12,4 +12,6 @@ export default {
   'vault.deposit': 'Покласти Zen',
   'vault.withdraw': 'Забрати Zen',
   'vault.pin': 'PIN сховища',
+  'vault.tab': "Скриня {tab}",
+  'vault.buyTab': "Купи ще одну вкладку скрині в магазині WCoin",
 } satisfies Partial<Record<keyof typeof en, string>>;
