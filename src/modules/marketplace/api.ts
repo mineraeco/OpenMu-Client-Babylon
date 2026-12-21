@@ -285,3 +285,5 @@ export type VipStatus = { tier: number; plans: VipPlan[]; checkout: boolean; pai
 
 export const vipStatus = () => post<VipStatus>('/vip', {});
 export const vipCheckout = (tier: number, attempt: string) => post<{ url: string }>('/vip/checkout', { tier, attempt });
+/** MekkaMU: the checkout of a WCoin loan of the Clã Bancário (`marketplace/server/loan.ts`). */
+export const loanCheckout = (coins: number, attempt: string) => post<{ url: string }>('/loan/checkout', { coins, attempt });

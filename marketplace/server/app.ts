@@ -334,6 +334,18 @@ export function createApp(deps: AppDeps): App {
         const link = await deps.vip?.buy(auth.account, Number(body.tier), body.attempt);
         return json(link ? { url: link } : { error: 'Checkout unavailable' }, link ? 200 : 503, cors);
       }
+      if (path === '/api/market/loan/checkout' && req.method === 'POST') {
+        if (commits.hammering(ip)) return json({ error: 'Rate limit' }, 429, cors);
+        const body = await readBody(req);
+        const auth = authenticate(body, url, cors);
+        if ('error' in auth) return auth.error;
+        const refused = await authorizeCommit(body, auth.account, cors);
+        if (refused) return refused;
+        if (!Number.isInteger(body.coins) || typeof body.attempt !== 'string' || !/^[a-f0-9-]{36}$/.test(body.attempt))
+          return json({ error: 'Invalid checkout' }, 400, cors);
+        const link = await deps.vip?.loans.buy(auth.account, Number(body.coins), body.attempt);
+        return json(link ? { url: link } : { error: 'Checkout unavailable' }, link ? 200 : 503, cors);
+      }
       if (path === '/api/market/players-online' && req.method === 'GET' && deps.playersOnline) {
         if (reads.hammering(ip)) return json({ error: TOO_MANY }, 429, cors);
         const players = await deps.playersOnline();

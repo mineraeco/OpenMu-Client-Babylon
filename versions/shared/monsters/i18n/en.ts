@@ -4,6 +4,7 @@ const en = {
   'item.monsterFallback': 'Monster {type}',
   'item.towerKeeper': 'Tower Keeper',
   'item.bicheiro': 'Bicheiro',
+  'item.bankEmissary': "Emissary of the Banking Clan",
 };
 
 export default en;

@@ -279,6 +279,31 @@ export function listenBicho(listener: (state: BichoState) => void, draw: (draw: 
   onBichoDraw = draw;
 }
 
+/**
+ * MekkaMU: the WCoin loans of the Clã Bancário (`openmu/plugins/GameLogic/Hunting/Loans`): the rules, the balance and
+ * the account's last loans. A loan's state is open (it can be paid back), repaid or expired; its refund is none,
+ * pending, approved, done or failed.
+ */
+export type Loan = {
+  id: string; coins: number; cents: number; owed: number; paid: number; created: string; due: string; seconds: number;
+  state: 'open' | 'repaid' | 'expired'; refund: 'none' | 'pending' | 'approved' | 'done' | 'failed'; refundCents: number | null;
+};
+export type LoanState = { centsPerCoin: number; minimum: number; maximum: number; interest: number; hours: number; wcoin: number; loans: Loan[] };
+/** A loan paid since: its WCoin are in the balance now. */
+export type LoanArrived = { coins: number; wcoin: number };
+export type LoanPayAnswer = { refusal: string | null; state?: LoanState };
+const loanPayments = moduleRequest<{ id: number; loanPay: LoanPayAnswer }>('Loans', r => typeof r.loanPay === 'object' && r.loanPay !== null && 'refusal' in r.loanPay);
+/** Pays back part of a loan at the Emissário; the answer has the window after it, or why it was refused. */
+export async function loanPayRequest(loan: string, amount: number): Promise<LoanPayAnswer> {
+  return (await loanPayments.request({ op: 'loanPay', key: loan, stake: amount })).loanPay;
+}
+let onLoans: ((state: LoanState) => void) | undefined;
+let onLoanArrived: ((loan: LoanArrived) => void) | undefined;
+export function listenLoans(listener: (state: LoanState) => void, arrived: (loan: LoanArrived) => void) {
+  onLoans = listener;
+  onLoanArrived = arrived;
+}
+
 /** MekkaMU: the wardrobe (`openmu/plugins/GameLogic/Hunting/Dyes`): the account's dyes and the hero's choice. */
 export type Wardrobe = { owned: number[]; wing: number; cape: number };
 export type DyeChanged = { name: string; wing: number; cape: number };
@@ -297,7 +322,7 @@ let onDyeChanged: ((change: DyeChanged) => void) | undefined;
 export function listenDyes(listener: (change: DyeChanged) => void) { onDyeChanged = listener; }
 
 function readTower(bytes: Uint8Array) {
-  let packet: { tower?: TowerState; coliseum?: ColiseumState; casino?: CasinoState; bicho?: BichoState; bichoDraw?: BichoDrawNotice; dyeChanged?: DyeChanged };
+  let packet: { tower?: TowerState; coliseum?: ColiseumState; casino?: CasinoState; bicho?: BichoState; bichoDraw?: BichoDrawNotice; dyeChanged?: DyeChanged; loans?: LoanState; loanArrived?: LoanArrived };
   try { packet = JSON.parse(new TextDecoder().decode(bytes)); } catch { return; }
   if (packet?.tower && Number.isInteger(packet.tower.floor)) onTower?.(packet.tower);
   if (packet?.coliseum && typeof packet.coliseum === 'object') onColiseum?.(packet.coliseum);
@@ -306,6 +331,8 @@ function readTower(bytes: Uint8Array) {
   if (packet?.bicho && Array.isArray(packet.bicho.animals)) onBicho?.(packet.bicho);
   if (packet?.bichoDraw && Number.isInteger(packet.bichoDraw.number)) onBichoDraw?.(packet.bichoDraw);
   if (packet?.dyeChanged && typeof packet.dyeChanged.name === 'string') onDyeChanged?.(packet.dyeChanged);
+  if (packet?.loans && Array.isArray(packet.loans.loans)) onLoans?.(packet.loans);
+  if (packet?.loanArrived && Number.isInteger(packet.loanArrived.coins)) onLoanArrived?.(packet.loanArrived);
 }
 
 /** A star's prize: WCoin for the account and items as [group, number, level, count]. */
@@ -360,7 +387,7 @@ export async function characterTitles(names: readonly string[]): Promise<{ title
   const reply = await titles.request({ op: 'titles', names: names.slice(0, 8) });
   return { titles: reply.titles, gens: reply.gens ?? {}, dyes: reply.dyes ?? {} };
 }
-export function installHunting(api?: InProcessApi) { achievements.install(api); gensWarBoard.install(api); titles.install(api); towerEntry.install(api); coliseumRequests.install(api); coliseumBets.install(api); casinoSpins.install(api); bichoBets.install(api); wardrobeRequests.install(api); api?.onPacket(readTower); rewards.install(api); monsters.install(api); ranking.install(api); power.install(api); miniGame.install(api); spots.install(api); spotRoutes.install(api); favorites.install(api); }
+export function installHunting(api?: InProcessApi) { achievements.install(api); gensWarBoard.install(api); titles.install(api); towerEntry.install(api); coliseumRequests.install(api); coliseumBets.install(api); casinoSpins.install(api); bichoBets.install(api); loanPayments.install(api); wardrobeRequests.install(api); api?.onPacket(readTower); rewards.install(api); monsters.install(api); ranking.install(api); power.install(api); miniGame.install(api); spots.install(api); spotRoutes.install(api); favorites.install(api); }
 export async function miniGameStatus(): Promise<MiniGameStatus | null> {
   return (await miniGame.request({ op: 'miniGame' })).game;
 }

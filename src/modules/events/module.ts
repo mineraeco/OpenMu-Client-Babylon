@@ -15,6 +15,7 @@ import { installCastleSenior } from './castleSenior';
 import { installTower } from './tower';
 import { installCasino } from './casino';
 import { installBicho } from './bicho';
+import { installLoans } from './loans';
 import { installColiseum } from './coliseum';
 import { installRaklion } from './raklion';
 import { installImperialGuardian } from './imperialGuardian';
@@ -42,6 +43,7 @@ export default defineModule({
     installTower();
     installCasino();
     installBicho();
+    installLoans();
     installColiseum();
   },
 });

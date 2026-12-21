@@ -6,4 +6,5 @@ export default {
   'item.monsterFallback': 'Чудовище {type}',
   'item.towerKeeper': 'Пазител на кулата',
   'item.bicheiro': 'Bicheiro',
+  'item.bankEmissary': "Пратеник на Банковия клан",
 } satisfies Partial<Record<keyof typeof en, string>>;

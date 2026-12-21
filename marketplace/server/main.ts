@@ -29,10 +29,11 @@ if (!secret) {
 }
 
 const boxes = postgresBoxes();
+const vip = vipService(boxes.sql);
 
 const app = createApp({
   boxes,
-  vip: vipService(boxes.sql),
+  vip,
   multipleCurrencies: process.env.MARKETPLACE_MULTI_CURRENCY === 'true',
   automaticPayout: process.env.MARKETPLACE_AUTO_PAYOUT === 'true',
   playersOnline: serverPlayerCount(process.env.OPENMU_STATUS_URL ?? 'http://127.0.0.1:8080/api/status'),
@@ -55,5 +56,10 @@ export const sweep = app.sweep;
 setInterval(() => {
   void sweep();
 }, SWEEP_MS);
+
+/** Repaid WCoin loans get their payment back (loan.ts); a minute is quick enough for a refund. */
+setInterval(() => {
+  void vip.loans.refund().catch(error => console.error('marketplace: the loan refunds failed:', error));
+}, 60_000);
 
 console.info(`marketplace: serving on http://${HOSTNAME}:${PORT}`);

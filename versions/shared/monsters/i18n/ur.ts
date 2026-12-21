@@ -6,4 +6,5 @@ export default {
   'item.monsterFallback': 'مونسٹر {type}',
   'item.towerKeeper': 'مینار کا محافظ',
   'item.bicheiro': 'Bicheiro',
+  'item.bankEmissary': "بینکار قبیلے کا سفیر",
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -669,4 +669,20 @@
 .bicho-place { padding: 8px; font-weight: bold; font-size: 13px; }
 .bicho-meter { height: 4px; border-radius: 2px; background: #2c2925; overflow: hidden; }
 .bicho-meter i { display: block; height: 100%; background: linear-gradient(90deg, #8a704a, #f3d298); }
+.loan-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 12px; align-items: start; }
+.loan-new { align-content: start; }
+.loan-terms { display: grid; gap: 2px; font-size: 12px; color: #8fd08f; font-weight: 600; }
+.loan-list > ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 430px; overflow: auto; }
+.loan-row { display: grid; gap: 4px; padding: 6px 8px; border: 1px solid #3a352d; border-radius: 6px; background: #24221e; }
+.loan-row.open { border-color: #8a704a; }
+.loan-row > header { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.loan-row > header b { color: #f3d298; font-size: 13px; font-variant-numeric: tabular-nums; }
+.loan-row > header small { color: #9a907f; font-size: 10px; }
+.loan-numbers { display: flex; justify-content: space-between; gap: 6px; font-size: 11px; color: #d6ccbb; font-variant-numeric: tabular-nums; }
+.loan-due { color: #f1cb85; font-weight: 600; }
+.loan-pay { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px; }
+.loan-pay input { text-align: right; font-variant-numeric: tabular-nums; }
+.loan-pay button { padding: 3px 8px; font-size: 11px; }
+.loan-closed.repaid { color: #8fd08f; }
+.loan-closed.expired { color: #ffb7a1; }
 .bicho-status { text-align: center; color: #f1cb85; font-weight: bold; font-size: 12px; }

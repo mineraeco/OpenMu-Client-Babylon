@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import postgres from 'postgres';
 import Stripe from 'stripe';
+import { loanService } from './loan';
 
 const cents = [0, 1000, 2000, 3000] as const;
 const attribute = '195474d6-59a2-4033-9c30-8628ecc0097e';
@@ -86,6 +87,7 @@ export function vipService(sql: ReturnType<typeof postgres>, env = process.env) 
   const checkout = credentials.apiKey && secret && databaseUrl && returnUrl
     ? new Stripe(credentials.apiKey) : null;
   const writer = checkout && databaseUrl ? postgres(databaseUrl, { max: 2 }) : null;
+  const loans = loanService(sql, checkout, writer, returnUrl, env.LOAN_AUTOMATIC_REFUNDS !== 'false');
   async function status(account: string) {
     const [row] = await sql`
       SELECT a."Id" AS id,
@@ -121,6 +123,8 @@ export function vipService(sql: ReturnType<typeof postgres>, env = process.env) 
     return { id: String(row.id), tier, plans, checkout: !!checkout, period, offlineLeft };
   }
   return {
+    /** The WCoin loans of the Clã Bancário, sold through the same checkout (loan.ts). */
+    loans,
     async info(account: string) {
       const data = await status(account);
       if (!data) return null;
@@ -168,6 +172,7 @@ export function vipService(sql: ReturnType<typeof postgres>, env = process.env) 
         if (pass) await writer`SELECT mu_plugins.redeem_vip(${pass.sessionId},${pass.accountId}::uuid,${pass.tier}::int)`;
         const upgrade = paidUpgrade(event.data.object);
         if (upgrade) await writer`SELECT mu_plugins.upgrade_vip(${upgrade.sessionId},${upgrade.accountId}::uuid,${upgrade.tier}::int,${upgrade.from}::int,${upgrade.until.toISOString()}::timestamptz)`;
+        await loans.confirm(event.data.object);
       }
       return 200;
     },
