@@ -1,5 +1,29 @@
 [
   {
+    "version": "alpha-1.4.28",
+    "publishedAt": "2026-12-21T04:20:00-03:00",
+    "notes": {
+      "pt": [
+        "Skins: novo Guarda-roupa, no botão Skin do inventário (V). Ele pinta a asa e a capa do personagem em Vermelho, Azul, Dourado, Verde, Rosa, Branco ou Preto, e todo mundo em volta vê a cor.",
+        "Loja WCoin: as cores ficam na nova categoria Skins e custam 3.000 WCoin cada. A cor é liberada na hora da compra e vale para sempre, em todos os personagens da conta; cada cor só pode ser comprada uma vez.",
+        "Inventário: Reparar e Loja pessoal agora são ícones (martelo e sacola), ao lado do + e do novo botão Skin.",
+        "Mantle of Monarch (Dark Lord): a capa parada que ficava presa no personagem não aparece mais; só a capa de tecido se mexe."
+      ],
+      "en": [
+        "Skins: a new Wardrobe, under the Skin button of the inventory (V). It paints your wings and cape in Red, Blue, Gold, Green, Pink, White or Black, and everyone around sees the colour.",
+        "WCoin shop: the colours sit in the new Skins category and cost 3,000 WCoin each. A colour unlocks at the purchase and is yours for good, on every character of the account; each colour can be bought once.",
+        "Inventory: Repair and Personal shop are now icons (hammer and bag), next to + and the new Skin button.",
+        "Mantle of Monarch (Dark Lord): the still cape stuck to the character is gone; only the cloth cape moves."
+      ],
+      "es": [
+        "Skins: nuevo Guardarropa, en el botón Skin del inventario (V). Pinta tus alas y tu capa de Rojo, Azul, Dorado, Verde, Rosa, Blanco o Negro, y todos a tu alrededor ven el color.",
+        "Tienda WCoin: los colores están en la nueva categoría Skins y cuestan 3.000 WCoin cada uno. El color se libera al comprarlo y es para siempre, en todos los personajes de la cuenta; cada color se compra una sola vez.",
+        "Inventario: Reparar y Tienda personal ahora son íconos (martillo y bolsa), junto al + y el nuevo botón Skin.",
+        "Mantle of Monarch (Dark Lord): la capa quieta que quedaba pegada al personaje ya no aparece; solo se mueve la capa de tela."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.27",
     "publishedAt": "2026-12-21T01:00:00-03:00",
     "notes": {
