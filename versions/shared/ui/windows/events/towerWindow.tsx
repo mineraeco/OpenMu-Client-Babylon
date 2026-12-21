@@ -22,27 +22,29 @@ function rewardLine(reward: NonNullable<TowerVisit['reward']>): string {
   return prizes.length > 0 ? `+ ${prizes.join(' · ')}` : t('event.towerPaid');
 }
 
-/** One tower in the keeper's window: the next floor, its prize and the button to enter. */
+/** One tower in the keeper's window: the floor big, its monsters, the prize of the first win and the button to enter. */
 const TowerEntry = observer(({ tower, party }: { tower: TowerEntrance; party: boolean }) => {
-  return <section className="tower-entry">
-    <h3>{t(party ? 'event.towerGroup' : 'event.towerSolo')} · {t('event.towerNext', { floor: tower.floor })}</h3>
-    <p>{tower.boss ? t('event.towerBoss', { level: tower.level }) : t('event.towerLevel', { count: tower.monsters, level: tower.level })}</p>
-    <p className="npc-meta">
-      {[...(tower.wcoin > 0 ? [t(tower.boss ? 'event.towerBossPrize' : 'event.towerPrize', { wcoin: tower.wcoin })] : []), ...tower.items.map(itemLine)].join(' · ')}
-      {tower.paid && <><br />{t('event.towerPaid')}</>}
-    </p>
-    {party && <p className="npc-meta">{t('event.towerGroupRules')}</p>}
-    <button type="button" onClick={() => void enterTower(party)}>{EVENT_TEXT.enter}</button>
+  const prizes = [...(tower.wcoin > 0 ? [t(tower.boss ? 'event.towerBossPrize' : 'event.towerPrize', { wcoin: tower.wcoin })] : []), ...tower.items.map(itemLine)];
+  return <section className={`tower-entry${tower.boss ? ' is-boss' : ''}`}>
+    <header>{t(party ? 'event.towerGroup' : 'event.towerSolo')}</header>
+    <strong className="tower-entry-floor">{t('event.towerFloor', { floor: tower.floor })}</strong>
+    <p className="tower-entry-foes">{tower.boss ? t('event.towerBoss', { level: tower.level }) : t('event.towerLevel', { count: tower.monsters, level: tower.level })}</p>
+    {prizes.length > 0 && <p className="tower-entry-prize">{prizes.join(' · ')}</p>}
+    {tower.paid && <p className="tower-entry-note">{t('event.towerPaid')}</p>}
+    {party && <p className="tower-entry-note">{t('event.towerGroupRules')}</p>}
+    <button type="button" className="tower-entry-go" onClick={() => void enterTower(party)}>{EVENT_TEXT.enter}</button>
   </section>;
 });
 
 export const TowerCard = observer(() => {
   const tower = towerEntrance();
   if (!tower) return null;
-  return <NpcPanel id="tower-enter" width={340} height={tower.party ? 430 : 270} title={t('event.towerTitle')} onClose={() => events.closeAll()}>
-    <p>{t('event.towerRules', { minutes: Math.round(tower.seconds / 60) })}</p>
-    <TowerEntry tower={tower} party={false} />
-    {tower.party && <TowerEntry tower={tower.party} party />}
+  return <NpcPanel id="tower-enter" width={tower.party ? 560 : 320} height={tower.party ? 345 : 340} title={t('event.towerTitle')} onClose={() => events.closeAll()}>
+    <p className="tower-rules">{t('event.towerRules', { minutes: Math.round(tower.seconds / 60) })}</p>
+    <div className={`tower-entries${tower.party ? ' is-two' : ''}`}>
+      <TowerEntry tower={tower} party={false} />
+      {tower.party && <TowerEntry tower={tower.party} party />}
+    </div>
   </NpcPanel>;
 });
 

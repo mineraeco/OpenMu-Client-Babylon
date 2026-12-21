@@ -61,6 +61,10 @@ export type GensWarBoard = {
   ranking: { duprian: GensWarMember[]; vanert: GensWarMember[] };
   bonus: { experience: number; drop: number };
 };
+/** MekkaMU: the bonus of last week's gens war the hero has now (gens 0: none), shown in the buff bar. */
+export type GensBonus = { gens: 0 | 1 | 2; experience: number; drop: number };
+let onGensBonus: ((bonus: GensBonus) => void) | undefined;
+export function listenGensBonus(listener: (bonus: GensBonus) => void) { onGensBonus = listener; }
 const gensWarBoard = moduleRequest<{ id: number; gensWar: GensWarBoard }>('Gens war', r => typeof r.gensWar?.week === 'object');
 export async function gensWar(): Promise<GensWarBoard> {
   return (await gensWarBoard.request({ op: 'gensWar' })).gensWar;
@@ -338,7 +342,7 @@ let onDyeChanged: ((change: DyeChanged) => void) | undefined;
 export function listenDyes(listener: (change: DyeChanged) => void) { onDyeChanged = listener; }
 
 function readTower(bytes: Uint8Array) {
-  let packet: { tower?: TowerState; coliseum?: ColiseumState; casino?: CasinoState; bicho?: BichoState; bichoDraw?: BichoDrawNotice; dyeChanged?: DyeChanged; loans?: LoanState; loanArrived?: LoanArrived; loanExpired?: LoanExpired };
+  let packet: { tower?: TowerState; coliseum?: ColiseumState; casino?: CasinoState; bicho?: BichoState; bichoDraw?: BichoDrawNotice; dyeChanged?: DyeChanged; loans?: LoanState; loanArrived?: LoanArrived; loanExpired?: LoanExpired; gensBonus?: GensBonus };
   try { packet = JSON.parse(new TextDecoder().decode(bytes)); } catch { return; }
   if (packet?.tower && Number.isInteger(packet.tower.floor)) onTower?.(packet.tower);
   if (packet?.coliseum && typeof packet.coliseum === 'object') onColiseum?.(packet.coliseum);
@@ -350,6 +354,7 @@ function readTower(bytes: Uint8Array) {
   if (packet?.loans && Array.isArray(packet.loans.loans)) onLoans?.(packet.loans);
   if (packet?.loanArrived && Number.isInteger(packet.loanArrived.coins)) onLoanArrived?.(packet.loanArrived);
   if (packet?.loanExpired && Number.isInteger(packet.loanExpired.returned)) onLoanExpired?.(packet.loanExpired);
+  if (packet?.gensBonus && Number.isInteger(packet.gensBonus.gens)) onGensBonus?.(packet.gensBonus);
 }
 
 /** A star's prize: WCoin for the account and items as [group, number, level, count]. */

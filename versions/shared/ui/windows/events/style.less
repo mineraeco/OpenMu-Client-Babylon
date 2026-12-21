@@ -434,8 +434,18 @@
 
 .tower-clock-reward { color: #f1cb85; }
 /* The keeper's window: the solo tower, then the party tower. */
-.tower-entry { display: grid; gap: 6px; }
-.tower-entry + .tower-entry { border-top: 1px solid #504637; padding-top: 8px; }
+.tower-rules { margin: 0 0 10px; padding: 8px 10px; border: 1px solid #3a352d; border-radius: 8px; background: #1c1b19; color: #d6ccbb; font-size: 12px; line-height: 1.4; }
+.tower-entries { display: grid; gap: 12px; }
+.tower-entries.is-two { grid-template-columns: 1fr 1fr; }
+.tower-entry { display: flex; flex-direction: column; gap: 6px; padding: 12px; border: 1px solid #3a352d; border-radius: 8px; background: #1c1b19; min-height: 230px; box-sizing: border-box; }
+.tower-entry > header { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: #b9a27a; }
+.tower-entry p { margin: 0; }
+.tower-entry-floor { font-size: 26px; line-height: 1.1; color: #f3d298; font-variant-numeric: tabular-nums; }
+.tower-entry.is-boss .tower-entry-floor { color: #ffb7a1; }
+.tower-entry-foes { color: #eee7db; font-size: 13px; }
+.tower-entry-prize { padding: 6px 8px; border-radius: 6px; background: #2a2418; color: #f1cb85; font-size: 12px; line-height: 1.35; }
+.tower-entry-note { color: #9a907f; font-size: 11px; line-height: 1.4; }
+.mu-item-window.player-window button.tower-entry-go { margin-top: auto; padding: 8px; text-align: center; font-weight: 700; border-color: #8a704a; color: #f3d298; background: linear-gradient(180deg, #3a2f1c, #2a2418); }
 
 // The cleared floor and its prize, big over the middle of the screen.
 .tower-banner {
@@ -558,6 +568,52 @@
 .coliseum-toggle { display: flex; align-items: center; gap: .4rem; margin: .4rem 0; cursor: pointer; }
 .coliseum-tag { font-weight: normal; color: #9fe28d; white-space: nowrap; }
 .coliseum-tag.is-paid { color: #f1cb85; }
+
+// MekkaMU: the Coliseum window in cards (hud/community/coliseum.tsx), like the Clã Bancário's.
+.community-coliseum .community-panel-body {
+  .col-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; padding: 8px 10px;
+    border: 1px solid #3a352d; border-radius: 8px; background: #1c1b19; }
+  .col-head p { margin: 0; color: #d6ccbb; }
+  .col-rules { flex: none; position: relative; }
+  .col-rules summary { cursor: pointer; color: #e4c98f; list-style: none; padding: 2px 10px; border: 1px solid #63563f; border-radius: 999px; }
+  .col-rules[open] ul { position: absolute; right: 0; top: 26px; z-index: 2; width: 360px; margin: 0; padding: 10px 12px 10px 26px;
+    border: 1px solid #63563f; border-radius: 8px; background: #19191d; box-shadow: 0 8px 24px #000a; }
+  .col-rules li { margin: 4px 0; line-height: 1.4; }
+  .col-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: stretch; }
+  .col-card { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 12px; border: 1px solid #3a352d; border-radius: 8px; background: #1c1b19; }
+  .col-card header, .col-new header { display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+    font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: #b9a27a; }
+  .col-card header small { text-transform: none; letter-spacing: 0; color: #9a907f; }
+  .col-new { display: grid; gap: 8px; padding-bottom: 10px; margin-bottom: 2px; border-bottom: 1px solid #3a352d; }
+  .col-field { display: grid; gap: 4px; color: #9a907f; }
+  .col-field input { box-sizing: border-box; width: 100%; height: 28px; }
+  .col-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  .col-chips button { padding: 3px 0; font-size: 11px; color: #d6ccbb; }
+  .col-chips button.active { border-color: #f3d298; color: #f3d298; background: #3a2f1c; }
+  button.col-primary { font-weight: 700; border-color: #8a704a; color: #f3d298; background: linear-gradient(180deg, #3a2f1c, #2a2418); }
+  form button.col-primary { padding: 7px 10px; }
+  .col-empty { margin: 0; color: #9a907f; }
+  .col-empty-big { margin: auto 0; padding: 30px 8px; text-align: center; }
+  .col-list, .col-fights { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .col-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: center; padding: 7px 9px;
+    border: 1px solid #3a352d; border-radius: 6px; background: #24221e; }
+  .col-list li.is-mine, .col-list li.is-for-me { border-color: #8a704a; }
+  .col-who { display: grid; min-width: 0; }
+  .col-who b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #eee7db; font-weight: 600; }
+  .col-who small { color: #9a907f; }
+  .col-tag { padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 600; white-space: nowrap; background: #1f3020; color: #8fd08f; }
+  .col-tag.is-paid { background: #3a2f1c; color: #f1cb85; }
+  .col-fights > li { display: grid; gap: 6px; padding: 9px 10px; border: 1px solid #3a352d; border-radius: 6px; background: #24221e; }
+  .col-score { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; color: #eee7db; font-weight: 600; }
+  .col-score span:last-child { text-align: right; }
+  .col-score b { font-size: 18px; color: #f3d298; font-variant-numeric: tabular-nums; }
+  .col-score i { font-style: normal; font-size: 12px; color: #9a907f; }
+  .col-fight-meta { display: flex; align-items: center; gap: 8px; color: #9a907f; }
+  .col-fight-meta button { margin-left: auto; }
+  .col-pool { color: #9a907f; }
+  .col-bet-mine { color: #f1cb85; }
+  .col-toggle { display: flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 4px; color: #9a907f; cursor: pointer; }
+}
 
 // The challenges over the game: a click accepts, or goes to watch.
 .coliseum-invites {
@@ -688,7 +744,7 @@
 .loan-summary dt { color: #9a907f; }
 .loan-summary dd { margin: 0; color: #eee7db; font-weight: 600; font-variant-numeric: tabular-nums; }
 .loan-summary .loan-summary-return dd { color: #8fd08f; }
-.mu-item-window.player-window button.loan-primary { font-weight: 700; border-color: #8a704a; color: #f3d298; background: linear-gradient(180deg, #3a2f1c, #2a2418); }
+.mu-item-window.player-window button.loan-primary { text-align: center; font-weight: 700; border-color: #8a704a; color: #f3d298; background: linear-gradient(180deg, #3a2f1c, #2a2418); }
 .mu-item-window.player-window button.loan-primary:hover:not(:disabled) { border-color: #f3d298; }
 .loan-borrow { padding: 10px; font-size: 13px; }
 .loan-hint { margin: 0; font-size: 11px; line-height: 1.4; color: #9a907f; }

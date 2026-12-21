@@ -18,6 +18,24 @@
       box-shadow: 0 1px 0 rgba(255, 60, 60, 0.9);
     }
 
+    // MekkaMU: the gens war bonus, in its gens' colour (Duprian gold, Vanert blue).
+    &.gens-bonus { --gens: #e0b04f; }
+    &.gens-bonus[data-gens="2"] { --gens: #6fa6e8; }
+    .gens-bonus-mark {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      border: 1px solid var(--gens);
+      border-radius: 3px;
+      background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--gens) 45%, #000), #111 75%);
+      color: var(--gens);
+      font: bold 14px/1 serif;
+      text-shadow: 0 0 4px #000;
+    }
+
     .buff-text {
       width: 100%;
       height: 100%;

@@ -11,6 +11,28 @@ import { MsgBox, MsgWinCode } from '@/controllers/interface';
 import { useBuffValues } from '../../components/skill_tooltip';
 import { serverEffectId } from '@/modules/skills/objectEffects';
 import { skillDisplayName } from '@/controllers/assets';
+import { observable, runInAction } from 'mobx';
+import { listenGensBonus, type GensBonus } from '@/modules/hero/hunting';
+
+/** MekkaMU: the bonus of last week's gens war, which the server tells the hero (GensWarPlugIn). */
+const gensBonus = observable.box<GensBonus | null>(null);
+listenGensBonus(bonus => runInAction(() => gensBonus.set(bonus.gens === 0 ? null : bonus)));
+
+/** MekkaMU: the gens war bonus as one more cell of the bar, in its gens' colour, with its tip. */
+const GensBonusCell = ({ bonus, x, y }: { bonus: GensBonus; x: number; y: number }) => {
+  const [hover, setHover] = useState(false);
+  const gens = t(bonus.gens === 1 ? 'gensWar.duprian' : 'gensWar.vanert');
+  return <div className="buff gens-bonus" data-gens={bonus.gens} style={{ left: x, top: y, width: BUFF_ICON_WIDTH, height: BUFF_ICON_HEIGHT }}
+    onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)}
+    aria-label={t('buff.gensName', { gens })}>
+    <div className="gens-bonus-mark">G</div>
+    {hover && <div className="buff-tip" style={{ left: BUFF_ICON_WIDTH / 2, top: BUFF_ICON_WIDTH }}>
+      <div className="buff-tip-name">{t('buff.gensName', { gens })}</div>
+      <div>{t('buff.gensBonus', { experience: bonus.experience, drop: bonus.drop })}</div>
+      <div className="buff-tip-time">{t('buff.gensWeek')}</div>
+    </div>}
+  </div>;
+};
 
 /** `CNewUIBuffWindow::SetPos(640)`: the row starts at (220, 15). */
 const BAR_X = 220;
@@ -87,7 +109,9 @@ export const BuffBar = observer(({inline = false}: {inline?: boolean}) => {
   const scale = useUiStageScale();
   const [hovered, setHovered] = useState(-1);
 
-  if (serverSetting('communityHud') !== inline || buffs.length === 0) return null;
+  const bonus = gensBonus.get();
+  if (serverSetting('communityHud') !== inline || (buffs.length === 0 && !bonus)) return null;
+  const bonusAt = buffs.length;
 
   return (
     <div
@@ -129,6 +153,9 @@ export const BuffBar = observer(({inline = false}: {inline?: boolean}) => {
           </div>
         );
       })}
+      {bonus && <GensBonusCell bonus={bonus}
+        x={(bonusAt % ICONS_PER_LINE) * (BUFF_ICON_WIDTH + ICON_SPACE)}
+        y={Math.floor(bonusAt / ICONS_PER_LINE) * (BUFF_ICON_HEIGHT + ICON_SPACE)} />}
     </div>
   );
 });

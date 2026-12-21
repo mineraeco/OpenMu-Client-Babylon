@@ -6,4 +6,7 @@ export default {
   'buff.debuff': 'Послаблення',
   'buff.remainingSec': '{seconds} с',
   'buff.remainingMin': '{minutes} хв {seconds} с',
+  'buff.gensName': "Перемога {gens}",
+  'buff.gensBonus': "+{experience}% досвіду, +{drop}% випадіння предметів",
+  'buff.gensWeek': "Цього тижня, за перемогу у війні Gens у Вулканусі",
 } satisfies Partial<Record<keyof typeof en, string>>;

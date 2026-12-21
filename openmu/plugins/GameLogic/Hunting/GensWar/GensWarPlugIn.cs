@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.GameLogic.Hunting.GensWar;
 
 using System.Collections.Concurrent;
 using System.Runtime.InteropServices;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 using Microsoft.Extensions.Logging;
 using MUnique.OpenMU.AttributeSystem;
@@ -15,6 +16,7 @@ using MUnique.OpenMU.GameLogic.Gens;
 using MUnique.OpenMU.GameLogic.Offline;
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
+using MUnique.OpenMU.GameLogic.Views.Modules;
 using MUnique.OpenMU.PlugIns;
 using Npgsql;
 
@@ -29,6 +31,8 @@ using Npgsql;
 public sealed class GensWarPlugIn : IGensContributionChangedPlugIn, IPlayerStateChangedPlugIn, IPeriodicTaskPlugIn,
     ISupportCustomConfiguration<GensWarSettings>, ISupportDefaultCustomConfiguration
 {
+    private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
+
     private static GensWarSettings rules = new();
 
     /// <summary>The gens which won the last week: 1 Duprian, 2 Vanert, 0 none. Read again every minute.</summary>
@@ -109,6 +113,16 @@ public sealed class GensWarPlugIn : IGensContributionChangedPlugIn, IPlayerState
         if (currentState == PlayerState.EnteredWorld && previousState == PlayerState.CharacterSelection)
         {
             UpdateBonus(player);
+
+            // The client's hero channel is ready a moment after the world is entered; a packet before it is lost.
+            _ = Task.Run(async () =>
+            {
+                await Task.Delay(TimeSpan.FromSeconds(5)).ConfigureAwait(false);
+                if (player.PlayerState.CurrentState == PlayerState.EnteredWorld)
+                {
+                    await ShowBonusAsync(player).ConfigureAwait(false);
+                }
+            });
         }
         else if (previousState == PlayerState.EnteredWorld
                  && (currentState == PlayerState.CharacterSelection || currentState.IsDisconnectedOrFinished()))
@@ -140,31 +154,52 @@ public sealed class GensWarPlugIn : IGensContributionChangedPlugIn, IPlayerState
             return;
         }
 
-        await gameContext.ForEachPlayerAsync(player =>
+        await gameContext.ForEachPlayerAsync(async player =>
         {
             if (player.SelectedCharacter is not null && !player.PlayerState.CurrentState.IsDisconnectedOrFinished()
-                && player.PlayerState.CurrentState != PlayerState.CharacterSelection)
+                && player.PlayerState.CurrentState != PlayerState.CharacterSelection && UpdateBonus(player))
             {
-                UpdateBonus(player);
+                await ShowBonusAsync(player).ConfigureAwait(false);
             }
-
-            return Task.CompletedTask;
         }).ConfigureAwait(false);
     }
 
-    /// <summary>Gives the winner's bonus to a member of the winning gens, and takes it from everyone else.</summary>
-    private static void UpdateBonus(Player player)
+    /// <summary>
+    /// MekkaMU (owner, 21 December 2026): the bonus shows in the hero's buff bar. Tells the client the gens whose bonus the
+    /// hero has now (0 for none), with its experience and drop.
+    /// </summary>
+    private static async ValueTask ShowBonusAsync(Player player)
+    {
+        if (player is OfflinePlayer)
+        {
+            return;
+        }
+
+        var gens = Bonuses.ContainsKey(player) ? winner : 0;
+        var payload = JsonSerializer.SerializeToUtf8Bytes(new { gensBonus = new { gens, experience = rules.ExperiencePercent, drop = rules.DropPercent } }, Json);
+        try
+        {
+            await player.InvokeViewPlugInAsync<IModulePacketViewPlugIn>(view => view.SendModulePacketAsync("hero", payload)).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            player.Logger.LogDebug(ex, "Could not show the gens war bonus.");
+        }
+    }
+
+    /// <summary>Gives the winner's bonus to a member of the winning gens, and takes it from everyone else. True when it changed.</summary>
+    private static bool UpdateBonus(Player player)
     {
         var wins = winner != 0 && player.GetGens() == Winner && player is not OfflinePlayer;
         if (wins == Bonuses.ContainsKey(player) || player.Attributes is not { } attributes)
         {
-            return;
+            return false;
         }
 
         if (!wins)
         {
             RemoveBonus(player);
-            return;
+            return true;
         }
 
         var elements = new (IElement Element, AttributeDefinition Attribute)[]
@@ -178,6 +213,7 @@ public sealed class GensWarPlugIn : IGensContributionChangedPlugIn, IPlayerState
         }
 
         Bonuses[player] = elements;
+        return true;
     }
 
     private static void RemoveBonus(Player player)
