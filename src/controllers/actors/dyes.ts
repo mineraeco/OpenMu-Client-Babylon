@@ -15,7 +15,7 @@ export const DYE_COLOURS: Readonly<Record<number, DyeColour>> = {
   5: { x: 0.15, y: 1, z: 0.3 },
   6: { x: 1, y: 0.2, z: 0.5 },
   7: { x: 1, y: 1, z: 1, w: 1.9 },
-  8: { x: 1, y: 1, z: 1, w: 0.3 },
+  8: { x: 1, y: 1, z: 1, w: 0.12 },
 };
 
 /**
