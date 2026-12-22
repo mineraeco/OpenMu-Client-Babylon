@@ -1,5 +1,29 @@
 [
   {
+    "version": "alpha-1.4.35",
+    "publishedAt": "2026-12-22T10:40:00-03:00",
+    "notes": {
+      "pt": [
+        "Baú: novo botão Organizar baú, que arruma a aba aberta como a bolsa.",
+        "Organizar (bolsa e baú): dentro de cada tipo os itens ficam em ordem alfabética, e os pacotes de joia ficam junto das joias soltas do mesmo nome. Bless, Soul e Life agora contam como joia, não como poção.",
+        "Tecla S: abre os Spots mesmo com o inventário aberto. Para arrumar, use os botões.",
+        "Inventário: o botão de reparar ganhou um martelo desenhado no estilo dos outros botões."
+      ],
+      "en": [
+        "Vault: new Arrange vault button, which arranges the open tab like the bag.",
+        "Arrange (bag and vault): inside each kind items go in alphabetical order, and jewel packs sit next to the loose jewels of the same name. Bless, Soul and Life now count as jewels, not potions.",
+        "S key: opens the Spots even with the inventory open. Use the buttons to arrange.",
+        "Inventory: the repair button has a hammer drawn in the style of the other buttons."
+      ],
+      "es": [
+        "Baúl: nuevo botón Ordenar baúl, que ordena la pestaña abierta como la mochila.",
+        "Ordenar (mochila y baúl): dentro de cada tipo los objetos van en orden alfabético, y los paquetes de joyas quedan junto a las joyas sueltas del mismo nombre. Bless, Soul y Life ahora cuentan como joyas, no como pociones.",
+        "Tecla S: abre los Spots incluso con el inventario abierto. Para ordenar, usa los botones.",
+        "Inventario: el botón de reparar tiene un martillo dibujado con el estilo de los demás botones."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.34",
     "publishedAt": "2026-12-22T02:20:00-03:00",
     "notes": {
