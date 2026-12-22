@@ -36,10 +36,13 @@ import {
  */
 
 /** Ceiling on the moves one run may send; a full grid needs far fewer. */
-const MAX_MOVES = 120;
+const MAX_MOVES = 300;
 
-/** How many times a run may park a blocker to break a cycle. */
-const MAX_PARKS = 6;
+/**
+ * How many times a run may park a blocker to break a cycle. MekkaMU: six left a full bag half arranged (owner,
+ * 22 December 2026); a bag of five pages has many more cycles.
+ */
+const MAX_PARKS = 60;
 
 type Grid = {
   columns: number;
@@ -161,7 +164,7 @@ export const InventorySort = new (class _InventorySort {
       if (to === undefined || to === entry.slot) continue;
 
       const used = occupancy(grid, entry.slot);
-      if (!squareFits(used, grid.columns, grid.rows, to - grid.first, entry.w, entry.h)) {
+      if (!squareFits(used, grid.columns, grid.rows, to - grid.first, entry.w, entry.h, this.storage === StorageKind.Inventory)) {
         continue;
       }
 

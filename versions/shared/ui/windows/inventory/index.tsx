@@ -697,6 +697,9 @@ export const Inventory = observer(() => {
         <footer className="player-window-actions" data-no-drag>
           {actions.map(action => <button type="button" key={action.file} className={action.className} title={action.tooltip} aria-label={action.tooltip}
             aria-pressed={action.checked} disabled={action.disabled} onClick={uiClick(action.onClick)}>{action.label}</button>)}
+          {/* MekkaMU: the S key's arrange as a button too (owner, 22 December 2026). */}
+          <button type="button" className="inventory-sort" title={`${t('keys.sortInventory')} (S)`} aria-label={t('keys.sortInventory')}
+            onClick={uiClick(() => InventorySort.start())}>⇅</button>
           {serverSetting('vipMembership') && <button type="button" className="inventory-skin" title={t('wardrobe.title')} aria-label={t('wardrobe.title')}
             aria-pressed={wardrobeState() !== null} onClick={uiClick(() => toggleWardrobe())}>{t('wardrobe.skin')}</button>}
         </footer>
