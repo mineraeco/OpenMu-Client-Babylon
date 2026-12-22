@@ -1,5 +1,23 @@
 [
   {
+    "version": "alpha-1.4.34",
+    "publishedAt": "2026-12-22T02:20:00-03:00",
+    "notes": {
+      "pt": [
+        "Inventário: novo botão ⇅ para organizar a bolsa (o mesmo da tecla S com o inventário aberto). Uma bolsa cheia agora fica organizada em um clique só.",
+        "Summon da Elf: depois de trocar de mapa (warp, Mover ou /move), o summon volta a andar e seguir o dono no mapa novo. Antes ele ficava parado, como o Splinter Wolf na cidade."
+      ],
+      "en": [
+        "Inventory: new ⇅ button to arrange the bag (the same as the S key with the inventory open). A full bag is now arranged in one click.",
+        "Elf's summon: after a map change (warp, Move or /move) the summon walks and follows its owner on the new map again. It used to stand still, like the Splinter Wolf in town."
+      ],
+      "es": [
+        "Inventario: nuevo botón ⇅ para ordenar la mochila (lo mismo que la tecla S con el inventario abierto). Una mochila llena ahora se ordena en un solo clic.",
+        "Invocación de la Elf: tras cambiar de mapa (warp, Mover o /move) la invocación vuelve a caminar y seguir a su dueño en el mapa nuevo. Antes se quedaba quieta, como el Splinter Wolf en la ciudad."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.33",
     "publishedAt": "2026-12-21T23:59:00-03:00",
     "notes": {
