@@ -75,8 +75,8 @@ public sealed class AchievementSettings
 
         // The WCoin of the account spent by the character: in the WCoin shop, at Moss and at the Bicheiro (owner, 22 December 2026).
         Define("wcoinSpent", AchievementKind.WCoinSpent, [], [10_000, 100_000, 500_000], Medium, Title("pixKing", zen: 5)),
-        Define("casino", AchievementKind.Casino, [], [2_500, 25_000, 100_000], Medium, Title("tigerAddict", zen: 2)),
-        Define("bicho", AchievementKind.Bicho, [], [5_000, 50_000, 150_000], Medium, Title("dreamtOfTheAnimal", experience: 2)),
+        Define("casino", AchievementKind.Casino, [], [250, 1_500, 5_000], Medium, Title("tigerAddict", zen: 2)),
+        Define("bicho", AchievementKind.Bicho, [], [50, 250, 1_000], Medium, Title("dreamtOfTheAnimal", experience: 2)),
 
         Define("devilSquare", AchievementKind.Event, [1], [25, 100, 250], EventPrizes, Title("squareDevil", experience: 2)),
         Define("bloodCastle", AchievementKind.Event, [2], [25, 100, 250], EventPrizes, Title("castleCaretaker", experience: 2)),
@@ -200,13 +200,13 @@ public enum AchievementKind
     /// <summary>The Spots monsters listed under a map (<see cref="AchievementSettings.MapTitles"/>) with all their stars.</summary>
     MapCollection,
 
-    /// <summary>The WCoin the character spent in the WCoin shop.</summary>
+    /// <summary>The WCoin the character spent: in the WCoin shop, on Moss's casino and at the Bicheiro.</summary>
     WCoinSpent,
 
-    /// <summary>The WCoin the character spent on spins at Moss's casino.</summary>
+    /// <summary>The spins the character made at Moss's casino (owner, 22 December 2026).</summary>
     Casino,
 
-    /// <summary>The WCoin the character bet at the Bicheiro.</summary>
+    /// <summary>The bets the character placed at the Bicheiro (owner, 22 December 2026).</summary>
     Bicho,
 }
 

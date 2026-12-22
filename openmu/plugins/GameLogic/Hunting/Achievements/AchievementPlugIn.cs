@@ -215,8 +215,8 @@ public sealed class AchievementPlugIn : IPlayerGainedExperiencePlugIn, IMiniGame
     }
 
     /// <summary>
-    /// Counts WCoin the character spent (`wcoin` in the shop, `casino` at Moss, `bicho` at the Bicheiro); the casino and the
-    /// Bicheiro call it once their bet is saved.
+    /// Counts for the character: `wcoin` the WCoin spent (shop, Moss and Bicheiro), `casino` Moss's spins and `bicho` the
+    /// Bicheiro's bets; the casino and the Bicheiro call it once their bet is saved.
     /// </summary>
     internal static void Spent(Player player, string kind, long amount)
     {
