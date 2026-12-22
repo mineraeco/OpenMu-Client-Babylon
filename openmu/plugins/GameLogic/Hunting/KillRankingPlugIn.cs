@@ -8,6 +8,8 @@ using System.Collections.Concurrent;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Microsoft.Extensions.Logging;
+using MUnique.OpenMU.DataModel;
+using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.PlugIns;
@@ -20,7 +22,7 @@ using Npgsql;
 [PlugIn]
 [Guid("9bf63036-fe8e-4641-9ab4-8c4edf9f2d37")]
 [Display(Name = "MekkaMU PK and boss rankings", Description = "Counts player kills which raise the PK level, and boss kills with configurable points for the character which dealt the most damage. That character also owns the boss drop.")]
-public sealed class KillRankingPlugIn : IPlayerKillCountedPlugIn, IAttackableGotHitPlugIn, IMonsterDropOwnerPlugIn, IAttackableGotKilledPlugIn, ISupportCustomConfiguration<KillRankingSettings>, ISupportDefaultCustomConfiguration
+public sealed class KillRankingPlugIn : IPlayerKillCountedPlugIn, IAttackableGotHitPlugIn, IMonsterDropOwnerPlugIn, IAttackableGotKilledPlugIn, IMonsterItemDropPlugIn, ISupportCustomConfiguration<KillRankingSettings>, ISupportDefaultCustomConfiguration
 {
     public KillRankingSettings? Configuration { get; set; }
 
@@ -89,6 +91,15 @@ public sealed class KillRankingPlugIn : IPlayerKillCountedPlugIn, IAttackableGot
             cmd.Parameters.AddWithValue("points", points);
         });
         return ValueTask.CompletedTask;
+    }
+
+    /// <summary>A weapon a boss of the board drops always has its skill (owner, 22 December 2026).</summary>
+    public void ItemDropping(AttackableNpcBase monster, Player killer, Item item, System.ComponentModel.CancelEventArgs eventArgs)
+    {
+        if (!item.HasSkill && this.PointsFor(monster) > 0 && item.CanHaveSkill())
+        {
+            item.HasSkill = true;
+        }
     }
 
     private int PointsFor(IAttackable attackable)

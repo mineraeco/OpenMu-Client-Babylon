@@ -334,10 +334,14 @@ public sealed class MossCasinoPlugIn : IPlayerTalkToNpcPlugIn, ISupportCustomCon
         return item;
     }
 
-    /// <summary>An Excellent weapon, armor or shield at +0, without luck, skill or sockets.</summary>
+    /// <summary>
+    /// An Excellent weapon, armor or shield at +0, without luck or sockets; a weapon with a skill always has it
+    /// (owner, 22 December 2026).
+    /// </summary>
     private static TemporaryItem Excellent(ItemDefinition definition, int options)
     {
         var item = new TemporaryItem { Definition = definition };
+        item.HasSkill = item.CanHaveSkill();
         var excellent = ExcellentOptions(item.Definition).ToArray();
         Random.Shared.Shuffle(excellent);
         foreach (var option in excellent.Take(options))
