@@ -1,5 +1,23 @@
 [
   {
+    "version": "alpha-1.4.40",
+    "publishedAt": "2026-12-22T16:45:00-03:00",
+    "notes": {
+      "pt": [
+        "Conquistas agora são da conta: abates, gastos, joias, Zen, chefes, torre e Coliseu de todos os personagens somam, e cada estrela é resgatada uma vez por conta. Os bônus dos títulos valem para todos os personagens; o título exibido continua por personagem.",
+        "Torre Infinita (solo e party): o prêmio de cada andar sai uma vez por conta. Outro personagem da conta sobe o andar, mas sem prêmio."
+      ],
+      "en": [
+        "Achievements now belong to the account: kills, spending, jewels, Zen, bosses, tower and Coliseum of all characters add up, and each star is claimed once per account. Title bonuses apply to every character; the shown title is still per character.",
+        "Infinite Tower (solo and party): each floor's prize is given once per account. Another character of the account climbs the floor without the prize."
+      ],
+      "es": [
+        "Los logros ahora son de la cuenta: muertes, gastos, joyas, Zen, jefes, torre y Coliseo de todos los personajes se suman, y cada estrella se reclama una vez por cuenta. Los bonus de títulos valen para todos los personajes; el título mostrado sigue siendo por personaje.",
+        "Torre Infinita (solo y grupo): el premio de cada piso se da una vez por cuenta. Otro personaje de la cuenta sube el piso sin premio."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.39",
     "publishedAt": "2026-12-22T16:25:00-03:00",
     "notes": {
