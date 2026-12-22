@@ -601,14 +601,8 @@ export class PlayerObject extends ModelObject {
       if (done && done.gltf === gltf && done.dye === dye) return;
       this.#dyedParts.set(part, { gltf, dye });
       const tint = ARMOR_DYE_COLOURS[dye];
-      // The skin and hair meshes (`metadata.skinTexture`) are the character's, not the armour's; so is the head a helm
-      // draws with it, hair and face (`Skinclass206head_N` beside the Summoner's tiara `Skinclass206_headhelmet`).
-      const helm = i < 2;
-      for (const mesh of gltf.mesh.getChildMeshes(false)) {
-        const texture = String(mesh.metadata?.textureName ?? '');
-        const head = helm && /head/i.test(texture) && !/helm/i.test(texture);
-        (mesh.metadata ??= {}).tint = mesh.metadata.skinTexture === true || head ? undefined : tint;
-      }
+      // The skin and hair meshes (`metadata.skinTexture`) are the character's, not the armour's.
+      for (const mesh of gltf.mesh.getChildMeshes(false)) (mesh.metadata ??= {}).tint = mesh.metadata.skinTexture === true ? undefined : tint;
     });
   }
 

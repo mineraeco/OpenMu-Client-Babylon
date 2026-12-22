@@ -554,7 +554,6 @@ function prepareMeshes(
       // `pBitmap->IsSkin` / `IsHair` (LoadData.cpp:82-96): the flag belongs to
       // the texture, so it is read once per GLB here rather than per drop.
       mesh.metadata.skinTexture = isSkinOrHairTexture(textureName);
-      mesh.metadata.textureName = textureName;
 
       const bright = script?.bright === true;
       // The converter marks every TGA-textured mesh BLEND; the
