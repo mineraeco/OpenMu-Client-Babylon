@@ -54,9 +54,6 @@ public sealed class MossCasinoSettings
         new() { Group = 12, Number = 141 },
     ];
 
-    /// <summary>Gets or sets the chance in percent that an endgame Excellent item comes with Luck.</summary>
-    public int EndgameLuckPercent { get; set; } = 50;
-
     /// <summary>Gets or sets the prizes, each with its weight in hundred thousandths.</summary>
     public List<MossCasinoPrize> Prizes { get; set; } =
     [
@@ -89,7 +86,7 @@ public enum MossCasinoPrizeKind
     /// <summary>A low Excellent item with one option and without luck.</summary>
     WeakExcellent,
 
-    /// <summary>An endgame Excellent item with two options, with Luck at <see cref="MossCasinoSettings.EndgameLuckPercent"/>.</summary>
+    /// <summary>An endgame Excellent item with two options, always with Luck (owner, 22 December 2026).</summary>
     EndgameExcellent,
 
     /// <summary>One of <see cref="MossCasinoSettings.Bundles"/> at <see cref="MossCasinoPrize.Level"/>.</summary>

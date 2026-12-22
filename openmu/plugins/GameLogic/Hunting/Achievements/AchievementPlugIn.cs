@@ -226,6 +226,15 @@ public sealed class AchievementPlugIn : IPlayerGainedExperiencePlugIn, IMiniGame
         }
     }
 
+    /// <summary>Counts zen won outside the money drops, such as a Billion Coin from the casino.</summary>
+    internal static void ZenGained(Player player, long amount)
+    {
+        if (amount > 0 && Counts(player))
+        {
+            Add(player, "zen", 0, amount);
+        }
+    }
+
     /// <summary>Only people at the keyboard count: no bots and no characters of the offline MU Helper.</summary>
     private static bool Counts(Player player)
         => player is not OfflinePlayer && player.Account is { IsBot: false } && player.SelectedCharacter is not null;

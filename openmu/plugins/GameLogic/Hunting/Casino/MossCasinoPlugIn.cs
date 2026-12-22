@@ -171,6 +171,12 @@ public sealed class MossCasinoPlugIn : IPlayerTalkToNpcPlugIn, ISupportCustomCon
                 if (item is not null)
                 {
                     items.Add(item);
+
+                    // A Billion Coin is a billion zen won: it counts for the zen achievement (owner, 22 December 2026).
+                    if (item.Definition is { Group: 14, Number: 170 })
+                    {
+                        Achievements.AchievementPlugIn.ZenGained(player, BillionCoinZen);
+                    }
                 }
 
                 prizes.Add(new
@@ -275,8 +281,7 @@ public sealed class MossCasinoPlugIn : IPlayerTalkToNpcPlugIn, ISupportCustomCon
                 var item = Excellent(pool[Random.Shared.Next(pool.Length)], ExcellentOptionCount(prize.Kind));
                 var luck = prize.Kind switch
                 {
-                    MossCasinoPrizeKind.SocketExcellent => true,
-                    MossCasinoPrizeKind.EndgameExcellent => Random.Shared.Next(100) < settings.EndgameLuckPercent,
+                    MossCasinoPrizeKind.SocketExcellent or MossCasinoPrizeKind.EndgameExcellent => true,
                     _ => false,
                 };
                 if (luck && item.Definition is { } definition
@@ -295,6 +300,8 @@ public sealed class MossCasinoPlugIn : IPlayerTalkToNpcPlugIn, ISupportCustomCon
                 return Fixed(configuration, prize.Group, prize.Number, prize.Level);
         }
     }
+
+    private const long BillionCoinZen = 1_000_000_000;
 
     private static int ExcellentOptionCount(MossCasinoPrizeKind kind) => kind is MossCasinoPrizeKind.EndgameExcellent or MossCasinoPrizeKind.SocketExcellent ? 2 : 1;
 
