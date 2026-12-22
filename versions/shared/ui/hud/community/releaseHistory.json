@@ -1,5 +1,32 @@
 [
   {
+    "version": "alpha-1.4.33",
+    "publishedAt": "2026-12-21T23:59:00-03:00",
+    "notes": {
+      "pt": [
+        "Skins: o Guarda-roupa ganhou a escolha \"Armas e escudos\", que pinta o que o personagem segura nas duas mãos (armas, escudos e livros) com as cores que a conta já tem.",
+        "Skins: no preto, as partes que brilham da armadura e das armas ficam escuras em vez de sumir (o véu da Divine da Elf aparece).",
+        "Lahap e baú: novo botão Agrupar joias. Junta os pacotes e as joias soltas no menor número de pacotes, até 50 (10 + 20 vira 30). Juntar pacotes é grátis; joias soltas entram de 10 em 10 pela taxa do Lahap. No baú, agrupa as joias da aba aberta.",
+        "Summon da Elf: não passa mais para outro personagem da conta ao trocar de personagem.",
+        "Summon da Elf: quando fica para trás (Fenrir, teleporte, /move), volta para o lado do dono em vez de sumir com a barra de vida."
+      ],
+      "en": [
+        "Skins: the Wardrobe has a \"Weapons and shields\" choice, which paints what the character holds in both hands (weapons, shields and books) with the colours the account already has.",
+        "Skins: in black, the glowing parts of armour and weapons go dark instead of vanishing (the Elf's Divine veil shows).",
+        "Lahap and vault: new Group jewels button. It joins packs and loose jewels into the fewest packs, up to 50 (10 + 20 make 30). Joining packs is free; loose jewels go in by tens at Lahap's fee. In the vault it groups the open tab's jewels.",
+        "Elf's summon: it no longer moves to another character of the account when you change character.",
+        "Elf's summon: when it falls behind (Fenrir, teleport, /move) it comes back to its owner instead of vanishing with its health bar."
+      ],
+      "es": [
+        "Skins: el Guardarropa tiene la opción \"Armas y escudos\", que pinta lo que el personaje lleva en ambas manos (armas, escudos y libros) con los colores que la cuenta ya tiene.",
+        "Skins: en negro, las partes que brillan de la armadura y las armas se oscurecen en vez de desaparecer (se ve el velo de la Divine de la Elf).",
+        "Lahap y baúl: nuevo botón Agrupar joyas. Junta paquetes y joyas sueltas en el menor número de paquetes, hasta 50 (10 + 20 hacen 30). Juntar paquetes es gratis; las joyas sueltas entran de 10 en 10 con la tarifa de Lahap. En el baúl agrupa las joyas de la pestaña abierta.",
+        "Invocación de la Elf: ya no pasa a otro personaje de la cuenta al cambiar de personaje.",
+        "Invocación de la Elf: cuando se queda atrás (Fenrir, teletransporte, /move) vuelve junto a su dueño en vez de desaparecer con su barra de vida."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.32",
     "publishedAt": "2026-12-21T22:15:00-03:00",
     "notes": {
