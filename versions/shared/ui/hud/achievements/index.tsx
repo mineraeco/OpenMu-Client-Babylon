@@ -208,13 +208,14 @@ const Row = observer(({ achievement, busy, onClaim }: { achievement: Achievement
       </div>
       <div className="ach-foot">
         <span>{format.format(achievement.amount)} / {format.format(target)}</span>
+        {/* The stars each prize is for, so the title reads as the last star's (owner, 22 December 2026). */}
         {achievement.title && <small className="ach-title-prize">
-          {t('ach.titlePrize')}: {titleText(achievement.title.id, achievement.monster)}
+          <b className="ach-prize-stars">{'★'.repeat(achievement.goals.length)}</b> {t('ach.titlePrize')}: {titleText(achievement.title.id, achievement.monster)}
           {hasBonus(achievement.title) && <span className="ach-title-bonus"> ({titleBonusText(achievement.title)})</span>}
         </small>}
       </div>
       {(shownPrize || star > 0) && <div className="ach-claim">
-        <small>{prizeText(shownPrize)}</small>
+        <small>{shownPrize && <b className="ach-prize-stars">{'★'.repeat(star || achievement.stars + 1)}</b>} {prizeText(shownPrize)}</small>
         {star > 0 && <button disabled={busy} onClick={() => onClaim(star)}>{t('hunt.claim')} {'★'.repeat(star)}</button>}
       </div>}
     </li>
