@@ -1,5 +1,6 @@
 import { InventoryConstants } from '@/core/inventoryConstants';
-import { ItemsDatabase } from '@versions/shared/items/itemsDatabase';
+import { ItemsDatabase, itemBaseName } from '@versions/shared/items/itemsDatabase';
+import { JEWELS } from '@/core/jewels';
 import {
   isArmorPart,
   isJewel,
@@ -34,10 +35,13 @@ const POTION_GROUP = 14;
 
 /** Kinds in the order they are packed: what a player looks for, first. */
 function itemCategory(item: Item): number {
-  if (item.group === POTION_GROUP) return 5;
+  // MekkaMU: a packed jewel is a jewel too, so the packs sit with the loose ones; and the jewels of group 14 (Bless,
+  // Soul, Life...) are jewels before they are potions (owner, 22 December 2026).
+  if (item.group === 12 && JEWELS.some(j => j.packed === item.num)) return 0;
   const def = itemDef(item.group, item.num);
+  if (def && isJewel(def)) return 0;
+  if (item.group === POTION_GROUP) return 5;
   if (!def) return 6;
-  if (isJewel(def)) return 0;
   if (isWeapon(def) || isShield(def)) return 1;
   if (isWing(def)) return 2;
   if (isArmorPart(def)) return 3;
@@ -45,12 +49,27 @@ function itemCategory(item: Item): number {
   return 6;
 }
 
-/** Big items first inside a kind, so first-fit leaves no holes behind them. */
+/**
+ * MekkaMU: the name an item is arranged by. A packed jewel goes by its loose jewel's name, so the packs and the loose
+ * ones of a jewel sit together.
+ */
+function arrangeName(item: Item): string {
+  const jewel = item.group === 12 ? JEWELS.find(j => j.packed === item.num) : undefined;
+  const [group, num] = jewel ? jewel.single : [item.group, item.num];
+  return itemBaseName(group, num);
+}
+
+/**
+ * Inside a kind, by name (owner, 22 December 2026): the arrange looked random and the Bless ended apart. Then the
+ * higher level first, and big items first, so first-fit leaves fewer holes.
+ */
 function compareSquares(a: Square, b: Square): number {
   const ai = a.item;
   const bi = b.item;
   return (
     itemCategory(ai) - itemCategory(bi) ||
+    arrangeName(ai).localeCompare(arrangeName(bi), undefined, { sensitivity: 'base' }) ||
+    (bi.group === 12 ? 1 : 0) - (ai.group === 12 ? 1 : 0) ||
     b.h - a.h ||
     b.w - a.w ||
     ai.group - bi.group ||
