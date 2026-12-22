@@ -120,6 +120,8 @@ export default {
   'vip.tabRewards': "Награды",
   'vip.tabBenefits': "Преимущества VIP",
   'vip.offlineLeft': "Осталось офлайн-прокачки сегодня",
+  'vip.available': "Доступно в твоём плане",
+  'vip.needs': "Нужен {plan}",
   'vip.offlineResets': "Обновляется в полночь (время сервера).",
   'spots.title': "Споты",
   'spots.map': "Карта",

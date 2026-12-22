@@ -120,6 +120,8 @@ export default {
   'vip.tabRewards': "Hadiah",
   'vip.tabBenefits': "Keuntungan VIP",
   'vip.offlineLeft': "Sisa waktu leveling offline hari ini",
+  'vip.available': "Tersedia di paketmu",
+  'vip.needs': "Butuh {plan}",
   'vip.offlineResets': "Dimulai ulang tengah malam (waktu server).",
   'spots.title': "Spot",
   'spots.map': "Peta",

@@ -120,6 +120,8 @@ export default {
   'vip.tabRewards': "Награди",
   'vip.tabBenefits': "VIP предимства",
   'vip.offlineLeft': "Оставащо офлайн качване днес",
+  'vip.available': "Налично във вашия план",
+  'vip.needs': "Изисква {plan}",
   'vip.offlineResets': "Започва отначало в полунощ (сървърно време).",
   'spots.title': "Спотове",
   'spots.map': "Карта",

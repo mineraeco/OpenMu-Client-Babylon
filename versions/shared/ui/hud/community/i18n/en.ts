@@ -118,6 +118,8 @@ const en = {
   'vip.tabRewards': "Rewards",
   'vip.tabBenefits': "VIP benefits",
   'vip.offlineLeft': "Offline leveling left today",
+  'vip.available': "Available on your plan",
+  'vip.needs': "Needs {plan}",
   'vip.offlineResets': "Starts over at midnight, server time.",
   'spots.title': "Spots",
   'spots.map': "Map",

@@ -120,6 +120,8 @@ export default {
   'vip.tabRewards': "Ödüller",
   'vip.tabBenefits': "VIP avantajları",
   'vip.offlineLeft': "Bugün kalan çevrimdışı kasma süresi",
+  'vip.available': "Planında kullanılabilir",
+  'vip.needs': "{plan} gerekir",
   'vip.offlineResets': "Gece yarısı yeniden başlar (sunucu saati).",
   'spots.title': "Spotlar",
   'spots.map': "Harita",

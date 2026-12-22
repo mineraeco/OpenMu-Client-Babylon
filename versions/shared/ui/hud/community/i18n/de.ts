@@ -120,6 +120,8 @@ export default {
   'vip.tabRewards': "Belohnungen",
   'vip.tabBenefits': "VIP-Vorteile",
   'vip.offlineLeft': "Verbleibende Offline-Levelzeit heute",
+  'vip.available': "In deinem Paket verfügbar",
+  'vip.needs': "Benötigt {plan}",
   'vip.offlineResets': "Beginnt um Mitternacht neu (Serverzeit).",
   'spots.title': "Spots",
   'spots.map': "Karte",

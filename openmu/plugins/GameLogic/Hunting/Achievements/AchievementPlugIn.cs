@@ -27,7 +27,7 @@ using Npgsql;
 [Guid("c4a7e2d9-1b3f-4e86-a5c0-7d2e9f4b1a63")]
 [Display(Name = "MekkaMU achievements", Description = "Achievements with three stars (jewels, WCoin, title) for resets, the tower, Zen, the Spots monsters, mini-bosses, bosses, PK, the Coliseum, the events and the jewels; titles with bonuses shown above the name.")]
 public sealed class AchievementPlugIn : IPlayerGainedExperiencePlugIn, IMiniGameEndedPlugIn, IPlayerMoneyEarnedPlugIn, IPlayerKillCountedPlugIn,
-    IMonsterItemDroppedPlugIn, IPlayerStateChangedPlugIn, IPeriodicTaskPlugIn, ISupportCustomConfiguration<AchievementSettings>, ISupportDefaultCustomConfiguration
+    IMonsterItemDroppedPlugIn, ICashShopPackageBoughtPlugIn, IPlayerStateChangedPlugIn, IPeriodicTaskPlugIn, ISupportCustomConfiguration<AchievementSettings>, ISupportDefaultCustomConfiguration
 {
     private static AchievementSettings rules = new();
 
@@ -201,6 +201,29 @@ public sealed class AchievementPlugIn : IPlayerGainedExperiencePlugIn, IMiniGame
         }
 
         return ValueTask.CompletedTask;
+    }
+
+    /// <summary>The WCoin spent in the WCoin shop counts for the character who bought, a gift too.</summary>
+    public ValueTask PackageBoughtAsync(Player player, DataModel.Configuration.CashShopPackage package, IReadOnlyCollection<DataModel.Configuration.CashShopProduct> products, int price, string? giftRecipientName)
+    {
+        if (package.CoinType == DataModel.Configuration.CashShopCoinType.WCoinC)
+        {
+            Spent(player, "wcoin", price);
+        }
+
+        return ValueTask.CompletedTask;
+    }
+
+    /// <summary>
+    /// Counts WCoin the character spent (`wcoin` in the shop, `casino` at Moss, `bicho` at the Bicheiro); the casino and the
+    /// Bicheiro call it once their bet is saved.
+    /// </summary>
+    internal static void Spent(Player player, string kind, long amount)
+    {
+        if (amount > 0 && Counts(player))
+        {
+            Add(player, kind, 0, amount);
+        }
     }
 
     /// <summary>Only people at the keyboard count: no bots and no characters of the offline MU Helper.</summary>

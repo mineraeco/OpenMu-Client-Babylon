@@ -120,6 +120,8 @@ export default {
   'vip.tabRewards': "Nagrade",
   'vip.tabBenefits': "VIP pogodnosti",
   'vip.offlineLeft': "Preostalo offline levelovanje danas",
+  'vip.available': "Dostupno u tvom planu",
+  'vip.needs': "Potreban {plan}",
   'vip.offlineResets': "Počinje ispočetka u ponoć (vreme servera).",
   'spots.title': "Spotovi",
   'spots.map': "Mapa",

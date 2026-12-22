@@ -120,6 +120,8 @@ export default {
   'vip.tabRewards': "Ανταμοιβές",
   'vip.tabBenefits': "Προνόμια VIP",
   'vip.offlineLeft': "Υπόλοιπο offline ανέβασμα σήμερα",
+  'vip.available': "Διαθέσιμο στο πακέτο σου",
+  'vip.needs': "Χρειάζεται {plan}",
   'vip.offlineResets': "Ξεκινά ξανά τα μεσάνυχτα (ώρα διακομιστή).",
   'spots.title': "Σημεία",
   'spots.map': "Χάρτης",

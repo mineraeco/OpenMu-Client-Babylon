@@ -120,6 +120,8 @@ export default {
   'vip.tabRewards': "Mga gantimpala",
   'vip.tabBenefits': "Mga benepisyo ng VIP",
   'vip.offlineLeft': "Natitirang offline leveling ngayon",
+  'vip.available': "Available sa plano mo",
+  'vip.needs': "Kailangan ng {plan}",
   'vip.offlineResets': "Magsisimula muli sa hatinggabi (oras ng server).",
   'spots.title': "Mga Spot",
   'spots.map': "Mapa",

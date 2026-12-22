@@ -20,13 +20,16 @@ import { spotMapName } from '../community/spotLabels';
 /** The sections of the tab, in order; a Spots monster's achievement goes under hunting, by map. */
 type Section = 'progress' | 'bosses' | 'pvp' | 'events' | 'jewels' | 'hunting' | 'titles';
 const SECTIONS: readonly Section[] = ['progress', 'bosses', 'pvp', 'events', 'jewels', 'hunting', 'titles'];
-const MINI_BOSSES = new Set(['iceQueen', 'gorgon']);
+const MINI_BOSSES = new Set(['iceQueen', 'gorgon', 'hydra', 'balrog']);
 
 function sectionOf(achievement: Achievement): Exclude<Section, 'titles'> {
   switch (achievement.kind) {
     case 'Resets':
     case 'TowerFloor':
     case 'Zen':
+    case 'WCoinSpent':
+    case 'Casino':
+    case 'Bicho':
       return 'progress';
     case 'BossKills':
     case 'AllBosses':
@@ -200,7 +203,9 @@ const Row = observer(({ achievement, busy, onClaim }: { achievement: Achievement
         <strong>{achievementName(achievement)}</strong>
         <Stars achievement={achievement} />
       </div>
-      <progress value={Math.min(achievement.amount, target)} max={target} />
+      <div className="ach-bar" role="progressbar" aria-valuemin={0} aria-valuemax={target} aria-valuenow={Math.min(achievement.amount, target)}>
+        <i style={{ width: `${Math.min(100, (100 * achievement.amount) / Math.max(1, target))}%` }} />
+      </div>
       <div className="ach-foot">
         <span>{format.format(achievement.amount)} / {format.format(target)}</span>
         {achievement.title && <small className="ach-title-prize">
@@ -228,7 +233,17 @@ export const Achievements = observer(function Achievements({ achievements }: { a
   const bySection = (wanted: Section) => readyFirst(board.achievements.filter(a => sectionOf(a) === wanted));
   const huntingMaps = [...new Set(bySection('hunting').flatMap(a => a.map === null ? [] : [a.map]))];
   const earned = board.achievements.flatMap(a => a.title && a.stars === a.goals.length ? [{ ...a, title: a.title }] : []);
+  const starsWon = board.achievements.reduce((sum, a) => sum + a.stars, 0);
+  const starsAll = board.achievements.reduce((sum, a) => sum + a.goals.length, 0);
+  const waiting = board.achievements.filter(a => claimable(a) > 0).length;
   return <section className="achievements" aria-label={t('ach.tab')}>
+    {/* MekkaMU: where the character stands, at a glance (owner, 22 December 2026). */}
+    <div className="ach-summary">
+      <div><small>{t('ach.summaryStars')}</small><strong>★ {starsWon.toLocaleString(i18n.language)} <small>/ {starsAll.toLocaleString(i18n.language)}</small></strong></div>
+      <div><small>{t('ach.section.titles')}</small><strong>{earned.length}</strong></div>
+      <div className={waiting ? 'ready' : ''}><small>{t('ach.summaryReady')}</small><strong>{waiting}</strong></div>
+      <div className="wide"><small>{t('ach.totalBonus')}</small><strong className="bonus">{earned.length ? titleBonusText(totalBonus(earned.map(a => a.title))) : t('ach.noBonus')}</strong></div>
+    </div>
     <nav className="ach-sections">{SECTIONS.map(id => {
       const ready = id !== 'titles' && bySection(id).some(a => claimable(a) > 0);
       return <button key={id} aria-pressed={section === id} onClick={() => setSection(id)}>

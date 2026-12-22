@@ -120,6 +120,8 @@ export default {
   'vip.tabRewards': "انعامات",
   'vip.tabBenefits': "VIP فوائد",
   'vip.offlineLeft': "آج آف لائن لیولنگ کا باقی وقت",
+  'vip.available': "تمہارے پلان میں دستیاب",
+  'vip.needs': "{plan} چاہیے",
   'vip.offlineResets': "آدھی رات کو دوبارہ شروع ہوتا ہے (سرور کا وقت)۔",
   'spots.title': "مقامات",
   'spots.map': "نقشہ",

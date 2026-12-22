@@ -120,6 +120,8 @@ export default {
   'vip.tabRewards': "Sariak",
   'vip.tabBenefits': "VIP abantailak",
   'vip.offlineLeft': "Gaur geratzen den lineaz kanpoko igoera",
+  'vip.available': "Zure planean eskuragarri",
+  'vip.needs': "{plan} behar da",
   'vip.offlineResets': "Gauerdian hasten da berriro (zerbitzariaren ordua).",
   'spots.title': "Spotak",
   'spots.map': "Mapa",

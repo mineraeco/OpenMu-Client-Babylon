@@ -120,6 +120,8 @@ export default {
   'vip.tabRewards': "Odměny",
   'vip.tabBenefits': "Výhody VIP",
   'vip.offlineLeft': "Zbývající offline levelování dnes",
+  'vip.available': "Dostupné ve tvém plánu",
+  'vip.needs': "Vyžaduje {plan}",
   'vip.offlineResets': "Začíná znovu o půlnoci (čas serveru).",
   'spots.title': "Spoty",
   'spots.map': "Mapa",

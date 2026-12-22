@@ -120,6 +120,8 @@ export default {
   'vip.tabRewards': "পুরস্কার",
   'vip.tabBenefits': "VIP সুবিধা",
   'vip.offlineLeft': "আজ অফলাইন লেভেলিংয়ের বাকি সময়",
+  'vip.available': "তোমার প্ল্যানে আছে",
+  'vip.needs': "{plan} লাগবে",
   'vip.offlineResets': "মধ্যরাতে আবার শুরু হয় (সার্ভারের সময়)।",
   'spots.title': "স্পট",
   'spots.map': "মানচিত্র",

@@ -104,8 +104,11 @@ export const VipMembership = observer(({ portrait, experience }: { portrait: Rea
       {tierName(status?.tier ?? -1)}
     </button>
     {open && createPortal(<dialog ref={dialog} className="vip-membership" aria-labelledby="vip-title" onClose={() => { setOpen(false); setConfirm(null); setTab('plans'); }}>
-      <header className="vip-heading"><div><h2 id="vip-title">{t('vip.title')}</h2>
-        </div><button className="vip-close" autoFocus aria-label={t('common.close')} onClick={() => dialog.current?.close()}>×</button></header>
+      <header className="vip-heading"><div><h2 id="vip-title">{t('vip.title')}</h2></div>
+        {/* MekkaMU: the running plan stays in the heading on every tab (owner, 22 December 2026). */}
+        {status && <div className={'vip-plan-chip metal-' + status.tier}><small>{t('vip.current')}</small><strong>{tierName(status.tier)}</strong>
+          {status.until && <small>{t('vip.until', { date: new Date(status.until).toLocaleDateString(i18n.language) })}</small>}</div>}
+        <button className="vip-close" autoFocus aria-label={t('common.close')} onClick={() => dialog.current?.close()}>×</button></header>
       <div className="vip-tabs" role="tablist">{tabs.map(([id, label]) =>
         <button key={id} role="tab" id={'vip-tab-' + id} aria-selected={tab === id} aria-controls="vip-panel"
           tabIndex={tab === id ? 0 : -1} onClick={() => setTab(id)}>{t(label)}{(id === 'rewards' ? rewards.ready : id === 'achievements' && achievements.ready) &&
@@ -113,8 +116,6 @@ export const VipMembership = observer(({ portrait, experience }: { portrait: Rea
       <div className="vip-body" role="tabpanel" id="vip-panel" aria-labelledby={'vip-tab-' + tab}>
       {tab !== 'rewards' && tab !== 'achievements' && failed && <p role="alert">{t('vip.failed')} <button onClick={() => setRefresh(n => n + 1)}>{t('vip.retry')}</button></p>}
       {tab !== 'rewards' && tab !== 'achievements' && !status && !failed && <p aria-busy="true">{t('common.loading')}</p>}
-      {tab !== 'rewards' && tab !== 'achievements' && status && <div className="vip-account"><div><small>{t('vip.current')}</small><strong>{tierName(status.tier)}</strong>
-        {status.until && <small className="vip-until">{t('vip.until', { date: new Date(status.until).toLocaleDateString(i18n.language) })}</small>}</div></div>}
       {tab === 'plans' && status && <>
         <ul className="vip-plans">{status.plans.filter(plan => plan.tier > 0).map(plan =>
           <li key={plan.tier} className={'metal-' + plan.tier + (status.tier === plan.tier ? ' current' : '')}>
@@ -146,7 +147,9 @@ export const VipMembership = observer(({ portrait, experience }: { portrait: Rea
         <div className="vip-tools">{(['stats', 'master'] as const).map(action => {
           const allowed = status.plans.find(p => p.tier === status.tier)?.[action] === true;
           return <button key={action} disabled={!allowed} onClick={() => setConfirm(action)}>
-            <b>{t(action === 'stats' ? 'hunt.stats' : 'hunt.master')}</b><small>{action === 'stats' ? tierName(3) : 'VIP'}</small></button>;
+            <i aria-hidden="true">{action === 'stats' ? '↺' : '✦'}</i>
+            <b>{t(action === 'stats' ? 'hunt.stats' : 'hunt.master')}</b>
+            <small>{allowed ? t('vip.available') : t('vip.needs', { plan: action === 'stats' ? tierName(3) : 'VIP' })}</small></button>;
         })}</div>
         {confirm && <div className="vip-confirm" role="group" aria-label={t('hunt.confirm')}>
           <strong>{t(confirm === 'stats' ? 'hunt.stats' : 'hunt.master')}?</strong>

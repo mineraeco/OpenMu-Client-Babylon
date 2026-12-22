@@ -120,6 +120,8 @@ export default {
   'vip.tabRewards': "Phần thưởng",
   'vip.tabBenefits': "Quyền lợi VIP",
   'vip.offlineLeft': "Thời gian cày offline còn lại hôm nay",
+  'vip.available': "Có trong gói của bạn",
+  'vip.needs': "Cần {plan}",
   'vip.offlineResets': "Đặt lại lúc nửa đêm (giờ máy chủ).",
   'spots.title': "Bãi",
   'spots.map': "Bản đồ",

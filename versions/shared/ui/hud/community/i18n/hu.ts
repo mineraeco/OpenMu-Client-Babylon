@@ -120,6 +120,8 @@ export default {
   'vip.tabRewards': "Jutalmak",
   'vip.tabBenefits': "VIP előnyök",
   'vip.offlineLeft': "Mai hátralévő offline fejlődési idő",
+  'vip.available': "Elérhető a csomagodban",
+  'vip.needs': "{plan} szükséges",
   'vip.offlineResets': "Éjfélkor újraindul (szerveridő).",
   'spots.title': "Spotok",
   'spots.map': "Térkép",

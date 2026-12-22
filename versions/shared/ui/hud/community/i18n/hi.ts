@@ -120,6 +120,8 @@ export default {
   'vip.tabRewards': "इनाम",
   'vip.tabBenefits': "VIP लाभ",
   'vip.offlineLeft': "आज ऑफ़लाइन लेवलिंग का बचा समय",
+  'vip.available': "तुम्हारे प्लान में उपलब्ध",
+  'vip.needs': "{plan} चाहिए",
   'vip.offlineResets': "आधी रात को फिर से शुरू होता है (सर्वर समय)।",
   'spots.title': "स्पॉट",
   'spots.map': "नक्शा",

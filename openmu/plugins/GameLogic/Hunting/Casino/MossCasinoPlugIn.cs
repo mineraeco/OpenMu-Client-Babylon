@@ -167,6 +167,7 @@ public sealed class MossCasinoPlugIn : IPlayerTalkToNpcPlugIn, ISupportCustomCon
                 }
 
                 balance += wcoin - settings.Cost;
+                Achievements.AchievementPlugIn.Spent(player, "casino", settings.Cost);
                 if (item is not null)
                 {
                     items.Add(item);

@@ -120,6 +120,8 @@ export default {
   'vip.tabRewards': "보상",
   'vip.tabBenefits': "VIP 혜택",
   'vip.offlineLeft': "오늘 남은 오프라인 레벨업 시간",
+  'vip.available': "내 플랜에서 사용 가능",
+  'vip.needs': "{plan} 필요",
   'vip.offlineResets': "자정에 초기화됩니다 (서버 시간).",
   'spots.title': "사냥터",
   'spots.map': "맵",

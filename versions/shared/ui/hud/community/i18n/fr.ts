@@ -120,6 +120,8 @@ export default {
   'vip.tabRewards': "Récompenses",
   'vip.tabBenefits': "Avantages VIP",
   'vip.offlineLeft': "Leveling hors ligne restant aujourd'hui",
+  'vip.available': "Disponible avec ton forfait",
+  'vip.needs': "Nécessite {plan}",
   'vip.offlineResets': "Repart à minuit (heure du serveur).",
   'spots.title': "Spots",
   'spots.map': "Carte",

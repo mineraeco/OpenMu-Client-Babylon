@@ -120,6 +120,8 @@ export default {
   'vip.tabRewards': "獎勵",
   'vip.tabBenefits': "VIP 特權",
   'vip.offlineLeft': "今日剩餘離線掛機時間",
+  'vip.available': "你的方案可用",
+  'vip.needs': "需要 {plan}",
   'vip.offlineResets': "午夜重置（伺服器時間）。",
   'spots.title': "練級點",
   'spots.map': "地圖",

@@ -120,6 +120,8 @@ export default {
   'vip.tabRewards': "المكافآت",
   'vip.tabBenefits': "مزايا VIP",
   'vip.offlineLeft': "المتبقي من التطوير دون اتصال اليوم",
+  'vip.available': "متاح في خطتك",
+  'vip.needs': "يتطلب {plan}",
   'vip.offlineResets': "يبدأ من جديد عند منتصف الليل (توقيت الخادم).",
   'spots.title': "المواقع",
   'spots.map': "الخريطة",

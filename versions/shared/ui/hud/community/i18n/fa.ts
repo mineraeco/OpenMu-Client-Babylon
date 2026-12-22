@@ -120,6 +120,8 @@ export default {
   'vip.tabRewards': "پاداش‌ها",
   'vip.tabBenefits': "مزایای VIP",
   'vip.offlineLeft': "زمان باقی‌مانده لول‌آپ آفلاین امروز",
+  'vip.available': "در طرح تو موجود است",
+  'vip.needs': "به {plan} نیاز دارد",
   'vip.offlineResets': "نیمه‌شب از نو شروع می‌شود (ساعت سرور).",
   'spots.title': "مکان‌ها",
   'spots.map': "نقشه",

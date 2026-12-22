@@ -120,6 +120,8 @@ export default {
   'vip.tabRewards': "รางวัล",
   'vip.tabBenefits': "สิทธิประโยชน์ VIP",
   'vip.offlineLeft': "เวลาเก็บเลเวลออฟไลน์ที่เหลือวันนี้",
+  'vip.available': "ใช้ได้ในแพ็กเกจของคุณ",
+  'vip.needs': "ต้องใช้ {plan}",
   'vip.offlineResets': "เริ่มใหม่เวลาเที่ยงคืน (เวลาเซิร์ฟเวอร์)",
   'spots.title': "จุดล่า",
   'spots.map': "แผนที่",

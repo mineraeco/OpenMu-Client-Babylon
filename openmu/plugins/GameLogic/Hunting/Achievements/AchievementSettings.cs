@@ -27,35 +27,56 @@ public sealed class AchievementSettings
         new([5_000, 15_000, 30_000], [Star(Item(12, 30)), Star(150), Star(0)]),
     ];
 
-    /// <summary>Every other achievement.</summary>
+    /// <summary>
+    /// The elites of Vulcanus (owner, 22 December 2026): few of them are born, so 30,000 kills took a lifetime. They keep
+    /// the prizes of their tier with these goals.
+    /// </summary>
+    public short[] EliteMonsters { get; set; } = [481, 483, 485, 488, 491];
+
+    /// <summary>The goals of <see cref="EliteMonsters"/>.</summary>
+    public long[] EliteGoals { get; set; } = [500, 1_500, 3_000];
+
+    /// <summary>
+    /// Every other achievement. The titles of the bosses grow with the boss (owner, 22 December 2026): the mini-bosses
+    /// give the least, then the invasions, Kalima and the Imperial Guardian, then Kundun and Erohim, then the bosses of
+    /// the new maps, and Medusa the most.
+    /// </summary>
     public List<AchievementDefinition> Achievements { get; set; } =
     [
         Define("resets", AchievementKind.Resets, [], [100, 250, 500], Big, Title("noSocialLife", attack: 500, defense: 500)),
         Define("tower", AchievementKind.TowerFloor, [], [50, 150, 250], Big, Title("rapunzel", defense: 500, health: 1_000)),
         Define("zen", AchievementKind.Zen, [], [10_000_000_000, 100_000_000_000, 1_000_000_000_000], Medium, Title("elonMusk", zen: 10)),
 
+        // The mini-bosses: Ice Queen and Gorgon come back in 30 minutes, Hydra and Balrog in 2.5 (owner, 22 December 2026).
         Define("iceQueen", AchievementKind.MonsterKills, [25], [25, 100, 500], Medium, Title("queenThawer", experience: 2)),
-        Define("gorgon", AchievementKind.MonsterKills, [18], [25, 100, 500], Medium, Title("stoneProof", defense: 270)),
+        Define("gorgon", AchievementKind.MonsterKills, [18], [25, 100, 500], Medium, Title("stoneProof", defense: 100)),
+        Define("hydra", AchievementKind.MonsterKills, [49], [100, 500, 1_500], Medium, Title("fishermansTale", health: 150)),
+        Define("balrog", AchievementKind.MonsterKills, [38], [100, 500, 1_500], Medium, Title("youShallNotPass", attack: 150)),
 
         Define("kalimaIllusions", AchievementKind.BossKills, [161, 181, 189, 197, 267], [50, 200, 500], Big, Title("seenThisMovie", health: 400)),
-        Define("kalimaSix", AchievementKind.BossKills, [338], [15, 60, 200], Big, Title("fairIllusionist", attack: 40)),
-        Define("kundun", AchievementKind.BossKills, [275], [10, 50, 150], Big, Title("kundunWho", attack: 80)),
-        Define("erohim", AchievementKind.BossKills, [295], [10, 50, 150], Big, Title("erohimCollector", defense: 80)),
-        Define("selupan", AchievementKind.BossKills, [459], [5, 20, 60], Rare, Title("spiderExterminator", health: 1_000)),
-        Define("nightmare", AchievementKind.BossKills, [361], [3, 15, 50], Rare, Title("chronicInsomnia", health: 600)),
-        Define("maya", AchievementKind.BossKills, [362, 363], [5, 25, 75], Big, Title("mayaManicure", defense: 60)),
-        Define("balgass", AchievementKind.BossKills, [349], [3, 10, 30], Rare, Title("notAfraidOfWolves", attack: 60)),
+        Define("kalimaSix", AchievementKind.BossKills, [338], [15, 60, 200], Big, Title("fairIllusionist", attack: 300)),
+        Define("kundun", AchievementKind.BossKills, [275], [10, 50, 150], Big, Title("kundunWho", attack: 500)),
+        Define("erohim", AchievementKind.BossKills, [295], [10, 50, 150], Big, Title("erohimCollector", defense: 500)),
+        Define("selupan", AchievementKind.BossKills, [459], [5, 20, 60], Rare, Title("spiderExterminator", defense: 300, health: 1_000)),
+        Define("nightmare", AchievementKind.BossKills, [361], [3, 15, 50], Rare, Title("chronicInsomnia", health: 800)),
+        Define("maya", AchievementKind.BossKills, [362, 363], [5, 25, 75], Big, Title("mayaManicure", defense: 600)),
+        Define("balgass", AchievementKind.BossKills, [349], [3, 10, 30], Rare, Title("notAfraidOfWolves", attack: 600)),
         Define("gaion", AchievementKind.BossKills, [504], [5, 25, 75], Rare, Title("firedGaion", health: 600)),
-        Define("guardians", AchievementKind.BossKills, [505, 506, 507, 508, 509, 510, 511], [10, 50, 150], Big, Title("clubBouncer", defense: 60)),
-        Define("golden", AchievementKind.BossKills, [43, 53, 54, 78, 79, 80, 81, 82, 83], [50, 250, 1_000], Big, Title("goldDigger", health: 400)),
-        Define("redDragon", AchievementKind.BossKills, [44], [10, 50, 150], Big, Title("dragonTamer", attack: 60)),
-        Define("whiteWizard", AchievementKind.BossKills, [135], [10, 50, 150], Big, Title("wandSnatcher", defense: 60)),
+        Define("guardians", AchievementKind.BossKills, [505, 506, 507, 508, 509, 510, 511], [10, 50, 150], Big, Title("clubBouncer", defense: 300)),
+        Define("golden", AchievementKind.BossKills, [43, 53, 54, 78, 79, 80, 81, 82, 83], [50, 250, 1_000], Big, Title("goldDigger", health: 300)),
+        Define("redDragon", AchievementKind.BossKills, [44], [10, 50, 150], Big, Title("dragonTamer", attack: 250)),
+        Define("whiteWizard", AchievementKind.BossKills, [135], [10, 50, 150], Big, Title("wandSnatcher", defense: 250)),
         // Medusa returns 8 hours after her death; her title is the strongest of a single boss (owner, 14 December 2026).
         Define("medusa", AchievementKind.BossKills, [561], [5, 10, 25], Rare, Title("perseusHeir", attack: 1_000, defense: 1_000, health: 1_000)),
         Define("allBosses", AchievementKind.AllBosses, [], [1], [Star(0)], Title("bossOfBosses", attack: 1_500, defense: 500, health: 500, mana: 500)),
 
         Define("pk", AchievementKind.PlayerKills, [], [50, 100, 500], Medium, Title("cpfCanceler", attack: 500)),
         Define("coliseum", AchievementKind.ColiseumWins, [], [25, 100, 500], Big, Title("oneOnOneBoss", attack: 500)),
+
+        // The WCoin of the account spent by the character: in the WCoin shop, at Moss and at the Bicheiro (owner, 22 December 2026).
+        Define("wcoinSpent", AchievementKind.WCoinSpent, [], [10_000, 100_000, 500_000], Medium, Title("pixKing", zen: 5)),
+        Define("casino", AchievementKind.Casino, [], [2_500, 25_000, 100_000], Medium, Title("tigerAddict", zen: 2)),
+        Define("bicho", AchievementKind.Bicho, [], [5_000, 50_000, 150_000], Medium, Title("dreamtOfTheAnimal", experience: 2)),
 
         Define("devilSquare", AchievementKind.Event, [1], [25, 100, 250], EventPrizes, Title("squareDevil", experience: 2)),
         Define("bloodCastle", AchievementKind.Event, [2], [25, 100, 250], EventPrizes, Title("castleCaretaker", experience: 2)),
@@ -178,6 +199,15 @@ public enum AchievementKind
 
     /// <summary>The Spots monsters listed under a map (<see cref="AchievementSettings.MapTitles"/>) with all their stars.</summary>
     MapCollection,
+
+    /// <summary>The WCoin the character spent in the WCoin shop.</summary>
+    WCoinSpent,
+
+    /// <summary>The WCoin the character spent on spins at Moss's casino.</summary>
+    Casino,
+
+    /// <summary>The WCoin the character bet at the Bicheiro.</summary>
+    Bicho,
 }
 
 /// <summary>The title of a map's hunting.</summary>

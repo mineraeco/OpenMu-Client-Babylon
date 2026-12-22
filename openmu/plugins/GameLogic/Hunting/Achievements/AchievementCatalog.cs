@@ -104,6 +104,9 @@ internal static class AchievementCatalog
                 AchievementKind.BossKills => entry.Targets.Sum(monster => counts.Bosses.GetValueOrDefault(monster)),
                 AchievementKind.Event => entry.Targets.Sum(type => counts.Count("event", type)),
                 AchievementKind.Jewels => entry.Targets.Sum(jewel => counts.Count("jewel", jewel)),
+                AchievementKind.WCoinSpent => counts.Count("wcoin", 0),
+                AchievementKind.Casino => counts.Count("casino", 0),
+                AchievementKind.Bicho => counts.Count("bicho", 0),
                 _ => -1,
             };
             if (amount >= 0)
@@ -158,7 +161,7 @@ internal static class AchievementCatalog
                 "monster:" + monster.Key,
                 AchievementKind.MonsterKills,
                 [monster.Key],
-                tiers[tier].Goals,
+                settings.EliteMonsters.Contains(monster.Key) && settings.EliteGoals.Length > 0 ? settings.EliteGoals : tiers[tier].Goals,
                 tiers[tier].Stars,
                 settings.MonsterTitle,
                 monster.Key,

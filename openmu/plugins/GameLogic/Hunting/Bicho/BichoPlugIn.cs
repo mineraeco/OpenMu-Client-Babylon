@@ -230,6 +230,7 @@ public sealed class BichoPlugIn : IPlayerTalkToNpcPlugIn, IPeriodicTaskPlugIn, I
         }
 
         await player.ApplyPendingCashShopCoinGrantsAsync().ConfigureAwait(false);
+        Achievements.AchievementPlugIn.Spent(player, "bicho", amount);
         player.Logger.LogInformation("Jogo do Bicho: {character} bet {amount} WCoin on animal {animal}.", character.Name, amount, animal);
         return null;
     }

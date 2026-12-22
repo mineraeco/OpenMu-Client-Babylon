@@ -120,6 +120,8 @@ export default {
   'vip.tabRewards': "Recompense",
   'vip.tabBenefits': "Beneficii VIP",
   'vip.offlineLeft': "Timp de levelare offline rămas azi",
+  'vip.available': "Disponibil în planul tău",
+  'vip.needs': "Necesită {plan}",
   'vip.offlineResets': "Reîncepe la miezul nopții (ora serverului).",
   'spots.title': "Spoturi",
   'spots.map': "Hartă",

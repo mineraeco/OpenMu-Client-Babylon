@@ -120,6 +120,8 @@ export default {
   'vip.tabRewards': "報酬",
   'vip.tabBenefits': "VIP特典",
   'vip.offlineLeft': "本日のオフラインレベリング残り時間",
+  'vip.available': "あなたのプランで利用可能",
+  'vip.needs': "{plan}が必要",
   'vip.offlineResets': "深夜0時にリセット（サーバー時間）",
   'spots.title': "狩場",
   'spots.map': "マップ",
