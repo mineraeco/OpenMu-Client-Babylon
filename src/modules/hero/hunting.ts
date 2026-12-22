@@ -325,16 +325,16 @@ export async function vaultTabRequest(tab: number): Promise<{ vaultTabs: VaultTa
 }
 
 /** MekkaMU: the wardrobe (`openmu/plugins/GameLogic/Hunting/Dyes`): the account's dyes and the hero's choice. */
-export type Wardrobe = { owned: number[]; wing: number; cape: number; armor?: number };
-export type DyeChanged = { name: string; wing: number; cape: number; armor?: number };
+export type Wardrobe = { owned: number[]; wing: number; cape: number; armor?: number; weapon?: number };
+export type DyeChanged = { name: string; wing: number; cape: number; armor?: number; weapon?: number };
 const wardrobeRequests = moduleRequest<{ id: number; dyes?: Wardrobe; dye?: { refusal: string | null; dyes?: Wardrobe } }>('Wardrobe', r => !!r.dyes || !!r.dye);
 /** The hero's wardrobe. */
 export async function wardrobeRequest(): Promise<Wardrobe> {
   const reply = await wardrobeRequests.request({ op: 'dyes' });
-  return reply.dyes ?? { owned: [], wing: 0, cape: 0, armor: 0 };
+  return reply.dyes ?? { owned: [], wing: 0, cape: 0, armor: 0, weapon: 0 };
 }
 /** Puts a dye on the hero's wings or cape (0 takes it off); the answer has why it was refused (null when it went through). */
-export async function dyeRequest(part: 'wing' | 'cape' | 'all' | 'armor', dye: number): Promise<{ refusal: string | null; dyes?: Wardrobe }> {
+export async function dyeRequest(part: 'wing' | 'cape' | 'all' | 'armor' | 'weapon', dye: number): Promise<{ refusal: string | null; dyes?: Wardrobe }> {
   const reply = await wardrobeRequests.request({ op: 'dye', kind: part, count: dye });
   return reply.dye ?? { refusal: 'failed' };
 }

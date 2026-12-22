@@ -3,10 +3,13 @@ import {
   Matrix,
   Vector3,
   type Scene,
+  type StandardMaterial,
+  type Texture,
   type TransformNode,
 } from '../render/babylon/exports';
 import { ModelObject } from '../render/modelObject';
-import { ARMOR_DYE_COLOURS } from './dyes';
+import { ARMOR_DYE_COLOURS, isDarkDye } from './dyes';
+import { subtractMaterial } from '../fx/model';
 import { CharacterClassNumber, PlayerClass, getBaseClass } from '../../core/types';
 import { Entity, World, type Item } from '../../ecs/world';
 import { PlayerAction } from '@versions/shared/objects/enum';
@@ -589,21 +592,66 @@ export class PlayerObject extends ModelObject {
     this.#armorWorn = worn;
   }
 
+  /** MekkaMU: the dye of the weapons, shields and books in both hands (owner, 22 December 2026). */
+  #weaponDye = 0;
+
+  /** MekkaMU: paints what the character holds, in either hand, in a dye of the wardrobe (`actors/dyes.ts`). */
+  setWeaponDye(dye: number): void {
+    this.#weaponDye = dye;
+  }
+
   #paintArmor(): void {
     // A worn helm is drawn by HelmMask (the head stays in Helm); both follow the helm slot.
-    const parts = [this.HelmMask, this.Helm, this.Armor, this.Pants, this.Gloves, this.Boots];
+    // The hands hold an item whenever they draw one, so the weapons take their dye with no check.
+    const parts = [this.HelmMask, this.Helm, this.Armor, this.Pants, this.Gloves, this.Boots, this.Weapon1, this.Weapon2];
     const worn = [this.#armorWorn[0], ...this.#armorWorn];
     parts.forEach((part, i) => {
       const gltf = part.gltf;
       if (!gltf) return;
-      const dye = worn[i] ? this.#armorDye : 0;
+      const dye = i >= 6 ? this.#weaponDye : worn[i] ? this.#armorDye : 0;
       const done = this.#dyedParts.get(part);
       if (done && done.gltf === gltf && done.dye === dye) return;
       this.#dyedParts.set(part, { gltf, dye });
       const tint = ARMOR_DYE_COLOURS[dye];
       // The skin and hair meshes (`metadata.skinTexture`) are the character's, not the armour's.
       for (const mesh of gltf.mesh.getChildMeshes(false)) (mesh.metadata ??= {}).tint = mesh.metadata.skinTexture === true ? undefined : tint;
+      this.#darkenCards(part, gltf, isDarkDye(tint));
     });
+  }
+
+  /** The black cards `#darkenCards` made, by part: each holds its mesh's sheet. */
+  readonly #darkCards = new Map<ModelObject, StandardMaterial[]>();
+
+  /**
+   * MekkaMU: a black dye can't darken an additive card, so the veil of the Elf's Divine pants vanished (owner,
+   * 22 December 2026). As on a black wing (`WingObject`), each additive card is drawn over the scene instead, black,
+   * its sheet's brightness the cover; back to its own material when the dye goes.
+   */
+  #darkenCards(part: ModelObject, gltf: NonNullable<ModelObject['gltf']>, on: boolean): void {
+    const owned = this.#darkCards.get(part) ?? [];
+    for (const mesh of gltf.mesh.getChildMeshes(false)) {
+      const meta = (mesh.metadata ??= {});
+      if (!on) {
+        if (meta.darkCardFrom) {
+          mesh.material = meta.darkCardFrom;
+          meta.darkCardFrom = undefined;
+          meta.brightMesh = true;
+        }
+        continue;
+      }
+      if (meta.darkCardFrom || meta.skinTexture === true || mesh.material?.alphaMode !== ADDITIVE_ALPHA_MODE) continue;
+      meta.darkCardFrom = mesh.material;
+      const sheet = (meta.diffuseTexture as Texture | undefined)?.clone() ?? null;
+      mesh.material = subtractMaterial(mesh.getScene(), sheet, owned);
+      if (sheet) sheet.level = DARK_CARD_COVERAGE;
+      // Kept out of the glow mask, or the tone pass adds the sheet back (`fx/model.ts`).
+      meta.brightMesh = false;
+    }
+    if (!on) {
+      for (const material of owned) material.dispose(false, true);
+      owned.length = 0;
+    }
+    this.#darkCards.set(part, owned);
   }
 
   Update(gameTime: World['gameTime']): void {
@@ -619,6 +667,8 @@ export class PlayerObject extends ModelObject {
   }
 
   dispose(): void {
+    for (const owned of this.#darkCards.values()) for (const material of owned) material.dispose(false, true);
+    this.#darkCards.clear();
     // Not children (their own roots), so the base does not reach them.
     this.GmMark.dispose();
     this.Cloth.dispose();
@@ -628,6 +678,11 @@ export class PlayerObject extends ModelObject {
 }
 
 const PLAYER_SHADOW_MIN_ALPHA = 0.5;
+
+/** `BlendState.ALPHA_ONEOE`'s blend: an additive card (`modelLoader.getMaterial`). */
+const ADDITIVE_ALPHA_MODE = 6;
+/** How much a black card's sheet covers: its brightness times this, as on a black wing. */
+const DARK_CARD_COVERAGE = 3;
 
 /** What the pants' cloth hangs on: the character (`o`, its bones and turn) and the part's meshes (`iBMDType`). */
 function pantsBody(player: PlayerObject): ClothBody {

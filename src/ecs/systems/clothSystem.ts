@@ -87,6 +87,7 @@ function clothSystem(world: World) {
       model.Wings.setDye(dyes.wing);
       const look = e.charAppearance;
       model.setArmorDye(dyes.armor, [!!look?.helm, !!look?.armor, !!look?.pants, !!look?.gloves, !!look?.boots]);
+      model.setWeaponDye(dyes.weapon);
       pants?.setDye(look?.pants ? dyes.armor : 0);
     }
     const buffs = e.buffs;

@@ -61,17 +61,20 @@ export function dyeSwatch(dye: number): string {
 }
 
 /** The dyes the characters in view wear, by name, as the server tells them (`modules/hero/dyes.ts` writes it). */
-const worn = new Map<string, { wing: number; cape: number; armor: number }>();
-const NONE = { wing: 0, cape: 0, armor: 0 } as const;
+const worn = new Map<string, { wing: number; cape: number; armor: number; weapon: number }>();
+const NONE = { wing: 0, cape: 0, armor: 0, weapon: 0 } as const;
 
 /** The dyes the named character wears; none for a name the server didn't tell. */
-export function dyesOf(name: string | undefined): { readonly wing: number; readonly cape: number; readonly armor: number } {
+export function dyesOf(name: string | undefined): { readonly wing: number; readonly cape: number; readonly armor: number; readonly weapon: number } {
   return (name && worn.get(name.trimEnd())) || NONE;
 }
 
-/** Remembers what the named character wears (all 0 forgets it). The armour's colour is its own (owner, 21 December 2026). */
-export function setDyesOf(name: string, wing: number, cape: number, armor = 0): void {
-  if (wing || cape || armor) worn.set(name.trimEnd(), { wing, cape, armor });
+/**
+ * Remembers what the named character wears (all 0 forgets it). The armour's colour is its own (owner, 21 December 2026),
+ * and so is the weapons' (owner, 22 December 2026).
+ */
+export function setDyesOf(name: string, wing: number, cape: number, armor = 0, weapon = 0): void {
+  if (wing || cape || armor || weapon) worn.set(name.trimEnd(), { wing, cape, armor, weapon });
   else worn.delete(name.trimEnd());
 }
 

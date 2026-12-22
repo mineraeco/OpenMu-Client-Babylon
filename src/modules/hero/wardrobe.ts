@@ -52,7 +52,7 @@ export function toggleWardrobe(): void {
 }
 
 /** Puts a dye on the hero's wings and cape, or on the armour, 0 for their own colours. */
-export async function chooseDye(dye: number, part: 'all' | 'armor' = 'all'): Promise<void> {
+export async function chooseDye(dye: number, part: 'all' | 'armor' | 'weapon' = 'all'): Promise<void> {
   if (state.busy) return;
   runInAction(() => {
     state.busy = true;
@@ -64,14 +64,14 @@ export async function chooseDye(dye: number, part: 'all' | 'armor' = 'all'): Pro
     state.refusal = answer.refusal;
     if (answer.dyes) {
       state.data = answer.dyes;
-      if (Hero.name) setDyesOf(Hero.name, answer.dyes.wing, answer.dyes.cape, answer.dyes.armor ?? 0);
+      if (Hero.name) setDyesOf(Hero.name, answer.dyes.wing, answer.dyes.cape, answer.dyes.armor ?? 0, answer.dyes.weapon ?? 0);
     }
   });
 }
 
 /** Hears the dyes the characters online change; the hero module installs it. */
 export function installWardrobe(): void {
-  listenDyes(change => setDyesOf(change.name, change.wing, change.cape, change.armor ?? 0));
+  listenDyes(change => setDyesOf(change.name, change.wing, change.cape, change.armor ?? 0, change.weapon ?? 0));
   // A colour bought while the wardrobe is open shows unlocked once the shop closes; the shop knows the colours the
   // account has, which it doesn't sell twice.
   reaction(() => ItemShop.open, open => {
