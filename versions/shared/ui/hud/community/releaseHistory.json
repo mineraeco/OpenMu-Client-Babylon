@@ -1,5 +1,23 @@
 [
   {
+    "version": "alpha-1.4.39",
+    "publishedAt": "2026-12-22T16:25:00-03:00",
+    "notes": {
+      "pt": [
+        "Talismãs: Talisman of Luck e Talisman of Chaos Assembly agora só empilham de 10 em 10, como as joias. O Agrupar monta pilhas de 10 e deixa o resto solto; pilhas quebradas são refeitas.",
+        "Lahap: os talismãs aparecem em Combinar (botão 10) e as pilhas em Desfazer, que volta a pilha para talismãs soltos. Sem taxa."
+      ],
+      "en": [
+        "Talismans: Talisman of Luck and Talisman of Chaos Assembly now stack only by tens, like jewels. Group makes stacks of 10 and leaves the rest loose; uneven stacks are rebuilt.",
+        "Lahap: talismans show under Combine (10 button) and stacks under Undo, which turns a stack back into loose talismans. No fee."
+      ],
+      "es": [
+        "Talismanes: Talisman of Luck y Talisman of Chaos Assembly ahora solo se apilan de 10 en 10, como las joyas. Agrupar arma pilas de 10 y deja el resto suelto; las pilas incompletas se rehacen.",
+        "Lahap: los talismanes aparecen en Combinar (botón 10) y las pilas en Deshacer, que vuelve la pila a talismanes sueltos. Sin tarifa."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.38",
     "publishedAt": "2026-12-22T15:45:00-03:00",
     "notes": {
