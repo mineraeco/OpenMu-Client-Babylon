@@ -150,12 +150,15 @@
   width: min(700px, 94vw);
   .vip-heading { gap: 14px; padding: 12px 18px; background: linear-gradient(#2d2725, #241f1f); }
   .vip-heading > div:first-child { margin-right: auto; }
+  // The running plan in its metal: a thin border and a tint, Bronze, Prata or Gold (owner, 22 December 2026).
   .vip-plan-chip {
-    --metal: #b9ab97; display: grid; justify-items: end; line-height: 1.15; padding: 4px 12px;
-    border: 1px solid #5d4f40; border-inline-end: 3px solid var(--metal); border-radius: 6px; background: #1d1919;
+    --metal: #b9ab97; --tint: #1d1919; display: grid; justify-items: end; line-height: 1.15; padding: 4px 12px;
+    border: 1px solid var(--metal); border-radius: 6px; background: var(--tint);
     strong { font: bold 16px Georgia, serif; color: var(--metal); }
-    small { font-size: 10px; }
-    &.metal-1 { --metal: #d4a180; } &.metal-2 { --metal: #c6d1df; } &.metal-3 { --metal: #edca82; }
+    small { font-size: 10px; color: var(--metal); opacity: .8; }
+    &.metal-1 { --metal: #d9a07a; --tint: #3a2519; }
+    &.metal-2 { --metal: #d3dbe6; --tint: #2a2f37; }
+    &.metal-3 { --metal: #f0cc7e; --tint: #3d3116; }
   }
   .vip-tabs { gap: 6px; padding: 10px 18px; border-bottom: 1px solid var(--edge); }
   .vip-tabs button { margin: 0; padding: 6px 14px; border: 1px solid #4a4036; border-radius: 999px; background: #1f1b1b; }
@@ -202,9 +205,9 @@
   .ach-sections { gap: 6px; }
   .ach-sections button { border-radius: 999px; padding: 4px 12px; background: #1f1b1b; border-color: #4a4036; }
   .ach-sections button[aria-pressed='true'] { color: #23190d; background: var(--accent); border-color: var(--accent); font-weight: 700; }
-  .ach-row { gap: 6px; padding: 10px 12px; border-radius: 8px; background: var(--card); border-color: var(--card-edge); border-inline-start: 3px solid #5d4f40; }
-  .ach-row.ready { border-color: #7ba98a; border-inline-start-color: #a4e4af; background: #232822; }
-  .ach-row.done { border-inline-start-color: var(--accent); }
+  .ach-row { gap: 6px; padding: 10px 12px; border-radius: 8px; background: var(--card); border: 1px solid var(--card-edge); }
+  .ach-row.ready { border-color: #7ba98a; background: #232822; }
+  .ach-row.done { border-color: #8a7146; }
   .ach-head strong { font-size: 14px; }
   .ach-bar { height: 8px; border-radius: 99px; background: #1a1617; border: 1px solid #3a322b; overflow: hidden; }
   .ach-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #6f9b7c, #a4e4af); }
