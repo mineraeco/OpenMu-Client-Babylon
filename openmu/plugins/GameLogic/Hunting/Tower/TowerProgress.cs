@@ -41,7 +41,7 @@ internal static class TowerProgress
     }
 
     /// <summary>Saves the clear and its reward in one step, then hands the reward over.</summary>
-    /// <returns>What was really given: the account gets the WCoin of a floor only once. Null, when the floor isn't the next one of the character.</returns>
+    /// <returns>What was really given: the account gets the prize of a floor only once. Null, when the floor isn't the next one of the character.</returns>
     public static async ValueTask<TowerReward?> ClearAsync(Player player, Character character, int floor, TowerReward reward, bool party)
     {
         Guid[] queued;
@@ -62,6 +62,12 @@ internal static class TowerProgress
 
             reward = reward with { WCoin = reader.GetInt32(0) };
             queued = reader.GetFieldValue<Guid[]>(1);
+
+            // The account already took this floor's prize (owner, 22 December 2026: once for each account and tower).
+            if (queued.Length == 0)
+            {
+                reward = reward with { Items = [] };
+            }
         }
 
         // The reward is already in the database. Whatever fails here is delivered by the next login.
