@@ -5,7 +5,7 @@ import { DurabilityBar } from './durabilityBar';
 import { Capacity } from '@/modules/inventory/capacity';
 import { serverSetting } from '@/modules/servers/serverManifest';
 import { COMMUNITY_VAULT_WIDTH } from '../vault/layout';
-import { ExpansionShortcut, ExpansionWindow, EXTENSION_HEIGHT } from './expansionWindow';
+import { ExpansionBuy, ExpansionShortcut, ExpansionWindow, EXTENSION_HEIGHT } from './expansionWindow';
 import { COMMUNITY_MIX_WIDTH } from '../chaos_machine/layout';
 import { PlayerWindow } from '../_shared/playerWindow';
 import { MuWindows } from '@/controllers/interface/windowManager';
@@ -624,11 +624,16 @@ export const Inventory = observer(() => {
   }
 
 
+  // MekkaMU: the + that buys a row of the bag sits by the X while the bag has no extension, then under the last unlocked
+  // row of the extension window, until all four are bought (owner, 22 December 2026).
+  const canExpand = community && Capacity.extensions < InventoryConstants.MaximumNumberOfExtensions;
+  const buyExtension = () => { if (Economy.vaultOpen) Economy.closeVault(); ItemShop.openExpansion(162); };
+
   const actions = [
     // MekkaMU: the community bar shows the repair as a hammer drawn in the line of the bag icon (owner, 21-22 December 2026).
     { x: REPAIR_BUTTON_X, file: REPAIR_SPRITE, label: community ? <i className="inventory-repair-icon" aria-hidden="true" /> : t('shop.repair'), className: 'inventory-repair', tooltip: t(REPAIR_TOOLTIP), disabled: !Merchant.canRepair, checked: Merchant.repairMode, onClick: () => Merchant.toggleRepairMode() },
     { x: SHOP_BUTTON_X, file: SHOP_SPRITE, label: community ? <i className="inventory-shop-icon" aria-hidden="true" /> : t(SHOP_TOOLTIP), className: 'inventory-shop', tooltip: t(SHOP_TOOLTIP), checked: Economy.myShopOpen, onClick: () => Economy.toggleMyShop() },
-    { x: EXPAND_BUTTON_X, file: EXPAND_SPRITE, label: '+', className: 'inventory-expand', tooltip: t(EXPAND_TOOLTIP), disabled: !community || Capacity.extensions >= InventoryConstants.MaximumNumberOfExtensions, onClick: () => { if (Economy.vaultOpen) Economy.closeVault(); ItemShop.openExpansion(162); } },
+    { x: EXPAND_BUTTON_X, file: EXPAND_SPRITE, label: '+', className: 'inventory-expand', tooltip: t(EXPAND_TOOLTIP), disabled: !community || Capacity.extensions >= InventoryConstants.MaximumNumberOfExtensions, onClick: buyExtension },
   ];
 
   function closeInventory() {
@@ -648,6 +653,9 @@ export const Inventory = observer(() => {
       label={t(TITLE)}
       headerAction={Capacity.extensions > 0 && extensionMinimized ? <>
         <ExpansionShortcut onRestore={() => setExtensionMinimized(false)} />
+        <button type="button" data-no-drag aria-label={t('common.close')} onClick={closeInventory}>×</button>
+      </> : Capacity.extensions === 0 && canExpand ? <>
+        <ExpansionBuy onClick={uiClick(buyExtension)} />
         <button type="button" data-no-drag aria-label={t('common.close')} onClick={closeInventory}>×</button>
       </> : undefined}
       className={`inventory${Merchant.repairMode ? ' repair-mode' : ''}`}
@@ -696,8 +704,11 @@ export const Inventory = observer(() => {
           <span>WCoin<b>{playerData.wcoin?.toLocaleString(i18n.language) ?? '…'}</b></span>
         </div> : <div className="player-wallet"><span>{t('common.zen')}</span><b>{playerData.money.toLocaleString(i18n.language)}</b></div>}
         <footer className="player-window-actions" data-no-drag>
-          {actions.map(action => <button type="button" key={action.file} className={action.className} title={action.tooltip} aria-label={action.tooltip}
+          {actions.filter(action => action.className !== 'inventory-expand').map(action => <button type="button" key={action.file} className={action.className} title={action.tooltip} aria-label={action.tooltip}
             aria-pressed={action.checked} disabled={action.disabled} onClick={uiClick(action.onClick)}>{action.label}</button>)}
+          {/* MekkaMU: Group jewels where the + was; the + went up by the X (owner, 22 December 2026). */}
+          <button type="button" className="inventory-group" title={t('jewelGroup.button')} aria-label={t('jewelGroup.button')}
+            onClick={uiClick(() => { void JewelMix.group('bag'); })}><i className="inventory-group-icon" aria-hidden="true" /></button>
           {/* MekkaMU: the S key's arrange as a button too (owner, 22 December 2026). */}
           <button type="button" className="inventory-sort" title={t('keys.sortInventory')} aria-label={t('keys.sortInventory')}
             onClick={uiClick(() => InventorySort.start())}>⇅</button>
@@ -744,7 +755,8 @@ export const Inventory = observer(() => {
       </>}
     </PlayerWindow>
     {community && Capacity.extensions > 0 && !extensionMinimized && <ExpansionWindow count={Capacity.extensions}
-      onMinimize={() => setExtensionMinimized(true)} onClose={closeInventory}>
+      onMinimize={() => setExtensionMinimized(true)} onClose={closeInventory}
+      onBuy={canExpand ? uiClick(buyExtension) : undefined}>
       {Array.from({ length: Capacity.extensions }, (_, page) => <InventoryGrid key={page}
         first={FIRST_SLOT + SQUARES + page * InventoryConstants.RowsOfOneExtension * COLUMNS}
         rows={InventoryConstants.RowsOfOneExtension} left={GRID_X} top={36 + page * EXTENSION_HEIGHT}

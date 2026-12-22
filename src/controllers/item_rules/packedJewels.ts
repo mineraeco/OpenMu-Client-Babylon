@@ -22,7 +22,8 @@ export function isFiveCountPiece(group: number, num: number): boolean {
 export function stackCount(item: { group: number; num: number; lvl?: number; durability?: number }): number {
   if (isPackedJewel(item.group, item.num)) return ((item.lvl ?? 0) + 1) * 10;
   if (item.group !== 14) return 0;
-  if (item.num === 29 || (item.num === 21 && item.lvl === 3) || isFiveCountPiece(item.group, item.num)) return item.durability ?? 0;
+  // MekkaMU: the talismans of Luck and of Chaos Assembly stack to 10 (owner, 22 December 2026).
+  if (item.num === 29 || item.num === 53 || item.num === 96 || (item.num === 21 && item.lvl === 3) || isFiveCountPiece(item.group, item.num)) return item.durability ?? 0;
   for (const [first, last] of STACKING_POTIONS) {
     if (item.num >= first && item.num <= last) return item.durability ?? 0;
   }

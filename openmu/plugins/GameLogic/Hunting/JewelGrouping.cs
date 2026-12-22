@@ -15,12 +15,16 @@ using MUnique.OpenMU.GameLogic.Views.Vault;
 /// <summary>
 /// MekkaMU: the Group button (owner, 22 December 2026), at Lahap for the bag and in the vault for the vault. Every jewel
 /// the storage holds, packs and loose ones, goes into the fewest packs: a pack of 10 and one of 20 make one of 30, and
-/// so on up to 50. Loose jewels go in by tens, at Lahap's fee for them; packs which only join cost nothing.
+/// so on up to 50. Loose jewels go in by tens, at Lahap's fee for them; packs which only join cost nothing. The
+/// Talisman of Luck and the Talisman of Chaos Assembly join into stacks of 10, for free (owner, 22 December 2026).
 /// </summary>
 internal static class JewelGrouping
 {
     /// <summary>The biggest pack, in jewels: level 4.</summary>
     public const int BiggestPack = 50;
+
+    /// <summary>The talismans which join into stacks: Talisman of Luck and Talisman of Chaos Assembly (group 14).</summary>
+    private static readonly short[] Talismans = [53, 96];
 
     /// <summary>Lahap's fee for a loose jewel packed (ItemStackAction: 500 000 a ten).</summary>
     public const int FeePerLooseJewel = 50_000;
@@ -32,8 +36,10 @@ internal static class JewelGrouping
         var vault = where == "vault";
         IStorage? storage = vault ? player.Vault : player.Inventory;
         var npc = player.OpenedNpc?.Definition.NpcWindow;
-        if (storage is null || player.PlayerState.CurrentState != PlayerState.NpcDialogOpened
-            || npc != (vault ? NpcWindow.VaultStorage : NpcWindow.Lahap))
+        // The bag groups at Lahap or from the inventory's own button with no dialog open (owner, 22 December 2026).
+        var bagFromInventory = !vault && player.PlayerState.CurrentState == PlayerState.EnteredWorld;
+        if (storage is null || (!bagFromInventory && (player.PlayerState.CurrentState != PlayerState.NpcDialogOpened
+            || npc != (vault ? NpcWindow.VaultStorage : NpcWindow.Lahap))))
         {
             return new { refusal = "closed" };
         }
@@ -61,7 +67,29 @@ internal static class JewelGrouping
             plans.Add((mix, [.. packs, .. loose.Take(looseUsed)], sizes, looseUsed));
         }
 
-        if (plans.Count == 0)
+        var talismanPlans = new List<(ItemDefinition Definition, List<Item> Taken, List<int> Stacks)>();
+        foreach (var number in Talismans)
+        {
+            var items = storage.Items.Where(item => (vault || IsBagSlot(item.ItemSlot)) && item.Definition is { Group: 14 } definition && definition.Number == number).ToList();
+            if (items.Count < 2 || items[0].Definition is not { } definition || definition.Durability < 2)
+            {
+                continue;
+            }
+
+            var pieces = items.Sum(item => Math.Max(1, (int)item.Durability));
+            var stacks = new List<int>();
+            for (var left = pieces; left > 0; left -= Math.Min(left, definition.Durability))
+            {
+                stacks.Add(Math.Min(left, definition.Durability));
+            }
+
+            if (stacks.Count < items.Count)
+            {
+                talismanPlans.Add((definition, items, stacks));
+            }
+        }
+
+        if (plans.Count == 0 && talismanPlans.Count == 0)
         {
             return new { refusal = "nothing" };
         }
@@ -103,6 +131,39 @@ internal static class JewelGrouping
                 if (!vault)
                 {
                     await player.InvokeViewPlugInAsync<IItemAppearPlugIn>(p => p.ItemAppearAsync(pack)).ConfigureAwait(false);
+                }
+            }
+        }
+
+        foreach (var (definition, taken, stacks) in talismanPlans)
+        {
+            foreach (var item in taken)
+            {
+                var slot = item.ItemSlot;
+                await storage.RemoveItemAsync(item).ConfigureAwait(false);
+                await player.PersistenceContext.DeleteAsync(item).ConfigureAwait(false);
+                if (!vault)
+                {
+                    await player.InvokeViewPlugInAsync<IItemRemovedPlugIn>(p => p.RemoveItemAsync(slot)).ConfigureAwait(false);
+                }
+            }
+
+            // Fewer stacks than the talismans they replace, one square each.
+            foreach (var size in stacks)
+            {
+                var stack = player.PersistenceContext.CreateNew<Item>();
+                stack.Definition = definition;
+                stack.Durability = size;
+                if (!await storage.AddItemAsync(stack).ConfigureAwait(false))
+                {
+                    player.Logger.LogError("Grouped talismans found no room in the {where}: {character}", where, player.SelectedCharacter?.Name);
+                    continue;
+                }
+
+                made++;
+                if (!vault)
+                {
+                    await player.InvokeViewPlugInAsync<IItemAppearPlugIn>(p => p.ItemAppearAsync(stack)).ConfigureAwait(false);
                 }
             }
         }

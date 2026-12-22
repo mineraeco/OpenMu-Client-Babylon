@@ -20,12 +20,21 @@ export const ExpansionShortcut = observer(function ExpansionShortcut({ onRestore
   </button>;
 });
 
-export const ExpansionWindow = observer(function ExpansionWindow({ count, onMinimize, onClose, children }: {
-  count: number; onMinimize: () => void; onClose: () => void; children: ReactNode;
+/** The + that buys one more row of the bag (MekkaMU, owner 22 December 2026). */
+export function ExpansionBuy({ onClick, below = false }: { onClick: () => void; below?: boolean }) {
+  return <button type="button" className={below ? 'expansion-buy below' : 'expansion-buy'} data-no-drag
+    aria-label={t('inventory.expand')} title={t('inventory.expand')} onClick={onClick}>+</button>;
+}
+
+/** Room under the last unlocked row for the + of the next one. */
+const BUY_ROW_HEIGHT = 30;
+
+export const ExpansionWindow = observer(function ExpansionWindow({ count, onMinimize, onClose, onBuy, children }: {
+  count: number; onMinimize: () => void; onClose: () => void; onBuy?: () => void; children: ReactNode;
 }) {
   const viewport = useUiViewport();
   const width = WINDOW_WIDTH;
-  const height = 40 + count * EXTENSION_HEIGHT;
+  const height = 40 + count * EXTENSION_HEIGHT + (onBuy ? BUY_ROW_HEIGHT : 0);
   const scale = MuWindows.scaleOf(id);
   const anchored = MuWindows.placement(id).x === null;
   const vaultOpen = Economy.vaultOpen;
@@ -53,5 +62,6 @@ export const ExpansionWindow = observer(function ExpansionWindow({ count, onMini
     </button>}
     anchoredStyle={position && { ...position, right: 'auto', bottom: 'auto', transformOrigin: '0 0' }}>
     {children}
+    {onBuy && <div className="expansion-buy-row" style={{ top: 36 + count * EXTENSION_HEIGHT }}><ExpansionBuy below onClick={onBuy} /></div>}
   </PlayerWindow>;
 });

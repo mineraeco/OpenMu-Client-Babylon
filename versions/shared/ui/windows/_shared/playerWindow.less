@@ -107,6 +107,10 @@
   .player-window-actions {
     button.inventory-repair, button.inventory-shop, button.inventory-sort { flex: 1; display: grid; place-items: center; font-size: 15px; line-height: 1; }
     button.inventory-expand { flex: 0 0 26px; font-size: 13px; }
+    /* Group jewels: a cut gem drawn in the line of the other icons (owner, 22 December 2026). */
+    button.inventory-group { flex: 1; display: grid; place-items: center; }
+    .inventory-group-icon { position: relative; display: block; width: 12px; height: 12px; border: 1.5px solid; transform: rotate(45deg); pointer-events: none; }
+    .inventory-group-icon::after { content: ''; position: absolute; inset: 2.5px; border: 1px solid; opacity: .7; }
     button.inventory-skin { flex: 1.4; font-size: 11px; }
     /* The hammer of the repair button, in the bag's line: a head across, a handle down (owner, 22 December 2026). */
     .inventory-repair-icon { position: relative; display: block; width: 14px; height: 14px; transform: rotate(-35deg); pointer-events: none; }

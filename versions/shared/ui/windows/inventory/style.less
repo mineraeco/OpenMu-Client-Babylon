@@ -214,7 +214,7 @@
 .mu-item-window.player-window.inventory .player-window-header {
   .expansion-shortcut {
     display: grid; place-items: center; width: 26px; height: 26px; margin-left: auto; margin-right: 5px;
-    border: 1px solid #edbc5e; border-radius: 5px;
+    border: 1px solid #edbc5e; border-radius: 4px;
     background: linear-gradient(155deg, #825226, #36291e);
     color: #ffdb84;
     &:hover { background: #765028; }
@@ -226,4 +226,16 @@
     &::before { width: 6px; height: 4px; left: 3px; top: -6px; border-radius: 4px 4px 0 0; }
     &::after { inset: 6px 2px 1px; border-radius: 2px; }
   }
+}
+
+/* MekkaMU: the + that buys a row of the bag, by the X or under the last unlocked row (owner, 22 December 2026). */
+.mu-item-window.player-window .expansion-buy {
+  display: grid; place-items: center; width: 26px; height: 26px; margin-left: auto; margin-right: 5px; padding: 0;
+  border: 1px solid #edbc5e; border-radius: 4px; background: linear-gradient(155deg, #825226, #36291e);
+  color: #ffdb84; font-size: 16px; font-weight: 700; line-height: 1; cursor: pointer;
+  &:hover { background: #765028; }
+}
+.mu-item-window.player-window.inventory-extension .expansion-buy-row {
+  position: absolute; left: 0; right: 0; display: flex; justify-content: center;
+  .expansion-buy.below { margin: 0; }
 }
