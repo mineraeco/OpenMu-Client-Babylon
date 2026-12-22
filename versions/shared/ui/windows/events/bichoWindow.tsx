@@ -28,11 +28,15 @@ function clock(seconds: number): string {
   return h > 0 ? `${h}h ${String(m).padStart(2, '0')}m` : `${m}m ${String(s % 60).padStart(2, '0')}s`;
 }
 
-/** `20/12` in the hero's language. */
-function dayText(day: string): string {
+/** `20/12` in the hero's language, and the draw's hour when it has one: `20/12 16h`. */
+function dayText(day: string, hour?: number): string {
   const date = new Date(`${day}T12:00:00`);
-  return Number.isNaN(date.getTime()) ? day : date.toLocaleDateString(i18n.language, { day: '2-digit', month: '2-digit' });
+  const text = Number.isNaN(date.getTime()) ? day : date.toLocaleDateString(i18n.language, { day: '2-digit', month: '2-digit' });
+  return hour === undefined ? text : `${text} ${hour}h`;
 }
+
+/** The draw hours, `4h, 10h, 16h, 22h`. */
+const hoursText = (hours: readonly number[]) => hours.map(hour => `${hour}h`).join(', ');
 
 const Head = ({ table, group, size }: { table: BichoState; group: number; size: number }) =>
   <img className="bicho-head" src={headUrl(table.animals[group - 1])} alt="" draggable={false}
@@ -41,7 +45,7 @@ const Head = ({ table, group, size }: { table: BichoState; group: number; size: 
 const LastDraw = observer(({ table, draw }: { table: BichoState; draw: BichoDraw | undefined }) => {
   if (!draw) return null;
   return <section className="bicho-card bicho-last">
-    <header>{t('event.bichoLast', { day: dayText(draw.day) })}</header>
+    <header>{t('event.bichoLast', { day: dayText(draw.day, draw.hour) })}</header>
     <div className="bicho-drawn">
       <Head table={table} group={draw.animal} size={52} />
       <b>{String(draw.number).padStart(2, '0')}</b>
@@ -86,7 +90,7 @@ export const BichoCard = observer(() => {
   return <NpcPanel id="bicho" width={800} height={600} title={t('event.bichoTitle')} onClose={() => events.closeAll()}>
     <div className="bicho-layout">
       <section className="bicho-board">
-        <p className="bicho-rules">{t('event.bichoRules', { hour: table.drawHour, pay: table.pay })}</p>
+        <p className="bicho-rules">{t('event.bichoRules', { hours: hoursText(table.drawHours), pay: table.pay })}</p>
         <div className="bicho-animals" role="radiogroup" aria-label={t('event.bichoPick')}>
           {table.animals.map((_, index) => {
             const animal = index + 1;
@@ -143,8 +147,8 @@ export const BichoCard = observer(() => {
         {table.draws.length > 1 && <details className="bicho-card bicho-history">
           <summary>{t('event.bichoHistory')}</summary>
           <ul className="bicho-lines">
-            {table.draws.map(draw => <li key={draw.day}>
-              <span>{dayText(draw.day)} · <b>{String(draw.number).padStart(2, '0')}</b> {bichoAnimalName(table, draw.animal)}</span>
+            {table.draws.map(draw => <li key={`${draw.day}-${draw.hour}`}>
+              <span>{dayText(draw.day, draw.hour)} · <b>{String(draw.number).padStart(2, '0')}</b> {bichoAnimalName(table, draw.animal)}</span>
               <small>{t('event.bichoPaid', { paid: number(draw.paid) })}</small>
             </li>)}
           </ul>

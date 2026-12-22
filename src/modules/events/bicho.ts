@@ -9,7 +9,8 @@ import type { EventLayer } from './layer';
 
 /**
  * MekkaMU: the Jogo do Bicho. Talking to the Bicheiro in the bar of Lorencia opens the window (`hero/hunting.ts`);
- * a bet on an animal takes its WCoin at once, and the server draws a number of 00 to 99 every day and pays its animal.
+ * a bet on an animal takes its WCoin at once, and the server draws a number of 00 to 99 four times a day and pays its
+ * animal; five minutes before a draw everyone is told the bets close.
  * Read by `versions/shared/ui/windows/events/bichoWindow.tsx`.
  */
 
@@ -97,9 +98,16 @@ function drawn(draw: BichoDrawNotice): void {
   }
 }
 
+/** The bets close soon (owner, 22 December 2026): on screen where the draw is told, and in the log. */
+function closing(minutes: number): void {
+  const line = t('event.bichoClosing', { minutes });
+  Notices.create(line);
+  Social.systemMessage(line);
+}
+
 /** Registers the Bicheiro's listeners; the events module installs them (module.ts). */
 export function installBicho(): void {
-  listenBicho(receive, drawn);
+  listenBicho(receive, drawn, closing);
 }
 
 export const bichoLayer: EventLayer = {

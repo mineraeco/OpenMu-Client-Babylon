@@ -18,12 +18,16 @@ using MUnique.OpenMU.Persistence;
 using MUnique.OpenMU.PlugIns;
 
 /// <summary>
-/// The Jogo do Bicho: the Bicheiro takes bets in WCoin on one of 25 animals; every day at the draw hour a number of 00 to
-/// 99 is drawn, whose animal wins. A winning bet pays a fixed multiple of itself, as in the real game.
+/// The Jogo do Bicho: the Bicheiro takes bets in WCoin on one of 25 animals; at each draw hour (four a day) a number of 00
+/// to 99 is drawn, whose animal wins. A winning bet pays a fixed multiple of itself, as in the real game.
 /// </summary>
+/// <remarks>
+/// A draw is a day and its round: round 1 is the first of <see cref="BichoSettings.DrawHours"/>. Bets go to the next draw;
+/// they close at a draw and open for the next one <see cref="BichoSettings.ReopenSeconds"/> later.
+/// </remarks>
 [PlugIn]
 [Guid("6b1d2f84-3c7e-4a90-b5d1-8e2f4c6a9d37")]
-[Display(Name = "MekkaMU Jogo do Bicho", Description = "The Bicheiro takes bets in WCoin; a number is drawn every day and winning bets pay a fixed multiple.")]
+[Display(Name = "MekkaMU Jogo do Bicho", Description = "The Bicheiro takes bets in WCoin; a number is drawn four times a day and winning bets pay a fixed multiple.")]
 public sealed class BichoPlugIn : IPlayerTalkToNpcPlugIn, IPeriodicTaskPlugIn, IPlayerStateChangedPlugIn, ISupportCustomConfiguration<BichoSettings>, ISupportDefaultCustomConfiguration
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
@@ -35,6 +39,9 @@ public sealed class BichoPlugIn : IPlayerTalkToNpcPlugIn, IPeriodicTaskPlugIn, I
     private static BichoSettings rules = new();
 
     private readonly PerServerSchedule _schedule = new();
+
+    // The draw everyone was told the bets of close soon, so the warning goes out once.
+    private DateTime _warnedFor;
 
     public BichoSettings? Configuration
     {
@@ -113,21 +120,27 @@ public sealed class BichoPlugIn : IPlayerTalkToNpcPlugIn, IPeriodicTaskPlugIn, I
 
         var settings = rules;
         var now = LocalNow(settings);
-        var today = DateOnly.FromDateTime(now);
-        var drawnToday = now.Hour >= settings.DrawHour;
-        var due = drawnToday ? today : today.AddDays(-1);
+        var last = Previous(settings, now);
         try
         {
-            // A day the server was down at the draw is drawn when it comes back.
-            var days = await BichoRecords.UndrawnDaysAsync(due).ConfigureAwait(false);
-            if (drawnToday && !days.Contains(today) && !await BichoRecords.IsDrawnAsync(today).ConfigureAwait(false))
+            // A draw the server was down at is drawn when it comes back.
+            var draws = await BichoRecords.UndrawnAsync(last.Day, last.Round).ConfigureAwait(false);
+            if (!draws.Contains((last.Day, last.Round)) && !await BichoRecords.IsDrawnAsync(last.Day, last.Round).ConfigureAwait(false))
             {
-                days.Add(today);
+                draws.Add((last.Day, last.Round));
             }
 
-            foreach (var day in days)
+            foreach (var (day, round) in draws)
             {
-                await DrawAsync(gameContext, settings, day).ConfigureAwait(false);
+                await DrawAsync(gameContext, settings, day, round).ConfigureAwait(false);
+            }
+
+            var next = Next(settings, now);
+            var left = next.At - now;
+            if (left > TimeSpan.Zero && left <= TimeSpan.FromMinutes(settings.ClosingWarningMinutes) && this._warnedFor != next.At)
+            {
+                this._warnedFor = next.At;
+                await WarnAsync(gameContext, (int)Math.Ceiling(left.TotalMinutes)).ConfigureAwait(false);
             }
         }
         catch (Exception ex)
@@ -141,16 +154,52 @@ public sealed class BichoPlugIn : IPlayerTalkToNpcPlugIn, IPeriodicTaskPlugIn, I
 
     private static DateTime LocalNow(BichoSettings settings) => DateTime.UtcNow.AddHours(settings.UtcOffsetHours);
 
-    /// <summary>The day bets go to now, or null while the bets are closed (from the draw until midnight).</summary>
-    private static DateOnly? BettingDay(BichoSettings settings)
+    private static List<int> Hours(BichoSettings settings)
+    {
+        var hours = settings.DrawHours.Where(hour => hour is >= 0 and < 24).Distinct().Order().ToList();
+        return hours.Count > 0 ? hours : [22];
+    }
+
+    /// <summary>The draws of a day: when, and their round (1 for the first hour).</summary>
+    private static IEnumerable<(DateTime At, DateOnly Day, int Round)> DrawsOf(BichoSettings settings, DateOnly day)
+        => Hours(settings).Select((hour, index) => (day.ToDateTime(new TimeOnly(hour, 0)), day, index + 1));
+
+    /// <summary>The last draw due at <paramref name="now"/>.</summary>
+    private static (DateTime At, DateOnly Day, int Round) Previous(BichoSettings settings, DateTime now)
+    {
+        var today = DateOnly.FromDateTime(now);
+        return DrawsOf(settings, today.AddDays(-1)).Concat(DrawsOf(settings, today)).Last(draw => draw.At <= now);
+    }
+
+    /// <summary>The first draw after <paramref name="now"/>.</summary>
+    private static (DateTime At, DateOnly Day, int Round) Next(BichoSettings settings, DateTime now)
+    {
+        var today = DateOnly.FromDateTime(now);
+        return DrawsOf(settings, today).Concat(DrawsOf(settings, today.AddDays(1))).First(draw => draw.At > now);
+    }
+
+    /// <summary>The hour of a round, for the window; the draws of before had only round 4, at 22:00.</summary>
+    private static int HourOf(BichoSettings settings, int round)
+    {
+        var hours = Hours(settings);
+        return round >= 1 && round <= hours.Count ? hours[round - 1] : 22;
+    }
+
+    /// <summary>The draw bets go to now, or null in the minute after a draw, while the bets are closed.</summary>
+    private static (DateTime At, DateOnly Day, int Round)? BettingDraw(BichoSettings settings)
     {
         var now = LocalNow(settings);
-        return now.Hour < settings.DrawHour ? DateOnly.FromDateTime(now) : null;
+        if (now < Previous(settings, now).At.AddSeconds(settings.ReopenSeconds))
+        {
+            return null;
+        }
+
+        return Next(settings, now);
     }
 
     private static async ValueTask<string?> PlaceAsync(Player player, DataModel.Entities.Character character, DataModel.Entities.Account account, BichoSettings settings, int animal, int amount)
     {
-        if (BettingDay(settings) is not { } day)
+        if (BettingDraw(settings) is not { } draw)
         {
             return "closed";
         }
@@ -170,7 +219,7 @@ public sealed class BichoPlugIn : IPlayerTalkToNpcPlugIn, IPeriodicTaskPlugIn, I
             return "wcoin";
         }
 
-        var placed = await BichoRecords.BetAsync(character.Id, day, 1, animal, amount, settings.DailyLimit, 0).ConfigureAwait(false);
+        var placed = await BichoRecords.BetAsync(character.Id, draw.Day, draw.Round, 1, animal, amount, settings.DailyLimit, 0).ConfigureAwait(false);
         switch (placed)
         {
             case BichoRecords.BetResult.DailyLimit:
@@ -185,52 +234,70 @@ public sealed class BichoPlugIn : IPlayerTalkToNpcPlugIn, IPeriodicTaskPlugIn, I
         return null;
     }
 
-    /// <summary>The Bicheiro's window: the rules, the account's bets of the day and the last draws.</summary>
+    /// <summary>The Bicheiro's window: the rules, the account's bets of the next draw and the last draws.</summary>
     private static async ValueTask<object> StateAsync(Player player)
     {
         var settings = rules;
         var now = LocalNow(settings);
-        var day = BettingDay(settings);
-        // Seconds until the draw, or until the bets open again at midnight.
-        var next = day is null ? now.Date.AddDays(1) : now.Date.AddHours(settings.DrawHour);
+        var draw = BettingDraw(settings);
+        // Seconds until the draw, or until the bets open again after it.
+        var until = draw is { } next ? next.At : Previous(settings, now).At.AddSeconds(settings.ReopenSeconds);
         var account = player.Account!;
-        var bets = day is { } open ? await BichoRecords.BetsAsync(account.GetId(), open).ConfigureAwait(false) : [];
+        var bets = draw is { } open ? await BichoRecords.BetsAsync(account.GetId(), open.Day, open.Round).ConfigureAwait(false) : [];
+        var spent = draw is { } today ? await BichoRecords.SpentAsync(account.GetId(), today.Day).ConfigureAwait(false) : 0;
         var draws = await BichoRecords.DrawsAsync(Math.Max(1, settings.ResultsShown)).ConfigureAwait(false);
         return new
         {
-            open = day is not null,
-            seconds = (int)Math.Max(0, (next - now).TotalSeconds),
-            drawHour = settings.DrawHour,
+            open = draw is not null,
+            seconds = (int)Math.Max(0, (until - now).TotalSeconds),
+            drawHours = Hours(settings),
+            nextHour = draw is { } coming ? coming.At.Hour : (int?)null,
             minimum = settings.MinimumBet,
             dailyLimit = settings.DailyLimit,
             pay = settings.Pay,
             animals = settings.Animals,
             wcoin = account.WCoinC,
-            spent = bets.Sum(bet => bet.Amount),
+            spent,
             bets = bets.Select(bet => new { character = bet.Character, animal = bet.Guess, amount = bet.Amount }),
-            draws = draws.Select(draw => new
+            draws = draws.Select(drawn => new
             {
-                day = draw.Day.ToString("yyyy-MM-dd"),
-                number = draw.Number,
-                animal = AnimalOf(draw.Number),
-                staked = draw.Staked,
-                paid = draw.Paid,
-                winners = draw.Winners.Select(winner => new { character = winner.Character, amount = winner.Amount, prize = winner.Prize }),
+                day = drawn.Day.ToString("yyyy-MM-dd"),
+                hour = HourOf(settings, drawn.Round),
+                number = drawn.Number,
+                animal = AnimalOf(drawn.Number),
+                staked = drawn.Staked,
+                paid = drawn.Paid,
+                winners = drawn.Winners.Select(winner => new { character = winner.Character, amount = winner.Amount, prize = winner.Prize }),
             }),
         };
     }
 
-    /// <summary>Draws a day, pays its winners and tells every player the number; the winners also hear their prize.</summary>
-    private static async ValueTask DrawAsync(GameContext gameContext, BichoSettings settings, DateOnly day)
+    /// <summary>Tells everyone in the game the bets of the next draw close in a few minutes.</summary>
+    private static async ValueTask WarnAsync(GameContext gameContext, int minutes)
+    {
+        var payload = JsonSerializer.SerializeToUtf8Bytes(new { bichoClosing = new { minutes } }, Json);
+        await gameContext.ForEachPlayerAsync(async player =>
+        {
+            if (player.SelectedCharacter is null || player.PlayerState.CurrentState.IsDisconnectedOrFinished())
+            {
+                return;
+            }
+
+            await player.InvokeViewPlugInAsync<IModulePacketViewPlugIn>(view => view.SendModulePacketAsync("hero", payload)).ConfigureAwait(false);
+        }).ConfigureAwait(false);
+    }
+
+    /// <summary>Draws a round of a day, pays its winners and tells every player the number; the winners also hear their prize.</summary>
+    private static async ValueTask DrawAsync(GameContext gameContext, BichoSettings settings, DateOnly day, int round)
     {
         var number = RandomNumberGenerator.GetInt32(100);
-        if (await BichoRecords.DrawAsync(day, number, [settings.Pay, 0, 0, 0]).ConfigureAwait(false) is not { } winners)
+        if (await BichoRecords.DrawAsync(day, round, number, [settings.Pay, 0, 0, 0]).ConfigureAwait(false) is not { } winners)
         {
             return;
         }
 
         gameContext.LoggerFactory.CreateLogger<BichoPlugIn>().LogInformation(
-            "Jogo do Bicho: {day} drew {number:00}, {winners} winning bets paid {paid} WCoin.", day, number, winners.Count, winners.Sum(w => (long)w.Prize));
+            "Jogo do Bicho: {day} draw {round} drew {number:00}, {winners} winning bets paid {paid} WCoin.", day, round, number, winners.Count, winners.Sum(w => (long)w.Prize));
         var prizes = winners.GroupBy(winner => winner.Account).ToDictionary(group => group.Key, group => group.Sum(winner => winner.Prize));
         await gameContext.ForEachPlayerAsync(async player =>
         {
@@ -245,7 +312,7 @@ public sealed class BichoPlugIn : IPlayerTalkToNpcPlugIn, IPeriodicTaskPlugIn, I
                 await player.ApplyPendingCashShopCoinGrantsAsync().ConfigureAwait(false);
             }
 
-            var payload = JsonSerializer.SerializeToUtf8Bytes(new { bichoDraw = new { day = day.ToString("yyyy-MM-dd"), number, animal = AnimalOf(number), monster = settings.Animals.ElementAtOrDefault(AnimalOf(number) - 1), winners = winners.Count, prize } }, Json);
+            var payload = JsonSerializer.SerializeToUtf8Bytes(new { bichoDraw = new { day = day.ToString("yyyy-MM-dd"), hour = HourOf(settings, round), number, animal = AnimalOf(number), monster = settings.Animals.ElementAtOrDefault(AnimalOf(number) - 1), winners = winners.Count, prize } }, Json);
             await player.InvokeViewPlugInAsync<IModulePacketViewPlugIn>(view => view.SendModulePacketAsync("hero", payload)).ConfigureAwait(false);
         }).ConfigureAwait(false);
     }

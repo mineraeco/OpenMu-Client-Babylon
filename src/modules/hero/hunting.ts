@@ -259,17 +259,18 @@ export function listenCasino(listener: (state: CasinoState) => void) { onCasino 
 /** The Jogo do Bicho (`openmu/plugins/GameLogic/Hunting/Bicho`): bets on one of 25 animals (1 to 25), a number of 00 to 99 drawn a day. */
 export type BichoBet = { character: string; animal: number; amount: number };
 export type BichoWinner = { character: string; amount: number; prize: number };
-export type BichoDraw = { day: string; number: number; animal: number; staked: number; paid: number; winners: BichoWinner[] };
+export type BichoDraw = { day: string; hour?: number; number: number; animal: number; staked: number; paid: number; winners: BichoWinner[] };
 /**
- * The Bicheiro's window: whether bets are open and the seconds until the draw (or until they open again at midnight),
- * the pay and limits, the 25 animals as monster numbers, the account's bets of the day and the last draws.
+ * The Bicheiro's window: whether bets are open and the seconds until the draw (or until they open again a minute after
+ * it), the draw hours (four a day), the pay and limits, the 25 animals as monster numbers, the account's bets on the next
+ * draw, what it bet that day and the last draws.
  */
 export type BichoState = {
-  open: boolean; seconds: number; drawHour: number; minimum: number; dailyLimit: number; pay: number;
+  open: boolean; seconds: number; drawHours: number[]; nextHour: number | null; minimum: number; dailyLimit: number; pay: number;
   animals: number[]; wcoin: number; spent: number; bets: BichoBet[]; draws: BichoDraw[];
 };
 /** A day's number, told to everyone: the prize is what the hero's account won on it. */
-export type BichoDrawNotice = { day: string; number: number; animal: number; monster: number; winners: number; prize: number };
+export type BichoDrawNotice = { day: string; hour?: number; number: number; animal: number; monster: number; winners: number; prize: number };
 export type BichoBetAnswer = { refusal: string | null; state?: BichoState };
 const bichoBets = moduleRequest<{ id: number; bichoBet: BichoBetAnswer }>('Bicho', r => typeof r.bichoBet === 'object' && r.bichoBet !== null && 'refusal' in r.bichoBet);
 /** A bet on an animal at the Bicheiro; the answer has the window after it, or why it was refused. */
@@ -278,9 +279,11 @@ export async function bichoBetRequest(animal: number, amount: number): Promise<B
 }
 let onBicho: ((state: BichoState) => void) | undefined;
 let onBichoDraw: ((draw: BichoDrawNotice) => void) | undefined;
-export function listenBicho(listener: (state: BichoState) => void, draw: (draw: BichoDrawNotice) => void) {
+let onBichoClosing: ((minutes: number) => void) | undefined;
+export function listenBicho(listener: (state: BichoState) => void, draw: (draw: BichoDrawNotice) => void, closing: (minutes: number) => void) {
   onBicho = listener;
   onBichoDraw = draw;
+  onBichoClosing = closing;
 }
 
 /**
@@ -350,7 +353,7 @@ let onDyeChanged: ((change: DyeChanged) => void) | undefined;
 export function listenDyes(listener: (change: DyeChanged) => void) { onDyeChanged = listener; }
 
 function readTower(bytes: Uint8Array) {
-  let packet: { tower?: TowerState; coliseum?: ColiseumState; casino?: CasinoState; bicho?: BichoState; bichoDraw?: BichoDrawNotice; dyeChanged?: DyeChanged; loans?: LoanState; loanArrived?: LoanArrived; loanExpired?: LoanExpired; gensBonus?: GensBonus };
+  let packet: { tower?: TowerState; coliseum?: ColiseumState; casino?: CasinoState; bicho?: BichoState; bichoDraw?: BichoDrawNotice; bichoClosing?: { minutes: number }; dyeChanged?: DyeChanged; loans?: LoanState; loanArrived?: LoanArrived; loanExpired?: LoanExpired; gensBonus?: GensBonus };
   try { packet = JSON.parse(new TextDecoder().decode(bytes)); } catch { return; }
   if (packet?.tower && Number.isInteger(packet.tower.floor)) onTower?.(packet.tower);
   if (packet?.coliseum && typeof packet.coliseum === 'object') onColiseum?.(packet.coliseum);
@@ -358,6 +361,7 @@ function readTower(bytes: Uint8Array) {
   if (packet?.casino && typeof packet.casino.cost === 'number' && Array.isArray(packet.casino.prizes)) onCasino?.(packet.casino);
   if (packet?.bicho && Array.isArray(packet.bicho.animals)) onBicho?.(packet.bicho);
   if (packet?.bichoDraw && Number.isInteger(packet.bichoDraw.number)) onBichoDraw?.(packet.bichoDraw);
+  if (packet?.bichoClosing && Number.isInteger(packet.bichoClosing.minutes)) onBichoClosing?.(packet.bichoClosing.minutes);
   if (packet?.dyeChanged && typeof packet.dyeChanged.name === 'string') onDyeChanged?.(packet.dyeChanged);
   if (packet?.loans && Array.isArray(packet.loans.loans)) onLoans?.(packet.loans);
   if (packet?.loanArrived && Number.isInteger(packet.loanArrived.coins)) onLoanArrived?.(packet.loanArrived);

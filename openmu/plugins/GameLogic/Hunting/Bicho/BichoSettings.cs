@@ -6,9 +6,10 @@ namespace MUnique.OpenMU.GameLogic.Hunting.Bicho;
 
 /// <summary>The rules of the Jogo do Bicho, editable on the plugin in the admin panel.</summary>
 /// <remarks>
-/// The owner's of 20 December 2026: the draw at 22:00 in Brasília, no bets from then until midnight, a fixed pay and a
-/// limit of 5,000 WCoin a day for each account, whichever of its characters bets. The same day the owner kept only the
-/// bet on the animal, at 15x, and the draw became a number of two digits.
+/// The owner's of 20 December 2026: a fixed pay and a limit of 5,000 WCoin a day for each account, whichever of its
+/// characters bets. The same day the owner kept only the bet on the animal, at 15x, and the draw became a number of two
+/// digits. On 22 December 2026 one draw a day was too slow: four a day, every six hours, the bets closed only at the
+/// draw and open again a minute later, with a warning five minutes before.
 /// </remarks>
 public sealed class BichoSettings
 {
@@ -18,8 +19,14 @@ public sealed class BichoSettings
     /// <summary>Gets or sets the hours the draw's clock is off UTC: Brasília, which has no summer time since 2019.</summary>
     public int UtcOffsetHours { get; set; } = -3;
 
-    /// <summary>Gets or sets the hour of the draw; bets close then and open again at midnight for the next day.</summary>
-    public int DrawHour { get; set; } = 22;
+    /// <summary>Gets or sets the hours of the draws, in the clock of <see cref="UtcOffsetHours"/>; the first is a day's draw 1.</summary>
+    public List<int> DrawHours { get; set; } = [4, 10, 16, 22];
+
+    /// <summary>Gets or sets how many minutes before a draw everyone is told the bets close.</summary>
+    public int ClosingWarningMinutes { get; set; } = 5;
+
+    /// <summary>Gets or sets how many seconds after a draw the bets for the next one open.</summary>
+    public int ReopenSeconds { get; set; } = 60;
 
     /// <summary>Gets or sets the smallest bet, in WCoin.</summary>
     public int MinimumBet { get; set; } = 10;
