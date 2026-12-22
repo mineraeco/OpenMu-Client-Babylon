@@ -15,8 +15,8 @@ const Row = observer(({ label, part }: { label: string; part: 'all' | 'armor' })
   // One colour for the wings and the cape, another for the armour (owner, 21 December 2026).
   const current = part === 'armor' ? data?.armor ?? 0 : data?.wing || data?.cape || 0;
   const owned = new Set(data?.owned ?? []);
-  return <div className="wardrobe-row" role="radiogroup" aria-label={label}>
-    <h3>{label}</h3>
+  return <section className="wardrobe-row" role="radiogroup" aria-label={label}>
+    <header><h3>{label}</h3><span>{current === 0 ? t('wardrobe.none') : colourName(current)}</span></header>
     <div className="wardrobe-swatches">
       <button type="button" role="radio" aria-checked={current === 0} className={current === 0 ? 'active' : undefined}
         disabled={!data || state?.busy} onClick={() => void chooseDye(0, part)}>
@@ -28,12 +28,13 @@ const Row = observer(({ label, part }: { label: string; part: 'all' | 'armor' })
           className={[current === dye ? 'active' : '', locked ? 'locked' : ''].join(' ').trim() || undefined}
           title={locked ? t('wardrobe.locked') : colourName(dye)} disabled={!data || state?.busy}
           onClick={() => (locked ? ItemShop.open || ItemShop.toggle() : void chooseDye(dye, part))}>
-          <i className="wardrobe-swatch" style={{ background: dyeSwatch(dye) }} aria-hidden="true">{locked ? '🔒' : ''}</i>
+          <i className="wardrobe-swatch" style={{ background: dyeSwatch(dye) }} aria-hidden="true" />
+          {locked && <b className="wardrobe-lock" aria-hidden="true">🔒</b>}
           <span>{colourName(dye)}</span>
         </button>;
       })}
     </div>
-  </div>;
+  </section>;
 });
 
 export const WardrobeMenu = observer(() => {
