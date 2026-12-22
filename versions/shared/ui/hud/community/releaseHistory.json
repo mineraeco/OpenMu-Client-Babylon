@@ -1,5 +1,26 @@
 [
   {
+    "version": "alpha-1.4.32",
+    "publishedAt": "2026-12-21T22:15:00-03:00",
+    "notes": {
+      "pt": [
+        "Skins: o Guarda-roupa agora pinta também a armadura (elmo, armadura, calça, luvas e botas), com as mesmas cores que a conta já comprou, numa escolha separada da asa e da capa. A pele que aparece nas roupas fica com a cor normal, e o brilho de nível e Excellent acompanha a cor.",
+        "Guarda-roupa: janela reorganizada em cartões, com a cor em uso no título de cada parte.",
+        "Summoner: os livros (Samut, Neil e Lagle) aparecem no slot da mão no tamanho das outras armas."
+      ],
+      "en": [
+        "Skins: the Wardrobe now also paints the armour (helm, armour, pants, gloves and boots) with the colours the account already bought, picked apart from the wings and cape. The skin the outfits show keeps its colour, and the level and excellent shine follows the dye.",
+        "Wardrobe: the window is laid out in cards, with the colour worn in each part's title.",
+        "Summoner: the books (Samut, Neil and Lagle) show in the hand slot at the size of the other weapons."
+      ],
+      "es": [
+        "Skins: el Guardarropa ahora también pinta la armadura (casco, armadura, pantalón, guantes y botas) con los colores que la cuenta ya compró, elegidos aparte de las alas y la capa. La piel que muestran los trajes mantiene su color, y el brillo de nivel y Excellent sigue al tinte.",
+        "Guardarropa: la ventana se organiza en tarjetas, con el color en uso en el título de cada parte.",
+        "Summoner: los libros (Samut, Neil y Lagle) se ven en la ranura de la mano al tamaño de las otras armas."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.31",
     "publishedAt": "2026-12-21T18:20:00-03:00",
     "notes": {
