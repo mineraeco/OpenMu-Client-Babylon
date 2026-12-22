@@ -2,6 +2,7 @@
 
 const en = {
   'vault.depositJewels': 'Move jewels',
+  'vault.sort': "Arrange vault",
   'vault.depositJewelsHint': 'Move every jewel from the inventory into the vault',
 
   'vault.title': 'Vault',

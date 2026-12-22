@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'vault.depositJewels': "Перемістити самоцвіти",
+  'vault.sort': "Упорядкувати сховище",
   'vault.depositJewelsHint': 'Перемістити всі самоцвіти з інвентарю до сховища',
   'vault.title': 'Сховище',
   'vault.unlocked': 'Відімкнено',

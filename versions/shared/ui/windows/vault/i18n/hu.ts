@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'vault.depositJewels': "Ékkövek áthelyezése",
+  'vault.sort': "Láda rendezése",
   'vault.depositJewelsHint': 'Minden ékkő áthelyezése a leltárból a raktárba',
   'vault.title': 'Raktár',
   'vault.unlocked': 'Feloldva',

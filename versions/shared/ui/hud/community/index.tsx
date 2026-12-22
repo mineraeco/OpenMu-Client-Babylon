@@ -7,7 +7,6 @@ import { observer } from 'mobx-react-lite';
 import { GameOptions, setGameOption, uiScaleFactor } from '@/controllers/settings';
 import { Ecs } from '@/ecs/current';
 import { i18n, t } from '@/i18n';
-import { MuWindows } from '@/controllers/interface';
 import { useEventBus } from '@/controllers/interface/hooks';
 import { isKey } from '@/controllers/interface/keyBindings';
 import { playUiSound } from '@/controllers/sound/sfx';
@@ -47,9 +46,8 @@ const InWorldHud = observer(function InWorldHud({ scope }: { scope: string }) {
   const rankingEnabled = serverSetting('vipMembership');
   useEventBus('keyPressed', key => {
     if (!rankingEnabled) return;
-    // The same key arranges the bag while it is open.
-    const arranges = isKey('sortInventory', key) && MuWindows.isOpen('inventory');
-    if (isKey('spots', key) && !arranges) {
+    // S opens the spots even with the bag open; the bag has its arrange button (owner, 22 December 2026).
+    if (isKey('spots', key)) {
       setSpots(open => !open);
       playUiSound('click');
     }

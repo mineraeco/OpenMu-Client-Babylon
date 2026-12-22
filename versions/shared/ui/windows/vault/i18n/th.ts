@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'vault.depositJewels': "ย้ายอัญมณี",
+  'vault.sort': "จัดหีบ",
   'vault.depositJewelsHint': 'ย้ายอัญมณีทั้งหมดจากกระเป๋าไปที่คลัง',
 
   'vault.title': 'คลัง',

@@ -83,6 +83,12 @@ export const InventorySort = new (class _InventorySort {
   private moves = 0;
   private parks = 0;
   private stop: (() => void) | null = null;
+  /**
+   * MekkaMU: the plan of the run, by the square each item stands on now. Re-planned every step, the order of equal
+   * items followed their squares, so the targets moved under the run and a full vault ended half arranged (owner,
+   * 22 December 2026); kept, each move carries its item's target along.
+   */
+  private plan: Map<number, number> | null = null;
 
   get active(): boolean {
     return this.running;
@@ -103,6 +109,7 @@ export const InventorySort = new (class _InventorySort {
     this.running = true;
     this.moves = 0;
     this.parks = 0;
+    this.plan = null;
 
     // Each answered move (`confirmItemMove` / `rollbackItemMove` clear the
     // pending record) releases the next one.
@@ -137,10 +144,12 @@ export const InventorySort = new (class _InventorySort {
       return;
     }
 
-    // Planned afresh every step: after a move (or a park) the grid is a
-    // different grid, and a plan keyed by the old slots would be stale.
+    // Planned once; planned again only when the grid isn't the one the plan follows (a move was rolled back).
     const grid = read(this.storage);
-    const targets = planLayout(grid.squares, grid.columns, grid.rows, grid.first, this.storage === StorageKind.Inventory);
+    if (!this.plan || this.plan.size !== grid.squares.length || grid.squares.some(entry => !this.plan!.has(entry.slot))) {
+      this.plan = planLayout(grid.squares, grid.columns, grid.rows, grid.first, this.storage === StorageKind.Inventory);
+    }
+    const targets = this.plan;
 
     const move = this.nextMove(grid, targets) ?? this.parkMove(grid, targets);
     if (!move) {
@@ -149,6 +158,9 @@ export const InventorySort = new (class _InventorySort {
     }
 
     this.moves++;
+    const target = targets.get(move.from);
+    targets.delete(move.from);
+    if (target !== undefined) targets.set(move.to, target);
     if (!Bag.moveItemToSquare(this.storage, move.from, move.to)) {
       this.finish(true);
       return;

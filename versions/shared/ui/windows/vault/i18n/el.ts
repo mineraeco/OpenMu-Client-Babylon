@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'vault.depositJewels': "Μεταφορά κοσμημάτων",
+  'vault.sort': "Τακτοποίηση μπαούλου",
   'vault.depositJewelsHint': 'Μεταφορά όλων των πετραδιών από το σακίδιο στην αποθήκη',
   'vault.title': 'Αποθήκη',
   'vault.unlocked': 'Ξεκλείδωτη',

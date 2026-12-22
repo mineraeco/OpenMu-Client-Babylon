@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'vault.depositJewels': "Ilipat ang mga hiyas",
+  'vault.sort': "Ayusin ang baul",
   'vault.depositJewelsHint': 'Ilipat ang bawat hiyas mula sa imbentaryo papunta sa bodega',
   'vault.title': 'Bodega',
   'vault.unlocked': 'Bukas',

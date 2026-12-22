@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'vault.depositJewels': "Chuyển ngọc",
+  'vault.sort': "Sắp xếp rương",
   'vault.depositJewelsHint': 'Chuyển mọi viên ngọc từ hành trang vào nhà kho',
   'vault.title': 'Nhà kho',
   'vault.unlocked': 'Đã mở khóa',

@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'vault.depositJewels': "Przenieś klejnoty",
+  'vault.sort': "Uporządkuj skrzynię",
   'vault.depositJewelsHint': 'Przenieś wszystkie klejnoty z ekwipunku do magazynu',
   'vault.title': 'Magazyn',
   'vault.unlocked': 'Odblokowany',

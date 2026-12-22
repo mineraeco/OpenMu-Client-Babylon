@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'vault.depositJewels': "宝石を移動",
+  'vault.sort': "倉庫を整理",
   'vault.depositJewelsHint': '所持品の宝石をすべて倉庫へ移す',
 
   'vault.title': '倉庫',

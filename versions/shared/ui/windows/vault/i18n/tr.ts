@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'vault.depositJewels': "Mücevherleri taşı",
+  'vault.sort': "Sandığı düzenle",
   'vault.depositJewelsHint': 'Envanterdeki tüm mücevherleri depoya taşı',
   'vault.title': 'Depo',
   'vault.unlocked': 'Kilidi açık',

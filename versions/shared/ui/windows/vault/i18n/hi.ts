@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'vault.depositJewels': "रत्न स्थानांतरित करें",
+  'vault.sort': "तिजोरी व्यवस्थित करें",
   'vault.depositJewelsHint': 'इन्वेंटरी के सारे रत्न तिजोरी में डालें',
   'vault.title': 'तिजोरी',
   'vault.unlocked': 'खुली',

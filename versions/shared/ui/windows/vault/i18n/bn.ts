@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'vault.depositJewels': "রত্ন সরান",
+  'vault.sort': "সিন্দুক গোছান",
   'vault.depositJewelsHint': 'ইনভেন্টরির সব রত্ন ভান্ডারে সরান',
   'vault.title': 'ভান্ডার',
   'vault.unlocked': 'খোলা',

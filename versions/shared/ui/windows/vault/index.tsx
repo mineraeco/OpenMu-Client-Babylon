@@ -2,6 +2,7 @@ import { ItemShop } from '@/modules/item_shop';
 import { Capacity } from '@/modules/inventory/capacity';
 import { VaultTabs } from '@/modules/inventory/vaultTabs';
 import { JewelMix } from '@/modules/chaos_mix/jewelMix';
+import { InventorySort } from '@/modules/inventory/inventorySort';
 import { useEffect } from 'react';
 import { MuWindows } from '@/controllers/interface/windowManager';
 import './style.less';
@@ -212,6 +213,8 @@ export const Vault = observer(() => {
         <button type="button" title={t('vault.depositJewelsHint')} onClick={depositJewels}>{t('vault.depositJewels')}</button>
         {/* MekkaMU: the vault's jewels and packs into the fewest packs (owner, 22 December 2026). */}
         <button type="button" title={t('jewelGroup.hint')} onClick={() => { if (unlock()) void JewelMix.group('vault'); }}>{t('jewelGroup.button')}</button>
+        {/* MekkaMU: the bag's arrange, for the open tab of the vault (owner, 22 December 2026). */}
+        <button type="button" onClick={() => { if (unlock()) InventorySort.start(StorageKind.Vault); }}>{t('vault.sort')}</button>
         {VaultTabs.owned < VaultTabs.maximum && <button type="button" onClick={() => { Economy.closeVault(); ItemShop.openExpansion(163); }}>{t('inventory.expand')}</button>}
       </aside> : <>
         <MuSpriteFrame

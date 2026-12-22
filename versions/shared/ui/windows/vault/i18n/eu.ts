@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'vault.depositJewels': "Mugitu bitxiak",
+  'vault.sort': "Kutxa antolatu",
   'vault.depositJewelsHint': 'Eraman inbentarioko harribitxi guztiak biltegira',
   'vault.title': 'Biltegia',
   'vault.unlocked': 'Desblokeatuta',

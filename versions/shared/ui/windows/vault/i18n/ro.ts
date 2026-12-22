@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'vault.depositJewels': "Mută bijuteriile",
+  'vault.sort': "Aranjează cufărul",
   'vault.depositJewelsHint': 'Mută toate bijuteriile din inventar în depozit',
 
   'vault.title': 'Seif',

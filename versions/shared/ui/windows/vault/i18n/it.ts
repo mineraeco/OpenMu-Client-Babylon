@@ -4,6 +4,7 @@ import type en from './en';
 
 export default {
   'vault.depositJewels': "Sposta gioielli",
+  'vault.sort': "Riordina il baule",
   'vault.depositJewelsHint': 'Sposta tutti i gioielli dall’inventario al deposito',
 
   'vault.title': 'Deposito',
