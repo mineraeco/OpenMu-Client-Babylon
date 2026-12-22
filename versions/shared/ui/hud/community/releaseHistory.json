@@ -1,5 +1,32 @@
 [
   {
+    "version": "alpha-1.4.37",
+    "publishedAt": "2026-12-22T13:10:00-03:00",
+    "notes": {
+      "pt": [
+        "Conquistas: Hidra e Balrog viraram mini bosses com conquista (100/500/1.500). Títulos novos: Rainha do Gelo dá \"Opressor da Elsa\", Hidra dá \"História de Pescador\" e Balrog dá \"Você Não Passará\".",
+        "Conquistas: os Elites de Vulcanus pedem 500/1.500/3.000 abates (eram 5 mil/15 mil/30 mil).",
+        "Conquistas: os títulos de chefe agora crescem com a força do chefe. A Górgona dá +100 de defesa, Kundun e Erohim dão +500, Balgass e Maya +600, e a Medusa continua a maior.",
+        "Novas conquistas: WCoin gasto na loja (\"Faz o PIX\"), Cassino do Moss (\"Viciado no Tigrinho\") e Jogo do Bicho (\"Sonhei com o Bicho\"). Contam a partir de agora.",
+        "Janela VIP reformulada: plano atual no topo na cor do plano, abas e cartões novos, resumo das conquistas (estrelas, títulos, prêmios e bônus total) e as estrelas de cada prêmio. A Recompensa semanal mostra o multiplicador do VIP."
+      ],
+      "en": [
+        "Achievements: Hydra and Balrog became mini-bosses with achievements (100/500/1,500). New titles: Ice Queen gives \"Elsa's Oppressor\", Hydra \"Fisherman's Tale\" and Balrog \"You Shall Not Pass\".",
+        "Achievements: the Vulcanus elites need 500/1,500/3,000 kills (were 5k/15k/30k).",
+        "Achievements: boss titles now grow with the boss's strength. Gorgon gives +100 defense, Kundun and Erohim +500, Balgass and Maya +600, and Medusa is still the biggest.",
+        "New achievements: WCoin spent in the shop (\"Take My Money\"), Moss's casino (\"Slot Machine Addict\") and Jogo do Bicho (\"Dreamed of the Animal\"). They count from now on.",
+        "VIP window redesigned: the current plan on top in its colour, new tabs and cards, an achievements summary (stars, titles, prizes and total bonus) and the stars of each prize. The weekly reward shows the VIP multiplier."
+      ],
+      "es": [
+        "Logros: Hidra y Balrog son mini jefes con logro (100/500/1.500). Títulos nuevos: Reina de Hielo da \"Opresor de Elsa\", Hidra \"Cuento de Pescador\" y Balrog \"No Pasarás\".",
+        "Logros: los Élites de Vulcanus piden 500/1.500/3.000 muertes (eran 5 mil/15 mil/30 mil).",
+        "Logros: los títulos de jefe ahora crecen con la fuerza del jefe. Gorgona da +100 de defensa, Kundun y Erohim +500, Balgass y Maya +600, y Medusa sigue siendo el mayor.",
+        "Nuevos logros: WCoin gastado en la tienda (\"Toma Mi Dinero\"), casino de Moss (\"Adicto al Tragamonedas\") y Jogo do Bicho (\"Soñé con el Animal\"). Cuentan desde ahora.",
+        "Ventana VIP rediseñada: el plan actual arriba con su color, pestañas y tarjetas nuevas, resumen de logros (estrellas, títulos, premios y bono total) y las estrellas de cada premio. La recompensa semanal muestra el multiplicador VIP."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.36",
     "publishedAt": "2026-12-22T11:20:00-03:00",
     "notes": {
