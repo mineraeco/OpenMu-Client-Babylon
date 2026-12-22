@@ -1,5 +1,32 @@
 [
   {
+    "version": "alpha-1.4.38",
+    "publishedAt": "2026-12-22T15:45:00-03:00",
+    "notes": {
+      "pt": [
+        "Inventário: o botão + fica ao lado do X e, depois da primeira expansão, embaixo da última linha liberada, até completar as 4. No rodapé, no lugar do +, entrou o botão Agrupar joias, que funciona sem ir ao Lahap.",
+        "Agrupar (Lahap, baú e inventário): agora também junta Talisman of Luck e Talisman of Chaos Assembly em pilhas de até 10, de graça. O Talisman of Chaos Assembly passou a empilhar, e a Chaos Machine gasta só 1 da pilha.",
+        "Cassino do Moss: o Excellent de nível 380 sai sempre com Luck, e as armas do cassino e dos drops de chefe saem sempre com habilidade.",
+        "Conquistas: o Cassino do Moss conta rodadas (250/1.500/5.000) e o Jogo do Bicho conta apostas (50/250/1.000). O WCoin gasto no cassino e no bicho conta no WCoin gasto, e cada Billion Coin do cassino conta 1 bilhão na conquista de Zen. O que já foi contado foi convertido.",
+        "Site novo: cores dos menus do jogo, prints do jogo, pesquisa de drops por item ou monstro, guias refeitos (Spots, Skins, Gens, Baú e joias novos) e Balanceamento em breve."
+      ],
+      "en": [
+        "Inventory: the + button sits by the X and, after the first extension, under the last unlocked row, until all 4 are bought. In the footer, where the + was, the Group jewels button now works without going to Lahap.",
+        "Group (Lahap, vault and inventory): now also joins Talisman of Luck and Talisman of Chaos Assembly into stacks of up to 10, for free. The Talisman of Chaos Assembly now stacks, and the Chaos Machine uses only 1 from the stack.",
+        "Moss's casino: the level 380 Excellent always has Luck, and weapons from the casino and from boss drops always have their skill.",
+        "Achievements: Moss's casino counts spins (250/1,500/5,000) and the Jogo do Bicho counts bets (50/250/1,000). WCoin spent at the casino and the bicho counts as WCoin spent, and each casino Billion Coin counts 1 billion for the Zen achievement. Past counts were converted.",
+        "New website: the game's menu colours, game screenshots, drop search by item or monster, rebuilt guides (new Spots, Skins, Gens, Vault and jewels) and Balance coming soon."
+      ],
+      "es": [
+        "Inventario: el botón + está junto a la X y, tras la primera expansión, debajo de la última fila liberada, hasta completar las 4. En el pie, donde estaba el +, el botón Agrupar joyas ahora funciona sin ir a Lahap.",
+        "Agrupar (Lahap, baúl e inventario): ahora también junta Talisman of Luck y Talisman of Chaos Assembly en pilas de hasta 10, gratis. El Talisman of Chaos Assembly ahora se apila y la Chaos Machine usa solo 1 de la pila.",
+        "Casino de Moss: el Excellent de nivel 380 sale siempre con Luck, y las armas del casino y de los drops de jefe salen siempre con habilidad.",
+        "Logros: el Casino de Moss cuenta giros (250/1.500/5.000) y el Jogo do Bicho cuenta apuestas (50/250/1.000). El WCoin gastado en el casino y el bicho cuenta como WCoin gastado, y cada Billion Coin del casino cuenta 1.000 millones para el logro de Zen. Lo ya contado se convirtió.",
+        "Sitio nuevo: colores de los menús del juego, capturas del juego, búsqueda de drops por objeto o monstruo, guías renovadas (nuevas: Spots, Skins, Gens, Baúl y joyas) y Balance próximamente."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.4.37",
     "publishedAt": "2026-12-22T13:10:00-03:00",
     "notes": {

@@ -9,7 +9,7 @@ it.each([
   ['de', 'Release notes', 'Cape of Overrule (RF)'],
 ])('offers the current release and its notes in %s', (language, title, note) => {
   const markup = renderToStaticMarkup(<ReleaseNotes language={language} />);
-  expect(markup).toContain(`aria-label="${title} · alpha-1.4.37"`);
+  expect(markup).toContain(`aria-label="${title} · alpha-1.4.38"`);
   expect(markup).toContain('<summary>alpha-1.4.2 <time');
   expect(markup).toContain(title);
   expect(markup).toContain(note);
