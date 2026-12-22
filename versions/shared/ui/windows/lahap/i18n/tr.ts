@@ -37,4 +37,8 @@ export default {
   'lahap.jewel.8': 'Alt Arıtma Taşı',
   'lahap.jewel.9': 'Üst Arıtma Taşı',
   'lahap.jewel.10': 'Milyar Sikkesi',
+  'jewelGroup.button': "Mücevherleri grupla",
+  'jewelGroup.hint': "Tüm mücevherleri ve paketleri 50'ye kadar daha büyük paketlerde birleştirir. Tekli mücevherler Lahap ücretiyle onar onar girer; paketleri birleştirmek ücretsizdir.",
+  'jewelGroup.done': "{packs} paket hazır.",
+  'jewelGroup.nothing': "Gruplanacak bir şey yok.",
 } satisfies Partial<Record<keyof typeof en, string>>;

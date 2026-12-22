@@ -37,4 +37,8 @@ export default {
   'lahap.jewel.8': 'Κατώτερη πέτρα εξευγενισμού',
   'lahap.jewel.9': 'Ανώτερη πέτρα εξευγενισμού',
   'lahap.jewel.10': 'Νόμισμα του Δισεκατομμυρίου',
+  'jewelGroup.button': "Ομαδοποίηση κοσμημάτων",
+  'jewelGroup.hint': "Ενώνει όλα τα κοσμήματα και τα πακέτα σε μεγαλύτερα πακέτα, έως 50. Τα μεμονωμένα μπαίνουν ανά δέκα με το τέλος του Lahap· η ένωση πακέτων είναι δωρεάν.",
+  'jewelGroup.done': "Έτοιμα πακέτα: {packs}.",
+  'jewelGroup.nothing': "Τίποτα για ομαδοποίηση.",
 } satisfies Partial<Record<keyof typeof en, string>>;

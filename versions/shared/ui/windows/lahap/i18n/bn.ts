@@ -37,4 +37,8 @@ export default {
   'lahap.jewel.8': 'Lower Refining Stone',
   'lahap.jewel.9': 'Higher Refining Stone',
   'lahap.jewel.10': 'বিলিয়ন কয়েন',
+  'jewelGroup.button': "রত্ন একত্র করুন",
+  'jewelGroup.hint': "সব রত্ন ও প্যাক ৫০ পর্যন্ত বড় প্যাকে জোড়ে। আলগা রত্ন Lahap-এর ফিতে দশটা করে যায়; প্যাক জোড়া বিনামূল্যে।",
+  'jewelGroup.done': "{packs}টি প্যাক তৈরি।",
+  'jewelGroup.nothing': "একত্র করার কিছু নেই।",
 } satisfies Partial<Record<keyof typeof en, string>>;

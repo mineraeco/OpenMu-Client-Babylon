@@ -37,4 +37,8 @@ export default {
   'lahap.jewel.8': 'Alsóbb finomítókő',
   'lahap.jewel.9': 'Felsőbb finomítókő',
   'lahap.jewel.10': 'Milliárdos Érme',
+  'jewelGroup.button': "Ékkövek csoportosítása",
+  'jewelGroup.hint': "Minden ékkövet és csomagot nagyobb csomagokba rak, legfeljebb 50-ig. A szabad ékkövek tízesével mennek Lahap díjáért; a csomagok összevonása ingyenes.",
+  'jewelGroup.done': "{packs} csomag kész.",
+  'jewelGroup.nothing': "Nincs mit csoportosítani.",
 } satisfies Partial<Record<keyof typeof en, string>>;

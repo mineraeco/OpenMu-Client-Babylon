@@ -35,6 +35,10 @@ const en = {
   'lahap.jewel.8': 'Lower Refining Stone',
   'lahap.jewel.9': 'Higher Refining Stone',
   'lahap.jewel.10': 'Billion Coin',
+  'jewelGroup.button': "Group jewels",
+  'jewelGroup.hint': "Joins every jewel and pack into bigger packs, up to 50. Loose jewels go in by tens at Lahap's fee; joining packs is free.",
+  'jewelGroup.done': "{packs} packs ready.",
+  'jewelGroup.nothing': "Nothing to group.",
 };
 
 export default en;

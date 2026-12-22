@@ -37,4 +37,8 @@ export default {
   'lahap.jewel.8': 'Pierre de raffinage inférieure',
   'lahap.jewel.9': 'Pierre de raffinage supérieure',
   'lahap.jewel.10': 'Pièce du Milliard',
+  'jewelGroup.button': "Grouper les joyaux",
+  'jewelGroup.hint': "Réunit tous les joyaux et paquets en paquets plus grands, jusqu'à 50. Les joyaux seuls entrent par dizaines au tarif de Lahap ; réunir des paquets est gratuit.",
+  'jewelGroup.done': "{packs} paquets prêts.",
+  'jewelGroup.nothing': "Rien à grouper.",
 } satisfies Partial<Record<keyof typeof en, string>>;

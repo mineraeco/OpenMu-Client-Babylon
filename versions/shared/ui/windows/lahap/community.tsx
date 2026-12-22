@@ -119,6 +119,9 @@ export const CommunityLahap = observer(function CommunityLahap() {
 
       <footer>
         <span>{combine ? t('lahap.feeCombine', { zen: zen(combineZen(SEGMENT)) }) : t('lahap.feeUndo', { zen: zen(dismantleZen()) })}</span>
+        {/* MekkaMU: every jewel and pack of the bag into the fewest packs, a 10 and a 20 make a 30 (owner, 22 December 2026). */}
+        <button type="button" className="lahap-pack-group" title={t('jewelGroup.hint')} disabled={paused}
+          onClick={() => { setPaused(true); void JewelMix.group('bag'); }}>{t('jewelGroup.button')}</button>
       </footer>
     </section>
   </div>;

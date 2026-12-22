@@ -37,4 +37,8 @@ export default {
   'lahap.jewel.8': '低级精炼石',
   'lahap.jewel.9': '高级精炼石',
   'lahap.jewel.10': '十亿金币',
+  'jewelGroup.button': "合并宝石",
+  'jewelGroup.hint': "把所有宝石和宝石组合并成更大的组，最多50。单颗宝石按拉哈普的费用每10颗合入；合并宝石组免费。",
+  'jewelGroup.done': "已完成{packs}组。",
+  'jewelGroup.nothing': "没有可合并的。",
 } satisfies Partial<Record<keyof typeof en, string>>;

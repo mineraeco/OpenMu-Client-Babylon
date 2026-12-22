@@ -37,4 +37,8 @@ export default {
   'lahap.jewel.8': '低級進化寶石',
   'lahap.jewel.9': '高級進化寶石',
   'lahap.jewel.10': '十億金幣',
+  'jewelGroup.button': "合併寶石",
+  'jewelGroup.hint': "把所有寶石和寶石組合併成更大的組，最多50。單顆寶石按拉哈普的費用每10顆合入；合併寶石組免費。",
+  'jewelGroup.done': "已完成{packs}組。",
+  'jewelGroup.nothing': "沒有可合併的。",
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -37,4 +37,8 @@ export default {
   'lahap.jewel.8': 'Niži kamen pročišćenja',
   'lahap.jewel.9': 'Viši kamen pročišćenja',
   'lahap.jewel.10': 'Milijardni novčić',
+  'jewelGroup.button': "Grupiši dragulje",
+  'jewelGroup.hint': "Spaja sve dragulje i pakete u veće pakete, do 50. Pojedinačni dragulji ulaze po 10 uz Lahapovu taksu; spajanje paketa je besplatno.",
+  'jewelGroup.done': "Gotovih paketa: {packs}.",
+  'jewelGroup.nothing': "Nema šta da se grupiše.",
 } satisfies Partial<Record<keyof typeof en, string>>;

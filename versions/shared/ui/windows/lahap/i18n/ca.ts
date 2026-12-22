@@ -37,4 +37,8 @@ export default {
   'lahap.jewel.8': 'Pedra de refinament inferior',
   'lahap.jewel.9': 'Pedra de refinament superior',
   'lahap.jewel.10': 'Moneda de Mil Milions',
+  'jewelGroup.button': "Agrupar joies",
+  'jewelGroup.hint': "Ajunta totes les joies i paquets en paquets més grans, fins a 50. Les joies soltes entren de 10 en 10 amb la tarifa de Lahap; ajuntar paquets és gratis.",
+  'jewelGroup.done': "{packs} paquets llestos.",
+  'jewelGroup.nothing': "Res a agrupar.",
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -37,4 +37,8 @@ export default {
   'lahap.jewel.8': 'Piatră de rafinare inferioară',
   'lahap.jewel.9': 'Piatră de rafinare superioară',
   'lahap.jewel.10': 'Moneda Miliardului',
+  'jewelGroup.button': "Grupează bijuteriile",
+  'jewelGroup.hint': "Unește toate bijuteriile și pachetele în pachete mai mari, până la 50. Bijuteriile libere intră câte 10 cu taxa lui Lahap; unirea pachetelor e gratuită.",
+  'jewelGroup.done': "{packs} pachete gata.",
+  'jewelGroup.nothing': "Nimic de grupat.",
 } satisfies Partial<Record<keyof typeof en, string>>;

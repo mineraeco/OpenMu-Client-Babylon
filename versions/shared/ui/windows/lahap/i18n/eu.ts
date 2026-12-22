@@ -37,4 +37,8 @@ export default {
   'lahap.jewel.8': 'Fintze-harri apala',
   'lahap.jewel.9': 'Fintze-harri gorena',
   'lahap.jewel.10': 'Mila Milioiko Txanpona',
+  'jewelGroup.button': "Bitxiak taldekatu",
+  'jewelGroup.hint': "Bitxi eta pakete guztiak pakete handiagoetan biltzen ditu, 50era arte. Bitxi solteak 10naka sartzen dira Lahap-en tarifarekin; paketeak batzea doakoa da.",
+  'jewelGroup.done': "{packs} pakete prest.",
+  'jewelGroup.nothing': "Ez dago ezer taldekatzeko.",
 } satisfies Partial<Record<keyof typeof en, string>>;

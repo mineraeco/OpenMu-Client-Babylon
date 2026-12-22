@@ -37,4 +37,8 @@ export default {
   'lahap.jewel.8': 'Batu Pemurnian Rendah',
   'lahap.jewel.9': 'Batu Pemurnian Tinggi',
   'lahap.jewel.10': 'Koin Miliar',
+  'jewelGroup.button': "Kelompokkan permata",
+  'jewelGroup.hint': "Menggabungkan semua permata dan paket menjadi paket lebih besar, sampai 50. Permata lepas masuk per 10 dengan biaya Lahap; menggabungkan paket gratis.",
+  'jewelGroup.done': "{packs} paket siap.",
+  'jewelGroup.nothing': "Tidak ada yang bisa dikelompokkan.",
 } satisfies Partial<Record<keyof typeof en, string>>;

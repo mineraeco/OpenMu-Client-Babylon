@@ -37,4 +37,8 @@ export default {
   'lahap.jewel.8': 'Lower Refining Stone',
   'lahap.jewel.9': 'Higher Refining Stone',
   'lahap.jewel.10': 'Bilyong Barya',
+  'jewelGroup.button': "Igrupo ang mga hiyas",
+  'jewelGroup.hint': "Pinagsasama ang lahat ng hiyas at pakete sa mas malalaking pakete, hanggang 50. Ang mga hiwalay na hiyas ay pumapasok nang tig-10 sa bayad ni Lahap; libre ang pagsasama ng pakete.",
+  'jewelGroup.done': "{packs} pakete ang handa.",
+  'jewelGroup.nothing': "Walang maigrupo.",
 } satisfies Partial<Record<keyof typeof en, string>>;

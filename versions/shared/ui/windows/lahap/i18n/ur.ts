@@ -37,4 +37,8 @@ export default {
   'lahap.jewel.8': 'Lower Refining Stone',
   'lahap.jewel.9': 'Higher Refining Stone',
   'lahap.jewel.10': 'ارب سکہ',
+  'jewelGroup.button': "جواہرات اکٹھے کریں",
+  'jewelGroup.hint': "سب جواہرات اور پیک کو 50 تک بڑے پیک میں جوڑتا ہے۔ الگ جواہرات Lahap کی فیس پر دس دس کر کے جاتے ہیں؛ پیک جوڑنا مفت ہے۔",
+  'jewelGroup.done': "{packs} پیک تیار۔",
+  'jewelGroup.nothing': "اکٹھا کرنے کو کچھ نہیں۔",
 } satisfies Partial<Record<keyof typeof en, string>>;

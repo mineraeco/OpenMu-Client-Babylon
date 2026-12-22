@@ -37,4 +37,8 @@ export default {
   'lahap.jewel.8': 'Nižší rafinační kámen',
   'lahap.jewel.9': 'Vyšší rafinační kámen',
   'lahap.jewel.10': 'Miliardová mince',
+  'jewelGroup.button': "Seskupit klenoty",
+  'jewelGroup.hint': "Spojí všechny klenoty a balíčky do větších balíčků, až do 50. Volné klenoty jdou po desítkách za poplatek Lahapa; spojení balíčků je zdarma.",
+  'jewelGroup.done': "Hotových balíčků: {packs}.",
+  'jewelGroup.nothing': "Není co seskupit.",
 } satisfies Partial<Record<keyof typeof en, string>>;

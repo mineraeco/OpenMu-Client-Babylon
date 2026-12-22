@@ -37,4 +37,8 @@ export default {
   'lahap.jewel.8': 'Нисш камък за пречистване',
   'lahap.jewel.9': 'Висш камък за пречистване',
   'lahap.jewel.10': 'Милиардна монета',
+  'jewelGroup.button': "Групирай бижутата",
+  'jewelGroup.hint': "Събира всички бижута и пакети в по-големи пакети, до 50. Единичните бижута влизат по 10 срещу таксата на Lahap; събирането на пакети е безплатно.",
+  'jewelGroup.done': "Готови пакети: {packs}.",
+  'jewelGroup.nothing': "Няма какво да се групира.",
 } satisfies Partial<Record<keyof typeof en, string>>;

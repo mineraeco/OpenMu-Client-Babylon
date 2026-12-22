@@ -39,7 +39,7 @@ internal static class HuntingPanel
         Request? req;
         try { req = JsonSerializer.Deserialize<Request>(payload.Span, Json); }
         catch (JsonException) { return; }
-        if (req is null || (req.Op is not ("rewards" or "casinoSpin" or "bichoBet" or "loanPay" or "vaultTabs" or "vaultTab" or "combatPower" or "gensWar" or "towerEnter" or "coliseum" or "coliseumOpen" or "coliseumCancel" or "coliseumAccept" or "coliseumWatch") && player.PlayerState.CurrentState != PlayerState.EnteredWorld)) return;
+        if (req is null || (req.Op is not ("rewards" or "casinoSpin" or "bichoBet" or "loanPay" or "vaultTabs" or "vaultTab" or "jewelGroup" or "combatPower" or "gensWar" or "towerEnter" or "coliseum" or "coliseumOpen" or "coliseumCancel" or "coliseumAccept" or "coliseumWatch") && player.PlayerState.CurrentState != PlayerState.EnteredWorld)) return;
         object response;
         if (req.Op == "target")
         {
@@ -131,6 +131,10 @@ internal static class HuntingPanel
         {
             var refusal = await Vault.VaultTabs.SwitchAsync(player, req.Count).ConfigureAwait(false);
             response = new { req.Id, vaultTabs = await Vault.VaultTabs.StateAsync(player).ConfigureAwait(false), refusal };
+        }
+        else if (req.Op == "jewelGroup")
+        {
+            response = new { req.Id, jewelGroup = await JewelGrouping.GroupAsync(player, req.Kind).ConfigureAwait(false) };
         }
         else if (req.Op == "towerEnter")
         {

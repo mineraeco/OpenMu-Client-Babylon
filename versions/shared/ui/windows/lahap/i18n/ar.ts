@@ -37,4 +37,8 @@ export default {
   'lahap.jewel.8': 'حجر تنقية أدنى',
   'lahap.jewel.9': 'حجر تنقية أعلى',
   'lahap.jewel.10': 'عملة المليار',
+  'jewelGroup.button': "تجميع الجواهر",
+  'jewelGroup.hint': "يجمع كل الجواهر والحزم في حزم أكبر حتى 50. الجواهر المفردة تدخل كل 10 برسوم Lahap؛ ضم الحزم مجاني.",
+  'jewelGroup.done': "{packs} حزم جاهزة.",
+  'jewelGroup.nothing': "لا شيء للتجميع.",
 } satisfies Partial<Record<keyof typeof en, string>>;

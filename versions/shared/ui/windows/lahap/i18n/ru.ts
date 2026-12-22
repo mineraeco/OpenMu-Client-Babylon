@@ -37,4 +37,8 @@ export default {
   'lahap.jewel.8': 'Низший камень очищения',
   'lahap.jewel.9': 'Высший камень очищения',
   'lahap.jewel.10': 'Монета на миллиард',
+  'jewelGroup.button': "Сгруппировать камни",
+  'jewelGroup.hint': "Собирает все камни и пачки в пачки покрупнее, до 50. Одиночные камни идут десятками за плату Lahap; объединение пачек бесплатно.",
+  'jewelGroup.done': "Готово пачек: {packs}.",
+  'jewelGroup.nothing': "Нечего группировать.",
 } satisfies Partial<Record<keyof typeof en, string>>;

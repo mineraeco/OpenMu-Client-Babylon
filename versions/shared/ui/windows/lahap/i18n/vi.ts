@@ -37,4 +37,8 @@ export default {
   'lahap.jewel.8': 'Đá Tinh Luyện Cấp Thấp',
   'lahap.jewel.9': 'Đá Tinh Luyện Cấp Cao',
   'lahap.jewel.10': 'Đồng Xu Tỷ',
+  'jewelGroup.button': "Gộp ngọc",
+  'jewelGroup.hint': "Gộp mọi viên ngọc và gói thành gói lớn hơn, tối đa 50. Ngọc lẻ vào theo từng 10 viên với phí của Lahap; gộp gói thì miễn phí.",
+  'jewelGroup.done': "{packs} gói đã xong.",
+  'jewelGroup.nothing': "Không có gì để gộp.",
 } satisfies Partial<Record<keyof typeof en, string>>;

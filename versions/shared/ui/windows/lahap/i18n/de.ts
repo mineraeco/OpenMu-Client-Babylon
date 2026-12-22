@@ -37,4 +37,8 @@ export default {
   'lahap.jewel.8': 'Niederer Veredelungsstein',
   'lahap.jewel.9': 'Höherer Veredelungsstein',
   'lahap.jewel.10': 'Milliardenmünze',
+  'jewelGroup.button': "Juwelen bündeln",
+  'jewelGroup.hint': "Fasst alle Juwelen und Bündel zu größeren Bündeln zusammen, bis 50. Einzelne Juwelen gehen in Zehnern zu Lahaps Gebühr hinein; Bündel zusammenzulegen ist kostenlos.",
+  'jewelGroup.done': "{packs} Bündel fertig.",
+  'jewelGroup.nothing': "Nichts zu bündeln.",
 } satisfies Partial<Record<keyof typeof en, string>>;

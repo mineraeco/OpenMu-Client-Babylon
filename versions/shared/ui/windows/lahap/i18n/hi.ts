@@ -37,4 +37,8 @@ export default {
   'lahap.jewel.8': 'निम्न शोधन पत्थर',
   'lahap.jewel.9': 'उच्च शोधन पत्थर',
   'lahap.jewel.10': 'अरब सिक्का',
+  'jewelGroup.button': "रत्न समूह बनाएँ",
+  'jewelGroup.hint': "सभी रत्नों और पैक को 50 तक बड़े पैक में जोड़ता है। अलग रत्न Lahap के शुल्क पर दस-दस करके जाते हैं; पैक जोड़ना मुफ़्त है।",
+  'jewelGroup.done': "{packs} पैक तैयार।",
+  'jewelGroup.nothing': "समूह बनाने को कुछ नहीं।",
 } satisfies Partial<Record<keyof typeof en, string>>;

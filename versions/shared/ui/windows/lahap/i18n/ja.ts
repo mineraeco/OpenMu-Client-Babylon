@@ -37,4 +37,8 @@ export default {
   'lahap.jewel.8': '下級精錬の石',
   'lahap.jewel.9': '上級精錬の石',
   'lahap.jewel.10': '10億コイン',
+  'jewelGroup.button': "宝石をまとめる",
+  'jewelGroup.hint': "すべての宝石と束を最大50までの大きな束にまとめます。単体の宝石はラハップの手数料で10個ずつ入り、束同士をまとめるのは無料です。",
+  'jewelGroup.done': "{packs}個の束ができました。",
+  'jewelGroup.nothing': "まとめるものがありません。",
 } satisfies Partial<Record<keyof typeof en, string>>;

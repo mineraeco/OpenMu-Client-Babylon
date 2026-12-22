@@ -37,4 +37,8 @@ export default {
   'lahap.jewel.8': 'سنگ پالایش ساده',
   'lahap.jewel.9': 'سنگ پالایش برتر',
   'lahap.jewel.10': 'سکه میلیاردی',
+  'jewelGroup.button': "گروه‌بندی جواهرها",
+  'jewelGroup.hint': "همهٔ جواهرها و بسته‌ها را در بسته‌های بزرگ‌تر تا ۵۰ جمع می‌کند. جواهرهای تکی ده‌تا‌ده‌تا با کارمزد Lahap وارد می‌شوند؛ یکی کردن بسته‌ها رایگان است.",
+  'jewelGroup.done': "{packs} بسته آماده شد.",
+  'jewelGroup.nothing': "چیزی برای گروه‌بندی نیست.",
 } satisfies Partial<Record<keyof typeof en, string>>;

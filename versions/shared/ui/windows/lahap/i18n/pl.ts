@@ -37,4 +37,8 @@ export default {
   'lahap.jewel.8': 'Niższy kamień uszlachetniania',
   'lahap.jewel.9': 'Wyższy kamień uszlachetniania',
   'lahap.jewel.10': 'Moneta Miliarda',
+  'jewelGroup.button': "Grupuj klejnoty",
+  'jewelGroup.hint': "Łączy wszystkie klejnoty i paczki w większe paczki, do 50. Luźne klejnoty wchodzą po 10 za opłatą Lahapa; łączenie paczek jest darmowe.",
+  'jewelGroup.done': "Gotowe paczki: {packs}.",
+  'jewelGroup.nothing': "Nie ma czego grupować.",
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -37,4 +37,8 @@ export default {
   'lahap.jewel.8': '하급 제련석',
   'lahap.jewel.9': '상급 제련석',
   'lahap.jewel.10': '10억 코인',
+  'jewelGroup.button': "보석 묶기",
+  'jewelGroup.hint': "모든 보석과 묶음을 최대 50까지 더 큰 묶음으로 합칩니다. 낱개 보석은 라합 수수료로 10개씩 들어가고, 묶음끼리 합치는 것은 무료입니다.",
+  'jewelGroup.done': "묶음 {packs}개 완료.",
+  'jewelGroup.nothing': "묶을 것이 없습니다.",
 } satisfies Partial<Record<keyof typeof en, string>>;

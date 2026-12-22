@@ -37,4 +37,8 @@ export default {
   'lahap.jewel.8': 'หินขัดเกลาขั้นต่ำ',
   'lahap.jewel.9': 'หินขัดเกลาขั้นสูง',
   'lahap.jewel.10': 'เหรียญพันล้าน',
+  'jewelGroup.button': "รวมอัญมณี",
+  'jewelGroup.hint': "รวมอัญมณีและแพ็กทั้งหมดเป็นแพ็กที่ใหญ่ขึ้น สูงสุด 50 อัญมณีเดี่ยวเข้าทีละ 10 ตามค่าธรรมเนียมของ Lahap การรวมแพ็กไม่มีค่าใช้จ่าย",
+  'jewelGroup.done': "แพ็กพร้อมแล้ว {packs} อัน",
+  'jewelGroup.nothing': "ไม่มีอะไรให้รวม",
 } satisfies Partial<Record<keyof typeof en, string>>;

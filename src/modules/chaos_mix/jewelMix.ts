@@ -13,6 +13,7 @@ import { itemSize } from '../inventory';
 import { findFreeSlot } from '../inventory/inventoryFit';
 import { Capacity } from '../inventory/capacity';
 import { serverSetting } from '../servers/serverManifest';
+import { jewelGroupRequest } from '../hero/hunting';
 import {
   CloseNpcRequestPacket,
   LahapJewelMixRequestMixTypeEnum,
@@ -315,6 +316,18 @@ export const JewelMix = new (class _JewelMix {
     packet.UnmixingSourceSlot = slot;
     if (!Session.isOffline) Session.sendToGS(packet.buffer);
     return true;
+  }
+
+  /**
+   * MekkaMU (owner, 22 December 2026): Group jewels joins every jewel and pack of the bag (at Lahap) or of the open
+   * vault into the fewest packs, up to 50: a pack of 10 and one of 20 make one of 30. Says how it went in the chat.
+   */
+  async group(where: 'bag' | 'vault'): Promise<void> {
+    const answer = await jewelGroupRequest(where).catch(() => undefined);
+    if (!answer) return;
+    if (answer.refusal === null) Social.systemMessage(t('jewelGroup.done', { packs: answer.packs ?? 0 }));
+    else if (answer.refusal === 'money') Social.errorMessage(t('serverMessage.notEnoughMoney'));
+    else Social.errorMessage(t('jewelGroup.nothing'));
   }
 
   /** `COMGEM::Exit`: every Close, and after a request. */
