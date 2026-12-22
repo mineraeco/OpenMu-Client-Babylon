@@ -30,6 +30,10 @@ const MEKKA_ICON_FIT: Readonly<Record<string, readonly [number, number, number]>
  */
 const MEKKA_EQUIPPED_ICON_FIT: Readonly<Record<string, readonly [number, number, number]>> = {
   '13_5': [1.4, 0.013, -0.063],
+  // The Summoner's books (Samut, Neil, Lagle) filled the whole hand slot; about the size of the other weapons (owner).
+  '5_21': [1.7, -0.025, -0.024],
+  '5_22': [1.4, -0.025, -0.024],
+  '5_23': [1.7, -0.025, -0.024],
 };
 
 /**
