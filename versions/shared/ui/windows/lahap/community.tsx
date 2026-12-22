@@ -3,6 +3,8 @@ import { observer } from 'mobx-react-lite';
 import { t, type TextKey } from '@/i18n';
 import { ItemIcon } from '@/controllers/interface/components/item_icon';
 import { Hero } from '@/modules/hero';
+import { talismanRequest } from '@/modules/hero/hunting';
+import { Social } from '@/modules/social/social';
 import {
   JEWELS,
   JewelMix,
@@ -23,6 +25,10 @@ import {
 const REQUEST_PAUSE_MS = 700;
 /** One bar segment per 10 jewels, up to the biggest pack. */
 const SEGMENT = STACK_SIZES[0];
+
+/** MekkaMU: the talismans Lahap stacks by tens (owner, 22 December 2026); item names stay English. */
+const TALISMANS = [{ num: 53, name: 'Talisman of Luck' }, { num: 96, name: 'Talisman of Chaos Assembly' }] as const;
+const TALISMAN_STACK = 10;
 
 const jewelName = (index: number) => t(`lahap.jewel.${index}` as TextKey);
 const zen = (amount: number) => amount.toLocaleString();
@@ -69,6 +75,20 @@ export const CommunityLahap = observer(function CommunityLahap() {
   const packs = packedJewels(items);
   const packedTotal = packs.reduce((sum, pack) => sum + (pack.level + 1) * SEGMENT, 0);
   const combine = tab === 'combine';
+  const bagSlots = Object.entries(items).filter(([slot, item]) => item && Number(slot) >= 12);
+  const looseTalismans = TALISMANS.map(talisman => ({ ...talisman,
+    count: bagSlots.filter(([, item]) => item!.group === 14 && item!.num === talisman.num && (item!.durability ?? 1) <= 1).length }));
+  const talismanStacks = bagSlots.flatMap(([slot, item]) => {
+    const talisman = TALISMANS.find(entry => item!.group === 14 && item!.num === entry.num);
+    return talisman && (item!.durability ?? 1) > 1 ? [{ slot: Number(slot), name: talisman.name, num: talisman.num, pieces: item!.durability ?? 1 }] : [];
+  });
+  const talisman = (kind: 'combine' | 'undo', count: number) => {
+    setPaused(true);
+    void talismanRequest(kind, count).then(answer => {
+      if (answer.refusal === 'inventory') Social.errorMessage(t('serverMessage.inventoryFull'));
+      else if (answer.refusal) Social.errorMessage(t('jewelMix.lacking'));
+    }).catch(() => undefined);
+  };
 
   return <div className="npc-prompt-layer community-lahap" data-no-drag>
     <section role="dialog" aria-modal="true" aria-label={t('lahap.packTitle')} className="lahap-pack">
@@ -104,8 +124,16 @@ export const CommunityLahap = observer(function CommunityLahap() {
                   disabled={paused || count < size || money < combineZen(size)}
                   onClick={() => send(JewelMix.combineNow(jewel, size))}>{size}</button>)}
             </div>
-          </div>)
-          : packs.length ? packs.map(pack =>
+          </div>).concat(looseTalismans.map(entry =>
+          <div key={`talisman-${entry.num}`} className={`lahap-pack-row${entry.count ? '' : ' is-empty'}`}>
+            <span className="lahap-pack-icon" aria-hidden="true"><ItemIcon item={{ group: 14, num: entry.num }} />{entry.count ? <b>{entry.count}</b> : null}</span>
+            <div className="lahap-pack-name"><span>{entry.name}</span></div>
+            <div className="lahap-pack-sizes">
+              <button type="button" disabled={paused || entry.count < TALISMAN_STACK}
+                onClick={() => talisman('combine', entry.num)}>{TALISMAN_STACK}</button>
+            </div>
+          </div>))
+          : packs.length || talismanStacks.length ? [...packs.map(pack =>
             <div key={pack.slot} className="lahap-pack-row">
               <JewelIcon jewel={pack.jewel} level={pack.level} />
               <div className="lahap-pack-name">
@@ -113,7 +141,13 @@ export const CommunityLahap = observer(function CommunityLahap() {
               </div>
               <button type="button" className="lahap-pack-undo" disabled={paused || money < dismantleZen()}
                 onClick={() => send(JewelMix.dismantleNow(pack.slot))}>{t('lahap.undo')}</button>
-            </div>)
+            </div>), ...talismanStacks.map(stack =>
+            <div key={`talisman-${stack.slot}`} className="lahap-pack-row">
+              <span className="lahap-pack-icon" aria-hidden="true"><ItemIcon item={{ group: 14, num: stack.num, durability: stack.pieces }} /><b>{stack.pieces}</b></span>
+              <div className="lahap-pack-name"><span>{stack.name}</span></div>
+              <button type="button" className="lahap-pack-undo" disabled={paused}
+                onClick={() => talisman('undo', stack.slot)}>{t('lahap.undo')}</button>
+            </div>)]
             : <p className="lahap-pack-empty">{t('lahap.noPacks')}</p>}
       </div>
 

@@ -335,6 +335,14 @@ export async function jewelGroupRequest(where: 'bag' | 'vault'): Promise<JewelGr
   return (await jewelGroups.request({ op: 'jewelGroup', kind: where })).jewelGroup;
 }
 
+/** MekkaMU: Lahap's talisman stacks (`openmu/plugins/GameLogic/Hunting/TalismanStacks.cs`): 10 loose make a stack, a stack goes loose. */
+export type TalismanAnswer = { refusal: string | null };
+const talismanRequests = moduleRequest<{ id: number; talisman: TalismanAnswer }>('Talisman stack', r => typeof r.talisman === 'object' && r.talisman !== null && 'refusal' in r.talisman);
+/** `combine` 10 loose talismans of item number `count` (group 14), or `undo` the stack in bag slot `count`. */
+export async function talismanRequest(kind: 'combine' | 'undo', count: number): Promise<TalismanAnswer> {
+  return (await talismanRequests.request({ op: 'talisman', kind, count })).talisman;
+}
+
 /** MekkaMU: the wardrobe (`openmu/plugins/GameLogic/Hunting/Dyes`): the account's dyes and the hero's choice. */
 export type Wardrobe = { owned: number[]; wing: number; cape: number; armor?: number; weapon?: number };
 export type DyeChanged = { name: string; wing: number; cape: number; armor?: number; weapon?: number };
@@ -421,7 +429,7 @@ export async function characterTitles(names: readonly string[]): Promise<{ title
   const reply = await titles.request({ op: 'titles', names: names.slice(0, 8) });
   return { titles: reply.titles, gens: reply.gens ?? {}, dyes: reply.dyes ?? {} };
 }
-export function installHunting(api?: InProcessApi) { achievements.install(api); gensWarBoard.install(api); titles.install(api); towerEntry.install(api); coliseumRequests.install(api); coliseumBets.install(api); casinoSpins.install(api); bichoBets.install(api); loanPayments.install(api); vaultTabRequests.install(api); jewelGroups.install(api); wardrobeRequests.install(api); api?.onPacket(readTower); rewards.install(api); monsters.install(api); ranking.install(api); power.install(api); miniGame.install(api); spots.install(api); spotRoutes.install(api); favorites.install(api); }
+export function installHunting(api?: InProcessApi) { achievements.install(api); gensWarBoard.install(api); titles.install(api); towerEntry.install(api); coliseumRequests.install(api); coliseumBets.install(api); casinoSpins.install(api); bichoBets.install(api); loanPayments.install(api); vaultTabRequests.install(api); jewelGroups.install(api); talismanRequests.install(api); wardrobeRequests.install(api); api?.onPacket(readTower); rewards.install(api); monsters.install(api); ranking.install(api); power.install(api); miniGame.install(api); spots.install(api); spotRoutes.install(api); favorites.install(api); }
 export async function miniGameStatus(): Promise<MiniGameStatus | null> {
   return (await miniGame.request({ op: 'miniGame' })).game;
 }

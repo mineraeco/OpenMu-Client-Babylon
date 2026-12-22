@@ -16,15 +16,13 @@ using MUnique.OpenMU.GameLogic.Views.Vault;
 /// MekkaMU: the Group button (owner, 22 December 2026), at Lahap for the bag and in the vault for the vault. Every jewel
 /// the storage holds, packs and loose ones, goes into the fewest packs: a pack of 10 and one of 20 make one of 30, and
 /// so on up to 50. Loose jewels go in by tens, at Lahap's fee for them; packs which only join cost nothing. The
-/// Talisman of Luck and the Talisman of Chaos Assembly join into stacks of 10, for free (owner, 22 December 2026).
+/// Talisman of Luck and the Talisman of Chaos Assembly join into stacks of 10 only, the rest stays loose, for free
+/// (owner, 22 December 2026).
 /// </summary>
 internal static class JewelGrouping
 {
     /// <summary>The biggest pack, in jewels: level 4.</summary>
     public const int BiggestPack = 50;
-
-    /// <summary>The talismans which join into stacks: Talisman of Luck and Talisman of Chaos Assembly (group 14).</summary>
-    private static readonly short[] Talismans = [53, 96];
 
     /// <summary>Lahap's fee for a loose jewel packed (ItemStackAction: 500 000 a ten).</summary>
     public const int FeePerLooseJewel = 50_000;
@@ -68,25 +66,16 @@ internal static class JewelGrouping
         }
 
         var talismanPlans = new List<(ItemDefinition Definition, List<Item> Taken, List<int> Stacks)>();
-        foreach (var number in Talismans)
+        foreach (var number in TalismanStacks.Numbers)
         {
-            var items = storage.Items.Where(item => (vault || IsBagSlot(item.ItemSlot)) && item.Definition is { Group: 14 } definition && definition.Number == number).ToList();
-            if (items.Count < 2 || items[0].Definition is not { } definition || definition.Durability < 2)
+            var items = storage.Items.Where(item => (vault || IsBagSlot(item.ItemSlot)) && TalismanStacks.IsTalisman(item, number)).ToList();
+            if (items.Count == 0 || TalismanStacks.Regroup(items) is not { } stacks
+                || stacks.Count - items.Count > storage.FreeSlots.Count(slot => vault || IsBagSlot(slot)))
             {
                 continue;
             }
 
-            var pieces = items.Sum(item => Math.Max(1, (int)item.Durability));
-            var stacks = new List<int>();
-            for (var left = pieces; left > 0; left -= Math.Min(left, definition.Durability))
-            {
-                stacks.Add(Math.Min(left, definition.Durability));
-            }
-
-            if (stacks.Count < items.Count)
-            {
-                talismanPlans.Add((definition, items, stacks));
-            }
+            talismanPlans.Add((items[0].Definition!, items, stacks));
         }
 
         if (plans.Count == 0 && talismanPlans.Count == 0)
@@ -148,7 +137,7 @@ internal static class JewelGrouping
                 }
             }
 
-            // Fewer stacks than the talismans they replace, one square each.
+            // Stacks of 10 and the rest loose, one square each (owner, 22 December 2026: only stacks of 10, like the jewels).
             foreach (var size in stacks)
             {
                 var stack = player.PersistenceContext.CreateNew<Item>();
@@ -160,7 +149,11 @@ internal static class JewelGrouping
                     continue;
                 }
 
-                made++;
+                if (size == TalismanStacks.StackSize)
+                {
+                    made++;
+                }
+
                 if (!vault)
                 {
                     await player.InvokeViewPlugInAsync<IItemAppearPlugIn>(p => p.ItemAppearAsync(stack)).ConfigureAwait(false);
@@ -178,7 +171,7 @@ internal static class JewelGrouping
     }
 
     /// <summary>The bag's squares: past the equipment and before the personal store, whose items are on sale.</summary>
-    private static bool IsBagSlot(byte slot) => slot >= InventoryConstants.EquippableSlotsCount && slot < InventoryConstants.FirstStoreItemSlotIndex;
+    internal static bool IsBagSlot(byte slot) => slot >= InventoryConstants.EquippableSlotsCount && slot < InventoryConstants.FirstStoreItemSlotIndex;
 
     /// <summary>Same definition, by group and number: a definition of another context can be another instance.</summary>
     private static bool IsSame(ItemDefinition? definition, ItemDefinition? wanted)
