@@ -115,7 +115,7 @@ export const PlaytimeRewards = observer(function PlaytimeRewards({ rewards }: { 
       <div className="reward-claim"><span>{next && today < next ? t('hunt.next', { time: duration(next - today) }) : ''}</span>
         <button disabled={busy || !next || today < next} onClick={() => next && void load(next)}>
           {!next ? '✓ ' + t('hunt.claimed') : t('hunt.claim')}</button></div>
-      <section className="reward-week"><div><h3>{t('hunt.week')}</h3><b>{duration(week)} / {duration(weeklyTarget)}</b></div>
+      <section className="reward-week"><div><h3>{t('hunt.week')}<span className="reward-multiplier">{state.dailyMultiplier ?? 1}×</span></h3><b>{duration(week)} / {duration(weeklyTarget)}</b></div>
         <progress value={Math.min(week, weeklyTarget)} max={weeklyTarget} aria-label={t('hunt.week')} />
         <div><span>{state?.claimedQuantities?.[weeklyClaimKey] ?? weeklyWcoin * (state?.dailyMultiplier ?? 1)} WCoin</span><button disabled={busy || weeklyDone || week < weeklyTarget} onClick={() => void load(weeklyClaimKey)}>
           {weeklyDone ? '✓ ' + t('hunt.claimed') : t('hunt.claim')}</button></div></section>
